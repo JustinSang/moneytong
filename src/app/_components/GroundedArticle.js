@@ -15,6 +15,24 @@ import ContractPowerCalculator from './ContractPowerCalculator';
 import EvChargingCalculator from './EvChargingCalculator';
 import PodcastPlayer from './PodcastPlayer';
 
+// 고정된 글 데이터의 안전한 링크만 변환한다. 다른 HTML은 실행하지 않는다.
+function LinkedText({ text }) {
+  if (typeof text !== 'string') return text;
+  const pattern = /<a\s+href=(["'])(https?:\/\/[^"']+|\/(?!\/)[^"']*)\1[^>]*>([\s\S]*?)<\/a>/gi;
+  const result = [];
+  let lastIndex = 0;
+  for (const match of text.matchAll(pattern)) {
+    result.push(text.slice(lastIndex, match.index));
+    const href = match[2];
+    const label = match[3].replace(/<[^>]*>/g, '');
+    const external = /^https?:\/\//i.test(href);
+    result.push(<a key={match.index} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label}</a>);
+    lastIndex = match.index + match[0].length;
+  }
+  result.push(text.slice(lastIndex));
+  return result;
+}
+
 function Visual({ visual }) {
   if (!visual || !visual.type) return null;
   switch (visual.type) {
@@ -96,7 +114,7 @@ function Visual({ visual }) {
             <div className="info-card" key={i}>
               {c.icon && <span className="ic">{c.icon}</span>}
               <strong>{c.title}</strong>
-              {c.body && <span>{c.body}</span>}
+              {c.body && <span><LinkedText text={c.body} /></span>}
             </div>
           ))}
         </div>
@@ -196,6 +214,7 @@ function CalculatorLayout({ m, readMin }) {
       <div className="post-meta-row">
         {m.postMeta && <span className="post-meta">{m.postMeta}</span>}
         <span className="reading-time">⏱ 읽기 {readMin}분</span>
+        {m.lastModified && <span className="last-updated">📅 최종 업데이트: {m.lastModified}</span>}
       </div>
 
       {m.hero && (
@@ -210,15 +229,15 @@ function CalculatorLayout({ m, readMin }) {
       {calcSections.map((sec, i) => (
         <section key={`calc-${i}`} id={`section-calc-${i}`} className="calc-hero-section">
           <h2>{sec.h2}</h2>
-          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}>{p}</p>)}
+          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
           <Visual visual={sec.visual} />
-          {sec.note && <p className="note-inline">{sec.note}</p>}
+          {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
         </section>
       ))}
 
       {m.summary && <Visual visual={{ type: 'summary', ...m.summary }} />}
 
-      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
+      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
 
       {m.heroImage && (
         <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" loading="lazy" />
@@ -228,9 +247,9 @@ function CalculatorLayout({ m, readMin }) {
       {textSections.map((sec, i) => (
         <section key={`text-${i}`} id={`section-${i}`}>
           <h2>{sec.h2}</h2>
-          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}>{p}</p>)}
+          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
           <Visual visual={sec.visual} />
-          {sec.note && <p className="note-inline">{sec.note}</p>}
+          {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
         </section>
       ))}
     </>
@@ -268,14 +287,14 @@ function GuideLayout({ m, readMin }) {
 
       {m.cardnews && <Visual visual={{ type: 'cardnews', ...m.cardnews }} />}
 
-      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
+      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
 
       {(m.sections || []).map((sec, i) => (
         <section key={i} id={`section-${i}`}>
           <h2>{sec.h2}</h2>
-          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}>{p}</p>)}
+          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
           <Visual visual={sec.visual} />
-          {sec.note && <p className="note-inline">{sec.note}</p>}
+          {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
         </section>
       ))}
     </>
@@ -290,6 +309,7 @@ function ComparisonLayout({ m, readMin }) {
       <div className="post-meta-row">
         {m.postMeta && <span className="post-meta">{m.postMeta}</span>}
         <span className="reading-time">⏱ 읽기 {readMin}분</span>
+        {m.lastModified && <span className="last-updated">📅 최종 업데이트: {m.lastModified}</span>}
       </div>
 
       {m.summary && <Visual visual={{ type: 'summary', ...m.summary }} />}
@@ -298,16 +318,16 @@ function ComparisonLayout({ m, readMin }) {
         <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" />
       )}
 
-      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
+      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
 
       {m.podcast && <PodcastPlayer {...m.podcast} />}
 
       {(m.sections || []).map((sec, i) => (
         <section key={i} id={`section-${i}`}>
           <h2>{sec.h2}</h2>
-          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}>{p}</p>)}
+          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
           <Visual visual={sec.visual} />
-          {sec.note && <p className="note-inline">{sec.note}</p>}
+          {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
         </section>
       ))}
     </>
@@ -352,7 +372,7 @@ export default function GroundedArticle({ model }) {
       name: item.q.replace(/^Q\d+\.\s*/, ''),
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.a
+        text: item.a.replace(/<\/?a\b[^>]*>/gi, '')
       }
     }))
   } : null;
@@ -388,7 +408,7 @@ export default function GroundedArticle({ model }) {
               {m.faq.map((qa, i) => (
                 <div key={i} className="faq-item">
                   <dt>{qa.q}</dt>
-                  <dd>{qa.a}</dd>
+                  <dd><LinkedText text={qa.a} /></dd>
                 </div>
               ))}
             </dl>
@@ -405,14 +425,14 @@ export default function GroundedArticle({ model }) {
         {m.bridge && (
           <div className="bridge-box">
             {m.bridge.heading && <h3>{m.bridge.heading}</h3>}
-            <p>{m.bridge.body}</p>
+            <p><LinkedText text={m.bridge.body} /></p>
           </div>
         )}
 
         {m.byline && (
           <div className="eeat-byline">
             <strong>ℹ️ 안내 및 출처 고지</strong>
-            {m.byline}
+            <LinkedText text={m.byline} />
           </div>
         )}
       </article>

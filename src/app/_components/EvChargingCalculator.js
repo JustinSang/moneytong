@@ -1,119 +1,65 @@
 'use client';
 import { useState } from 'react';
 
-// 전기차 충전 요금 & 구독 요금제 비교 계산기
-// 2026년 8월 환경부 공공 충전요금 5단계 개편안 및 주요 구독 요금제(SK일렉링크 등) 실측 기준.
-//
-// [공식 실측 기준 단가 (원/kWh)]
-// · 환경부 공공 완속(30kW 미만): 295.0원
-// · 환경부 공공 급속(50~100kW): 325.6원
-// · 환경부 공공 초급속(200kW 이상): 393.1원
-// · 아파트 완속(심야/경부하 평균): 약 240.0원 (단지별·사업자별 상이)
-// · 내연기관 비교 기준: 휘발유 1,650원/L, 복합연비 13.0km/L
-//
-// [구독 요금제 모델 (SK일렉링크 럭키패스 실측 기준)]
-// · 스타터: 월 900원 + 급속 315원/kWh (50kWh 약정)
-// · 베이직: 월 3,900원 + 급속 305원/kWh (150kWh 약정)
-// · 프로: 월 8,900원 + 급속 300원/kWh (300kWh 약정)
-// · 마스터: 월 19,900원 + 급속 295원/kWh (무제한)
-
-const PATTERN_RATES = {
-  home: { label: '집밥/아파트 완속 위주 (심야 80% + 급속 20%)', unitPrice: 257.1, desc: '아파트 완속 심야(240원) 80% + 공공 급속(325.6원) 20%' },
-  public_standard: { label: '공공 표준 충전 (완속 50% + 급속 50%)', unitPrice: 310.3, desc: '환경부 완속(295원) 50% + 공공 급속(325.6원) 50%' },
-  public_fast: { label: '외부 급속 위주 (공공 급속 80% + 초급속 20%)', unitPrice: 339.1, desc: '공공 급속(325.6원) 80% + 초급속(393.1원) 20%' },
-  highway_ultrafast: { label: '장거리/초급속 위주 (초급속 70% + 급속 30%)', unitPrice: 372.9, desc: '초급속(393.1원) 70% + 급속(325.6원) 30%' },
+// Scenario estimator only: public tariff rates are for the defined government-member-card scope.
+// Apartment/private-provider prices and gasoline prices are user-supplied assumptions.
+const PUBLIC_RATES = {
+  public_slow: { label: '기후부 운영·협약 공공 충전기 회원카드: 30kW 미만', rate: 295.0 },
+  public_fast: { label: '기후부 운영·협약 공공 충전기 회원카드: 50~100kW 미만', rate: 325.6 },
+  public_ultrafast: { label: '기후부 운영·협약 공공 충전기 회원카드: 200kW 이상', rate: 393.1 },
+  custom: { label: '아파트·민간 사업자 등 실제 단가 직접 입력', rate: null },
 };
-
-const SUB_PLANS = [
-  { id: 'sk_starter', name: '스타터', monthlyFee: 900, rate: 315, cap: 50 },
-  { id: 'sk_basic', name: '베이직', monthlyFee: 3900, rate: 305, cap: 150 },
-  { id: 'sk_pro', name: '프로', monthlyFee: 8900, rate: 300, cap: 300 },
-  { id: 'sk_master', name: '마스터', monthlyFee: 19900, rate: 295, cap: 99999 },
-];
 
 export default function EvChargingCalculator() {
   const [distance, setDistance] = useState('1500');
   const [efficiency, setEfficiency] = useState('5.0');
-  const [pattern, setPattern] = useState('home');
+  const [pattern, setPattern] = useState('public_fast');
+  const [customRate, setCustomRate] = useState('');
+  const [fuelPrice, setFuelPrice] = useState('1650');
+  const [fuelEfficiency, setFuelEfficiency] = useState('13.0');
   const [out, setOut] = useState(null);
 
   function run() {
-    const dist = parseFloat(distance || '0');
-    const eff = parseFloat(efficiency || '0');
+    const dist = Number(distance);
+    const eff = Number(efficiency);
+    const rate = pattern === 'custom' ? Number(customRate) : PUBLIC_RATES[pattern]?.rate;
+    const petrol = Number(fuelPrice);
+    const petrolEfficiency = Number(fuelEfficiency);
 
-    if (!dist || dist <= 0) {
-      setOut({ msg: '월 예상 주행거리(km)를 올바르게 입력해 주세요.' });
+    if (!Number.isFinite(dist) || dist <= 0 || !Number.isFinite(eff) || eff <= 0) {
+      setOut({ msg: '월 주행거리와 전비에 0보다 큰 숫자를 입력해 주세요.' });
       return;
     }
-    if (!eff || eff <= 0) {
-      setOut({ msg: '전비(km/kWh)를 올바르게 입력해 주세요. (보통 4.0 ~ 6.0)' });
+    if (!Number.isFinite(rate) || rate <= 0) {
+      setOut({ msg: '선택한 충전 환경의 실제 단가(원/kWh)를 입력해 주세요.' });
+      return;
+    }
+    if (!Number.isFinite(petrol) || petrol < 0 || !Number.isFinite(petrolEfficiency) || petrolEfficiency <= 0) {
+      setOut({ msg: '비교에 사용할 휘발유 가격과 연비를 확인해 주세요.' });
       return;
     }
 
-    // 1. 월 필요 전력량
+    // Simple scenario: distance / vehicle efficiency, then energy × user-selected unit price.
+    // Charging losses, other fees, subscription terms and card discounts are deliberately not estimated.
     const monthlyKwh = Math.round((dist / eff) * 10) / 10;
-
-    // 2. 패턴별 전기차 월 충전비
-    const selectedPattern = PATTERN_RATES[pattern];
-    const patternCost = Math.round(monthlyKwh * selectedPattern.unitPrice);
-
-    // 완속(집밥)만 쓸 때
-    const homeOnlyCost = Math.round(monthlyKwh * 240.0);
-    // 공공 급속만 쓸 때
-    const publicFastOnlyCost = Math.round(monthlyKwh * 325.6);
-
-    // 3. 구독 요금제 시뮬레이션 (급속 충전 기준)
-    let bestSub = null;
-    let minSubCost = Infinity;
-
-    SUB_PLANS.forEach((plan) => {
-      // 약정량 이내는 할인가, 초과량은 일반 급속(325.6원) 계산
-      const discountedKwh = Math.min(monthlyKwh, plan.cap);
-      const regularKwh = Math.max(monthlyKwh - plan.cap, 0);
-      const subTotal = Math.round(plan.monthlyFee + (discountedKwh * plan.rate) + (regularKwh * 325.6));
-
-      if (subTotal < minSubCost) {
-        minSubCost = subTotal;
-        bestSub = { ...plan, total: subTotal };
-      }
-    });
-
-    // 4. 동급 가솔린 차량 유류비 비교 (휘발유 1,650원/L, 복합연비 13.0 km/L)
-    const gasolineLiters = Math.round((dist / 13.0) * 10) / 10;
-    const gasolineCost = Math.round(gasolineLiters * 1650);
-
-    // 5. 절감액
-    const monthlySavings = gasolineCost - patternCost;
-    const annualSavings = monthlySavings * 12;
-
-    // 6. 맞춤형 인사이트 진단
-    let advice = '';
-    if (pattern === 'home') {
-      advice = `집/아파트 완속 충전이 가능하시면 월 ${patternCost.toLocaleString()}원으로 가장 경제적입니다. 밖에서 급속 위주로 충전할 때보다 월 약 ${(publicFastOnlyCost - patternCost).toLocaleString()}원을 아끼실 수 있습니다.`;
-    } else {
-      if (bestSub && minSubCost < publicFastOnlyCost) {
-        const subSavings = publicFastOnlyCost - minSubCost;
-        advice = `외부 급속 충전을 주로 이용하신다면, [${bestSub.name} 구독 요금제](월 ${bestSub.monthlyFee.toLocaleString()}원) 이용 시 일반 급속 대비 월 약 ${subSavings.toLocaleString()}원을 추가 절감(월 예상 ${minSubCost.toLocaleString()}원)할 수 있습니다.`;
-      } else {
-        advice = `현재 주행거리에서는 고정 구독료보다 일반 회원 충전(월 ${publicFastOnlyCost.toLocaleString()}원)이 더 경제적입니다.`;
-      }
-    }
+    const chargingCost = Math.round(monthlyKwh * rate);
+    const gasolineLiters = dist / petrolEfficiency;
+    const gasolineCost = Math.round(gasolineLiters * petrol);
+    const monthlyDifference = gasolineCost - chargingCost;
 
     setOut({
       dist,
       eff,
+      rate,
       monthlyKwh,
-      patternCost,
-      selectedPattern,
-      homeOnlyCost,
-      publicFastOnlyCost,
-      bestSub,
-      minSubCost,
-      gasolineCost,
+      chargingCost,
       gasolineLiters,
-      monthlySavings,
-      annualSavings,
-      advice,
+      gasolineCost,
+      monthlyDifference,
+      annualDifference: monthlyDifference * 12,
+      patternLabel: PUBLIC_RATES[pattern].label,
+      petrol,
+      petrolEfficiency,
     });
   }
 
@@ -121,90 +67,50 @@ export default function EvChargingCalculator() {
     <div className="calc-box">
       <label>
         월 예상 주행거리 (km)
-        <input
-          type="number"
-          step="100"
-          value={distance}
-          onChange={(e) => setDistance(e.target.value)}
-          placeholder="예: 1500 (출퇴근+주말 주행)"
-        />
+        <input type="number" min="1" step="100" value={distance} onChange={(e) => setDistance(e.target.value)} placeholder="예: 1500" />
       </label>
-
       <label>
-        전비 (km/kWh)
-        <input
-          type="number"
-          step="0.1"
-          value={efficiency}
-          onChange={(e) => setEfficiency(e.target.value)}
-          placeholder="예: 5.0 (국산 보급형 전기차 평균 4.5~5.5)"
-        />
+        차량 전비 (km/kWh)
+        <input type="number" min="0.1" step="0.1" value={efficiency} onChange={(e) => setEfficiency(e.target.value)} placeholder="차량 표시·실측값 입력" />
       </label>
-
       <label>
-        주 충전 패턴 (충전 환경)
+        충전 단가 기준
         <select value={pattern} onChange={(e) => setPattern(e.target.value)}>
-          <option value="home">집밥/아파트 완속 위주 (완속 80% + 급속 20%)</option>
-          <option value="public_standard">공공 표준 충전 (완속 50% + 급속 50%)</option>
-          <option value="public_fast">외부 급속 위주 (공공 급속 80% + 초급속 20%)</option>
-          <option value="highway_ultrafast">장거리/고속도로 위주 (초급속 70% + 급속 30%)</option>
+          {Object.entries(PUBLIC_RATES).map(([key, item]) => (
+            <option key={key} value={key}>{item.label}{item.rate ? ` (${item.rate}원/kWh)` : ''}</option>
+          ))}
         </select>
       </label>
-
-      <button type="button" onClick={run}>
-        충전 요금 & 절감액 계산하기
-      </button>
-
+      {pattern === 'custom' && (
+        <label>
+          실제 충전 단가 (원/kWh)
+          <input type="number" min="0.1" step="0.1" value={customRate} onChange={(e) => setCustomRate(e.target.value)} placeholder="충전기·사업자 앱의 표시 단가" />
+        </label>
+      )}
+      <label>
+        비교용 휘발유 단가 가정 (원/L)
+        <input type="number" min="0" step="1" value={fuelPrice} onChange={(e) => setFuelPrice(e.target.value)} />
+      </label>
+      <label>
+        비교용 가솔린 차량 연비 가정 (km/L)
+        <input type="number" min="0.1" step="0.1" value={fuelEfficiency} onChange={(e) => setFuelEfficiency(e.target.value)} />
+      </label>
+      <button type="button" onClick={run}>시나리오 계산하기</button>
       <div className="calc-out">
-        {out == null && '주행거리와 전비를 입력하면 월 예상 충전비와 휘발유 대비 절감액이 즉시 계산됩니다.'}
+        {out == null && '주행거리·전비와 실제 충전 단가를 선택하면 단순 비용 시나리오를 계산합니다.'}
         {out && out.msg}
-        {out && out.patternCost != null && (
+        {out && out.chargingCost != null && (
           <div className="calc-breakdown">
-            <span>
-              월 필요 충전량 ({out.dist.toLocaleString()}km ÷ {out.eff}km/kWh)
-              <b>{out.monthlyKwh.toLocaleString()} kWh</b>
-            </span>
-
-            <span>
-              선택 패턴 월 충전비 ({out.selectedPattern.label.split(' (')[0]})
-              <b>{out.patternCost.toLocaleString()} 원</b>
-            </span>
-
-            <span>
-              집밥 완속 100% 이용 시 (240원/kWh 기준)
-              <b>{out.homeOnlyCost.toLocaleString()} 원</b>
-            </span>
-
-            <span>
-              공공 급속 100% 이용 시 (325.6원/kWh 기준)
-              <b>{out.publicFastOnlyCost.toLocaleString()} 원</b>
-            </span>
-
-            {out.bestSub && (
-              <span>
-                급속 구독제 적용 시 (SK {out.bestSub.name} 요금제)
-                <b>{out.minSubCost.toLocaleString()} 원</b>
-              </span>
-            )}
-
-            <span className="calc-total">
-              동급 가솔린(휘발유) 월 유류비 대비
-              <b>월 {out.monthlySavings > 0 ? `${out.monthlySavings.toLocaleString()}원 절약` : '유사'}</b>
-            </span>
-
-            <span style={{ fontSize: '0.9rem', color: '#555', marginTop: '4px' }}>
-              연간 예상 절감액: <b>약 {out.annualSavings.toLocaleString()}원 절약</b> (휘발유 연 {(out.gasolineCost * 12).toLocaleString()}원 vs 전기차 {(out.patternCost * 12).toLocaleString()}원)
-            </span>
-
-            <div style={{ marginTop: '10px', padding: '10px', background: '#f0f7ff', borderRadius: '8px', fontSize: '0.9rem', lineHeight: '1.5' }}>
-              💡 <strong>머니통 맞춤 진단:</strong> {out.advice}
-            </div>
+            <span>필요 전력량 (주행거리 ÷ 전비)<b>{out.monthlyKwh.toLocaleString()}kWh</b></span>
+            <span>충전 단가 가정 ({out.rate.toLocaleString()}원/kWh)<b>{out.chargingCost.toLocaleString()}원/월</b></span>
+            <span>비교용 가솔린 비용 가정 ({out.petrol.toLocaleString()}원/L · {out.petrolEfficiency}km/L)<b>{out.gasolineCost.toLocaleString()}원/월</b></span>
+            <span className="calc-total">가솔린 시나리오와의 차이<b>{Math.abs(out.monthlyDifference).toLocaleString()}원/월 {out.monthlyDifference >= 0 ? '차이만큼 낮음' : '차이만큼 높음'}</b></span>
+            <span>같은 가정을 12개월 적용한 차이<b>{Math.abs(out.annualDifference).toLocaleString()}원/년</b></span>
           </div>
         )}
       </div>
-
       <p className="calc-note">
-        ※ 2026년 8월 환경부 공공 충전요금 5단계 기준(완속 295.0원, 급속 325.6원, 초급속 393.1원) 및 SK일렉링크 럭키패스 요금제를 적용한 추정치입니다. 아파트 단지별 계약 및 충전 사업자(파워큐브·에버온 등) 프로모션에 따라 실제 청구 금액은 달라질 수 있습니다.
+        ※ 단순 시나리오입니다: 월 주행거리 ÷ 차량 전비 × 입력한 kWh 단가로 계산하며 충전손실, 실제 계량량, 사업자·비회원·로밍 요금, 구독료와 할인은 반영하지 않습니다. 공공 단가는 정부 운영·협약 충전기에서 기후부 회원카드로 결제하는 적용범위의 예시입니다. 아파트·민간 충전은 실제 표시 단가를 직접 입력하세요. 휘발유 가격과 연비도 사용자가 입력한 비교 가정이며, 현재 평균가격이나 유지비 절감 보장이 아닙니다. 요금 적용조건은 <a href="https://www.mcee.go.kr/m/mob/board/read.do?boardId=1874650&boardMasterId=939&menuId=156" target="_blank" rel="noopener noreferrer">기후에너지환경부 안내</a>와 현장 사업자 가격표에서 확인하세요.
       </p>
     </div>
   );

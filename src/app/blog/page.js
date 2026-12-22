@@ -3,7 +3,7 @@ import { CATEGORIES } from '../_data/site';
 
 export const metadata = {
   title: '블로그 — 정부지원금·세금·연금 가이드 총정리',
-  description: '정부지원금, 세금 계산기, 연금 복지 등 생활 금융 정보를 카테고리별로 모아볼 수 있습니다. 머니통 편집부가 공식 자료를 기반으로 작성한 가이드와 무료 계산기를 확인하세요.',
+  description: '정부지원금, 세금 계산기, 연금 복지 등 생활 금융 정보를 카테고리별로 모아볼 수 있습니다. 공식 자료를 참고한 가이드와 무료 계산기를 확인하세요.',
 };
 
 export default function BlogIndexPage() {
@@ -12,7 +12,7 @@ export default function BlogIndexPage() {
       <h1>머니통 블로그</h1>
       <p className="blog-index-desc">
         정부지원금, 세금, 연금, 보험 등 생활 금융의 핵심 정보를 카테고리별로 정리했습니다.<br />
-        모든 글은 공식 법령과 공공기관 자료를 기반으로 머니통 편집부가 직접 작성·검증합니다.
+        공식 법령과 공공기관 자료를 참고한 정보입니다. 각 글의 기준일과 출처를 확인해 주세요.
       </p>
 
       {CATEGORIES.map((cat) => (
@@ -34,7 +34,7 @@ export default function BlogIndexPage() {
                 <h3>{post.title}</h3>
                 <p className="blog-post-card-desc">{post.desc}</p>
                 <div className="blog-post-card-meta">
-                  <span>머니통 편집부</span>
+                  <span>머니통</span>
                   {post.calc && <span className="blog-post-card-badge">계산기</span>}
                 </div>
               </Link>

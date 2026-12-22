@@ -17,7 +17,7 @@ export default function InterestCalculator() {
     const P = parseInt(man || '0', 10) * 10000;
     const annual = parseFloat(rate || '0');
     const n = parseInt(months || '0', 10);
-    if (!P || !n) { setOut({ msg: '예치금액과 기간을 입력해 주세요.' }); return; }
+    if (!Number.isFinite(P) || P <= 0 || !Number.isFinite(annual) || annual < 0 || !Number.isFinite(n) || n <= 0) { setOut({ msg: '0보다 큰 예치금액·기간과 0 이상의 연이율을 입력해 주세요.' }); return; }
     const gross = mode === 'compound'
       ? Math.round(P * (Math.pow(1 + annual / 100 / 12, n) - 1))
       : Math.round(P * (annual / 100) * (n / 12));
@@ -30,15 +30,15 @@ export default function InterestCalculator() {
     <div className="calc-box">
       <label>
         예치금액 (만원)
-        <input type="number" value={man} onChange={(e) => setMan(e.target.value)} placeholder="예: 1000 (= 1,000만원)" />
+        <input type="number" min="1" step="1" value={man} onChange={(e) => setMan(e.target.value)} placeholder="예: 1000 (= 1,000만원)" />
       </label>
       <label>
         연이율 (%)
-        <input type="number" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="예: 3.5" />
+        <input type="number" min="0" step="0.01" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="예: 3.5" />
       </label>
       <label>
         예치기간 (개월)
-        <input type="number" value={months} onChange={(e) => setMonths(e.target.value)} placeholder="예: 12" />
+        <input type="number" min="1" step="1" value={months} onChange={(e) => setMonths(e.target.value)} placeholder="예: 12" />
       </label>
       <label>
         이자 방식
@@ -61,7 +61,7 @@ export default function InterestCalculator() {
         )}
       </div>
       <p className="calc-note">
-        ※ 일반 과세(15.4%) 기준 예금 예상액입니다. 비과세·세금우대, 적금(매월 납입) 방식은 결과가 다릅니다. 정확한 금액은 해당 금융기관에서 확인하세요.
+        ※ 일반과세 15.4%를 세전 이자에 단순 적용한 추정입니다. 비과세·세금우대, 적금, 실제 지급주기·일수계산·중도해지 조건은 반영하지 않습니다. 해당 금융기관의 상품설명과 고지액을 확인하세요.
       </p>
     </div>
   );

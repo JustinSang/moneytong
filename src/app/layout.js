@@ -55,7 +55,6 @@ export default function RootLayout({ children }) {
           <p className="disclaimer-text">
             본 사이트의 모든 금융 정보는 참고용이며, 법적 책임의 근거로 사용될 수 없습니다. 실제 거래 시 금융기관의 최신 정보를 확인하시기 바랍니다.
           </p>
-          <p>© 2026 머니통(MoneyTong). Operated by Unible Solution.</p>
         </footer>
       </body>
     </html>

@@ -11,7 +11,7 @@ export default function HomeV2() {
         <div className="v2-hero-inner">
           <div className="v2-badge-row">
             <span className="v2-live-dot"></span>
-            <span className="v2-live-text">공식 데이터 기준 안내</span>
+            <span className="v2-live-text">생활금융 정보 안내</span>
           </div>
           <h1>
             당신이 놓치고 있는<br />
@@ -42,10 +42,10 @@ export default function HomeV2() {
         </div>
       </section>
 
-      {/* 2. 인기 급상승 트렌딩 바 — 전부 실제 글로 연동 */}
+      {/* 2. 주요 글 바로가기 */}
       <section className="v2-trending">
         <div className="v2-trending-inner">
-          <span className="v2-trending-label">🔥 지금 많이 보는</span>
+          <span className="v2-trending-label">주요 글 둘러보기</span>
           <div className="v2-trending-items">
             {TRENDING.map((t) => (
               <Link key={t.href} href={t.href} className="v2-trending-tag">
