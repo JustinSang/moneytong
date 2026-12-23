@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """머니통 개선 후보 검증 스크립트.
 
-1) 19개 글의 계산 예시 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
+1) 계산 예시가 있는 20개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
 2) 계산기 컴포넌트와 같은 공식(전기요금·대출·이자·연봉 4대보험)으로 교차 확인
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
@@ -108,6 +108,7 @@ EXPECT = {
     "unemployment-benefits": ["66,048원/일", won(66_048 * 120), "68,100원/일", won(68_100 * 270), won(68_100 - 66_048)],
     "work-incentive": [won(1_000_000), won(500_000), "0원", won(950_000)],
     "year-end-tax": [won(round(9_000_000 * 0.165)), won(round(9_000_000 * 0.132)), won(2_000_000 - 1_485_000), won(800_000 - 515_000)],
+    "2027-minimum-wage": [won(256_800), won(1_115_857), won(1_076_229), won(39_628)],
 }
 
 # 계산기 컴포넌트 공식과 교차 확인(글 예시가 도구 결과와 같은지)
@@ -118,7 +119,7 @@ check((s_pen, s_health, s_care, s_emp) == (188417, 142602, 18738, 35700), "연�
 check((g_simple, t_simple, n_simple) == (350000, 53900, 296100), "예금 단리 계산 불일치")
 
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUG = "2026-year-end-tax-changes"
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage")
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
     slug = os.path.basename(path)[:-5]
@@ -127,7 +128,8 @@ for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
 
 check(len(pages) == len(EXPECT) + 1,
       f"블로그 글 페이지 수가 {len(EXPECT) + 1}개가 아님: {len(pages)}")
-check(NEW_SLUG in pages, f"{NEW_SLUG}: 빌드 페이지 없음")
+for new_slug in NEW_SLUGS:
+    check(new_slug in pages, f"{new_slug}: 빌드 페이지 없음")
 
 existing = set(pages)
 for slug, expected in EXPECT.items():
@@ -146,8 +148,8 @@ for slug, expected in EXPECT.items():
             errors.append(f"{slug}: 계산 예시에 {e} 없음")
 
 # 구조·메타·링크
-# 19개 개선 글에는 계산 예시·수정 기록·관련글 이유·고유 제목 검사를 적용하고,
-# 새 연말정산 글에는 기본 메타·구조화 데이터·링크 검사만 적용한다.
+# 계산 예시가 있는 20개 글에는 계산 예시·수정 기록·관련글 이유·고유 제목 검사를 적용하고,
+# 연말정산 가이드에는 기본 메타·구조화 데이터·링크 검사만 적용한다.
 titles, descs, faqs, rels, sums = {}, {}, {}, {}, {}
 for slug, raw in pages.items():
     is_remediation = slug in EXPECT
@@ -210,13 +212,14 @@ orphans = [s for s, n in inbound.items() if n == 0]
 check(not orphans, f"내부링크 유입 0 페이지: {orphans}")
 
 # 새 글 노출 확인: 블로그 목록·홈·사이트맵
-for listing in ("blog.html", "index.html"):
-    listing_path = os.path.join(OUT, listing)
-    check(os.path.exists(listing_path) and NEW_SLUG in open(listing_path, encoding="utf-8").read(),
-          f"{NEW_SLUG}: {listing}에 링크 없음")
-sitemap_path = os.path.join(OUT, "sitemap.xml")
-check(os.path.exists(sitemap_path) and f"/blog/{NEW_SLUG}<" in open(sitemap_path, encoding="utf-8").read(),
-      f"{NEW_SLUG}: sitemap.xml에 없음")
+for new_slug in NEW_SLUGS:
+    for listing in ("blog.html", "index.html"):
+        listing_path = os.path.join(OUT, listing)
+        check(os.path.exists(listing_path) and new_slug in open(listing_path, encoding="utf-8").read(),
+              f"{new_slug}: {listing}에 링크 없음")
+    sitemap_path = os.path.join(OUT, "sitemap.xml")
+    check(os.path.exists(sitemap_path) and f"/blog/{new_slug}<" in open(sitemap_path, encoding="utf-8").read(),
+          f"{new_slug}: sitemap.xml에 없음")
 
 if errors:
     print(f"검증 실패 {len(errors)}건:")
@@ -224,10 +227,10 @@ if errors:
         print(" -", e)
     sys.exit(1)
 
-print(f"검증 통과: {len(pages)}개 페이지 (개선 글 {len(EXPECT)}개 + 새 글 1개)")
+print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개)")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험, 예금 단리")
 print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 {len(EXPECT)}종")
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
-print(f"- 새 글 {NEW_SLUG}: 블로그 목록·홈·sitemap.xml에 노출")
+print(f"- 새 글 {', '.join(NEW_SLUGS)}: 블로그 목록·홈·sitemap.xml에 노출")

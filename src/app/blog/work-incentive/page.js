@@ -120,7 +120,7 @@ export default function WorkIncentivePage() {
             <tr><td><strong>맞벌이 가구</strong></td><td>4,400만 원 미만</td><td>330만 원</td></tr>
           </tbody>
         </table>
-        <p>신청자격 판정에 쓰는 <strong>총소득</strong>과 지급액 계산에 쓰는 <strong>총급여액 등</strong>은 같은 지표가 아닙니다. 지급액은 소득구간별 법정 산식에 따라 달라지며, 가구유형·소득자료·정산 결과를 반영합니다. <a href={sources.amounts} target="_blank" rel="noopener noreferrer">국세청 근로장려금 안내</a>와 <a href={sources.law} target="_blank" rel="noopener noreferrer">조세특례제한법 제100조의5</a>를 참고하세요. 내 연봉에서 4대보험료와 세금이 얼마나 빠지는지는 <a href="/blog/salary-calculator">연봉 실수령액 계산기</a>에서, 근로소득이 기초연금 소득인정액에 어떻게 반영되는지는 <a href="/blog/basic-pension-deduction">기초연금 소득인정액 안내</a>에서 이어서 확인할 수 있습니다.</p>
+        <p>신청자격 판정에 쓰는 <strong>총소득</strong>과 지급액 계산에 쓰는 <strong>총급여액 등</strong>은 같은 지표가 아닙니다. 지급액은 소득구간별 법정 산식에 따라 달라지며, 가구유형·소득자료·정산 결과를 반영합니다. <a href={sources.amounts} target="_blank" rel="noopener noreferrer">국세청 근로장려금 안내</a>와 <a href={sources.law} target="_blank" rel="noopener noreferrer">조세특례제한법 제100조의5</a>를 참고하세요. 내 연봉에서 4대보험료와 세금이 얼마나 빠지는지는 <a href="/blog/salary-calculator">연봉 실수령액 계산기</a>에서, 근로소득이 기초연금 소득인정액에 어떻게 반영되는지는 <a href="/blog/basic-pension-deduction">기초연금 소득인정액 안내</a>에서 이어서 확인할 수 있습니다. 아르바이트 급여가 최저임금 기준에 맞는지 확인하려면 <a href="/blog/2027-minimum-wage">2027년 최저임금 10,700원과 주휴수당</a>을 참고하세요.</p>
 
         <h2>재산 기준과 주요 신청 제한</h2>
         <p>재산 요건은 신청자와 가구원의 재산을 합산해 판단합니다. 재산은 전년도 6월 1일 기준으로 평가하고 부채를 차감하지 않습니다. 재산 합계가 1억 7천만 원 이상 2억 4천만 원 미만이면 산정 장려금의 50%가 지급되며, 2억 4천만 원 이상이면 지급 대상에서 제외됩니다.</p>
