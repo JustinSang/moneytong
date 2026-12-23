@@ -71,7 +71,7 @@ const model = {
           ['<strong>연 4.5%</strong>', '450,000원', '69,300원', '<strong>380,700원</strong>'],
         ],
       },
-      note: '※ 15.4%는 소득세 14%와 지방소득세 1.4%를 합한 일반과세의 단순 계산 가정입니다. 비과세종합저축은 65세 이상이라는 이유만으로 가입되는 것이 아니며 법정 대상·한도·제한을 별도로 확인해야 합니다. <a href="' + INTEREST_TAX_URL + '" target="_blank" rel="noopener noreferrer">소득세법 제129조</a> · <a href="' + LOCAL_TAX_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제103조의13</a> · <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">조세특례제한법 제88조의2</a>',
+      note: '※ 15.4%는 소득세 14%와 지방소득세 1.4%를 합한 일반과세의 단순 계산 가정입니다. 비과세종합저축은 65세 이상이라는 이유만으로 가입되는 것이 아니며 법정 대상·한도·제한을 별도로 확인해야 합니다. ISA 비과세도 이 계산기의 일반과세와 다른 제도이므로, 2027년 1월 1일 시행되는 생산적금융 ISA의 조건은 <a href="/blog/2027-productive-finance-isa">생산적금융 ISA 가입 전 6가지</a>에서 확인하세요. <a href="' + INTEREST_TAX_URL + '" target="_blank" rel="noopener noreferrer">소득세법 제129조</a> · <a href="' + LOCAL_TAX_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제103조의13</a> · <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">조세특례제한법 제88조의2</a>',
     },
     {
       h2: '예금 보호·세제·건강보험 판정은 각각 별도 확인',
@@ -117,7 +117,7 @@ const model = {
   },
   changelog: [
     { date: '2026-12-23', note: '일반과세 15.4%와 예금자보호 한도 1억 원 기준을 다시 확인했습니다.' },
-    { date: '2026-12-24', note: '1,000만 원·3.5%·12개월 단리와 월복리를 세후까지 검산하는 예시를 추가했습니다.' },
+    { date: '2026-12-24', note: '1,000만 원·3.5%·12개월 단리와 월복리를 세후까지 검산하는 예시를 추가하고, 생산적금융 ISA 비과세와 비교하는 문맥 링크를 넣었습니다.' },
   ],
   related: {
     type: 'related',

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """머니통 개선 후보 검증 스크립트.
 
-1) 계산 예시가 있는 24개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
+1) 계산 예시가 있는 25개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
 2) 계산기 컴포넌트와 같은 공식(전기요금·대출·이자·연봉 4대보험)으로 교차 확인
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
@@ -58,6 +58,11 @@ def deposit(P, annual, months, compound=False):
     return gross, tax, gross - tax
 
 
+def isa_annual_limit(years_elapsed, cumulative):
+    """조세특례제한법 제91조의29 제2항 제4호: 2,000만 원 × (1 + 경과연수, 최대 9) − 누적 납입액."""
+    return 20_000_000 * (1 + min(years_elapsed, 9)) - cumulative
+
+
 def salary_insurance(annual_man, taxfree_man=20):
     monthly = round(annual_man * 10000 / 12)
     taxable = monthly - taxfree_man * 10000
@@ -73,6 +78,9 @@ m30 = loan_payment(100_000_000, 4.0, 30)
 s_taxable, s_pen, s_health, s_care, s_emp = salary_insurance(5000)
 g_simple, t_simple, n_simple = deposit(10_000_000, 3.5, 12)
 g_comp, t_comp, n_comp = deposit(10_000_000, 3.5, 12, compound=True)
+isa_2028_partial = isa_annual_limit(1, 10_000_000)
+isa_2028_full = isa_annual_limit(1, 20_000_000)
+isa_2028_zero = isa_annual_limit(1, 0)
 
 # slug -> 빌드 HTML의 worked-example 블록에 반드시 있어야 하는 금액 문자열
 EXPECT = {
@@ -125,6 +133,9 @@ EXPECT = {
         "142,500원", "150,000원", "107,850원", "14,171원", "14,991원",
         "27,000원", "291,521원", "299,841원", "8,320원",
     ],
+    "2027-productive-finance-isa": [
+        won(20_000_000), won(10_000_000), won(40_000_000), won(isa_2028_partial), won(200_000_000),
+    ],
 }
 
 # 계산기 컴포넌트 공식과 교차 확인(글 예시가 도구 결과와 같은지)
@@ -133,9 +144,11 @@ check(e451["total"] - e450["total"] == 6790, "전기요금 450→451 차이 불�
 check(m30 == 477415, "대출 계산기 월 상환액 불일치")
 check((s_pen, s_health, s_care, s_emp) == (188417, 142602, 18738, 35700), "연봉 4대보험료 계산 불일치")
 check((g_simple, t_simple, n_simple) == (350000, 53900, 296100), "예금 단리 계산 불일치")
+check((isa_2028_partial, isa_2028_full, isa_2028_zero) == (30_000_000, 20_000_000, 40_000_000),
+      "생산적금융 ISA 연간 한도 계산 불일치")
 
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -175,8 +188,9 @@ guide_desc_match = re.search(r'<meta name="description" content="(.*?)"', guide_
 guide_desc = html.unescape(guide_desc_match.group(1)) if guide_desc_match else ""
 check("7가지" in guide_title, f"{GUIDE_SLUG}: 제목에 7가지 없음")
 check("국민성장펀드" in guide_desc, f"{GUIDE_SLUG}: 설명 메타에 국민성장펀드 없음")
-check("6가지" not in guide_raw and "기부분" not in guide_raw,
-      f"{GUIDE_SLUG}: 6가지 또는 기부분 표현이 남아 있음")
+check("6가지" not in guide_title and "6가지" not in guide_desc and "6가지" not in guide_text
+      and "기부분" not in guide_text,
+      f"{GUIDE_SLUG}: 제목·설명·본문에 6가지 또는 기부분 표현이 남아 있음")
 for token in (
     "7. 국민성장펀드 소득공제",
     "2026년 5월 12일",
@@ -200,7 +214,7 @@ for token in (
     check(token in guide_text, f"{GUIDE_SLUG}: 본문에 '{token}' 없음")
 
 # 구조·메타·링크
-# 계산 예시가 있는 24개 글에는 계산 예시·수정 기록·관련글 이유·고유 제목 검사를 적용하고,
+# 계산 예시가 있는 25개 글에는 계산 예시·수정 기록·관련글 이유·고유 제목 검사를 적용하고,
 # 연말정산 가이드에는 기본 메타·구조화 데이터·링크 검사만 적용한다.
 titles, descs, faqs, rels, sums = {}, {}, {}, {}, {}
 for slug, raw in pages.items():
@@ -281,7 +295,7 @@ if errors:
 
 print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개)")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
-print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험, 예금 단리")
+print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험, 예금 단리, ISA 연간 한도")
 print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 {len(EXPECT)}종")
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")

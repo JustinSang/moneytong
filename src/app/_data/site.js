@@ -35,6 +35,7 @@ export const CATEGORIES = [
       { slug: "car-tax-calculator", title: "자동차세 계산기 — 배기량·차령으로 내 차 세금 계산", desc: "배기량별 세액과 차령 경감, 연납 제도를 안내합니다.", calc: true },
       { slug: "2027-car-tax-prepayment", title: "2027년 자동차세 연납 4.58% — 1월 16일~2월 1일, 배기량별 절감액", desc: "법정 5%가 실효 4.58%가 되는 이유와 1,600·2,000·2,500cc 절감액, 위택스 신청·환급 절차를 공식 자료로 확인합니다.", calc: false },
       { slug: "2027-january-tax-calendar", title: "2027년 1월 세금·신고 달력 — 1월 15일 연말정산, 1월 25일 부가세, 1월 16일 자동차세 연납", desc: "국세청 세무일정과 공식 보도자료로 1월 11일 원천세, 1월 15일 간소화 개통 예정, 1월 25일 부가세, 2월 1일 간이지급명세서와 기한 연장 기준을 날짜순으로 정리합니다.", calc: false },
+      { slug: "2027-productive-finance-isa", title: "생산적금융 ISA, 법은 1월 1일 시행인데 계좌는 언제 열리나 — 가입 전 6가지", desc: "법률 제22152호로 2027년 1월 1일 시행. 총 2억 원·미사용 한도 이월·이자·배당 비과세·청년 소득공제와 아직 확정되지 않은 계좌 출시일·시행령을 구분합니다.", calc: false },
       { slug: "salary-calculator", title: "연봉 실수령액 계산기 — 2026 4대보험·세금 공제 후 월급", desc: "입력 조건에 따른 보험료와 예상 실수령액을 안내합니다.", calc: true },
       { slug: "severance-pay-calculator", title: "퇴직금 계산기 — 3개월 평균임금 기준 예상 퇴직금", desc: "근로기준법 법정 산식 및 IRP 이전 절세 팁.", calc: true },
       { slug: "loan-calculator", title: "대출 계산기 — 원리금균등 vs 원금균등 월 상환액·이자", desc: "원금·이율·기간만 넣으면 상환 스케줄 3초 계산.", calc: true },
