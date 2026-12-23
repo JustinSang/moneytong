@@ -7,6 +7,7 @@
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
 6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
@@ -124,6 +125,7 @@ check((g_simple, t_simple, n_simple) == (350000, 53900, 296100), "예금 단리 
 
 # ---------- 빌드 HTML 검증 ----------
 NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate")
+GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
     slug = os.path.basename(path)[:-5]
@@ -150,6 +152,41 @@ for slug, expected in EXPECT.items():
     for e in expected:
         if e not in block:
             errors.append(f"{slug}: 계산 예시에 {e} 없음")
+
+# 연말정산 가이드: 7번째 변경 항목(국민성장펀드 소득공제)과 제목·설명 갱신 확인
+guide_raw = pages.get(GUIDE_SLUG, "")
+guide_art = re.search(r"<article[^>]*>(.*?)</article>", guide_raw, re.S)
+guide_body = guide_art.group(1) if guide_art else ""
+guide_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", guide_body)))
+guide_title_match = re.search(r"<title>(.*?)</title>", guide_raw, re.S)
+guide_title = html.unescape(guide_title_match.group(1)) if guide_title_match else ""
+guide_desc_match = re.search(r'<meta name="description" content="(.*?)"', guide_raw, re.S)
+guide_desc = html.unescape(guide_desc_match.group(1)) if guide_desc_match else ""
+check("7가지" in guide_title, f"{GUIDE_SLUG}: 제목에 7가지 없음")
+check("국민성장펀드" in guide_desc, f"{GUIDE_SLUG}: 설명 메타에 국민성장펀드 없음")
+check("6가지" not in guide_raw and "기부분" not in guide_raw,
+      f"{GUIDE_SLUG}: 6가지 또는 기부분 표현이 남아 있음")
+for token in (
+    "7. 국민성장펀드 소득공제",
+    "2026년 5월 12일",
+    "2030년 12월 31일",
+    "3년 이상",
+    "3천만 원 이하",
+    "40%",
+    "20%",
+    "10%",
+    "14%",
+    "1,200만 원",
+    "1,600만 원",
+    "1,800만 원",
+    "2억 원",
+    "금융소득종합과세",
+    "소득공제 종합한도",
+    "2,500만 원",
+    "가정하면",
+    "800만 원",
+):
+    check(token in guide_text, f"{GUIDE_SLUG}: 본문에 '{token}' 없음")
 
 # 구조·메타·링크
 # 계산 예시가 있는 20개 글에는 계산 예시·수정 기록·관련글 이유·고유 제목 검사를 적용하고,
@@ -238,3 +275,4 @@ print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
 print(f"- 새 글 {', '.join(NEW_SLUGS)}: 블로그 목록·홈·sitemap.xml에 노출")
+print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")

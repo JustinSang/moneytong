@@ -40,7 +40,7 @@ export const CATEGORIES = [
       { slug: "contract-power-calculator", title: "상가 계약전력 안내 — 계약전력과 전기요금", desc: "계약전력 확인과 초과사용 요금의 적용 조건을 살펴봅니다.", calc: true },
       { slug: "ev-charging-calculator", title: "전기차 충전 요금 계산기 — 완속 vs 급속 vs 구독 비교", desc: "주행거리·전비 기준 계절별·충전방식별 월 충전비 비교.", calc: true },
       { slug: "year-end-tax", title: "연말정산 환급금 극대화 — 13월의 월급 절세 항목 가이드", desc: "신용카드·체크카드 황금비율, 연금저축·IRP 세액공제 한도.", calc: false },
-      { slug: "2026-year-end-tax-changes", title: "2026년 귀속 연말정산 변경사항 6가지와 2027년 일정", desc: "월세·보육수당·교육비·카드공제 등 국세청 기준과 적용일을 확인합니다.", calc: false },
+      { slug: "2026-year-end-tax-changes", title: "2026년 귀속 연말정산 변경사항 7가지와 2027년 일정", desc: "월세·보육수당·교육비·카드·국민성장펀드 소득공제 등 국세청 기준과 적용일을 확인합니다.", calc: false },
       { slug: "2027-minimum-wage", title: "2027년 최저임금 10,700원 — 월 2,236,300원·주휴수당·알바 계산", desc: "고용노동부 고시와 최저임금위원회 기준으로 시간급·월 환산·주휴수당을 정리합니다.", calc: false },
     ],
   },

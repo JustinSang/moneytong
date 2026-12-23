@@ -219,7 +219,7 @@ const model = {
       { label: '연봉 실수령액 계산기 — 2026 4대보험·세금', href: '/blog/salary-calculator', why: '월급에서 4대보험료와 세금이 얼마나 빠지는지 추정해 볼 수 있습니다.' },
       { label: '2026 근로장려금 조건·지급액·신청 일정', href: '/blog/work-incentive', why: '최저임금 수준의 소득이 근로장려금 소득 기준에 어떻게 걸리는지 확인할 수 있습니다.' },
       { label: '2026 구직급여(실업급여) 금액·수급요건', href: '/blog/unemployment-benefits', why: '비자발적 이직 후 구직급여 하한액과 수급요건을 함께 확인할 수 있습니다.' },
-      { label: '2026년 귀속 연말정산 변경사항 6가지', href: '/blog/2026-year-end-tax-changes', why: '월급 외에 연말정산에서 달라지는 공제 항목을 확인할 수 있습니다.' },
+      { label: '2026년 귀속 연말정산 변경사항 7가지', href: '/blog/2026-year-end-tax-changes', why: '월급 외에 연말정산에서 달라지는 공제 항목을 확인할 수 있습니다.' },
     ],
   },
   bridge: {
