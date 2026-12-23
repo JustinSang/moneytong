@@ -270,6 +270,11 @@ const model = {
         href: '/blog/2026-year-end-tax-changes',
         why: '보험료 공제와 함께 연말정산에서 달라지는 항목을 확인할 수 있습니다.',
       },
+      {
+        label: '2027년 1월 세금·신고 달력 — 연말정산·부가세·자동차세 연납',
+        href: '/blog/2027-january-tax-calendar',
+        why: '1월 1일부터 바뀌는 보험료율과 1월 세금·신고 일정을 날짜순으로 함께 확인할 수 있습니다.',
+      },
     ],
   },
   bridge: {

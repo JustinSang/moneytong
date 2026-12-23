@@ -272,6 +272,11 @@ const model = {
         href: '/blog/property-tax-calculator',
         why: '7월 재산세와 6월·12월 자동차세 정기분 등 보유세 일정을 함께 확인할 수 있습니다.',
       },
+      {
+        label: '2027년 1월 세금·신고 달력 — 1월 15일 연말정산·1월 25일 부가세',
+        href: '/blog/2027-january-tax-calendar',
+        why: '1월 16일~2월 1일 연납 기간을 원천세·부가세·연말정산 일정과 함께 날짜순으로 볼 수 있습니다.',
+      },
     ],
   },
   bridge: {
