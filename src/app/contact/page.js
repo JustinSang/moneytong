@@ -7,7 +7,7 @@ export default function ContactPage() {
   return (
     <div className="post">
       <h1>서비스 소개 및 문의하기</h1>
-      <p className="post-meta">최종 수정일: 2026-12-23</p>
+      <p className="post-meta">최종 수정일: 2026-12-24</p>
 
       <h3>머니통 소개</h3>
       <p>
@@ -22,13 +22,15 @@ export default function ContactPage() {
 
       <h3>문의 및 정정 요청</h3>
       <p>
-        현재 이 페이지와 개인정보처리방침에 문의 주소로 기재된 이메일은{' '}
-        <a href="mailto:support@moneytong.com">support@moneytong.com</a>입니다. 주소의 수신 여부,
-        운영 주체 및 응답 시간은 이 페이지에서 확인하거나 보증하지 않습니다.
+        머니통은 유니블솔루션이 운영합니다. 서비스 이용, 기사 내용의 오류 신고와 정정 요청, 개인정보 관련 문의는 아래
+        이메일로 보내 주세요.
       </p>
       <p>
-        개인정보처리방침에 기재된 이메일 주소의 운영 및 개인정보 문의 처리 방식은 사이트 운영자의 확인이 필요합니다.
-        이메일을 보내실 때 민감한 개인정보는 포함하지 않는 편이 안전합니다.
+        <a href="mailto:support@moneytong.com">support@moneytong.com</a>
+      </p>
+      <p>
+        접수된 내용은 확인 후 답변드립니다. 이메일을 보내실 때 주민등록번호, 계좌번호, 비밀번호처럼 민감한 개인정보는
+        포함하지 않는 편이 안전합니다.
       </p>
     </div>
   );
