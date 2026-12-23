@@ -8,7 +8,7 @@
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
 6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
-
+8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
 import glob
@@ -18,6 +18,8 @@ import math
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 errors = []
@@ -301,6 +303,35 @@ for new_slug in NEW_SLUGS:
     check(os.path.exists(sitemap_path) and f"/blog/{new_slug}<" in open(sitemap_path, encoding="utf-8").read(),
           f"{new_slug}: sitemap.xml에 없음")
 
+# RSS 피드 확인
+rss_path = os.path.join(OUT, "rss.xml")
+check(os.path.exists(rss_path), "rss.xml 없음")
+if os.path.exists(rss_path):
+    try:
+        rss_root = ET.parse(rss_path).getroot()
+        channel = rss_root.find("channel")
+        rss_items = channel.findall("item") if channel is not None else []
+        check(rss_root.tag == "rss" and rss_root.attrib.get("version") == "2.0", "rss.xml: RSS 2.0 루트 아님")
+        check(channel is not None, "rss.xml: channel 없음")
+        check(len(rss_items) == len(pages), f"rss.xml: 항목 수 {len(rss_items)} != 블로그 페이지 {len(pages)}")
+        check(len({item.findtext("link") for item in rss_items}) == len(rss_items), "rss.xml: 중복 link 있음")
+        for idx, item in enumerate(rss_items, 1):
+            for tag in ("title", "link", "guid", "pubDate", "description"):
+                check(item.find(tag) is not None and bool((item.findtext(tag) or "").strip()),
+                      f"rss.xml: {idx}번 항목 {tag} 없음")
+            pub = item.findtext("pubDate") or ""
+            try:
+                dt = parsedate_to_datetime(pub)
+                check(dt.utcoffset() is not None and int(dt.utcoffset().total_seconds()) == 9 * 3600,
+                      f"rss.xml: {idx}번 항목 pubDate +0900 아님 → {pub}")
+            except Exception:
+                errors.append(f"rss.xml: {idx}번 항목 pubDate 형식 오류 → {pub}")
+    except ET.ParseError as e:
+        errors.append(f"rss.xml: XML 파싱 실패 → {e}")
+index_raw = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
+check('rel="alternate"' in index_raw and 'application/rss+xml' in index_raw and '/rss.xml' in index_raw,
+      "index.html: RSS alternate 링크 없음")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -315,3 +346,4 @@ print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
 print(f"- 새 글 {', '.join(NEW_SLUGS)}: 블로그 목록·홈·sitemap.xml에 노출")
 print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")
+print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate 확인, 홈 alternate 링크 존재")

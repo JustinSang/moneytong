@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/generate-rss.mjs",
     "start": "next start",
     "lint": "eslint",
     "ping-indexnow": "node scripts/indexnow.js"

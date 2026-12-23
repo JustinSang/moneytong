@@ -13,6 +13,9 @@ export const metadata = {
   icons: { icon: "/favicon.svg" },
   alternates: {
     canonical: "./",
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: "머니통" }],
+    },
   },
   other: { "google-adsense-account": "ca-pub-6015296958669413" },
 };
