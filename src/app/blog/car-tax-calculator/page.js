@@ -31,7 +31,8 @@ const model = {
   postMeta: '2026-08-22 · 머니통',
   articleType: 'calculator',
   slug: 'car-tax-calculator',
-  lastModified: '2026-12-23',
+  lastModified: '2026-12-24',
+  faqHeading: '자동차세, 상황별로 많이 묻는 4가지',
   heroImage: '/images/car-tax-hero.png',
   heroImageAlt: '자동차 앞에서 스마트폰으로 자동차세를 확인하는 따뜻한 일러스트',
   hero: {
@@ -40,7 +41,7 @@ const model = {
     sub: '비영업용 승용차 표준세율 · 차령 경감 · 1월 연납 공제 참고값',
   },
   summary: {
-    heading: '📌 3줄 핵심 요약',
+    heading: '📌 자동차세 3줄 정리',
     items: [
       '<b>세액 산정</b> — 엔진 배기량(cc) × cc당 세액(1000cc↓ 80원 · 1600cc↓ 140원 · 1600cc↑ 200원)',
       '<b>차령 감면</b> — 최초 등록 3년 차부터 매년 5%씩 감면, 12년 차 이상은 최대 50% 반값 적용',
@@ -113,17 +114,32 @@ const model = {
     { q: 'Q3. 신차를 7월에 구매 등록했다면 자동차세는 언제부터 내나요?', a: '신규 등록일로부터 그 반기 말일까지의 일수를 일할 계산하여 첫 고지서가 발급됩니다. 예를 들어 7월 1일에 신차를 등록했다면 12월 정기분에 7월~12월(6개월 치) 세액만 고지됩니다.' },
     { q: 'Q4. 장애인·국가유공자 차량은 자동차세 감면을 받을 수 있나요?', a: '감면 여부는 법령상 대상자, 차량 용도·종류, 공동명의자의 법정 친족관계와 세대 요건, 감면 차량 수 등에 따라 달라집니다. 일부 보훈대상 유형은 전액 면제가 아니라 50% 경감일 수 있습니다. <a href="' + DISABILITY_URL + '" target="_blank" rel="noopener noreferrer">지방세특례제한법 제17조</a> 및 <a href="' + VETERAN_URL + '" target="_blank" rel="noopener noreferrer">제29조</a> 원문과 관할 지자체에서 확인하세요.' },
   ],
+  workedExample: {
+    heading: '2,000cc 승용차 5년차, 자동차세와 지방교육세',
+    intro: '비영업용 승용차 세율은 1,600cc 초과 구간에서 cc당 200원입니다. 차령 경감은 3년차부터 1년마다 5%씩, 최대 50%까지 적용됩니다. 아래는 감면과 연납을 적용하지 않은 정기분 기준입니다.',
+    rows: [
+      ['1. 기본 세액', '2,000cc × 200원', '400,000원'],
+      ['2. 차령 경감', '5% × (5년 − 2년) = 15% → 400,000 × 0.85', '340,000원'],
+      ['3. 지방교육세', '340,000 × 30%', '102,000원'],
+    ],
+    total: ['정기분 합계', '442,000원'],
+    note: '같은 차가 12년차가 되면 경감이 50% 한도에 도달해 200,000원과 지방교육세 60,000원, 합계 260,000원이 됩니다. 5년차 442,000원과 비교하면 182,000원 적습니다. 1월에 연납하면 자동차세에만 5%를 납부 시점 비율로 공제하므로, <a href="/blog/ev-charging-calculator">전기차 충전비</a>처럼 다른 유지비와 함께 연간 지출을 계산해 두는 것이 좋습니다.',
+  },
+  changelog: [
+    { date: '2026-12-23', note: '배기량 구간 세율과 차령 경감 한도 50%, 지방교육세 30%를 지방세법 기준으로 다시 확인했습니다.' },
+    { date: '2026-12-24', note: '2,000cc 5년차·12년차 세액을 검산하는 예시와 연납 판단에 도움이 되는 링크를 추가했습니다.' },
+  ],
   related: {
     type: 'related',
+    heading: '차량 유지비와 함께 보는 글',
     items: [
-      { label: '전기차 충전 요금 계산기 — 단가별 시나리오 추정', href: '/blog/ev-charging-calculator' },
-      { label: '취득세 계산기 — 집 살 때 취득세 바로 계산', href: '/blog/acquisition-tax-calculator' },
-      { label: '재산세 계산기 — 공시가격으로 주택 재산세 계산', href: '/blog/property-tax-calculator' },
+      { label: '전기차 충전 요금 계산기 — 단가별 월 충전비', href: '/blog/ev-charging-calculator', why: '전기차는 자동차세가 적게 나오는 대신 충전비가 유지비의 중심이 됩니다.' },
+      { label: '예금 이자 계산기 — 세후 이자·만기 수령액', href: '/blog/interest-calculator', why: '1월 연납 공제 5%를 예금이자와 비교하면 미리 낼 만한지 판단하기 쉽습니다.' },
     ],
   },
   bridge: {
-    heading: '💡 이 계산기를 저장해 두세요',
-    body: '연납 공제는 납부 월과 대상 기간에 따라 달라집니다. 연도별 신청 일정과 고지 금액은 위택스 및 관할 지자체에서 확인하세요.',
+    heading: '연납은 1월에, 차령 경감은 조건을 확인한 뒤 신청하세요',
+    body: '연납 공제율은 납부 시점에 따라 달라지고, 차령 경감은 매년 1월 1일 기준 차령으로 계산됩니다. 고지서의 차령·배기량과 위 계산 결과를 비교하고, 연납 신청과 감면은 위택스·관할 지자체 안내에서 확인하십시오.',
   },
   byline:
     '기준 확인일: 2026-12-23. 이 계산기는 비영업용 승용차의 법정 표준세율만 추정하며 지자체 조례 가산·차량별 감면·연납 고지액은 확정하지 않습니다. 근거: <a href="' + ARTICLE_127_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제127조</a>, <a href="' + ARTICLE_151_URL + '" target="_blank" rel="noopener noreferrer">제151조</a>, <a href="' + DISABILITY_URL + '" target="_blank" rel="noopener noreferrer">지방세특례제한법 제17조</a>, <a href="' + VETERAN_URL + '" target="_blank" rel="noopener noreferrer">제29조</a>. 지역 적용 세액·연납 일정은 위택스 및 지자체에서 확인하세요.',

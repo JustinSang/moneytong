@@ -33,8 +33,20 @@ export default function WorkIncentivePage() {
     '@type': 'Article',
     headline: '2026 근로장려금 조건·지급액·신청 일정',
     datePublished: '2026-07-29T00:00:00.000Z',
+    dateModified: '2026-12-24T00:00:00.000Z',
     author: { '@type': 'Organization', name: '머니통' },
     publisher: { '@type': 'Organization', name: '머니통', url: 'https://moneytong.com' },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://moneytong.com/blog/work-incentive' },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://moneytong.com' },
+      { '@type': 'ListItem', position: 2, name: '블로그', item: 'https://moneytong.com/blog' },
+      { '@type': 'ListItem', position: 3, name: '2026 근로장려금 조건·지급액·신청 일정' },
+    ],
   };
 
   const faqSchema = {
@@ -71,6 +83,7 @@ export default function WorkIncentivePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <article className="post">
@@ -80,7 +93,7 @@ export default function WorkIncentivePage() {
         <div className="hero-card">
           <span className="tag">근로장려금 제도 안내</span>
           <p className="big">가구 소득·재산을 심사해<br /><em>요건에 따라 지급액을 산정합니다</em></p>
-          <p className="sub">2026년 12월 23일 기준 · 이미 지난 신청 기간과 다음 반기 일정을 구분해 안내</p>
+          <p className="sub">2026년 12월 24일 기준 · 이미 지난 신청 기간과 다음 반기 일정을 구분해 안내</p>
         </div>
 
         <p>근로장려금은 신청자 본인만이 아니라 가구유형별 소득, 재산과 법정 제외 요건을 함께 심사하는 제도입니다. 이 글의 금액·일정은 <a href={sources.amounts} target="_blank" rel="noopener noreferrer">국세청 제도 안내</a>와 <a href={sources.notice} target="_blank" rel="noopener noreferrer">2026년 신청 공지</a>를 바탕으로 정리했습니다. 개인별 지급 여부나 금액을 확정하는 자료는 아니므로 홈택스에서 확인하십시오.</p>
@@ -107,14 +120,14 @@ export default function WorkIncentivePage() {
             <tr><td><strong>맞벌이 가구</strong></td><td>4,400만 원 미만</td><td>330만 원</td></tr>
           </tbody>
         </table>
-        <p>신청자격 판정에 쓰는 <strong>총소득</strong>과 지급액 계산에 쓰는 <strong>총급여액 등</strong>은 같은 지표가 아닙니다. 지급액은 소득구간별 법정 산식에 따라 달라지며, 가구유형·소득자료·정산 결과를 반영합니다. <a href={sources.amounts} target="_blank" rel="noopener noreferrer">국세청 근로장려금 안내</a>와 <a href={sources.law} target="_blank" rel="noopener noreferrer">조세특례제한법 제100조의5</a>를 참고하세요.</p>
+        <p>신청자격 판정에 쓰는 <strong>총소득</strong>과 지급액 계산에 쓰는 <strong>총급여액 등</strong>은 같은 지표가 아닙니다. 지급액은 소득구간별 법정 산식에 따라 달라지며, 가구유형·소득자료·정산 결과를 반영합니다. <a href={sources.amounts} target="_blank" rel="noopener noreferrer">국세청 근로장려금 안내</a>와 <a href={sources.law} target="_blank" rel="noopener noreferrer">조세특례제한법 제100조의5</a>를 참고하세요. 내 연봉에서 4대보험료와 세금이 얼마나 빠지는지는 <a href="/blog/salary-calculator">연봉 실수령액 계산기</a>에서, 근로소득이 기초연금 소득인정액에 어떻게 반영되는지는 <a href="/blog/basic-pension-deduction">기초연금 소득인정액 안내</a>에서 이어서 확인할 수 있습니다.</p>
 
         <h2>재산 기준과 주요 신청 제한</h2>
         <p>재산 요건은 신청자와 가구원의 재산을 합산해 판단합니다. 재산은 전년도 6월 1일 기준으로 평가하고 부채를 차감하지 않습니다. 재산 합계가 1억 7천만 원 이상 2억 4천만 원 미만이면 산정 장려금의 50%가 지급되며, 2억 4천만 원 이상이면 지급 대상에서 제외됩니다.</p>
         <p>국적, 다른 거주자의 부양자녀 해당 여부, 전문직 사업 등 신청 제외 요건이 있을 수 있습니다. 가구원 범위와 자산별 평가방식도 국세청 규정에 따르므로 <a href={sources.qualifications} target="_blank" rel="noopener noreferrer">국세청 자격·재산 안내</a>에서 확인하십시오.</p>
 
         <h2>2026년 신청 일정 — 지난 기간과 예정된 다음 일정</h2>
-        <p>2026년 12월 23일 기준, 2025년 귀속 정기분과 2026년 상반기분 신청 기간은 끝났습니다. 2026년 상반기분 신청은 9월 1~15일이었고, 국세청 공지는 지급 예정일을 12월 17일로 안내했습니다. 실제 지급 여부나 개인별 처리 결과는 홈택스에서 확인해야 합니다.</p>
+        <p>2026년 12월 24일 기준, 2025년 귀속 정기분과 2026년 상반기분 신청 기간은 끝났습니다. 2026년 상반기분 신청은 9월 1~15일이었고, 국세청 공지는 지급 예정일을 12월 17일로 안내했습니다. 실제 지급 여부나 개인별 처리 결과는 홈택스에서 확인해야 합니다.</p>
         <ul className="timeline">
           <li><b>2025년 귀속 정기 신청</b> — 2026년 5월 1일~6월 1일, 신청기간 종료</li>
           <li><b>2025년 귀속 기한 후 신청</b> — 2026년 12월 1일 마감, 신청기간 종료</li>
@@ -129,15 +142,50 @@ export default function WorkIncentivePage() {
         <h2>신청과 개인별 심사 결과 확인</h2>
         <p>홈택스 또는 손택스에서 신청 안내 및 본인 자료를 확인할 수 있습니다. 안내문을 받지 못했더라도 신청 자격이 있다고 판단되면 직접 신청할 수 있는 경우가 있으나, 자격 판단과 지급액 산정은 국세청의 자료 확인과 심사를 거칩니다. 신청 화면의 최신 단계는 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer">국세청 홈택스</a>를 이용하고, 상담은 국세청 126으로 문의하십시오.</p>
 
-        <h2>자주 묻는 질문</h2>
+        <section className="worked-example">
+        <h2>산정액 100만 원을 가정하면, 재산과 기한에 따라 지급액이 이렇게 달라집니다</h2>
+        <p>근로장려금은 총소득·재산·가구유형으로 산정한 뒤 감액이나 제외를 적용합니다. 아래는 산정 장려금이 100만 원이라고 가정해 제도 규칙만 적용한 계산으로, 실제 산정액을 예측한 값이 아닙니다.</p>
+        <div className="we-scroll">
+          <table className="post-table we-table">
+            <thead><tr><th>구분</th><th>적용 규칙</th><th>금액</th></tr></thead>
+            <tbody>
+              <tr><td>재산 1억 7천만 원 미만</td><td>100만 × 100%</td><td className="we-amount">1,000,000원</td></tr>
+              <tr><td>재산 1억 7천만~2억 4천만 원</td><td>100만 × 50%</td><td className="we-amount">500,000원</td></tr>
+              <tr><td>재산 2억 4천만 원 이상</td><td>지급 대상 제외</td><td className="we-amount">0원</td></tr>
+              <tr><td>기한 후 신청</td><td>100만 × 95%</td><td className="we-amount">950,000원</td></tr>
+              <tr className="we-total"><td colSpan={2}><strong>재산 1억 8천만 원일 때 줄어드는 금액</strong></td><td className="we-amount"><strong>500,000원</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="note-inline">재산 1억 8천만 원이면 산정액이 100만 원이어도 50만 원만 받고, 2억 4천만 원을 넘으면 산정액과 관계없이 받지 못합니다. 재산은 전년도 6월 1일 기준이고 부채는 차감하지 않습니다. 기한 후 신청 감액 5%는 재산 감액과 별도 규정이므로 둘 다 해당되면 국세청 안내로 최종 지급액을 확인해야 합니다. 연말정산으로 돌려받는 세금은 <a href="/blog/year-end-tax">연말정산 공제 안내</a>에서 확인할 수 있습니다.</p>
+        </section>
+
+        <h2>근로장려금, 신청 전에 많이 묻는 3가지</h2>
         <p><strong>Q1. 아르바이트생도 신청할 수 있나요?</strong><br/>A1. 고용형태만으로 결정되지 않습니다. 근로·사업·종교인 소득과 가구별 소득·재산 및 법정 제외 요건을 함께 심사합니다.</p>
         <p><strong>Q2. 재산 기준에 가까우면 어떻게 되나요?</strong><br/>A2. 가구원 재산 합계가 1억 7천만 원 이상 2억 4천만 원 미만이면 산정액의 50% 지급 규정이 적용되고, 2억 4천만 원 이상은 지급 대상에서 제외됩니다. 부채는 재산에서 차감하지 않습니다.</p>
         <p><strong>Q3. 기한 후 신청 감액은 얼마인가요?</strong><br/>A3. 국세청 안내상 산정액의 95%가 지급됩니다. 2025년 귀속분의 기한 후 신청은 2026년 12월 1일 종료됐으므로, 다른 귀속연도 일정은 국세청 공지에서 확인하십시오.</p>
+
+        <section>
+          <h2>근로장려금과 함께 확인할 제도</h2>
+          <div className="rel-cards">
+            <a className="rel-card" href="/blog/year-end-tax"><strong className="rel-card-title">연말정산 — 13월의 월급 원리와 주요 공제</strong><span className="rel-card-why">연말정산 환급과 근로장려금은 같은 국세청 제도이지만 신청과 계산 방식이 다릅니다.</span></a>
+            <a className="rel-card" href="/blog/salary-calculator"><strong className="rel-card-title">연봉 실수령액 계산기 — 2026 4대보험·세금</strong><span className="rel-card-why">총소득 기준을 판단할 때 월급에서 실제로 빠지는 금액을 함께 확인할 수 있습니다.</span></a>
+            <a className="rel-card" href="/blog/basic-pension-deduction"><strong className="rel-card-title">기초연금 소득인정액 — 근로소득·재산 공제</strong><span className="rel-card-why">근로소득을 공제하는 방식이 제도마다 어떻게 다른지 비교해 볼 수 있습니다.</span></a>
+          </div>
+        </section>
 
         <div className="bridge-box">
           <h3>공식 기준과 개인별 결과 확인</h3>
           <p><a href={sources.qualifications} target="_blank" rel="noopener noreferrer">국세청 신청자격 안내</a>와 <a href={sources.review} target="_blank" rel="noopener noreferrer">심사·지급 안내</a>를 확인하고, 본인 신청 여부와 결과는 홈택스에서 조회하십시오.</p>
         </div>
+
+        <details className="post-changelog">
+          <summary>이 글을 고친 기록</summary>
+          <ul>
+            <li><b>2026-12-23</b> — 2025년 귀속 기한 후 신청 마감과 2026년 상반기분 지급 예정일을 국세청 공지 기준으로 다시 확인했습니다.</li>
+            <li><b>2026-12-24</b> — 산정액 100만 원 가정으로 재산·기한 감액을 계산하는 예시, 관련 글, 구조화 데이터를 보강했습니다.</li>
+          </ul>
+        </details>
 
         <div className="eeat-byline">
           <strong>자료 범위</strong>

@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""머니통 개선 후보 검증 스크립트.
+
+1) 19개 글의 계산 예시 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
+2) 계산기 컴포넌트와 같은 공식(전기요금·대출·이자·연봉 4대보험)으로 교차 확인
+3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
+4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
+5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
+
+사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
+"""
+import glob
+import html
+import json
+import math
+import os
+import re
+import sys
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
+errors = []
+
+
+def check(cond, msg):
+    if not cond:
+        errors.append(msg)
+
+
+def won(n):
+    return f"{n:,}원"
+
+
+# ---------- 독립 재계산 (글에 적은 공식 그대로) ----------
+def electricity(u, summer=True):
+    fb, sb = (300, 450) if summer else (200, 400)
+    basic = 910 if u <= fb else 1600 if u <= sb else 7300
+    energy = round(min(u, fb) * 120.0 + min(max(u - fb, 0), sb - fb) * 214.6 + max(u - sb, 0) * 307.3)
+    climate = round(u * 9.0)
+    fuel = round(u * 5.0)
+    sub = basic + energy + climate + fuel
+    vat = round(sub * 0.1)
+    fund = math.floor((sub * 0.027) / 10) * 10
+    total = math.floor((sub + vat + fund) / 10) * 10
+    return dict(basic=basic, energy=energy, climate=climate, fuel=fuel, sub=sub, vat=vat, fund=fund, total=total)
+
+
+def loan_payment(P, annual, years):
+    r = annual / 100 / 12
+    n = years * 12
+    return round(P * r * (1 + r) ** n / ((1 + r) ** n - 1))
+
+
+def deposit(P, annual, months, compound=False):
+    gross = round(P * ((1 + annual / 100 / 12) ** months - 1)) if compound else round(P * (annual / 100) * (months / 12))
+    tax = round(gross * 0.154)
+    return gross, tax, gross - tax
+
+
+def salary_insurance(annual_man, taxfree_man=20):
+    monthly = round(annual_man * 10000 / 12)
+    taxable = monthly - taxfree_man * 10000
+    pension = round(min(taxable, 6370000) * 0.0475)
+    health = round(taxable * 0.03595)
+    care = round(health * 0.1314)
+    employ = round(taxable * 0.009)
+    return taxable, pension, health, care, employ
+
+
+e450, e451 = electricity(450), electricity(451)
+m30 = loan_payment(100_000_000, 4.0, 30)
+s_taxable, s_pen, s_health, s_care, s_emp = salary_insurance(5000)
+g_simple, t_simple, n_simple = deposit(10_000_000, 3.5, 12)
+g_comp, t_comp, n_comp = deposit(10_000_000, 3.5, 12, compound=True)
+
+# slug -> 빌드 HTML의 worked-example 블록에 반드시 있어야 하는 금액 문자열
+EXPECT = {
+    "acquisition-tax-calculator": [
+        won(round(700_000_000 * 0.016667)), won(round(round(700_000_000 * 0.016667) * 0.1)),
+        "0원", won(round(700_000_000 * 0.016667) + round(round(700_000_000 * 0.016667) * 0.1)),
+        won(6_000_000), won(600_000), won(6_600_000), won(12_833_590 - 6_600_000),
+    ],
+    "basic-pension": [won(349700), won(round(349700 * 0.8)), won(round(349700 * 0.8) * 2), won(round(349700 * 0.8) * 2 - 349700)],
+    "basic-pension-deduction": [won(round((2_000_000 - 1_160_000) * 0.7)), won(round((3_000_000 - 1_160_000) * 0.7)), won(700_000)],
+    "car-tax-calculator": [won(400_000), won(round(400_000 * 0.85)), won(round(400_000 * 0.85 * 0.3)), won(round(400_000 * 0.85 * 1.3)), won(200_000), won(260_000), won(442_000 - 260_000)],
+    "contract-power-calculator": ["30,800원/월", "61,600원/월", won(6160 * 5 * 12)],
+    "electricity-bill": [
+        won(e450["basic"]), won(e450["energy"]), won(e450["climate"] + e450["fuel"]), won(e450["sub"]),
+        won(e450["vat"] + e450["fund"]), won(e451["basic"]), won(e451["energy"]), won(e451["sub"]),
+        won(e451["vat"] + e451["fund"]), won(e450["total"]), won(e451["total"]), won(e451["total"] - e450["total"]),
+    ],
+    "ev-charging-calculator": [won(round(1500 / 5.0 * 295.0)), won(round(1500 / 5.0 * 325.6)), won(round(1500 / 5.0 * 393.1)),
+                               won(round(1500 / 13 * 1650)), won(round(1500 / 13 * 1650) - round(1500 / 5.0 * 325.6)),
+                               won(round(1500 / 5.0 * 393.1) - round(1500 / 5.0 * 295.0)),
+                               won((round(1500 / 5.0 * 393.1) - round(1500 / 5.0 * 295.0)) * 12)],
+    "health-insurance-dependent": ["3억 1,500만 원", "5억 8,500만 원", "연소득 1,000만 원 이하"],
+    "health-insurance-refund": [won(2_000_000 - 1_120_000), won(5_000_000 - 4_460_000)],
+    "interest-calculator": [won(g_simple), won(t_simple), won(n_simple), won(g_comp), won(t_comp), won(n_comp), won(n_comp - n_simple)],
+    "loan-calculator": [won(m30), won(m30 * 360 - 100_000_000), won(611_111), won(60_166_667), won(120_000_000),
+                        won((m30 * 360 - 100_000_000) - 60_166_667)],
+    "long-term-care-insurance": [won(2_512_900), won(round(2_512_900 * 0.15)), won(round(2_512_900 * 0.85)),
+                                 won(round(1_528_200 * 0.15)), won(round(2_512_900 * 0.15) - round(1_528_200 * 0.15))],
+    "national-pension": [won(1_000_000), won(700_000), won(1_360_000), won(660_000)],
+    "property-tax-calculator": [won(264_000_000), won(408_000), won(369_600), won(81_600), won(859_200)],
+    "salary-calculator": [won(s_pen), won(s_health), won(s_care), won(s_emp), won(s_pen + s_health + s_care + s_emp)],
+    "severance-pay-calculator": [won(int(3_000_000 * 3 / 91.25)), won(round((3_000_000 * 3 / 91.25) * 30 * 1095 / 365)),
+                                 won(round((3_000_000 * 3 / 91.25) * 30 * 1095 / 365 / 10000) * 10000)],
+    "unemployment-benefits": ["66,048원/일", won(66_048 * 120), "68,100원/일", won(68_100 * 270), won(68_100 - 66_048)],
+    "work-incentive": [won(1_000_000), won(500_000), "0원", won(950_000)],
+    "year-end-tax": [won(round(9_000_000 * 0.165)), won(round(9_000_000 * 0.132)), won(2_000_000 - 1_485_000), won(800_000 - 515_000)],
+}
+
+# 계산기 컴포넌트 공식과 교차 확인(글 예시가 도구 결과와 같은지)
+check(e450["total"] == 85740 and e451["total"] == 92530, "전기요금 계산기 출력과 예시 불일치")
+check(e451["total"] - e450["total"] == 6790, "전기요금 450→451 차이 불일치")
+check(m30 == 477415, "대출 계산기 월 상환액 불일치")
+check((s_pen, s_health, s_care, s_emp) == (188417, 142602, 18738, 35700), "연봉 4대보험료 계산 불일치")
+check((g_simple, t_simple, n_simple) == (350000, 53900, 296100), "예금 단리 계산 불일치")
+
+# ---------- 빌드 HTML 검증 ----------
+pages = {}
+for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
+    slug = os.path.basename(path)[:-5]
+    raw = open(path, encoding="utf-8").read()
+    pages[slug] = raw
+
+check(len(pages) == 19, f"블로그 글 페이지 수가 19개가 아님: {len(pages)}")
+
+existing = set(pages)
+for slug, expected in EXPECT.items():
+    raw = pages.get(slug)
+    if not raw:
+        errors.append(f"{slug}: 빌드 페이지 없음")
+        continue
+    m = re.search(r'<section class="worked-example">(.*?)</section>', raw, re.S)
+    if not m:
+        errors.append(f"{slug}: 계산 예시 블록 없음")
+        continue
+    block = html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))
+    block = re.sub(r"\s+", " ", block)
+    for e in expected:
+        if e not in block:
+            errors.append(f"{slug}: 계산 예시에 {e} 없음")
+
+# 구조·메타·링크
+titles, descs, faqs, rels, sums = {}, {}, {}, {}, {}
+for slug, raw in pages.items():
+    art = re.search(r"<article[^>]*>(.*?)</article>", raw, re.S)
+    body = art.group(1) if art else ""
+    check('class="worked-example"' in body, f"{slug}: 계산 예시 블록 없음")
+    check('class="post-changelog"' in body, f"{slug}: 수정 기록 없음")
+    check('class="rel-card-why"' in body, f"{slug}: 관련글 이유 설명 없음")
+    check("저장해 두세요" not in body, f"{slug}: '저장해 두세요' 문구 남음")
+    check("자주 묻는 질문 (FAQ)" not in body, f"{slug}: 공통 FAQ 제목 남음")
+    check("<h2>함께 보면 좋은 글</h2>" not in body, f"{slug}: 공통 관련글 제목 남음")
+    t = re.search(r"<title>(.*?)</title>", raw, re.S)
+    d = re.search(r'<meta name="description" content="(.*?)"', raw, re.S)
+    titles.setdefault(html.unescape(t.group(1)) if t else "", []).append(slug)
+    descs.setdefault(html.unescape(d.group(1)) if d else "", []).append(slug)
+    fh = re.search(r'<section class="faq-section">\s*<h2>([^<]*)</h2>', body) or re.search(r"<h2>([^<]*)</h2>\s*<p><strong>Q1\.", body)
+    rh = re.search(r"<h2>([^<]*)</h2>\s*<div[^>]*class=\"rel-cards\"", body)
+    sh = re.search(r'<div class="key-summary"><strong>([^<]*)</strong>', body)
+    faqs.setdefault(fh.group(1) if fh else "", []).append(slug)
+    rels.setdefault(rh.group(1) if rh else "", []).append(slug)
+    if sh:
+        sums.setdefault(sh.group(1), []).append(slug)
+    # JSON-LD
+    lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
+    types = []
+    for j in lds:
+        try:
+            obj = json.loads(j)
+            types.append(obj.get("@type"))
+        except Exception:
+            errors.append(f"{slug}: JSON-LD 파싱 실패")
+    for need in ("Article", "BreadcrumbList"):
+        check(need in types, f"{slug}: {need} 구조화 데이터 없음")
+    # 내부링크 대상 존재
+    for href in set(re.findall(r'<a\b[^>]*href="(/blog/[^"#?]+)', body)):
+        target = href.rstrip("/").split("/")[-1]
+        check(target in existing, f"{slug}: 내부링크 대상 페이지 없음 → {href}")
+    # canonical
+    check('rel="canonical"' in raw, f"{slug}: canonical 없음")
+
+for name, d in (("제목", titles), ("설명", descs), ("FAQ 제목", faqs), ("관련글 제목", rels)):
+    dup = {k: v for k, v in d.items() if len(v) > 1}
+    check(not dup, f"{name} 중복: {dup}")
+check(len([k for k in faqs if k]) == 19, f"FAQ 제목이 있는 페이지가 19개가 아님: {len(faqs)}")
+check(len([k for k in rels if k]) == 19, f"관련글 제목이 있는 페이지가 19개가 아님: {len(rels)}")
+
+# 내부링크 유입 0 페이지 없음
+inbound = {s: 0 for s in pages}
+for slug, raw in pages.items():
+    body = re.search(r"<article[^>]*>(.*?)</article>", raw, re.S).group(1)
+    for href in set(re.findall(r'<a\b[^>]*href="(/blog/[^"#?]+)', body)):
+        target = href.rstrip("/").split("/")[-1]
+        if target != slug and target in inbound:
+            inbound[target] += 1
+orphans = [s for s, n in inbound.items() if n == 0]
+check(not orphans, f"내부링크 유입 0 페이지: {orphans}")
+
+if errors:
+    print(f"검증 실패 {len(errors)}건:")
+    for e in errors:
+        print(" -", e)
+    sys.exit(1)
+
+print(f"검증 통과: 19개 페이지")
+print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
+print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험, 예금 단리")
+print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 19종")
+print(f"- 내부링크 대상 19개 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
+print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")

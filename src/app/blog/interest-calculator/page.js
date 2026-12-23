@@ -33,7 +33,8 @@ const model = {
   postMeta: '2026-09-02 · 머니통',
   articleType: 'calculator',
   slug: 'interest-calculator',
-  lastModified: '2026-12-23',
+  lastModified: '2026-12-24',
+  faqHeading: '예금 이자·세금, 가입 전에 묻는 4가지',
   heroImage: '/images/interest-calculator-hero.png',
   heroImageAlt: '저금통과 동전을 앞에 두고 이자를 확인하는 따뜻한 일러스트',
   hero: {
@@ -42,7 +43,7 @@ const model = {
     sub: '일반과세 15.4% 단순 차감 · 단리 vs 월복리 추정 · 비과세 계산은 미지원',
   },
   summary: {
-    heading: '📌 3초 핵심 요약 (역피라미드 결론)',
+    heading: '📌 예금 이자 3초 요약',
     items: [
       '<b>세후 이자</b> — 일반과세 가정에서 <code>세전 이자 × 0.846</code>으로 단순 추정하며, 원금 포함 만기액은 원금 + 세후 이자입니다.',
       '<b>단리 vs 복리 격차</b> — 1년 만기 시 차이는 미미하지만, 3년 이상 장기 예치 시 복리의 이자 증액 효과가 급격히 확대됩니다.',
@@ -100,17 +101,36 @@ const model = {
     { q: 'Q3. 정기예금을 중도해지하면 이자를 얼마나 받나요?', a: '중도해지 이율·산식은 금융회사와 상품 약관에 따라 달라집니다. 가입한 상품의 설명서와 금융회사 안내에서 실제 적용 이율 및 원천징수액을 확인하세요. 이 계산기는 중도해지 조건을 반영하지 않습니다.' },
     { q: 'Q4. 예금자보호 한도는 얼마인가요?', a: '2025년 9월 1일부터 금융회사별 보호한도는 1억원이며, 보호대상 금융상품의 원금과 소정의 이자를 합산합니다. 금융회사 유형·상품별 보호 여부를 확인하고, 이 계산기의 세후 이자액과 예금자보호 계산은 별개입니다. <a href="' + DEPOSIT_PROTECTION_URL + '" target="_blank" rel="noopener noreferrer">금융위원회 시행 안내</a>' },
   ],
+  workedExample: {
+    heading: '1,000만 원·연 3.5%·12개월, 단리와 월복리 비교',
+    intro: '같은 원금·금리·기간이라도 이자 계산 방식에 따라 세전 이자와 세후 수령액이 달라집니다. 일반과세 15.4%를 적용하고 원금은 제외한 이자만 비교했습니다.',
+    rows: [
+      ['단리 세전 이자', '10,000,000 × 3.5% × 12/12', '350,000원'],
+      ['단리 세금', '350,000 × 15.4%', '53,900원'],
+      ['단리 세후 이자', '350,000 − 53,900', '296,100원'],
+      ['월복리 세전 이자', '10,000,000 × ((1 + 3.5%/12)^12 − 1)', '355,670원'],
+      ['월복리 세금', '355,670 × 15.4%', '54,773원'],
+      ['월복리 세후 이자', '355,670 − 54,773', '300,897원'],
+    ],
+    total: ['12개월 세후 이자 차이', '4,797원'],
+    note: '12개월 만기라면 단리와 월복리 차이는 세후 4,797원에 그칩니다. 복리 효과는 기간이 길어질수록 커지므로 3년·5년 상품은 같은 방식으로 다시 계산해 보는 것이 좋습니다. 이자소득이 커지면 <a href="/blog/health-insurance-dependent">피부양자 금융소득 기준</a>과 <a href="/blog/loan-calculator">대출 금리</a>도 함께 비교해 보십시오.',
+  },
+  changelog: [
+    { date: '2026-12-23', note: '일반과세 15.4%와 예금자보호 한도 1억 원 기준을 다시 확인했습니다.' },
+    { date: '2026-12-24', note: '1,000만 원·3.5%·12개월 단리와 월복리를 세후까지 검산하는 예시를 추가했습니다.' },
+  ],
   related: {
     type: 'related',
+    heading: '이자와 함께 비교할 금융 계산',
     items: [
-      { label: '건강보험료 피부양자 자격 유지 조건 및 탈락 방지 가이드', href: '/blog/health-insurance-dependent' },
-      { label: '대출 계산기 — 원리금균등 vs 원금균등 월 상환액·이자 비교', href: '/blog/loan-calculator' },
-      { label: '연말정산 환급금 극대화 — 13월의 월급 절세 항목 가이드', href: '/blog/year-end-tax' },
+      { label: '건강보험 피부양자 자격과 임의계속가입', href: '/blog/health-insurance-dependent', why: '이자가 연 2,000만 원을 넘으면 피부양자 자격이 흔들릴 수 있습니다.' },
+      { label: '대출 계산기 — 원리금균등 vs 원금균등', href: '/blog/loan-calculator', why: '예금 이자와 대출 이자를 같은 방식으로 비교하면 갈아탈 만한지 보입니다.' },
+      { label: '연말정산 — 13월의 월급 원리와 공제', href: '/blog/year-end-tax', why: '이자소득은 원천징수로 끝나지만 다른 금융소득은 연말정산·종합과세로 이어질 수 있습니다.' },
     ],
   },
   bridge: {
-    heading: '💡 머니통 자산관리 팁',
-    body: '일반과세를 단순 가정한 참고 계산기입니다. 비과세·세금우대·금융상품별 지급조건과 건강보험 자격은 반영되지 않으므로 금융회사 및 관계 기관의 공식 기준을 확인하세요.',
+    heading: '세율과 한도는 가입 전에 확인하세요',
+    body: '일반과세 15.4%를 단순 가정한 참고 계산기입니다. 비과세·세금우대·금융상품별 지급조건과 건강보험 자격은 반영되지 않으므로 금융회사 및 관계 기관의 공식 기준을 확인하세요.',
   },
   byline:
     '기준 확인일: 2026-12-23. 계산기는 일반과세 15.4% 단순 추정이며 비과세·세금우대·상품별 이자지급 및 중도해지 조건은 미지원입니다. 직접 근거: <a href="' + INTEREST_TAX_URL + '" target="_blank" rel="noopener noreferrer">소득세법 제129조</a>, <a href="' + LOCAL_TAX_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제103조의13</a>, <a href="' + DEPOSIT_PROTECTION_URL + '" target="_blank" rel="noopener noreferrer">금융위원회 예금보호 안내</a>, <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">조세특례제한법 제88조의2</a>, <a href="' + COOP_DEPOSIT_URL + '" target="_blank" rel="noopener noreferrer">제89조의3</a>, <a href="' + HEALTH_DEPENDENT_URL + '" target="_blank" rel="noopener noreferrer">건강보험 시행규칙 별표 1의2</a>. 실제 적용은 금융회사·관계 기관에서 확인하세요.',

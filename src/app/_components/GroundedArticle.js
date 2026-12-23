@@ -101,8 +101,8 @@ function Visual({ visual }) {
         <div className="rel-cards">
           {visual.items.map((it, i) => (
             it.href
-              ? <a className="rel-card" key={i} href={it.href}>{it.label}</a>
-              : <div className="rel-card" key={i}>{it.label}</div>
+              ? <a className="rel-card" key={i} href={it.href}><strong className="rel-card-title">{it.label}</strong>{it.why && <span className="rel-card-why">{it.why}</span>}</a>
+              : <div className="rel-card" key={i}><strong className="rel-card-title">{it.label}</strong>{it.why && <span className="rel-card-why">{it.why}</span>}</div>
           ))}
         </div>
       );
@@ -178,11 +178,50 @@ function Visual({ visual }) {
   }
 }
 
+// 글별 계산 예시 — 숫자를 단계별로 검산할 수 있게 표로 보여준다.
+// rows: [[단계, 계산식, 금액], ...], total: [라벨, 금액]
+function WorkedExample({ ex }) {
+  if (!ex || !ex.rows || ex.rows.length === 0) return null;
+  return (
+    <section className="worked-example">
+      <h2>{ex.heading || '숫자로 따라 해 보는 계산 예시'}</h2>
+      {ex.intro && ex.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
+      <div className="we-scroll">
+        <table className="post-table we-table">
+          <thead>
+            <tr><th>단계</th><th>계산</th><th>금액</th></tr>
+          </thead>
+          <tbody>
+            {ex.rows.map((r, i) => (
+              <tr key={i}>
+                <td>{r[0]}</td>
+                <td>{r[1]}</td>
+                <td className="we-amount">{r[2]}</td>
+              </tr>
+            ))}
+            {ex.total && (
+              <tr className="we-total">
+                <td colSpan={2}><strong>{ex.total[0]}</strong></td>
+                <td className="we-amount"><strong>{ex.total[1]}</strong></td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      {ex.note && <p className="note-inline"><LinkedText text={ex.note} /></p>}
+    </section>
+  );
+}
+
 // 읽기 시간 추정 (한국어 평균 500자/분 기준)
 function estimateReadingTime(model) {
   let text = (model.title || '') + (model.intro || '');
   (model.sections || []).forEach(s => { text += (s.h2 || '') + (s.prose || ''); });
   (model.faq || []).forEach(f => { text += f.q + f.a; });
+  if (model.workedExample) {
+    text += (model.workedExample.intro || '') + (model.workedExample.note || '');
+    (model.workedExample.rows || []).forEach(r => { text += r.join(''); });
+  }
   const charCount = text.replace(/\s/g, '').length;
   return Math.max(3, Math.ceil(charCount / 500));
 }
@@ -401,9 +440,12 @@ export default function GroundedArticle({ model }) {
         {articleType === 'guide' && <GuideLayout m={m} readMin={readMin} />}
 
         {/* 공통 하단 영역: FAQ, 관련글, 브릿지, 바이라인 */}
+        {m.workedExample && <WorkedExample ex={m.workedExample} />}
+
         {m.faq && m.faq.length > 0 && (
           <section className="faq-section">
-            <h2>자주 묻는 질문 (FAQ)</h2>
+            <h2>{m.faqHeading || '자주 묻는 질문 (FAQ)'}</h2>
+            {m.faqLead && <p className="faq-lead"><LinkedText text={m.faqLead} /></p>}
             <dl className="faq-list">
               {m.faq.map((qa, i) => (
                 <div key={i} className="faq-item">
@@ -417,7 +459,7 @@ export default function GroundedArticle({ model }) {
 
         {m.related && (
           <section>
-            <h2>함께 보면 좋은 글</h2>
+            <h2>{m.related.heading || '함께 보면 좋은 글'}</h2>
             <Visual visual={m.related.type ? m.related : { type: 'related', ...m.related }} />
           </section>
         )}
@@ -427,6 +469,17 @@ export default function GroundedArticle({ model }) {
             {m.bridge.heading && <h3>{m.bridge.heading}</h3>}
             <p><LinkedText text={m.bridge.body} /></p>
           </div>
+        )}
+
+        {m.changelog && m.changelog.length > 0 && (
+          <details className="post-changelog">
+            <summary>이 글을 고친 기록</summary>
+            <ul>
+              {m.changelog.map((c, i) => (
+                <li key={i}><b>{c.date}</b> — <LinkedText text={c.note} /></li>
+              ))}
+            </ul>
+          </details>
         )}
 
         {m.byline && (
