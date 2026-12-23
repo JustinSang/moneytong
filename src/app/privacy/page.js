@@ -206,6 +206,9 @@ export default function PrivacyPage() {
           <strong>운영자</strong>: 유니블솔루션
         </li>
         <li>
+          <strong>개인정보 보호 담당부서</strong>: 유니블솔루션
+        </li>
+        <li>
           <strong>문의 이메일</strong>: <a href="mailto:support@moneytong.com">support@moneytong.com</a>
         </li>
       </ul>
