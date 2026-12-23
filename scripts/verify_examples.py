@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """머니통 개선 후보 검증 스크립트.
 
-1) 계산 예시가 있는 32개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
+1) 계산 예시가 있는 33개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
 2) 계산기 컴포넌트와 같은 공식(전기요금·대출·이자·연봉 4대보험)으로 교차 확인
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
@@ -68,6 +68,35 @@ def isa_annual_limit(years_elapsed, cumulative):
 def youth_contribution(monthly, months, rate):
     """청년미래적금 정부기여금: 월 납입액 × 납입 개월 × 지급률(가정)."""
     return round(monthly * months * rate)
+
+
+def year_end_tax_2026(gross, basic_deduction=1_500_000, standard_credit=130_000):
+    """소득세법 제47조 근로소득공제, 제50조 기본공제(본인), 제59조의4 표준세액공제, 제55조 기본세율(2026년 귀속)."""
+    if gross <= 5_000_000:
+        ded = gross * 0.7
+    elif gross <= 15_000_000:
+        ded = 3_500_000 + (gross - 5_000_000) * 0.4
+    elif gross <= 45_000_000:
+        ded = 7_500_000 + (gross - 15_000_000) * 0.15
+    elif gross <= 100_000_000:
+        ded = 12_000_000 + (gross - 45_000_000) * 0.05
+    else:
+        ded = 14_750_000 + (gross - 100_000_000) * 0.02
+    ded = min(round(ded), 20_000_000)
+    income = gross - ded
+    base = income - basic_deduction
+    if base <= 14_000_000:
+        tax = base * 0.06
+    elif base <= 50_000_000:
+        tax = 840_000 + (base - 14_000_000) * 0.15
+    elif base <= 88_000_000:
+        tax = 6_240_000 + (base - 50_000_000) * 0.24
+    elif base <= 150_000_000:
+        tax = 15_360_000 + (base - 88_000_000) * 0.35
+    else:
+        tax = 37_060_000 + (base - 150_000_000) * 0.38
+    tax = round(tax)
+    return dict(deduction=ded, income=income, base=base, tax=tax, credit=standard_credit, final=tax - standard_credit)
 
 
 def salary_insurance(annual_man, taxfree_man=20):
@@ -175,6 +204,11 @@ EXPECT = {
         "1,500,000,000원", "300,000,000원", "1,200,000,000원", "438,000,000,000원·일",
         "262,800,000,000원·일", "3.1%", "22,320,000원", "0원",
     ],
+    "2027-midyear-leaver-year-end-tax": [
+        "35,000,000원", "70,000,000원", "13,250,000원", "56,750,000원", "1,500,000원",
+        "55,250,000원", "7,500,000원", "130,000원", "7,370,000원", "2,060,000원",
+        "5,310,000원", "4,120,000원", "3,250,000원",
+    ],
 }
 
 # 계산기 컴포넌트 공식과 교차 확인(글 예시가 도구 결과와 같은지)
@@ -216,8 +250,19 @@ check((feb_base, feb_days, round(feb_sixty), feb_rent) ==
       (1_200_000_000, 438_000_000_000, 262_800_000_000, 22_320_000),
       "2주택 간주임대료(보증금 15억 원, 이자율 3.1% 가정) 예시 계산 불일치")
 
+# 소득세법 제47조·제55조: A사 1~6월 3,500만 원 + B사 7~12월 3,500만 원(가정)의 합산 연말정산과 퇴사 시 중도 정산
+ye_combined = year_end_tax_2026(70_000_000)
+ye_former = year_end_tax_2026(35_000_000)
+check((ye_combined["deduction"], ye_combined["income"], ye_combined["base"], ye_combined["tax"],
+       ye_combined["final"], ye_former["deduction"], ye_former["base"], ye_former["tax"], ye_former["final"],
+       ye_combined["final"] - ye_former["final"], ye_former["final"] * 2,
+       ye_combined["final"] - ye_former["final"] * 2) ==
+      (13_250_000, 56_750_000, 55_250_000, 7_500_000, 7_370_000, 10_500_000, 23_000_000, 2_190_000,
+       2_060_000, 5_310_000, 4_120_000, 3_250_000),
+      "중도퇴사·이직자 합산 연말정산(총급여 7,000만 원 가정) 예시 계산 불일치")
+
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -283,7 +328,7 @@ for token in (
     check(token in guide_text, f"{GUIDE_SLUG}: 본문에 '{token}' 없음")
 
 # 구조·메타·링크
-# 계산 예시가 있는 32개 글에는 계산 예시·수정 기록·관련글 이유·고유 제목 검사를 적용하고,
+# 계산 예시가 있는 33개 글에는 계산 예시·수정 기록·관련글 이유·고유 제목 검사를 적용하고,
 # 연말정산 가이드에는 기본 메타·구조화 데이터·링크 검사만 적용한다.
 titles, descs, faqs, rels, sums = {}, {}, {}, {}, {}
 for slug, raw in pages.items():
