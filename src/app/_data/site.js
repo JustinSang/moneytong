@@ -32,6 +32,7 @@ export const CATEGORIES = [
       { slug: "acquisition-tax-calculator", title: "취득세 계산기 — 주택 취득세·생애최초 감면 안내", desc: "입력한 가정에 따른 주택 취득세 예상액을 확인합니다.", calc: true },
       { slug: "property-tax-calculator", title: "재산세 계산기 — 주택 공시가격으로 세금 바로 계산", desc: "1주택 특례세율·공정시장가액비율·도시지역분 반영.", calc: true },
       { slug: "car-tax-calculator", title: "자동차세 계산기 — 배기량·차령으로 내 차 세금 계산", desc: "배기량별 세액과 차령 경감, 연납 제도를 안내합니다.", calc: true },
+      { slug: "2027-car-tax-prepayment", title: "2027년 자동차세 연납 4.58% — 1월 16일~2월 1일, 배기량별 절감액", desc: "법정 5%가 실효 4.58%가 되는 이유와 1,600·2,000·2,500cc 절감액, 위택스 신청·환급 절차를 공식 자료로 확인합니다.", calc: false },
       { slug: "salary-calculator", title: "연봉 실수령액 계산기 — 2026 4대보험·세금 공제 후 월급", desc: "입력 조건에 따른 보험료와 예상 실수령액을 안내합니다.", calc: true },
       { slug: "severance-pay-calculator", title: "퇴직금 계산기 — 3개월 평균임금 기준 예상 퇴직금", desc: "근로기준법 법정 산식 및 IRP 이전 절세 팁.", calc: true },
       { slug: "loan-calculator", title: "대출 계산기 — 원리금균등 vs 원금균등 월 상환액·이자", desc: "원금·이율·기간만 넣으면 상환 스케줄 3초 계산.", calc: true },

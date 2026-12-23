@@ -126,6 +126,7 @@ const model = {
       { label: '건강보험 피부양자 자격과 임의계속가입', href: '/blog/health-insurance-dependent', why: '이자가 연 2,000만 원을 넘으면 피부양자 자격이 흔들릴 수 있습니다.' },
       { label: '대출 계산기 — 원리금균등 vs 원금균등', href: '/blog/loan-calculator', why: '예금 이자와 대출 이자를 같은 방식으로 비교하면 갈아탈 만한지 보입니다.' },
       { label: '연말정산 — 13월의 월급 원리와 공제', href: '/blog/year-end-tax', why: '이자소득은 원천징수로 끝나지만 다른 금융소득은 연말정산·종합과세로 이어질 수 있습니다.' },
+      { label: '2027년 자동차세 연납 — 4.58% 공제와 절감액', href: '/blog/2027-car-tax-prepayment', why: '1월에 미리 내는 대신 남겨 둘 돈의 이자와 연납 공제액을 비교해 볼 수 있습니다.' },
     ],
   },
   bridge: {

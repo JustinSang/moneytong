@@ -148,6 +148,7 @@ const model = {
       { label: '기초연금 소득인정액 — 근로소득·재산 공제', href: '/blog/basic-pension-deduction', why: '공시가격은 재산세 과표뿐 아니라 기초연금 재산 환산액에도 쓰입니다.' },
       { label: '2026 기초연금 — 기준연금액·선정기준액·신청', href: '/blog/basic-pension', why: '집값이 오르면 재산 환산액이 커져 기초연금 수급 여부가 달라질 수 있습니다.' },
       { label: '자동차세 계산기 — 배기량·차령으로 내 차 세금', href: '/blog/car-tax-calculator', why: '7월에는 재산세와 자동차세 정기분 고지서가 함께 나오는 가구가 많습니다.' },
+      { label: '2027년 자동차세 연납 — 1월 16일~2월 1일 절감액', href: '/blog/2027-car-tax-prepayment', why: '6월·12월 자동차세 정기분을 1월에 미리 낼 때의 공제액과 환급 절차를 확인할 수 있습니다.' },
     ],
   },
   bridge: {

@@ -4,7 +4,7 @@ import { useState } from 'react';
 // 비영업용 승용차 자동차세(소유분) 계산기 — 상수는 전부 grounded(지방세법).
 //  · cc당 세액: 1000cc↓ 80원 / 1600cc↓ 140원 / 1600cc↑ 200원  (배기량 전체 × 해당 단가, 누진 아님)
 //  · 차령 경감: 3년차부터 매년 5%p, 최대 50%(12년↑)  →  경감율 = min(50%, 5%×(차령−2))
-//  · 지방교육세 = 자동차세(차령경감 후)의 30% · 1월 연납은 자동차세분 5%×334/365 (연간 실효 약 4.57%) 단순 추정
+//  · 지방교육세 = 자동차세(차령경감 후)의 30% · 1월 연납은 지방교육세 포함 연세액에 5%×334/365 (연간 실효 약 4.58%) 단순 추정
 // 검산: 2000cc·차령0 → 2000×200=400,000 + 지방교육세 120,000 = 520,000원(공식 예시와 일치).
 export default function CarTaxCalculator() {
   const [cc, setCc] = useState('');
@@ -22,7 +22,7 @@ export default function CarTaxCalculator() {
     const carTax = Math.round(gross * (1 - reduceRate));          // 경감 후 자동차세
     const eduTax = Math.round(carTax * 0.3);                      // 지방교육세 30%
     const annual = carTax + eduTax;                              // 연간 총액
-    const prepay = Math.round(carTax * (1 - 0.05 * (334 / 365))) + eduTax; // 1월 연납: 2월~12월 334일 기간분 공제 추정
+    const prepay = Math.round(annual * (1 - 0.05 * (334 / 365))); // 1월 연납: 지방교육세 포함 연세액에서 2월~12월 334일 기간분 공제 추정
     setOut({ perCc, reduceRate, carTax, eduTax, annual, prepay });
   }
 
@@ -45,12 +45,12 @@ export default function CarTaxCalculator() {
             <span>자동차세 (cc당 {out.perCc}원{out.reduceRate > 0 ? ` · 차령경감 ${Math.round(out.reduceRate * 100)}%` : ''}) <b>{out.carTax.toLocaleString()}원</b></span>
             <span>지방교육세 (30%) <b>{out.eduTax.toLocaleString()}원</b></span>
             <span className="calc-total">연간 합계 <b>{out.annual.toLocaleString()}원</b></span>
-            <span>1월 연납 시 (연간 실효 약 4.57% 공제 추정) <b>{out.prepay.toLocaleString()}원</b></span>
+            <span>1월 연납 시 (연간 실효 약 4.58% 공제 추정) <b>{out.prepay.toLocaleString()}원</b></span>
           </div>
         )}
       </div>
       <p className="calc-note">
-        ※ 비영업용 승용차의 법정 표준세율 기준이며, 지방세법상 지자체 조례 가산·감면·전기/수소차 정액세 등은 반영하지 않습니다. 연납 계산은 2026년 1월 기준 기간분 단순 추정으로 실제 고지와 다를 수 있습니다. <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026499835" target="_blank" rel="noopener noreferrer">지방세법 제127조</a> 및 위택스·관할 지자체에서 확인하세요.
+        ※ 비영업용 승용차의 법정 표준세율 기준이며, 지방세법상 지자체 조례 가산·감면·전기/수소차 정액세 등은 반영하지 않습니다. 연납 계산은 2027년 1월 기준 기간분 단순 추정으로 실제 고지와 다를 수 있습니다. <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026499835" target="_blank" rel="noopener noreferrer">지방세법 제127조</a> 및 위택스·관할 지자체에서 확인하세요.
       </p>
     </div>
   );
