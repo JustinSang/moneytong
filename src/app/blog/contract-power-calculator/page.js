@@ -29,7 +29,7 @@ const model = {
   slug: 'contract-power-calculator',
   lastModified: '2026-12-24',
   faqHeading: '계약전력, 현장에서 자주 나오는 4가지 질문',
-  heroImage: '/images/contract-power-hero.png',
+  heroImage: '/images/contract-power-calculator-hero.png',
   heroImageAlt: '카페/매장에서 계량기와 소비전력을 점검하며 전기세를 절약하는 자영업자 일러스트',
   hero: {
     tag: '일반용 계약전력',
