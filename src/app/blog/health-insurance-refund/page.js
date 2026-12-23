@@ -72,7 +72,7 @@ const model = {
     },
     {
       h2: '상한액 계산에 포함되지 않는 항목과 정산',
-      prose: '상한제는 건강보험 적용 본인일부부담금에 관한 제도입니다. 비급여, 선별급여, 전액 본인부담 등은 상한액 산정에서 제외될 수 있습니다. 진료기관에서 바로 처리되는 사전급여와 연도 종료 후 보험료 분위 등을 반영해 정산하는 사후환급 절차가 있으며, 세부 적용은 진료 내역과 제도 기준에 따라 다릅니다. <a href="' + sources.rules + '" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령 제19조</a> 및 <a href="' + sources.nhisCap + '" target="_blank" rel="noopener noreferrer">공단 안내</a>를 참고하십시오.',
+      prose: '상한제는 건강보험 적용 본인일부부담금에 관한 제도입니다. 비급여, 선별급여, 전액 본인부담 등은 상한액 산정에서 제외될 수 있습니다. 진료기관에서 바로 처리되는 사전급여와 연도 종료 후 보험료 분위 등을 반영해 정산하는 사후환급 절차가 있으며, 세부 적용은 진료 내역과 제도 기준에 따라 다릅니다. <a href="' + sources.rules + '" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령 제19조</a> 및 <a href="' + sources.nhisCap + '" target="_blank" rel="noopener noreferrer">공단 안내</a>를 참고하십시오. 연말정산 간소화 서비스에서 조회되지 않는 의료비는 2027년 1월 15~17일에 운영 예정인 의료비 신고센터 일정이 안내되어 있으므로, <a href="/blog/2026-year-end-tax-changes">2026년 귀속 연말정산 변경사항과 간소화 일정</a>에서 확인하세요.',
       visual: {
         type: 'callout',
         tone: 'info',
@@ -129,6 +129,7 @@ const model = {
     type: 'related',
     heading: '환급금과 함께 확인할 제도',
     items: [
+      { label: '2026년 귀속 연말정산 변경사항과 간소화 일정', href: '/blog/2026-year-end-tax-changes', why: '간소화 서비스에서 조회되지 않는 의료비 신고센터 일정과 2026년 귀속 연말정산 변경 내용을 확인할 수 있습니다.' },
       { label: '노인장기요양보험 등급별 한도·본인부담', href: '/blog/long-term-care-insurance', why: '요양병원 120일 초과 입원은 장기요양 본인부담과 상한제 적용이 함께 움직입니다.' },
       { label: '건강보험 피부양자 자격과 임의계속가입', href: '/blog/health-insurance-dependent', why: '자격이 바뀌면 보험료와 본인부담 구조가 달라지므로 함께 확인해야 합니다.' },
     ],
