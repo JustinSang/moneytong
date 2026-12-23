@@ -142,6 +142,7 @@ const model = {
       { label: '2026 기초연금 — 기준연금액·선정기준액·신청', href: '/blog/basic-pension', why: '국민연금을 받아도 기초연금 대상 여부는 소득인정액으로 따로 판정합니다.' },
       { label: '퇴직금 계산 안내 — 평균임금·재직일수', href: '/blog/severance-pay-calculator', why: '퇴직금을 IRP로 이전하면 연금 수령 방식에 따라 세금이 달라집니다.' },
       { label: '연봉 실수령액 계산 안내', href: '/blog/salary-calculator', why: '월 소득이 바뀌면 국민연금 보험료 상한과 예상 수령액도 함께 달라집니다.' },
+      { label: '2027년 1월 월급명세서 — 국민연금 10%, 얼마 더 빠지나', href: '/blog/2027-january-paystub', why: '2027년 1월부터 근로자 부담이 5.0%로 올라 월급에서 빠지는 국민연금을 비교했습니다.' },
     ],
   },
   bridge: {
