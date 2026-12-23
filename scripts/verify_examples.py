@@ -6,6 +6,7 @@
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
+6) 새 글(2026-year-end-tax-changes)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
@@ -117,13 +118,16 @@ check((s_pen, s_health, s_care, s_emp) == (188417, 142602, 18738, 35700), "연�
 check((g_simple, t_simple, n_simple) == (350000, 53900, 296100), "예금 단리 계산 불일치")
 
 # ---------- 빌드 HTML 검증 ----------
+NEW_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
     slug = os.path.basename(path)[:-5]
     raw = open(path, encoding="utf-8").read()
     pages[slug] = raw
 
-check(len(pages) == 19, f"블로그 글 페이지 수가 19개가 아님: {len(pages)}")
+check(len(pages) == len(EXPECT) + 1,
+      f"블로그 글 페이지 수가 {len(EXPECT) + 1}개가 아님: {len(pages)}")
+check(NEW_SLUG in pages, f"{NEW_SLUG}: 빌드 페이지 없음")
 
 existing = set(pages)
 for slug, expected in EXPECT.items():
@@ -142,27 +146,32 @@ for slug, expected in EXPECT.items():
             errors.append(f"{slug}: 계산 예시에 {e} 없음")
 
 # 구조·메타·링크
+# 19개 개선 글에는 계산 예시·수정 기록·관련글 이유·고유 제목 검사를 적용하고,
+# 새 연말정산 글에는 기본 메타·구조화 데이터·링크 검사만 적용한다.
 titles, descs, faqs, rels, sums = {}, {}, {}, {}, {}
 for slug, raw in pages.items():
+    is_remediation = slug in EXPECT
     art = re.search(r"<article[^>]*>(.*?)</article>", raw, re.S)
     body = art.group(1) if art else ""
-    check('class="worked-example"' in body, f"{slug}: 계산 예시 블록 없음")
-    check('class="post-changelog"' in body, f"{slug}: 수정 기록 없음")
-    check('class="rel-card-why"' in body, f"{slug}: 관련글 이유 설명 없음")
-    check("저장해 두세요" not in body, f"{slug}: '저장해 두세요' 문구 남음")
-    check("자주 묻는 질문 (FAQ)" not in body, f"{slug}: 공통 FAQ 제목 남음")
-    check("<h2>함께 보면 좋은 글</h2>" not in body, f"{slug}: 공통 관련글 제목 남음")
+    if is_remediation:
+        check('class="worked-example"' in body, f"{slug}: 계산 예시 블록 없음")
+        check('class="post-changelog"' in body, f"{slug}: 수정 기록 없음")
+        check('class="rel-card-why"' in body, f"{slug}: 관련글 이유 설명 없음")
+        check("저장해 두세요" not in body, f"{slug}: '저장해 두세요' 문구 남음")
+        check("자주 묻는 질문 (FAQ)" not in body, f"{slug}: 공통 FAQ 제목 남음")
+        check("<h2>함께 보면 좋은 글</h2>" not in body, f"{slug}: 공통 관련글 제목 남음")
     t = re.search(r"<title>(.*?)</title>", raw, re.S)
     d = re.search(r'<meta name="description" content="(.*?)"', raw, re.S)
     titles.setdefault(html.unescape(t.group(1)) if t else "", []).append(slug)
     descs.setdefault(html.unescape(d.group(1)) if d else "", []).append(slug)
-    fh = re.search(r'<section class="faq-section">\s*<h2>([^<]*)</h2>', body) or re.search(r"<h2>([^<]*)</h2>\s*<p><strong>Q1\.", body)
-    rh = re.search(r"<h2>([^<]*)</h2>\s*<div[^>]*class=\"rel-cards\"", body)
-    sh = re.search(r'<div class="key-summary"><strong>([^<]*)</strong>', body)
-    faqs.setdefault(fh.group(1) if fh else "", []).append(slug)
-    rels.setdefault(rh.group(1) if rh else "", []).append(slug)
-    if sh:
-        sums.setdefault(sh.group(1), []).append(slug)
+    if is_remediation:
+        fh = re.search(r'<section class="faq-section">\s*<h2>([^<]*)</h2>', body) or re.search(r"<h2>([^<]*)</h2>\s*<p><strong>Q1\.", body)
+        rh = re.search(r"<h2>([^<]*)</h2>\s*<div[^>]*class=\"rel-cards\"", body)
+        sh = re.search(r'<div class="key-summary"><strong>([^<]*)</strong>', body)
+        faqs.setdefault(fh.group(1) if fh else "", []).append(slug)
+        rels.setdefault(rh.group(1) if rh else "", []).append(slug)
+        if sh:
+            sums.setdefault(sh.group(1), []).append(slug)
     # JSON-LD
     lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
     types = []
@@ -184,12 +193,14 @@ for slug, raw in pages.items():
 for name, d in (("제목", titles), ("설명", descs), ("FAQ 제목", faqs), ("관련글 제목", rels)):
     dup = {k: v for k, v in d.items() if len(v) > 1}
     check(not dup, f"{name} 중복: {dup}")
-check(len([k for k in faqs if k]) == 19, f"FAQ 제목이 있는 페이지가 19개가 아님: {len(faqs)}")
-check(len([k for k in rels if k]) == 19, f"관련글 제목이 있는 페이지가 19개가 아님: {len(rels)}")
+check(len([k for k in faqs if k]) == len(EXPECT), f"FAQ 제목이 있는 개선 페이지가 {len(EXPECT)}개가 아님: {len(faqs)}")
+check(len([k for k in rels if k]) == len(EXPECT), f"관련글 제목이 있는 개선 페이지가 {len(EXPECT)}개가 아님: {len(rels)}")
 
 # 내부링크 유입 0 페이지 없음
-inbound = {s: 0 for s in pages}
+inbound = {s: 0 for s in EXPECT}
 for slug, raw in pages.items():
+    if slug not in EXPECT:
+        continue
     body = re.search(r"<article[^>]*>(.*?)</article>", raw, re.S).group(1)
     for href in set(re.findall(r'<a\b[^>]*href="(/blog/[^"#?]+)', body)):
         target = href.rstrip("/").split("/")[-1]
@@ -198,15 +209,25 @@ for slug, raw in pages.items():
 orphans = [s for s, n in inbound.items() if n == 0]
 check(not orphans, f"내부링크 유입 0 페이지: {orphans}")
 
+# 새 글 노출 확인: 블로그 목록·홈·사이트맵
+for listing in ("blog.html", "index.html"):
+    listing_path = os.path.join(OUT, listing)
+    check(os.path.exists(listing_path) and NEW_SLUG in open(listing_path, encoding="utf-8").read(),
+          f"{NEW_SLUG}: {listing}에 링크 없음")
+sitemap_path = os.path.join(OUT, "sitemap.xml")
+check(os.path.exists(sitemap_path) and f"/blog/{NEW_SLUG}<" in open(sitemap_path, encoding="utf-8").read(),
+      f"{NEW_SLUG}: sitemap.xml에 없음")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
 
-print(f"검증 통과: 19개 페이지")
+print(f"검증 통과: {len(pages)}개 페이지 (개선 글 {len(EXPECT)}개 + 새 글 1개)")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험, 예금 단리")
-print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 19종")
-print(f"- 내부링크 대상 19개 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
+print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 {len(EXPECT)}종")
+print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
+print(f"- 새 글 {NEW_SLUG}: 블로그 목록·홈·sitemap.xml에 노출")
