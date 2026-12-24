@@ -1025,7 +1025,7 @@ tax_pdf_text = html.unescape(tax_pdf_raw).replace("<!-- -->", "")
 check(f'href="/{PDF_2028}"' in tax_pdf_raw, "2027-year-end-tax-changes: 2028년 1월 체크리스트 PDF 링크 없음")
 check(re.search(r'<a[^>]*href="/downloads/2028-january-paycheck-checklist\.pdf"[^>]*download', tax_pdf_raw),
       "2027-year-end-tax-changes: PDF 링크에 download 속성 없음")
-check("2028년 1월 월급·연말정산 체크리스트 PDF 다운로드" in tax_pdf_text,
+check("2028년 1월 월급과 연말정산 체크리스트 PDF 다운로드" in tax_pdf_text,
       "2027-year-end-tax-changes: PDF 다운로드 버튼 문구 없음")
 
 if os.path.exists(hub_path):
