@@ -73,6 +73,7 @@ export const POST_DATES = {
   '2027-jeonse-loan-guarantee-restriction': '2026-12-24',
   '2027-housing-pension-safetrust': '2026-12-24',
   '2027-housing-subscription-conversion': '2026-12-24',
+  '2027-july-property-tax': '2026-12-24',
 };
 
 export const SERIES = {
@@ -228,11 +229,12 @@ export const SERIES = {
     heroBig: '2027년 주거·대출,<br /><em>신청·만기·전환</em>',
     heroSub: '주택·대출·청약·재산세를 순서대로 확인하세요.',
     description:
-      '2027년 1월 1일 전세대출 보증 제한과 주택연금+안심신탁, 9월 30일 청약통장 전환까지. 주택·대출·청약·재산세 글을 한 곳에서 확인하세요.',
+      '2027년 1월 1일 전세대출 보증 제한과 주택연금+안심신탁, 7월 주택 재산세, 9월 30일 청약통장 전환까지. 주택·대출·청약·재산세 글을 한 곳에서 확인하세요.',
     updated: '2026-12-24',
     highlights: [
       { date: '2027년 1월 1일', label: '전세대출 보증 제한 시행', href: '/blog/2027-jeonse-loan-guarantee-restriction' },
       { date: '2027년 1월 1일', label: '주택연금+안심신탁 신청', href: '/blog/2027-housing-pension-safetrust' },
+      { date: '2027년 7월 16일', label: '7월 주택 재산세 납부 시작', href: '/blog/2027-july-property-tax' },
       { date: '2027년 9월 30일', label: '청약통장 전환 기한', href: '/blog/2027-housing-subscription-conversion' },
     ],
     groups: [
@@ -252,6 +254,12 @@ export const SERIES = {
         slugs: ['2027-housing-pension-safetrust'],
       },
       {
+        id: 'property-tax',
+        title: '재산세',
+        description: '6월 1일 과세기준일과 7월 16~31일 납부 일정, 분할납부를 확인합니다.',
+        slugs: ['2027-july-property-tax'],
+      },
+      {
         id: 'calculator',
         title: '대출·세금 계산기',
         description: '대출 상환액과 취득세·재산세를 내 숫자로 계산합니다.',
@@ -266,6 +274,7 @@ export const SERIES = {
       '2027-housing-subscription-conversion': { labels: ['청약통장', '2027.9.30 기한'], check: ['전환 기한 9월 30일', '기존 실적 인정', '전환 즉시 3.1%'] },
       '2027-jeonse-loan-guarantee-restriction': { labels: ['1주택자', '2027.1.1 시행'], check: ['비거주 1주택자 3조건', '보증비율 70%·80%', '2027년 이전 대출 경과조치'] },
       '2027-housing-pension-safetrust': { labels: ['수도권 1주택', '2027.1.1 신청'], check: ['수도권 담보주택·2년 실거주', '부부 모두 비수도권 이주', '주택연금 먼저 가입'] },
+      '2027-july-property-tax': { labels: ['2027년 7월', '주택 재산세'], check: ['6월 1일 기준', '7월 31일 토요일 → 8월 2일', '250만 원 초과 분할납부'] },
       'loan-calculator': { labels: ['대출', '계산기'], check: ['원금·이율·기간', '원리금균등 vs 원금균등', '월 상환액·총 이자'] },
       'acquisition-tax-calculator': { labels: ['취득세', '계산기'], check: ['취득가액·면적', '생애최초 감면', '농어촌특별세'] },
       'property-tax-calculator': { labels: ['재산세', '계산기'], check: ['공시가격', '1주택 특례세율', '6월 1일 과세기준일'] },
