@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CALCULATORS, CALCULATOR_HUB } from '../_data/calculators';
 import { SERIES } from '../_data/series';
+import { H2_CHECKLIST } from '../_data/checklists';
 
 // 계산기 허브 — 시리즈 허브(SeriesHub)와 같은 카드·히어로·목차 스타일을 재사용한다.
 export default function CalculatorHub() {
@@ -100,6 +101,45 @@ export default function CalculatorHub() {
             </div>
           </section>
         )}
+
+        <section className="series-group calculator-hub-schedule" aria-label="계산기와 함께 보는 2027년 하반기 세금 일정">
+          <h2>계산기와 함께 보는 2027년 하반기 세금 일정</h2>
+          <p className="series-group-desc">
+            2027년 8~12월 세금 일정을 월별로 정리했습니다. 일정을 확인한 뒤 급여·재산세 계산기로 예상 금액을 계산해 보고,
+            체크리스트로 준비물을 점검하세요. 모든 날짜는 지자체 고지서·국세청 안내로 최종 확인하세요.
+          </p>
+          <div className="rel-cards calculator-schedule-cards">
+            {H2_CHECKLIST.months.map((m) => (
+              <div key={m.id} className="rel-card schedule-card">
+                <span className="series-highlight-date">{m.month} · {m.title}</span>
+                <ul className="schedule-card-list">
+                  {m.items.map((it) => (
+                    <li key={it.when}>
+                      <b>{it.when}</b> {it.brief}
+                    </li>
+                  ))}
+                </ul>
+                <div className="schedule-card-links">
+                  {m.links.map((l) => (
+                    <Link key={l.href} href={l.href}>{l.label} →</Link>
+                  ))}
+                  <Link href={`${H2_CHECKLIST.href}#month-${m.id}`}>체크리스트에서 준비물 보기 →</Link>
+                </div>
+              </div>
+            ))}
+          </div>
+          <h3 className="calculator-hub-subhead">세금 일정 체크리스트</h3>
+          <div className="rel-cards calculator-checklist-cards">
+            <Link className="rel-card" href={H2_CHECKLIST.href}>
+              <strong className="rel-card-title">📋 {H2_CHECKLIST.title}</strong>
+              <span className="rel-card-why">8~12월 일정과 준비물 체크박스를 인쇄용 1~2장으로 정리했습니다. 2026년 12월 24일 기준.</span>
+            </Link>
+            <a className="rel-card" href={H2_CHECKLIST.pdf}>
+              <strong className="rel-card-title">📄 체크리스트 PDF 내려받기</strong>
+              <span className="rel-card-why">A4 인쇄용 PDF · 2026년 12월 24일 기준</span>
+            </a>
+          </div>
+        </section>
       </article>
     </>
   );

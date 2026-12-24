@@ -817,6 +817,47 @@ if os.path.exists(hub_path):
     check("/calculators<" in open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read(),
           "계산기 허브: sitemap.xml에 없음")
 
+# 2027년 하반기 세금·금융 체크리스트(/checklists/2027-h2): 페이지·인쇄용 CSS·허브·관련 글·사이트맵 연결 확인
+checklist_path = os.path.join(OUT, "checklists", "2027-h2.html")
+check(os.path.exists(checklist_path), "체크리스트 페이지(checklists/2027-h2.html) 없음")
+checkbox_count = 0
+if os.path.exists(checklist_path):
+    checklist_raw = open(checklist_path, encoding="utf-8").read()
+    checkbox_count = checklist_raw.count('type="checkbox"')
+    check("2027년 하반기(8~12월) 세금·금융 체크리스트" in checklist_raw, "체크리스트: 제목 없음")
+    check("지자체 고지서·국세청 안내로 최종 확인" in checklist_raw, "체크리스트: 최종 확인 문구 없음")
+    for month_id in ("aug", "sep", "oct", "nov", "dec"):
+        check(f'id="month-{month_id}"' in checklist_raw, f"체크리스트: month-{month_id} 섹션 없음")
+    check(checkbox_count >= 15, f"체크리스트: 준비물 체크박스 부족({checkbox_count}개)")
+    for linked_slug in ("2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half",
+                        "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist",
+                        "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub"):
+        check(f'href="/blog/{linked_slug}"' in checklist_raw, f"체크리스트: {linked_slug} 링크 없음")
+    check("2028년 최저임금" in checklist_raw and "미정" in checklist_raw, "체크리스트: 2028년 최저임금 미정 표시 없음")
+    check("2028년 건강보험료율" in checklist_raw, "체크리스트: 2028년 건강보험료율 미정 표시 없음")
+    check('href="/checklists/2027-h2-tax-checklist.pdf"' in checklist_raw, "체크리스트: PDF 링크 없음")
+    checklist_pdf = os.path.join(OUT, "checklists", "2027-h2-tax-checklist.pdf")
+    check(os.path.exists(checklist_pdf) and os.path.getsize(checklist_pdf) > 50000,
+          "체크리스트: 정적 PDF(checklists/2027-h2-tax-checklist.pdf) 없음")
+    check(os.path.exists(checklist_pdf) and open(checklist_pdf, "rb").read(5) == b"%PDF-",
+          "체크리스트: PDF 파일 형식 오류")
+    check("/checklists/2027-h2<" in open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read(),
+          "체크리스트: sitemap.xml에 없음")
+    if os.path.exists(hub_path):
+        check("계산기와 함께 보는 2027년 하반기 세금 일정" in hub_raw, "계산기 허브: 하반기 세금 일정 섹션 없음")
+        check("세금 일정 체크리스트" in hub_raw, "계산기 허브: 세금 일정 체크리스트 섹션 없음")
+        for month_id in ("aug", "sep", "oct", "nov", "dec"):
+            check(f'href="/checklists/2027-h2#month-{month_id}"' in hub_raw,
+                  f"계산기 허브: 체크리스트 month-{month_id} 링크 없음")
+        check('href="/checklists/2027-h2-tax-checklist.pdf"' in hub_raw, "계산기 허브: 체크리스트 PDF 링크 없음")
+    for linked_slug in ("2027-december-13th-salary-2028-paystub", "2027-november-year-end-tax-isa",
+                        "2027-august-sincerity-installment-corporate-interim"):
+        check(linked_slug in pages and 'href="/checklists/2027-h2"' in pages[linked_slug],
+              f"{linked_slug}: 체크리스트 관련 글 링크 없음")
+    print_checklist_note = True
+else:
+    print_checklist_note = False
+
 # RSS 피드 확인
 rss_path = os.path.join(OUT, "rss.xml")
 check(os.path.exists(rss_path), "rss.xml 없음")
@@ -860,5 +901,7 @@ print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
 print(f"- 새 글 {', '.join(NEW_SLUGS)}: 블로그 목록·홈·sitemap.xml에 노출")
 print(f"- 계산기 허브 /calculators: 계산기 {len(CALCULATOR_SLUGS)}개 링크·참고용 안내 문구·각 계산기 글의 '다른 계산기' 링크·sitemap.xml 확인")
+if print_checklist_note:
+    print(f"- 체크리스트 /checklists/2027-h2: 8~12월 5개 월 섹션·체크박스 {checkbox_count}개·최종 확인 문구·PDF 링크·계산기 허브 일정/체크리스트 링크·관련 글 3곳·sitemap.xml 확인")
 print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")
 print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate 확인, 홈 alternate 링크 존재")
