@@ -325,7 +325,7 @@ const model = {
         ],
       },
       note:
-        '2026년 12월 24일 국세청 자료 기준입니다. 5월 신고 준비는 <a href="/blog/2027-may-comprehensive-income-tax-prep">2027년 5월 종합소득세 미리 준비</a>에 이어서 정리했습니다.',
+        '2026년 12월 24일 국세청 자료 기준입니다. 5월 신고 준비는 <a href="/blog/2027-may-comprehensive-income-tax-prep">2027년 5월 종합소득세 미리 준비</a>에 이어서 정리했습니다. 5월 신고 뒤 8월 2일 분납과 8월 31일 성실신고 분납·법인세 중간예납은 <a href="/blog/2027-august-sincerity-installment-corporate-interim">2027년 8월 성실신고 분납·법인세 중간예납 글</a>에서 확인할 수 있습니다.',
     },
   ],
   workedExample: {
@@ -371,6 +371,10 @@ const model = {
     },
   ],
   changelog: [
+    {
+      date: '2026-12-24',
+      note: '2027년 8월 성실신고 분납·법인세 중간예납 글을 5월 신고 이후 일정 문맥에 연결했습니다.',
+    },
     {
       date: '2026-12-24',
       note: '2027년 4월 부가가치세 예정신고·예정고지 글로 가는 문맥 링크를 연결했습니다.',
