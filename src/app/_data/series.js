@@ -82,6 +82,7 @@ export const POST_DATES = {
   '2027-october-vat-preliminary-notice': '2026-12-24',
   '2027-october-audit-tax-watchlist': '2026-12-24',
   '2027-november-year-end-tax-isa': '2026-12-24',
+  '2027-december-13th-salary-2028-paystub': '2026-12-24',
 };
 
 export const SERIES = {
@@ -111,6 +112,7 @@ export const SERIES = {
       { date: '10월 25일', label: '2기 부가가치세 예정신고', href: '/blog/2027-october-vat-preliminary-notice' },
       { date: '2027년 10월', label: '국정감사 세법 개정 워치리스트', href: '/blog/2027-october-audit-tax-watchlist' },
       { date: '12월 31일', label: '연금저축·IRP 납입 마감', href: '/blog/2027-november-year-end-tax-isa' },
+      { date: '2028년 1월', label: '국민연금 10.5%·최저임금·건보료율 확인', href: '/blog/2027-december-13th-salary-2028-paystub' },
     ],
     groups: [
       {
@@ -136,6 +138,7 @@ export const SERIES = {
           '2027-october-vat-preliminary-notice',
           '2027-october-audit-tax-watchlist',
           '2027-november-year-end-tax-isa',
+          '2027-december-13th-salary-2028-paystub',
         ],
       },
       {
@@ -246,6 +249,7 @@ export const SERIES = {
       '2027-october-vat-preliminary-notice': { labels: ['2027년 10월', '2기 부가세 예정고지'], check: ['10월 25일 예정신고', '개인 일반·소규모 법인은 예정고지', '예정고지 기한은 고지서 확인'] },
       '2027-october-audit-tax-watchlist': { labels: ['2027년 10월', '국감 세법 워치리스트'], check: ['국감은 논의·확정은 본회의', '2026년 사례와 2027년 미공고', '2028년 세법 미확정'] },
       '2027-november-year-end-tax-isa': { labels: ['2027년 11월', '연말정산·ISA'], check: ['미리보기 일정 미공지', '2026년 기준 900만 원', 'ISA는 계좌별 만기'] },
+      '2027-december-13th-salary-2028-paystub': { labels: ['2027년 12월', '13월의 월급·2028년 1월'], check: ['13월의 월급은 환급 또는 추가 납부', '2028년 최저임금·건보료율 미정', '국민연금 10.5%는 법정 일정'] },
     },
   },
   '2027-housing-finance': {
