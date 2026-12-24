@@ -71,6 +71,7 @@ export const CATEGORIES = [
       { slug: "2027-july-vat-final-return", series: "2027-money-guide", tags: ["tax", "business"], title: "2027년 7월 1기 부가가치세 확정신고 — 7월 26일 월요일", desc: "2027년 1기 부가가치세 확정신고·납부 기한은 7월 26일(월)입니다. 7월 25일이 일요일이기 때문입니다. 개인 일반 1~6월, 법인 예정고지 대상 1~6월·미대상 4~6월, 간이과세자 원칙 1월·예외 7월, 4월 예정고지 기납부세액, 법정 환급 30일·조기 15일과 2027년 미확인 사항을 정리했습니다.", calc: false },
       { slug: "2027-june-fomc-exchange-rate", series: "2027-money-guide", tags: ["exchange", "finance"], title: "2027년 6월 FOMC·원/달러 환율 — 6월 8~9일, 한은 5월 27일", desc: "2027년 6월 FOMC는 6월 8~9일(미국 시간), 성명은 한국시간 6월 10일 오전 3시입니다. 한국은행 기준금리 결정회의는 5월 27일·7월 15일이고 6월에는 없습니다. 현행 기준금리 3.25%(2026년 11월 26일)와 환전 비용 가정 계산을 정리하고, 금리·환율 전망은 다루지 않습니다.", calc: false },
       { slug: "2027-july-national-pension-standard-income", series: "2027-money-guide", tags: ["pension", "salary"], title: "2027년 7월 국민연금 기준소득월액 — 보험료율 10%, 7월은 기준 변경", desc: "2027년 국민연금 보험료율 10%는 1월부터 적용됐고, 7월에는 기준소득월액이 바뀝니다. 2026년 7월~2027년 6월 상한 659만·하한 41만 원과 2027년 7월 고시 전 상태, 직장 5%+5%·지역 10% 차이, 가정 계산을 정리했습니다.", calc: false },
+      { slug: "2027-august-sincerity-installment-corporate-interim", series: "2027-money-guide", tags: ["tax", "business"], title: "2027년 8월 성실신고 종합소득세 분납·법인세 중간예납 — 8월 31일, 누가 내나", desc: "2027년 8월 2일은 5월 신고분 종합소득세 분납, 8월 31일은 성실신고확인서 제출자 분납과 12월 결산법인 법인세 중간예납입니다. 개인 소득세 중간예납은 11월 30일. 1,000만 원 초과 분납 기준과 2027년 미확인 사항을 정리했습니다.", calc: false },
     ],
   },
 ];
