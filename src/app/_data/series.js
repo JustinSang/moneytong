@@ -1,0 +1,364 @@
+// 시리즈 허브 + 글 하단 자동 내부링크 단일 소스.
+// site.js의 각 글에 붙인 series·tags를 읽어 허브 카드와 관련글 3개를 만든다.
+import { ALL_POSTS } from './site';
+
+export const TAG_LABELS = {
+  tax: '세금',
+  salary: '급여',
+  'health-insurance': '건강보험',
+  pension: '연금',
+  welfare: '복지',
+  housing: '주택',
+  loan: '대출',
+  subscription: '청약',
+  'property-tax': '재산세',
+  'acquisition-tax': '취득세',
+  jeonse: '전세',
+  insurance: '보험',
+  card: '카드',
+  deposit: '예금',
+  investment: '투자·저축',
+  seasonal: '시즌',
+  calculator: '계산기',
+  business: '사업·부가세',
+  electricity: '전기요금',
+};
+
+// 글별 기준일(카드·최신순 정렬용). postMeta와 같은 날짜를 사용한다.
+export const POST_DATES = {
+  'basic-pension': '2026-08-01',
+  '2027-april-basic-pension-reform': '2026-12-24',
+  'national-pension': '2026-08-03',
+  'basic-pension-deduction': '2026-09-02',
+  'long-term-care-insurance': '2026-09-02',
+  'health-insurance-dependent': '2026-09-02',
+  'health-insurance-refund': '2026-09-02',
+  '2027-health-insurance-rate': '2026-12-24',
+  '2027-january-paystub': '2026-12-24',
+  'work-incentive': '2026-12-24',
+  'unemployment-benefits': '2026-08-05',
+  'car-tax-calculator': '2026-08-22',
+  '2027-car-tax-prepayment': '2026-12-24',
+  '2027-january-tax-calendar': '2026-12-24',
+  '2027-productive-finance-isa': '2026-12-24',
+  '2027-youth-future-savings-3rd': '2026-12-24',
+  '2026-year-end-tax-refund-timing': '2026-12-24',
+  '2027-youth-irp-16-5': '2026-12-24',
+  '2027-regional-health-insurance-january': '2026-12-24',
+  '2027-may-comprehensive-income-tax-prep': '2026-12-24',
+  '2027-march-tax-calendar': '2026-12-24',
+  '2027-feb-business-status-report': '2026-12-24',
+  '2027-midyear-leaver-year-end-tax': '2026-12-24',
+  '2027-severance-irp-transfer': '2026-12-24',
+  '2027-april-vat-prepayment': '2026-12-24',
+  'salary-calculator': '2026-08-25',
+  'severance-pay-calculator': '2026-09-01',
+  'interest-calculator': '2026-09-02',
+  'electricity-bill': '2026-08-10',
+  'contract-power-calculator': '2026-09-03',
+  'ev-charging-calculator': '2026-09-05',
+  'year-end-tax': '2026-09-02',
+  '2026-year-end-tax-changes': '2026-12-24',
+  '2027-minimum-wage': '2026-12-24',
+  'credit-card-loss-report-guide': '2026-12-24',
+  '2027-lunar-new-year-overseas-payment': '2026-12-24',
+  '2027-february-bok-rate-deposit-maturity': '2026-12-24',
+  '2027-gen5-health-insurance-conversion': '2026-12-24',
+  '2027-april-health-insurance-settlement': '2026-12-24',
+  'acquisition-tax-calculator': '2026-08-15',
+  'property-tax-calculator': '2026-08-20',
+  'loan-calculator': '2026-09-02',
+  '2027-jeonse-loan-guarantee-restriction': '2026-12-24',
+  '2027-housing-pension-safetrust': '2026-12-24',
+  '2027-housing-subscription-conversion': '2026-12-24',
+};
+
+export const SERIES = {
+  '2027-money-guide': {
+    id: '2027-money-guide',
+    href: '/series/2027-money-guide',
+    emoji: '🧾',
+    badge: '2027 머니 가이드',
+    title: '2027년 돈 관리 가이드',
+    subtitle: '세금·급여·건강보험·연금을 달력 순서로 정리했습니다.',
+    heroBig: '2027년 돈 관리,<br /><em>한 곳에서</em>',
+    heroSub: '세금·급여·건강보험·연금을 달력 순서로 연결했습니다.',
+    description:
+      '2027년 1월 연말정산·자동차세 연납부터 4월 건강보험 정산, 5월 종합소득세까지. 세금·급여·건강보험·연금 글을 한 곳에서 확인하세요.',
+    updated: '2026-12-24',
+    highlights: [
+      { date: '1월 15일', label: '연말정산 간소화 개통 예정', href: '/blog/2027-january-tax-calendar' },
+      { date: '1월 16일~2월 1일', label: '자동차세 연납 신청', href: '/blog/2027-car-tax-prepayment' },
+      { date: '4월 26일', label: '1기 부가가치세 예정신고', href: '/blog/2027-april-vat-prepayment' },
+      { date: '5월 22일', label: '5세대 실손보험 전환 마감', href: '/blog/2027-gen5-health-insurance-conversion' },
+      { date: '5월 31일', label: '종합소득세 확정신고', href: '/blog/2027-may-comprehensive-income-tax-prep' },
+    ],
+    groups: [
+      {
+        id: 'tax',
+        title: '세금·신고',
+        description: '연말정산, 부가세, 종합소득세, 자동차세 일정을 날짜순으로 확인합니다.',
+        slugs: [
+          '2027-january-tax-calendar',
+          '2026-year-end-tax-changes',
+          'year-end-tax',
+          '2026-year-end-tax-refund-timing',
+          '2027-midyear-leaver-year-end-tax',
+          '2027-march-tax-calendar',
+          '2027-may-comprehensive-income-tax-prep',
+          '2027-feb-business-status-report',
+          '2027-april-vat-prepayment',
+          '2027-car-tax-prepayment',
+          'car-tax-calculator',
+          'work-incentive',
+          '2027-minimum-wage',
+        ],
+      },
+      {
+        id: 'salary',
+        title: '급여·퇴직',
+        description: '월급명세서, 연봉 실수령액, 퇴직금과 실업급여를 정리했습니다.',
+        slugs: [
+          '2027-january-paystub',
+          'salary-calculator',
+          'severance-pay-calculator',
+          '2027-severance-irp-transfer',
+          'unemployment-benefits',
+        ],
+      },
+      {
+        id: 'health',
+        title: '건강보험',
+        description: '2027년 요율, 4월 정산, 지역가입자·피부양자와 실손보험 전환입니다.',
+        slugs: [
+          '2027-health-insurance-rate',
+          '2027-regional-health-insurance-january',
+          '2027-april-health-insurance-settlement',
+          'health-insurance-dependent',
+          'health-insurance-refund',
+          'long-term-care-insurance',
+          '2027-gen5-health-insurance-conversion',
+        ],
+      },
+      {
+        id: 'pension',
+        title: '연금·자산',
+        description: '기초연금·국민연금·IRP·청년 자산형성 상품을 모았습니다.',
+        slugs: [
+          'basic-pension',
+          '2027-april-basic-pension-reform',
+          'national-pension',
+          'basic-pension-deduction',
+          '2027-youth-irp-16-5',
+          '2027-youth-future-savings-3rd',
+          '2027-productive-finance-isa',
+        ],
+      },
+      {
+        id: 'living',
+        title: '생활금융·계산기',
+        description: '예금·카드·전기요금처럼 매달 확인하는 생활 금융입니다.',
+        slugs: [
+          'interest-calculator',
+          '2027-february-bok-rate-deposit-maturity',
+          'credit-card-loss-report-guide',
+          '2027-lunar-new-year-overseas-payment',
+          'electricity-bill',
+          'contract-power-calculator',
+          'ev-charging-calculator',
+        ],
+      },
+    ],
+    cards: {
+      'basic-pension': { labels: ['만 65세 이상', '소득 하위 70%'], check: ['월 최대 34만 9,700원', '소득인정액 기준', '신청 방법'] },
+      '2027-april-basic-pension-reform': { labels: ['2027.4 개편', '기초연금'], check: ['38만 원 확정 여부', '2027년 4월 시행 시점', '부부 감액'] },
+      'national-pension': { labels: ['국민연금'], check: ['출생연도별 수령 나이', '예상수령액 조회', '조기·연기연금'] },
+      'basic-pension-deduction': { labels: ['기초연금', '소득인정액'], check: ['기본재산공제', '금융재산 공제', '국민연금 연계감액'] },
+      'long-term-care-insurance': { labels: ['장기요양보험'], check: ['1~5등급 판정', '재가·시설급여', '월 본인부담금'] },
+      'health-insurance-dependent': { labels: ['피부양자'], check: ['소득·재산 요건', '자격 변동 신고', '퇴사 후 임의계속가입'] },
+      'health-insurance-refund': { labels: ['본인부담상한제'], check: ['상한액 기준', '환급금 조회', '신청 방법'] },
+      '2027-health-insurance-rate': { labels: ['2027년 요율', '직장·지역'], check: ['건강보험료율 7.19%', '장기요양 0.9994%', '월급별 공제'] },
+      '2027-january-paystub': { labels: ['2027년 1월', '급여명세서'], check: ['국민연금 10%', '장기요양 0.9994%', '월급 300·400·500만 원'] },
+      'work-incentive': { labels: ['근로장려금'], check: ['가구유형별 요건', '2026년 신청 일정', '기한 후 신청 감액'] },
+      'unemployment-benefits': { labels: ['실업급여'], check: ['수급자격', '1일 상·하한액', '소정급여일수'] },
+      'car-tax-calculator': { labels: ['자동차세 계산'], check: ['배기량', '차령 경감', '연납 할인'] },
+      '2027-car-tax-prepayment': { labels: ['2027.1~2', '자동차세 연납'], check: ['1월 16일~2월 1일', '실효 4.58%', '위택스 신청·환급'] },
+      '2027-january-tax-calendar': { labels: ['2027년 1월', '세금 달력'], check: ['1월 15일 연말정산', '1월 25일 부가세', '2월 1일 간이지급명세서'] },
+      '2027-productive-finance-isa': { labels: ['2027.1.1 시행', 'ISA'], check: ['총 2억 원 한도', '미사용 한도 이월', '계좌 출시일 미확정'] },
+      '2027-youth-future-savings-3rd': { labels: ['청년', '2027년 1분기'], check: ['일반형 소득 요건 폐지', '기여금 15%·25%', '모집 날짜 미정'] },
+      '2026-year-end-tax-refund-timing': { labels: ['2026년 귀속', '연말정산'], check: ['회사 제출 3월 10일', '법정 지급기한 4월 9일', '홈택스 지급명세서'] },
+      '2027-youth-irp-16-5': { labels: ['청년 IRP', '2027년 납입분'], check: ['15%(지방세 포함 16.5%)', '청년 범위 시행령', '연금저축 제외'] },
+      '2027-regional-health-insurance-january': { labels: ['지역가입자', '1월 고지서'], check: ['건강보험료율 7.19%', '지역 재산점수 211.5원', '피부양자 자격'] },
+      '2027-may-comprehensive-income-tax-prep': { labels: ['2027년 5월', '종합소득세'], check: ['5월 1~31일 신고', '3월 10일 지급명세서', '분납·성실신고'] },
+      '2027-march-tax-calendar': { labels: ['2027년 3월', '사장님 세금'], check: ['3월 2일 가상자산 명세서', '3월 10일 지급명세서', '3월 31일 법인세'] },
+      '2027-feb-business-status-report': { labels: ['2027년 2월', '면세사업자'], check: ['2월 10일 신고', '2026귀속 간주임대료', '무실적 신고'] },
+      '2027-midyear-leaver-year-end-tax': { labels: ['중도퇴사·이직'], check: ['퇴직 당월 정산', '전 직장 합산', '5월 31일 확정신고'] },
+      '2027-severance-irp-transfer': { labels: ['퇴직금', 'IRP'], check: ['60일 내 IRP 이전', '55세·300만 원 예외', '퇴직소득세 이연'] },
+      '2027-april-vat-prepayment': { labels: ['2027년 4월', '부가세'], check: ['4월 26일 기한', '법인 예정신고', '개인 예정고지'] },
+      'salary-calculator': { labels: ['연봉', '실수령액'], check: ['4대보험료', '소득세', '월 실수령액'] },
+      'severance-pay-calculator': { labels: ['퇴직금 계산'], check: ['3개월 평균임금', '근속연수', 'IRP 이전'] },
+      'interest-calculator': { labels: ['예금 이자'], check: ['단리·복리', '세후 수령액', '과세 조건'] },
+      'electricity-bill': { labels: ['전기요금'], check: ['여름 누진제', '기후환경요금', '부가세·연료비조정'] },
+      'contract-power-calculator': { labels: ['상가 전기'], check: ['계약전력', '초과사용 요금', '월 전기요금'] },
+      'ev-charging-calculator': { labels: ['전기차 충전'], check: ['완속·급속·구독', '주행거리·전비', '월 충전비'] },
+      'year-end-tax': { labels: ['연말정산'], check: ['카드 공제', '연금저축·IRP', '13월의 월급'] },
+      '2026-year-end-tax-changes': { labels: ['2026년 귀속', '7가지 변경'], check: ['월세·보육수당', '카드·국민성장펀드', '2027년 일정'] },
+      '2027-minimum-wage': { labels: ['2027년', '최저임금'], check: ['시간급 10,700원', '월 2,236,300원', '주휴수당'] },
+      'credit-card-loss-report-guide': { labels: ['카드 분실', '60일'], check: ['즉시 신고', '60일 보상 검토 기간', '이의제기·분쟁조정'] },
+      '2027-lunar-new-year-overseas-payment': { labels: ['2027 설 연휴', '해외결제'], check: ['2월 6~9일 연휴', '원화 결제 DCC 3~8%', '현지통화 결제'] },
+      '2027-february-bok-rate-deposit-maturity': { labels: ['2027.2.25', '금통위·예금'], check: ['기준금리 3.25%', '예금 만기·우대조건', '예금자보호 1억 원'] },
+      '2027-gen5-health-insurance-conversion': { labels: ['1·2세대 실손', '2027.5.22 마감'], check: ['5세대 전환 기간', '3년 50% 할인', '3년 후 100% 부담'] },
+      '2027-april-health-insurance-settlement': { labels: ['직장가입자', '4월 정산'], check: ['4월 급여명세서', '2026년 보수총액 정산', '분할납부 신청 기한'] },
+    },
+  },
+  '2027-housing-finance': {
+    id: '2027-housing-finance',
+    href: '/series/2027-housing-finance',
+    emoji: '🏠',
+    badge: '2027 주거·대출',
+    title: '2027년 주거·대출 가이드',
+    subtitle: '주택·대출·청약·재산세를 신청·만기·전환 순서로 정리했습니다.',
+    heroBig: '2027년 주거·대출,<br /><em>신청·만기·전환</em>',
+    heroSub: '주택·대출·청약·재산세를 순서대로 확인하세요.',
+    description:
+      '2027년 1월 1일 전세대출 보증 제한과 주택연금+안심신탁, 9월 30일 청약통장 전환까지. 주택·대출·청약·재산세 글을 한 곳에서 확인하세요.',
+    updated: '2026-12-24',
+    highlights: [
+      { date: '2027년 1월 1일', label: '전세대출 보증 제한 시행', href: '/blog/2027-jeonse-loan-guarantee-restriction' },
+      { date: '2027년 1월 1일', label: '주택연금+안심신탁 신청', href: '/blog/2027-housing-pension-safetrust' },
+      { date: '2027년 9월 30일', label: '청약통장 전환 기한', href: '/blog/2027-housing-subscription-conversion' },
+    ],
+    groups: [
+      {
+        id: 'subscription',
+        title: '청약·전세',
+        description: '청약통장 전환과 전세대출 보증 제한을 먼저 확인합니다.',
+        slugs: [
+          '2027-housing-subscription-conversion',
+          '2027-jeonse-loan-guarantee-restriction',
+        ],
+      },
+      {
+        id: 'pension',
+        title: '주택연금',
+        description: '집을 담보로 월지급금을 받는 주택연금+안심신탁 조건입니다.',
+        slugs: ['2027-housing-pension-safetrust'],
+      },
+      {
+        id: 'calculator',
+        title: '대출·세금 계산기',
+        description: '대출 상환액과 취득세·재산세를 내 숫자로 계산합니다.',
+        slugs: [
+          'loan-calculator',
+          'acquisition-tax-calculator',
+          'property-tax-calculator',
+        ],
+      },
+    ],
+    cards: {
+      '2027-housing-subscription-conversion': { labels: ['청약통장', '2027.9.30 기한'], check: ['전환 기한 9월 30일', '기존 실적 인정', '전환 즉시 3.1%'] },
+      '2027-jeonse-loan-guarantee-restriction': { labels: ['1주택자', '2027.1.1 시행'], check: ['비거주 1주택자 3조건', '보증비율 70%·80%', '2027년 이전 대출 경과조치'] },
+      '2027-housing-pension-safetrust': { labels: ['수도권 1주택', '2027.1.1 신청'], check: ['수도권 담보주택·2년 실거주', '부부 모두 비수도권 이주', '주택연금 먼저 가입'] },
+      'loan-calculator': { labels: ['대출', '계산기'], check: ['원금·이율·기간', '원리금균등 vs 원금균등', '월 상환액·총 이자'] },
+      'acquisition-tax-calculator': { labels: ['취득세', '계산기'], check: ['취득가액·면적', '생애최초 감면', '농어촌특별세'] },
+      'property-tax-calculator': { labels: ['재산세', '계산기'], check: ['공시가격', '1주택 특례세율', '6월 1일 과세기준일'] },
+    },
+  },
+};
+
+export const SERIES_LIST = Object.values(SERIES);
+
+export function getSeries(seriesId) {
+  return SERIES[seriesId] || null;
+}
+
+export function getSeriesPosts(seriesId) {
+  const series = SERIES[seriesId];
+  if (!series) return [];
+  const order = new Map();
+  series.groups.forEach((group, gi) => {
+    group.slugs.forEach((slug, si) => order.set(slug, gi * 1000 + si));
+  });
+  return ALL_POSTS
+    .filter((post) => post.series === seriesId)
+    .map((post) => {
+      const card = (series.cards && series.cards[post.slug]) || {};
+      return {
+        ...post,
+        ...card,
+        date: card.date || POST_DATES[post.slug] || series.updated,
+        href: `/blog/${post.slug}`,
+      };
+    })
+    .sort((a, b) => (order.get(a.slug) ?? 9999) - (order.get(b.slug) ?? 9999));
+}
+
+function sharedTags(post, tags) {
+  return (post.tags || []).filter((tag) => tags.includes(tag));
+}
+
+function tagLabel(tag) {
+  return TAG_LABELS[tag] || tag;
+}
+
+function dateValue(post) {
+  return POST_DATES[post.slug] || '2026-01-01';
+}
+
+// 글 하단 자동 관련글: ① 같은 시리즈 ② 같은 태그 ③ 같은 카테고리 최신 순으로 채운다.
+export function getRelatedPosts(slug, limit = 3) {
+  const current = ALL_POSTS.find((post) => post.slug === slug);
+  if (!current) return [];
+  const currentTags = current.tags || [];
+  const picked = [];
+  const used = new Set([slug]);
+
+  const push = (post, why) => {
+    if (picked.length >= limit || used.has(post.slug)) return;
+    used.add(post.slug);
+    picked.push({ ...post, href: `/blog/${post.slug}`, why });
+  };
+
+  const series = current.series ? SERIES[current.series] : null;
+  if (series) {
+    const sameSeries = ALL_POSTS
+      .filter((post) => post.series === current.series && post.slug !== slug)
+      .sort((a, b) => {
+        const diff = sharedTags(b, currentTags).length - sharedTags(a, currentTags).length;
+        if (diff !== 0) return diff;
+        return dateValue(b).localeCompare(dateValue(a));
+      });
+    for (const post of sameSeries) {
+      const shared = sharedTags(post, currentTags);
+      const why = shared.length > 0
+        ? `${series.badge} · ${shared.slice(0, 2).map((tag) => `#${tagLabel(tag)}`).join(' ')}`
+        : `${series.badge} 시리즈`;
+      push(post, why);
+    }
+  }
+
+  if (picked.length < limit) {
+    const sameTag = ALL_POSTS
+      .filter((post) => post.slug !== slug && sharedTags(post, currentTags).length > 0)
+      .sort((a, b) => {
+        const diff = sharedTags(b, currentTags).length - sharedTags(a, currentTags).length;
+        if (diff !== 0) return diff;
+        return dateValue(b).localeCompare(dateValue(a));
+      });
+    for (const post of sameTag) {
+      const shared = sharedTags(post, currentTags);
+      push(post, `#${tagLabel(shared[0])} 관련 글`);
+    }
+  }
+
+  if (picked.length < limit) {
+    const sameCategory = ALL_POSTS
+      .filter((post) => post.slug !== slug && post.catId === current.catId)
+      .sort((a, b) => dateValue(b).localeCompare(dateValue(a)));
+    for (const post of sameCategory) {
+      push(post, `${post.cat} 최신 글`);
+    }
+  }
+
+  return picked;
+}

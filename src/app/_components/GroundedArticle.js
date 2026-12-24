@@ -14,6 +14,7 @@ import ElectricityCalculator from './ElectricityCalculator';
 import ContractPowerCalculator from './ContractPowerCalculator';
 import EvChargingCalculator from './EvChargingCalculator';
 import PodcastPlayer from './PodcastPlayer';
+import SeriesRelated from './SeriesRelated';
 
 // 고정된 글 데이터의 안전한 링크만 변환한다. 다른 HTML은 실행하지 않는다.
 function LinkedText({ text }) {
@@ -489,6 +490,8 @@ export default function GroundedArticle({ model }) {
             <LinkedText text={m.byline} />
           </div>
         )}
+
+        <SeriesRelated slug={m.slug} />
       </article>
     </>
   );

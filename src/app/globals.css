@@ -2067,6 +2067,7 @@ nav .links a:hover {
   border-radius: 1rem;
   padding: 1.5rem;
   margin: 1.5rem 0 2rem;
+}
 :root[data-theme="dark"] .post--calculator .calc-hero-section {
   background: linear-gradient(135deg, #1a2b3c 0%, #1c2d3e 100%);
 }
@@ -2212,3 +2213,43 @@ nav .links a:hover {
 .post-changelog summary { cursor: pointer; font-weight: 700; color: #1f2a44; }
 .post-changelog ul { margin: 10px 0 0; padding-left: 18px; }
 .post-changelog li { margin: 4px 0; line-height: 1.55; }
+
+/* ---- 2026-12: 시리즈 허브 + 글 하단 자동 내부링크 + 푸터 RSS ---- */
+.site-footer .footer-links { flex-wrap: wrap; gap: 0.65rem 1.25rem; }
+.site-footer .footer-links a.footer-rss-link { color: var(--primary); font-weight: 700; }
+.series-hub { max-width: 1040px; }
+.series-hub-intro { max-width: 860px; font-size: 1.05rem; line-height: 1.8; color: var(--foreground); margin: 1.25rem 0 0; word-break: keep-all; }
+.series-hub .toc-nav { display: block; position: static; margin-top: 1.5rem; }
+.series-highlights { margin: 2.2rem 0 0.5rem; }
+.series-highlights h2, .series-group > h2 { font-size: 1.5rem; margin: 2.4rem 0 0.75rem; color: var(--foreground); letter-spacing: -0.02em; word-break: keep-all; }
+.series-highlights .rel-cards { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.series-highlight { display: flex; flex-direction: column; gap: 6px; }
+.series-highlight-date { display: inline-block; align-self: flex-start; font-size: .76rem; font-weight: 700; color: var(--primary); background: rgba(42,127,201,.10); padding: 3px 9px; border-radius: 999px; }
+.series-group { scroll-margin-top: 90px; margin-bottom: 2.5rem; }
+.series-group-desc { font-size: .96rem; color: var(--secondary); margin: 0 0 1rem; line-height: 1.6; word-break: keep-all; }
+.series-card { gap: 0; }
+.series-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.series-card-date { font-size: .74rem; color: #8e8e93; font-variant-numeric: tabular-nums; }
+.series-card-label { font-size: .7rem; font-weight: 700; color: var(--primary); background: rgba(42,127,201,.10); padding: 2px 7px; border-radius: 999px; line-height: 1.4; }
+.series-card h3 { margin-top: 0; }
+.series-check { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.series-check li { position: relative; padding-left: 14px; font-size: .8rem; line-height: 1.45; color: var(--secondary); }
+.series-check li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--primary); font-weight: 700; font-size: .75rem; }
+.series-hub-banner { display: flex; flex-direction: column; gap: 5px; margin: 28px 0 0; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(42,127,201,.28); background: linear-gradient(135deg, rgba(42,127,201,.10), rgba(42,127,201,.03)); text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.series-hub-banner:hover { border-color: var(--primary); transform: translateY(-2px); }
+.series-hub-banner-kicker { font-size: .75rem; font-weight: 700; color: var(--primary); letter-spacing: .01em; }
+.series-hub-banner-title { font-size: 1.05rem; font-weight: 800; color: var(--foreground); line-height: 1.4; word-break: keep-all; }
+.series-hub-banner-sub { font-size: .86rem; color: var(--secondary); line-height: 1.5; word-break: keep-all; }
+.series-hub-banner-more { font-size: .85rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+.series-related { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+.series-related h2 { font-size: 1.35rem; margin: 0 0 6px; color: var(--foreground); letter-spacing: -0.02em; }
+.series-related .rel-cards { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.series-related .rel-cards .series-hub-banner { grid-column: 1 / -1; margin-top: 4px; }
+@media (max-width: 640px) {
+  .series-hub h1 { font-size: 1.45rem; }
+  .series-highlights h2, .series-group > h2, .series-related h2 { font-size: 1.2rem; }
+  .series-hub-intro { font-size: .98rem; line-height: 1.7; }
+  .series-highlights .rel-cards, .series-related .rel-cards { grid-template-columns: 1fr; }
+  .series-hub-banner { padding: 15px 16px; margin-top: 22px; }
+  .series-related { margin-top: 24px; padding-top: 20px; }
+}

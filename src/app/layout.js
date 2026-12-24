@@ -54,6 +54,7 @@ export default function RootLayout({ children }) {
             <Link href="/privacy">개인정보처리방침</Link>
             <Link href="/terms">이용약관</Link>
             <Link href="/contact">문의하기</Link>
+            <a href="/rss.xml" className="footer-rss-link" aria-label="RSS 피드 구독">RSS 구독</a>
           </div>
           <p className="disclaimer-text">
             본 사이트의 모든 금융 정보는 참고용이며, 법적 책임의 근거로 사용될 수 없습니다. 실제 거래 시 금융기관의 최신 정보를 확인하시기 바랍니다.

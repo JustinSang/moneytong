@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { CATEGORIES } from '../_data/site';
+import { SERIES_LIST } from '../_data/series';
 import ThemeToggle from './ThemeToggle';
 
 // 카테고리별 드롭다운 메가메뉴 네비.
@@ -35,6 +36,37 @@ export default function SiteNav() {
         <div className="mt-nav-right">
         <div className={`mt-nav-menu ${mobileOpen ? 'open' : ''}`}>
           <Link href="/" className="mt-nav-top" onClick={closeAll}>홈</Link>
+
+          <div className={`mt-nav-item ${openId === 'series' ? 'open' : ''}`}>
+            <button
+              className="mt-nav-top"
+              aria-expanded={openId === 'series'}
+              onClick={() => setOpenId((cur) => (cur === 'series' ? null : 'series'))}
+            >
+              <span className="mt-nav-emoji">📚</span>
+              시리즈
+              <span className="mt-nav-caret" aria-hidden>▾</span>
+            </button>
+
+            <div className="mt-dropdown">
+              <div className="mt-dropdown-inner">
+                <span className="mt-dropdown-head" style={{ color: 'var(--primary)' }}>
+                  머니통 시리즈 · 주제별로 모아보기
+                </span>
+                {SERIES_LIST.map((series) => (
+                  <Link
+                    key={series.id}
+                    href={series.href}
+                    className="mt-dropdown-link"
+                    onClick={closeAll}
+                  >
+                    <span className="mt-dropdown-title">{series.emoji} {series.title}</span>
+                    <span className="mt-dropdown-desc">{series.subtitle}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
 
           {CATEGORIES.map((cat) => {
             const open = openId === cat.id;

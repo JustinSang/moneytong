@@ -1,3 +1,5 @@
+import SeriesRelated from '../../_components/SeriesRelated';
+
 export const metadata = {
   title: '2026 근로장려금 조건·지급액·신청 일정 | 국세청 공식 안내',
   description: '2026년 근로장려금 소득·재산 요건, 가구별 최대 지급액, 정기·반기 신청 일정과 기한 후 신청 감액을 국세청 자료에 따라 정리합니다.',
@@ -192,6 +194,8 @@ export default function WorkIncentivePage() {
           <strong>자료 범위</strong>
           <p>이 페이지는 국세청 공개자료와 법령을 요약한 일반 정보입니다. 개인 작성자·세무 검토자 정보는 확인할 수 없습니다. 일정·지급액·자격은 귀속연도와 개인 자료에 따라 달라질 수 있습니다. <a href={sources.notice} target="_blank" rel="noopener noreferrer">국세청 일정 공지</a> · <a href={sources.qualifications} target="_blank" rel="noopener noreferrer">신청자격</a> · <a href={sources.review} target="_blank" rel="noopener noreferrer">심사·지급</a>.</p>
         </div>
+
+        <SeriesRelated slug="work-incentive" />
       </article>
     </>
   );
