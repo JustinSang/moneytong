@@ -1131,6 +1131,84 @@ check("2026년 이직자" in unemp_first and "2027년 1월 1일 이후 이직자
 check("2027년 1월 1일 이후 이직자" in unemp_text and "법령 개정 전" in unemp_text,
       "unemployment-benefits: 이직일 기준·개정 전 표시 없음")
 
+# ---------- 8차 초기 글 개선: 근로장려금 2027년 귀속 개정 금액·신청 시점 ----------
+wi_raw = pages.get("work-incentive", "")
+wi_art = re.search(r"<article[^>]*>(.*?)</article>", wi_raw, re.S)
+wi_body = wi_art.group(1) if wi_art else ""
+wi_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", wi_body, flags=re.S)
+wi_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", wi_body_nolog)))
+wi_title_m = re.search(r"<title>(.*?)</title>", wi_raw, re.S)
+wi_title = html.unescape(wi_title_m.group(1)) if wi_title_m else ""
+wi_desc_m = re.search(r'<meta name="description" content="(.*?)"', wi_raw, re.S)
+wi_desc = html.unescape(wi_desc_m.group(1)) if wi_desc_m else ""
+check("2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터" in wi_title,
+      "work-incentive: 제목에 '2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터' 없음")
+for token in ("2027년 9월 신청분부터", "165/285/330만 원", "2026년 귀속"):
+    check(token in wi_desc, f"work-incentive: 설명 메타에 '{token}' 없음")
+for token in ("2,600만 원", "3,700만 원", "5,200만 원", "180만 원", "310만 원", "360만 원",
+              "2,200만 원", "3,200만 원", "4,400만 원", "165만 원", "285만 원", "330만 원",
+              "2027년 9월 신청분", "2028년 5월 정기신청분", "2026년 귀속", "지급일이 아닙니다",
+              "국세청 공지 전", "임금근로자", "소상공인"):
+    check(token in wi_text, f"work-incentive: 본문에 '{token}' 없음")
+check("2026 근로장려금 조건" not in wi_text and "2026 근로장려금 조건" not in wi_title,
+      "work-incentive: 2026년 기준 제목이 남아 있음")
+check("<b>" not in wi_text and "<br" not in wi_text and "&lt;b&gt;" not in wi_text,
+      "work-incentive: 본문에 태그가 글자로 노출됨")
+for link in ("/blog/2027-minimum-wage", "/blog/basic-pension-deduction", "/blog/2027-january-paystub"):
+    check(f'href="{link}"' in wi_raw, f"work-incentive: 내부링크 {link} 없음")
+wi_rel = re.search(r'<div class="rel-cards">(.*?)</div>', wi_raw, re.S)
+check(wi_rel and wi_rel.group(1).count('class="rel-card"') >= 4,
+      "work-incentive: 관련 글 카드가 4개 미만")
+
+# 표의 2026년·2027년 금액을 원 단위 상수에서 다시 계산해 셀과 대조
+def man(n):
+    return f"{n // 10000:,}만 원"
+wi_income = {"단독": (2200, 2600), "홑벌이": (3200, 3700), "맞벌이": (4400, 5200)}
+wi_max = {"단독": (165, 180), "홑벌이": (285, 310), "맞벌이": (330, 360)}
+wi_tables = re.findall(r"<table[^>]*>(.*?)</table>", wi_raw, re.S)
+wi_first = wi_tables[0] if wi_tables else ""
+wi_rows = re.findall(r"<tr>(.*?)</tr>", wi_first, re.S)
+wi_cells = [[html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c))).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)] for r in wi_rows]
+wi_cells = [c for c in wi_cells if c]
+check(wi_cells and wi_cells[0][1:] == ["2026년 귀속 (2027년 5월 정기신청)", "2027년 귀속 (임금근로자 2027년 9월 신청분부터)"],
+      "work-incentive: 첫 표 헤더가 2026년 귀속·2027년 귀속 두 열이 아님")
+for kind in ("단독", "홑벌이", "맞벌이"):
+    row_i = next((c for c in wi_cells if c and f"{kind} 소득요건" in c[0]), None)
+    exp_i = [f"{man(wi_income[kind][0] * 10000)} 미만", f"{man(wi_income[kind][1] * 10000)} 미만"]
+    check(row_i and row_i[1:] == exp_i, f"work-incentive: {kind} 소득요건 셀 값이 재계산과 다름({exp_i})")
+    row_m = next((c for c in wi_cells if c and f"{kind} 최대 지급액" in c[0]), None)
+    exp_m = [man(wi_max[kind][0] * 10000), man(wi_max[kind][1] * 10000)]
+    check(row_m and row_m[1:] == exp_m, f"work-incentive: {kind} 최대지급액 셀 값이 재계산과 다름({exp_m})")
+check(wi_max["단독"][1] - wi_max["단독"][0] == 15 and wi_max["홑벌이"][1] - wi_max["홑벌이"][0] == 25
+      and wi_max["맞벌이"][1] - wi_max["맞벌이"][0] == 30,
+      "work-incentive: 최대지급액 인상폭(15/25/30만 원) 계산 불일치")
+check(wi_income["단독"][1] - wi_income["단독"][0] == 400 and wi_income["홑벌이"][1] - wi_income["홑벌이"][0] == 500
+      and wi_income["맞벌이"][1] - wi_income["맞벌이"][0] == 800,
+      "work-incentive: 소득요건 인상폭(400/500/800만 원) 계산 불일치")
+
+# 화면 FAQ와 FAQPage 구조화 데이터가 같은 4문항인지 확인
+wi_faq_visible = re.findall(r"<p><strong>Q(\d)\.\s*(.*?)</strong>", wi_body_nolog, re.S)
+wi_ld = []
+for raw_ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', wi_raw, re.S):
+    try:
+        wi_ld.append(json.loads(raw_ld))
+    except Exception as exc:
+        check(False, f"work-incentive: JSON-LD 파싱 실패 {exc}")
+wi_faq_schema = next((d for d in wi_ld if isinstance(d, dict) and d.get("@type") == "FAQPage"), None)
+check(wi_faq_schema is not None, "work-incentive: FAQPage 구조화 데이터 없음")
+if wi_faq_schema:
+    wi_qs = wi_faq_schema.get("mainEntity", [])
+    check(len(wi_qs) == 4, f"work-incentive: FAQPage 문항 수가 4가 아님({len(wi_qs)})")
+    check(len(wi_faq_visible) == 4, f"work-incentive: 화면 FAQ 문항 수가 4가 아님({len(wi_faq_visible)})")
+    check([q.get("name", "") for q in wi_qs] == [html.unescape(t).strip() for _, t in wi_faq_visible],
+          "work-incentive: FAQPage 질문이 화면 FAQ 질문과 다름")
+    wi_answers = [html.unescape(re.sub(r"\s+", " ", a)).strip() for a in re.findall(r"A\d\.\s*(.*?)</p>", wi_body_nolog, re.S)]
+    wi_schema_answers = [q.get("acceptedAnswer", {}).get("text", "") for q in wi_qs]
+    check(len(wi_answers) == 4 and wi_answers == wi_schema_answers,
+          "work-incentive: FAQPage 답변이 화면 FAQ 답변과 다름")
+    check("2027년 9월 신청분부터 금액이 오르나요?" in wi_text, "work-incentive: 화면 FAQ에 2027년 9월 신청분 문항 없음")
+check(wi_raw.count('type="application/ld+json"') == 3, "work-incentive: 구조화 데이터 스크립트가 Article·Breadcrumb·FAQ 3개가 아님")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -1142,6 +1220,7 @@ print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 396,457원, 비과세 0원 404,892원→416,446원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
 print(f"- 연봉 실수령액 계산기: 2027년 1월분 기본·2026년 모드 토글, 2027년 7월 기준소득월액 고시 전 안내, OG 2027 이미지, 임베드 페이지 토글 확인")
 print(f"- 구직급여: 2027년 하한 68,480원·현행 상한 68,100원(380원 차) 첫 비교표, 시간별 하한 8,560·34,240원, TF 제안 법령 개정 전 표시, 2026년 이직자 종전 기준, 내부링크 확인")
+print(f"- 근로장려금: 2026년 귀속(2,200/3,200/4,400만·165/285/330만)과 2027년 귀속(2,600/3,700/5,200만·180/310/360만) 표 재계산, 임금근로자 2027년 9월 신청분·소상공인 2028년 5월 정기신청분 구분, 화면 FAQ 4개=FAQPage 4문항, 내부링크 확인")
 print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 {len(EXPECT)}종")
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")

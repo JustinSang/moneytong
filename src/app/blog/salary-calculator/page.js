@@ -192,7 +192,7 @@ const model = {
       { label: '2027년 7월 국민연금 기준소득월액 — 보험료율 10%, 7월은 기준 변경', href: '/blog/2027-july-national-pension-standard-income', why: '2027년 7월~2028년 6월 기준소득월액 상·하한은 고시 전이며, 7월에 상한이 바뀌면 보험료가 달라집니다.' },
       { label: '퇴직금 계산기 — 월급·재직기간으로 예상 퇴직금', href: '/blog/severance-pay-calculator', why: '월평균임금 300만 원이면 3년 재직 시 퇴직금이 얼마인지 바로 이어서 계산할 수 있습니다.' },
       { label: '연말정산 — 13월의 월급 원리와 주요 공제', href: '/blog/year-end-tax', why: '매달 뗀 근로소득세는 연말정산에서 정산되어 환급으로 돌아옵니다.' },
-      { label: '2026 근로장려금 조건·지급액·신청 일정', href: '/blog/work-incentive', why: '연봉이 낮은 구간이면 근로장려금 대상 여부도 함께 확인해 볼 수 있습니다.' },
+      { label: '2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터', href: '/blog/work-incentive', why: '연봉이 낮은 구간이면 근로장려금 대상 여부도 함께 확인해 볼 수 있습니다.' },
     ],
   },
   bridge: {

@@ -19,7 +19,7 @@ export const CATEGORIES = [
       { slug: "health-insurance-refund", series: "2027-money-guide", tags: ["health-insurance"], title: "국민건강보험 본인부담상한제 환급금 조회·신청법", desc: "본인부담상한제의 상한액과 환급금 조회 방법." },
       { slug: "2027-health-insurance-rate", series: "2027-money-guide", tags: ["health-insurance", "salary"], title: "2027년 건강보험료율 7.19% 동결 — 장기요양 0.9994%, 월급별 공제", desc: "건강보험료율 동결과 장기요양보험료율 인상, 직장·지역가입자 계산 예시를 공식 자료로 확인합니다." },
       { slug: "2027-january-paystub", series: "2027-money-guide", tags: ["salary", "health-insurance", "pension"], title: "2027년 1월 월급명세서 — 국민연금 10%·장기요양 0.9994%, 얼마 더 빠지나", desc: "국민연금 10%(근로자 5%)와 장기요양 0.9994%가 1월 급여에서 얼마를 더 빼는지, 월급 300만·400만·500만 원 가정으로 비교합니다." },
-      { slug: "work-incentive", series: "2027-money-guide", tags: ["welfare", "tax"], title: "2026 근로장려금, 최대 330만원 나도 대상일까?", desc: "단독·홑벌이·맞벌이 가구 조건과 홈택스 신청 안내." },
+      { slug: "work-incentive", series: "2027-money-guide", tags: ["welfare", "tax"], title: "2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터", desc: "2026년 귀속은 165/285/330만 원, 2027년 귀속 임금근로자는 2027년 9월 신청분부터. 소득·재산 요건과 신청 일정 안내." },
       { slug: "unemployment-benefits", series: "2027-money-guide", tags: ["salary", "welfare"], title: "2027 구직급여(실업급여) — 하한 68,480원·상한 68,100원, 금액·수급요건·신청 방법", desc: "2027년 1월 1일 이후 이직자 하한 68,480원과 현행 상한 68,100원, 2026년 이직자 종전 기준, 고용24 신청 안내." },
     ],
   },
