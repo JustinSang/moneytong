@@ -221,7 +221,7 @@ export const SERIES = {
       '2027-health-insurance-rate': { labels: ['2027년 요율', '직장·지역'], check: ['건강보험료율 7.19%', '장기요양 0.9994%', '월급별 공제'] },
       '2027-january-paystub': { labels: ['2027년 1월', '급여명세서'], check: ['국민연금 10%', '장기요양 0.9994%', '월급 300·400·500만 원'] },
       'work-incentive': { labels: ['근로장려금'], check: ['가구유형별 요건', '2026년 신청 일정', '기한 후 신청 감액'] },
-      'unemployment-benefits': { labels: ['실업급여'], check: ['수급자격', '1일 상·하한액', '소정급여일수'] },
+      'unemployment-benefits': { labels: ['실업급여'], check: ['2027년 하한 68,480원', '현행 상한 68,100원', '소정급여일수'] },
       'car-tax-calculator': { labels: ['자동차세 계산'], check: ['배기량', '차령 경감', '연납 할인'] },
       '2027-car-tax-prepayment': { labels: ['2027.1~2', '자동차세 연납'], check: ['1월 16일~2월 1일', '실효 4.58%', '위택스 신청·환급'] },
       '2027-january-tax-calendar': { labels: ['2027년 1월', '세금 달력'], check: ['1월 15일 연말정산', '1월 25일 부가세', '2월 1일 간이지급명세서'] },

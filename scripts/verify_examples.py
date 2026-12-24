@@ -292,7 +292,8 @@ EXPECT = {
                           won(s27_zero[1] - s26_zero[1]), won(s27_zero[3] - s26_zero[3])],
     "severance-pay-calculator": [won(int(3_000_000 * 3 / 91.25)), won(round((3_000_000 * 3 / 91.25) * 30 * 1095 / 365)),
                                  won(round((3_000_000 * 3 / 91.25) * 30 * 1095 / 365 / 10000) * 10000)],
-    "unemployment-benefits": ["66,048원/일", won(66_048 * 120), "68,100원/일", won(68_100 * 270), won(68_100 - 66_048)],
+    "unemployment-benefits": ["66,048원/일", won(66_048 * 120), "68,100원/일", won(68_100 * 270), won(68_100 - 66_048),
+                               "68,480원/일", won(68_480 * 120), won(68_480 - 66_048), won(68_480 - 68_100)],
     "work-incentive": [won(1_000_000), won(500_000), "0원", won(950_000)],
     "year-end-tax": [won(round(9_000_000 * 0.165)), won(round(9_000_000 * 0.132)), won(2_000_000 - 1_485_000), won(800_000 - 515_000)],
     "2027-minimum-wage": [won(256_800), won(1_115_857), won(1_076_229), won(39_628)],
@@ -381,6 +382,14 @@ check(e450["total"] == 85740 and e451["total"] == 92530, "전기요금 계산기
 check(e451["total"] - e450["total"] == 6790, "전기요금 450→451 차이 불일치")
 check(m30 == 477415, "대출 계산기 월 상환액 불일치")
 check((s_pen, s_health, s_care, s_emp) == (188417, 142602, 18738, 35700), "연봉 4대보험료 계산 불일치")
+# 구직급여 하한·상한: 2027년 최저임금 10,700원·2026년 10,320원 기준 재계산
+check((round(10_700 * 8 * 0.8), round(10_320 * 8 * 0.8)) == (68_480, 66_048),
+      "구직급여 하한액(2027년 68,480원·2026년 66,048원) 계산 불일치")
+check((round(10_700 * 0.8), round(10_700 * 4 * 0.8), round(10_320 * 0.8), round(10_320 * 4 * 0.8)) == (8_560, 34_240, 8_256, 33_024),
+      "구직급여 시간별 하한액(1시간·4시간) 계산 불일치")
+check((68_480 - 68_100, 68_100 - 66_048, 68_480 - 66_048, 68_480 * 120, 66_048 * 120, 68_100 * 270) ==
+      (380, 2_052, 2_432, 8_217_600, 7_925_760, 18_387_000),
+      "구직급여 하한·상한 차이와 수령액 계산 불일치")
 check((s27_pen, s27_health, s27_care, s27_emp) == (198333, 142602, 19822, 35700),
       "2027년 연봉 4대보험료 계산 불일치")
 check((s_taxable, s27_taxable) == (3966667, 3966667), "연봉 5,000만 원 과세 기준액 불일치")
@@ -1097,6 +1106,31 @@ if os.path.exists(embed_salary_path):
     check("2027년 1월분 (기본)" in embed_salary_raw and "2026년" in embed_salary_raw,
           "embed/salary-calculator.html: 2027/2026 연도 토글 없음")
 
+# ---------- 8차 초기 글 개선: 구직급여 2027년 하한·상한 비교 ----------
+unemp_raw = pages.get("unemployment-benefits", "")
+unemp_art = re.search(r"<article[^>]*>(.*?)</article>", unemp_raw, re.S)
+unemp_body = unemp_art.group(1) if unemp_art else ""
+unemp_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", unemp_body, flags=re.S)
+unemp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", unemp_body_nolog)))
+unemp_title_m = re.search(r"<title>(.*?)</title>", unemp_raw, re.S)
+unemp_title = html.unescape(unemp_title_m.group(1)) if unemp_title_m else ""
+check("2027 구직급여(실업급여) — 하한 68,480원·상한 68,100원" in unemp_title,
+      "unemployment-benefits: 제목에 2027 구직급여·하한 68,480원·상한 68,100원 없음")
+for token in ("68,480원", "68,100원", "380원", "66,048원", "2,052원", "2027년 1월 1일 이후 이직자",
+              "2026년 이직자", "103%", "법령 개정 전", "고용노동부", "8,560원", "34,240원", "8,217,600원"):
+    check(token in unemp_text, f"unemployment-benefits: 본문에 '{token}' 없음")
+check("2026년 이직자 기준" not in unemp_text, "unemployment-benefits: 2026년 이직자 기준이라는 옛 표현이 남아 있음")
+check("<b>" not in unemp_text and "<br" not in unemp_text and "&lt;b&gt;" not in unemp_text,
+      "unemployment-benefits: 본문에 태그가 글자로 노출됨")
+for link in ("/blog/2027-minimum-wage", "/blog/2027-january-paystub", "/blog/salary-calculator"):
+    check(f'href="{link}"' in unemp_raw, f"unemployment-benefits: 내부링크 {link} 없음")
+unemp_tables = re.findall(r"<table[^>]*>(.*?)</table>", unemp_raw, re.S)
+unemp_first = unemp_tables[0] if unemp_tables else ""
+check("2026년 이직자" in unemp_first and "2027년 1월 1일 이후 이직자" in unemp_first,
+      "unemployment-benefits: 첫 표가 2026년·2027년 이직자 비교표가 아님")
+check("2027년 1월 1일 이후 이직자" in unemp_text and "법령 개정 전" in unemp_text,
+      "unemployment-benefits: 이직일 기준·개정 전 표시 없음")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -1107,6 +1141,7 @@ print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPE
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 396,457원, 비과세 0원 404,892원→416,446원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
 print(f"- 연봉 실수령액 계산기: 2027년 1월분 기본·2026년 모드 토글, 2027년 7월 기준소득월액 고시 전 안내, OG 2027 이미지, 임베드 페이지 토글 확인")
+print(f"- 구직급여: 2027년 하한 68,480원·현행 상한 68,100원(380원 차) 첫 비교표, 시간별 하한 8,560·34,240원, TF 제안 법령 개정 전 표시, 2026년 이직자 종전 기준, 내부링크 확인")
 print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 {len(EXPECT)}종")
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
