@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """머니통 개선 후보 검증 스크립트.
 
-1) 계산 예시가 있는 54개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
+1) 계산 예시가 있는 55개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
 2) 계산기 컴포넌트와 같은 공식(전기요금·대출·이자·연봉 4대보험)으로 교차 확인
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
@@ -224,6 +224,9 @@ EXPECT = {
     "2027-october-audit-tax-watchlist": [
         "2026년 9월 3일", "2026년 9월 28일", "2026년 10월 6일", "2026년 10월 27일",
         "2026년 11월 30일", "2026년 12월 2일", "25일", "33일", "54일", "88일", "90일",
+    ],
+    "2027-november-year-end-tax-isa": [
+        "99만 원", "148.5만 원", "79.2만 원", "118.8만 원", "49.5만 원",
     ],
     "car-tax-calculator": [won(400_000), won(round(400_000 * 0.85)), won(round(400_000 * 0.85 * 0.3)), won(round(400_000 * 0.85 * 1.3)), won(200_000), won(260_000), won(442_000 - 260_000)],
     "contract-power-calculator": ["30,800원/월", "61,600원/월", won(6160 * 5 * 12)],
@@ -610,8 +613,31 @@ check(tuple((d - audit_base).days for d in (
     date(2026, 9, 28), date(2026, 10, 6), date(2026, 10, 27), date(2026, 11, 30), date(2026, 12, 2)
 )) == (25, 33, 54, 88, 90),
       "2026년 세법개정안 제출→본회의 의결 경과일(25·33·54·88·90일) 불일치")
+# 2027년 11월 연말정산 미리보기·연금저축·ISA 만기: 2026년 사례 날짜와 요일, 2027년 12월 31일 금요일
+# 2026-10-28 수, 2026-12-18 금, 2027-01-14 목, 2027-01-15 금, 2027-01-19 화, 2027-03-10 수
+# 2027-04-09 금, 2027-11-30 화, 2027-12-15 수, 2027-12-31 금
+check((date(2026, 10, 28).weekday(), date(2026, 12, 18).weekday(), date(2027, 1, 14).weekday(),
+       date(2027, 1, 15).weekday(), date(2027, 1, 19).weekday(), date(2027, 3, 10).weekday(),
+       date(2027, 4, 9).weekday(), date(2027, 11, 30).weekday(), date(2027, 12, 15).weekday(),
+       date(2027, 12, 31).weekday()) == (2, 4, 3, 4, 1, 2, 4, 1, 2, 4),
+      "2026년 귀속 연말정산·2027년 12월 31일 날짜와 요일 불일치")
+check((date(2026, 12, 18) - date(2026, 10, 28)).days == 51,
+      "2026년 연말정산 미리보기 운영 기간(51일) 불일치")
+# 2026년 기준 세액공제: 600만·900만 원 × 15%·12%, 지방소득세 포함 16.5%·13.2%
+check(tuple(round(v * r) for v, r in ((6_000_000, 0.15), (9_000_000, 0.15), (6_000_000, 0.12), (9_000_000, 0.12))) ==
+      (900_000, 1_350_000, 720_000, 1_080_000),
+      "연금저축·IRP 2026년 기준 세액공제(600만·900만 원) 계산 불일치")
+check(tuple(round(v * r) for v, r in ((6_000_000, 0.165), (9_000_000, 0.165), (6_000_000, 0.132), (9_000_000, 0.132))) ==
+      (990_000, 1_485_000, 792_000, 1_188_000),
+      "연금저축·IRP 지방소득세 포함 공제액(99만·148.5만·79.2만·118.8만 원) 계산 불일치")
+check(1_485_000 - 990_000 == 495_000, "600만 원과 900만 원 공제 차이(49.5만 원) 불일치")
+# ISA 의무가입기간 3년: 2024→2027, 2025→2028, 2026→2029, 2027→2030 / 전환 추가한도 10%, 300만 원 한도
+check(tuple(y + 3 for y in (2024, 2025, 2026, 2027)) == (2027, 2028, 2029, 2030),
+      "ISA 의무가입기간 3년 만기 연도 계산 불일치")
+check((min(round(10_000_000 * 0.10), 3_000_000), min(round(30_000_000 * 0.10), 3_000_000)) == (1_000_000, 3_000_000),
+      "ISA 만기 전환 추가한도(10%, 300만 원 한도) 계산 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):

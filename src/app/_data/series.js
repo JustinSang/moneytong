@@ -81,6 +81,7 @@ export const POST_DATES = {
   '2027-september-property-tax-second-half': '2026-12-24',
   '2027-october-vat-preliminary-notice': '2026-12-24',
   '2027-october-audit-tax-watchlist': '2026-12-24',
+  '2027-november-year-end-tax-isa': '2026-12-24',
 };
 
 export const SERIES = {
@@ -109,6 +110,7 @@ export const SERIES = {
       { date: '8월 2일·31일', label: '성실신고 분납·법인세 중간예납', href: '/blog/2027-august-sincerity-installment-corporate-interim' },
       { date: '10월 25일', label: '2기 부가가치세 예정신고', href: '/blog/2027-october-vat-preliminary-notice' },
       { date: '2027년 10월', label: '국정감사 세법 개정 워치리스트', href: '/blog/2027-october-audit-tax-watchlist' },
+      { date: '12월 31일', label: '연금저축·IRP 납입 마감', href: '/blog/2027-november-year-end-tax-isa' },
     ],
     groups: [
       {
@@ -133,6 +135,7 @@ export const SERIES = {
           '2027-august-sincerity-installment-corporate-interim',
           '2027-october-vat-preliminary-notice',
           '2027-october-audit-tax-watchlist',
+          '2027-november-year-end-tax-isa',
         ],
       },
       {
@@ -242,6 +245,7 @@ export const SERIES = {
       '2027-august-sincerity-installment-corporate-interim': { labels: ['2027년 8월', '성실신고·법인세'], check: ['8월 2일 5월 신고분 분납', '8월 31일 성실신고·법인세 중간예납', '개인 소득세 중간예납은 11월 30일'] },
       '2027-october-vat-preliminary-notice': { labels: ['2027년 10월', '2기 부가세 예정고지'], check: ['10월 25일 예정신고', '개인 일반·소규모 법인은 예정고지', '예정고지 기한은 고지서 확인'] },
       '2027-october-audit-tax-watchlist': { labels: ['2027년 10월', '국감 세법 워치리스트'], check: ['국감은 논의·확정은 본회의', '2026년 사례와 2027년 미공고', '2028년 세법 미확정'] },
+      '2027-november-year-end-tax-isa': { labels: ['2027년 11월', '연말정산·ISA'], check: ['미리보기 일정 미공지', '2026년 기준 900만 원', 'ISA는 계좌별 만기'] },
     },
   },
   '2027-housing-finance': {
