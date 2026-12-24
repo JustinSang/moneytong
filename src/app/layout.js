@@ -51,6 +51,7 @@ export default function RootLayout({ children }) {
         </main>
         <footer className="site-footer">
           <div className="footer-links">
+            <Link href="/calculators">계산기 모음</Link>
             <Link href="/privacy">개인정보처리방침</Link>
             <Link href="/terms">이용약관</Link>
             <Link href="/contact">문의하기</Link>

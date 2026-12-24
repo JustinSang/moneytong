@@ -679,6 +679,23 @@ for new_slug in NEW_SLUGS:
     check(os.path.exists(sitemap_path) and f"/blog/{new_slug}<" in open(sitemap_path, encoding="utf-8").read(),
           f"{new_slug}: sitemap.xml에 없음")
 
+# 계산기 허브(/calculators): 10개 계산기 링크·참고용 안내 문구와 각 계산기 글 하단의 허브 링크 확인
+CALCULATOR_SLUGS = ("salary-calculator", "severance-pay-calculator", "loan-calculator", "interest-calculator",
+                    "acquisition-tax-calculator", "property-tax-calculator", "car-tax-calculator",
+                    "contract-power-calculator", "ev-charging-calculator", "dcc-calculator")
+hub_path = os.path.join(OUT, "calculators.html")
+check(os.path.exists(hub_path), "계산기 허브 페이지(calculators.html) 없음")
+if os.path.exists(hub_path):
+    hub_raw = open(hub_path, encoding="utf-8").read()
+    check("계산 결과는 참고용이며 실제 세액·조건과 다를 수 있습니다" in hub_raw,
+          "계산기 허브: 참고용 안내 문구 없음")
+    for calc_slug in CALCULATOR_SLUGS:
+        check(f'href="/blog/{calc_slug}"' in hub_raw, f"계산기 허브: {calc_slug} 링크 없음")
+        check(calc_slug in pages and 'href="/calculators"' in pages[calc_slug] and "다른 계산기" in pages[calc_slug],
+              f"{calc_slug}: 계산기 허브 '다른 계산기' 링크 없음")
+    check("/calculators<" in open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read(),
+          "계산기 허브: sitemap.xml에 없음")
+
 # RSS 피드 확인
 rss_path = os.path.join(OUT, "rss.xml")
 check(os.path.exists(rss_path), "rss.xml 없음")
@@ -721,5 +738,6 @@ print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
 print(f"- 새 글 {', '.join(NEW_SLUGS)}: 블로그 목록·홈·sitemap.xml에 노출")
+print(f"- 계산기 허브 /calculators: 계산기 {len(CALCULATOR_SLUGS)}개 링크·참고용 안내 문구·각 계산기 글의 '다른 계산기' 링크·sitemap.xml 확인")
 print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")
 print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate 확인, 홈 alternate 링크 존재")

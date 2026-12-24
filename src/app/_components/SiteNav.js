@@ -37,6 +37,11 @@ export default function SiteNav() {
         <div className={`mt-nav-menu ${mobileOpen ? 'open' : ''}`}>
           <Link href="/" className="mt-nav-top" onClick={closeAll}>홈</Link>
 
+          <Link href="/calculators" className="mt-nav-top" onClick={closeAll}>
+            <span className="mt-nav-emoji">🧮</span>
+            계산기
+          </Link>
+
           <div className={`mt-nav-item ${openId === 'series' ? 'open' : ''}`}>
             <button
               className="mt-nav-top"
