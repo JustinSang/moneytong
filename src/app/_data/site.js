@@ -11,6 +11,7 @@ export const CATEGORIES = [
     blurb: "환급·지원금·연금 제도 안내",
     posts: [
       { slug: "basic-pension", title: "2026 기초연금, 월 최대 34만 9,700원 받는 법", desc: "만 65세 이상 소득 하위 70%. 대상·소득기준·신청법 완벽 정리." },
+      { slug: "2027-april-basic-pension-reform", title: "2027년 4월 기초연금 개편 — 38만 원 확정일까, 4월부터 달라지는 것", desc: "2027년 4월 기초연금 개편의 확정 여부와 38만 원 수치, 시행 시점을 구분해 확인합니다." },
       { slug: "national-pension", title: "국민연금 예상수령액, 몇 살부터 얼마 받을까?", desc: "출생연도별 수령 나이, 예상액 조회, 조기·연기연금 비교." },
       { slug: "basic-pension-deduction", title: "기초연금 감액 피하는 소득인정액 계산법 및 공제 총정리", desc: "기본재산공제·금융재산 공제·국민연금 연계감액 방어 실무 팁." },
       { slug: "long-term-care-insurance", title: "2026 노인장기요양보험 등급별 혜택 및 월 본인부담금", desc: "1~5등급 및 인지지원등급 판정 기준, 재가급여·시설급여 지원액 총정리." },
