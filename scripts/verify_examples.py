@@ -11,6 +11,7 @@
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
 10) 2028년 1월 월급·연말정산 체크리스트 PDF의 존재·%PDF 헤더·크기, 새 글·계산기 허브·체크리스트 페이지의 PDF 링크, 홈의 PDF/RSS 링크·이메일 입력란 없음·sitemap 제외 확인
+11) /about·/editorial-policy·/corrections 정적 페이지의 필수 문구·title/description/canonical/OG·BreadcrumbList, 금지·미확인 문구 없음, sitemap.xml lastmod, 푸터·문의 페이지 링크, 공통 편집 byline('머니통 편집팀 · 편집 원칙') 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
 import glob
@@ -1037,6 +1038,129 @@ check('type="email"' not in index_raw, "홈: 이메일 입력란(type=email)이 
 check("뉴스레터 구독" not in index_raw, "홈: '뉴스레터 구독' 문구가 남아 있음")
 check("곧 발송" not in index_raw, "홈: '곧 발송' 약속 문구가 있음")
 
+# ---------- 신뢰 페이지(/about·/editorial-policy·/corrections)와 공통 편집 byline ----------
+def visible_text(raw):
+    body = re.sub(r"<script\b.*?</script>", " ", raw, flags=re.S)
+    body = re.sub(r"<style\b.*?</style>", " ", body, flags=re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    return re.sub(r"\s+", " ", text)
+
+def meta_content(raw, key, value):
+    tag = re.search(rf'<meta\b[^>]*{re.escape(key)}="{re.escape(value)}"[^>]*>', raw)
+    if not tag:
+        return ""
+    content = re.search(r'content="([^"]*)"', tag.group(0))
+    return html.unescape(content.group(1)) if content else ""
+
+def json_ld_objects(raw):
+    objects = []
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S):
+        try:
+            parsed = json.loads(block)
+        except Exception:
+            continue
+        if isinstance(parsed, list):
+            objects.extend(parsed)
+        elif isinstance(parsed, dict):
+            objects.append(parsed)
+    return objects
+
+TRUST_PAGES = {
+    "about": {
+        "title": "머니통 소개 — 일상 속 돈 정보와 생활금융 계산기 | 머니통",
+        "desc_phrase": "운영 주체 유니블솔루션",
+        "phrases": (
+            "머니통은", "일상에서 자주 마주치는 돈 정보", "정부지원금", "환급금", "보험", "세금", "연금",
+            "주택금융", "생활금융 계산기", "유니블솔루션", "support@moneytong.com", "4대보험",
+            "공식 출처 우선", "참고용 안내", "수익 보장 표현 금지", "수익을 보장하지 않", "광고", "제휴",
+        ),
+        "forbidden": ("설립", "직원", "검토자", "전문가 검토", "세무사 감수"),
+    },
+    "editorial-policy": {
+        "title": "편집 원칙 — 공식 출처·검증·정정 안내 | 머니통",
+        "desc_phrase": "공식 출처 확인",
+        "phrases": (
+            "공식 출처", "법령", "정부 부처 보도자료", "국세청", "금융위원회", "한국은행",
+            "확인된 사실", "추정", "미확인", "가정", "다시 계산", "AI 보조", "검증 스크립트",
+            "정정", "이 글을 고친 기록", "support@moneytong.com", "광고", "제휴",
+            "영향을 주지 않습니다", "투자·세무 자문", "수익을 보장하지 않습니다",
+        ),
+        "forbidden": ("전문가 검토", "세무사 감수", "의사·세무사"),
+    },
+    "corrections": {
+        "title": "정정 안내 — 오류 신고와 수정 기록 | 머니통",
+        "desc_phrase": "오류 신고 방법",
+        "phrases": (
+            "오류 신고 방법", "처리 절차", "수정 기록 표기 방식", "이 글을 고친 기록", "날짜 — 내용",
+            "support@moneytong.com", "민감한 개인정보",
+            "2026-12-24 · 자동차세 계산기", "2026-12-23 · 상가 계약전력 안내", "2026-12-24 · 연봉 실수령액 계산기",
+        ),
+        "forbidden": ("전문가 검토", "세무사 감수", "의사·세무사"),
+    },
+}
+trust_texts = {}
+for trust_slug, spec in TRUST_PAGES.items():
+    trust_path = os.path.join(OUT, f"{trust_slug}.html")
+    if not os.path.exists(trust_path):
+        check(False, f"신뢰 페이지 없음: {trust_slug}.html")
+        continue
+    trust_raw = open(trust_path, encoding="utf-8").read()
+    check(bool(trust_raw.strip()), f"{trust_slug}: 빌드 페이지가 비어 있음")
+    trust_text = visible_text(trust_raw)
+    trust_texts[trust_slug] = trust_text
+    for phrase in spec["phrases"]:
+        check(phrase in trust_text, f"{trust_slug}: 필수 문구 없음 → {phrase}")
+    for phrase in spec["forbidden"]:
+        check(phrase not in trust_text, f"{trust_slug}: 쓰지 않기로 한 문구가 있음 → {phrase}")
+    title_match = re.search(r"<title>(.*?)</title>", trust_raw, re.S)
+    trust_title = html.unescape(title_match.group(1)).strip() if title_match else ""
+    check(trust_title == spec["title"], f"{trust_slug}: title이 예상과 다름 → {trust_title}")
+    trust_desc = meta_content(trust_raw, "name", "description")
+    check(spec["desc_phrase"] in trust_desc, f"{trust_slug}: description에 '{spec['desc_phrase']}' 없음")
+    canonical_match = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', trust_raw) or \
+        re.search(r'<link[^>]*href="([^"]+)"[^>]*rel="canonical"', trust_raw)
+    check(bool(canonical_match) and canonical_match.group(1) == f"https://moneytong.com/{trust_slug}",
+          f"{trust_slug}: canonical이 https://moneytong.com/{trust_slug}가 아님")
+    check(bool(meta_content(trust_raw, "property", "og:title")), f"{trust_slug}: og:title 없음")
+    check(spec["desc_phrase"] in meta_content(trust_raw, "property", "og:description"),
+          f"{trust_slug}: og:description에 '{spec['desc_phrase']}' 없음")
+    check(meta_content(trust_raw, "property", "og:url") == f"https://moneytong.com/{trust_slug}",
+          f"{trust_slug}: og:url이 https://moneytong.com/{trust_slug}가 아님")
+    check(meta_content(trust_raw, "property", "og:type") == "website", f"{trust_slug}: og:type이 website가 아님")
+    trust_ld = json_ld_objects(trust_raw)
+    breadcrumb = next((obj for obj in trust_ld if obj.get("@type") == "BreadcrumbList"), None)
+    check(breadcrumb is not None, f"{trust_slug}: BreadcrumbList JSON-LD 없음")
+    if breadcrumb:
+        items = breadcrumb.get("itemListElement") or []
+        check(len(items) == 2 and items[-1].get("item") == f"https://moneytong.com/{trust_slug}",
+              f"{trust_slug}: BreadcrumbList 항목이 홈→{trust_slug} 구조가 아님")
+for trust_slug in TRUST_PAGES:
+    check(re.search(rf'<loc>https://moneytong\.com/{re.escape(trust_slug)}</loc>\s*<lastmod>2026-12-24</lastmod>',
+                    sitemap_raw), f"sitemap.xml: {trust_slug} lastmod 2026-12-24 항목 없음")
+for footer_slug, footer_label in (("about", "소개"), ("editorial-policy", "편집 원칙"), ("corrections", "정정 안내")):
+    check(re.search(rf'<a[^>]*href="/{re.escape(footer_slug)}"[^>]*>{re.escape(footer_label)}</a>', index_raw),
+          f"푸터: {footer_label}(/{footer_slug}) 링크 없음")
+contact_raw = open(os.path.join(OUT, "contact.html"), encoding="utf-8").read()
+for footer_slug, footer_label in (("about", "머니통 소개"), ("editorial-policy", "편집 원칙"), ("corrections", "정정 안내")):
+    check(re.search(rf'<a[^>]*href="/{re.escape(footer_slug)}"[^>]*>{re.escape(footer_label)}</a>', contact_raw),
+          f"문의 페이지: {footer_label}(/{footer_slug}) 링크 없음")
+BYLINE_SLUGS = ("basic-pension", "car-tax-calculator")
+byline_ok = 0
+for slug, raw in pages.items():
+    byline_match = re.search(r'<span class="editorial-byline">(.*?)</span>', raw, re.S)
+    byline_block = byline_match.group(1) if byline_match else ""
+    if "머니통 편집팀" in byline_block and \
+            re.search(r'<a[^>]*href="/editorial-policy"[^>]*>편집 원칙</a>', byline_block):
+        byline_ok += 1
+    if slug in BYLINE_SLUGS:
+        check(bool(byline_block), f"{slug}: 공통 편집 byline(.editorial-byline) 없음")
+        check("머니통 편집팀" in byline_block and "편집 원칙" in byline_block,
+              f"{slug}: byline에 '머니통 편집팀' 또는 '편집 원칙' 문구 없음")
+        check(bool(re.search(r'<a[^>]*href="/editorial-policy"[^>]*>편집 원칙</a>', byline_block)),
+              f"{slug}: byline의 '편집 원칙' 링크가 /editorial-policy가 아님")
+check(byline_ok >= len(pages) - 1,
+      f"공통 편집 byline이 적용된 글이 {byline_ok}개뿐(공통 컴포넌트 사용 글 {len(pages) - 1}개 이상이어야 함)")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -1058,3 +1182,5 @@ if print_checklist_note:
 print(f"- 2028년 1월 체크리스트 PDF: {PDF_2028} ({os.path.getsize(pdf_2028_out):,} bytes, %PDF) · 새 글/계산기 허브/체크리스트 링크·홈 PDF/RSS·이메일 입력란 없음·sitemap 제외 확인")
 print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")
 print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate 확인, 홈 alternate 링크 존재")
+print("- 신뢰 페이지 /about·/editorial-policy·/corrections: 3개 정적 페이지·필수 문구·title/description/canonical/OG·BreadcrumbList·쓰지 않은 문구 없음·sitemap lastmod·푸터/문의 페이지 링크 확인")
+print(f"- 공통 편집 byline: {byline_ok}개 글에 '머니통 편집팀 · 편집 원칙'(/editorial-policy) 링크, 대표 글 {', '.join(BYLINE_SLUGS)} 확인")

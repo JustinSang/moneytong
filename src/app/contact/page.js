@@ -19,6 +19,11 @@ export default function ContactPage() {
         사이트 이용에 관한 안내는 <a href="/terms">이용약관</a>을, 개인정보 관련 안내는{' '}
         <a href="/privacy">개인정보처리방침</a>을 참고해 주세요.
       </p>
+      <p>
+        운영 주체와 콘텐츠 범위는 <a href="/about">머니통 소개</a>, 작성·검증 기준은{' '}
+        <a href="/editorial-policy">편집 원칙</a>, 오류 신고 절차와 정정 사례는{' '}
+        <a href="/corrections">정정 안내</a>에서 확인할 수 있습니다.
+      </p>
 
       <h3>문의 및 정정 요청</h3>
       <p>

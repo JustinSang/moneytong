@@ -247,6 +247,20 @@ function TableOfContents({ sections }) {
   );
 }
 
+// 글 상단 메타 행 — 날짜·읽기 시간·최종 업데이트와 공통 편집 byline.
+function PostMetaRow({ m, readMin }) {
+  return (
+    <div className="post-meta-row">
+      {m.postMeta && <span className="post-meta">{m.postMeta}</span>}
+      <span className="reading-time">⏱ 읽기 {readMin}분</span>
+      {m.lastModified && <span className="last-updated">📅 최종 업데이트: {m.lastModified}</span>}
+      <span className="editorial-byline">
+        머니통 편집팀 · <a href="/editorial-policy">편집 원칙</a>
+      </span>
+    </div>
+  );
+}
+
 // 계산기형 글: 계산기를 먼저, 설명을 뒤에 배치
 function CalculatorLayout({ m, readMin }) {
   // 계산기가 들어있는 섹션을 찾아 분리
@@ -256,11 +270,7 @@ function CalculatorLayout({ m, readMin }) {
   return (
     <>
       <h1>{m.title}</h1>
-      <div className="post-meta-row">
-        {m.postMeta && <span className="post-meta">{m.postMeta}</span>}
-        <span className="reading-time">⏱ 읽기 {readMin}분</span>
-        {m.lastModified && <span className="last-updated">📅 최종 업데이트: {m.lastModified}</span>}
-      </div>
+      <PostMetaRow m={m} readMin={readMin} />
 
       {m.hero && (
         <div className="hero-card hero-card--calc">
@@ -306,11 +316,7 @@ function GuideLayout({ m, readMin }) {
   return (
     <>
       <h1>{m.title}</h1>
-      <div className="post-meta-row">
-        {m.postMeta && <span className="post-meta">{m.postMeta}</span>}
-        <span className="reading-time">⏱ 읽기 {readMin}분</span>
-        {m.lastModified && <span className="last-updated">📅 최종 업데이트: {m.lastModified}</span>}
-      </div>
+      <PostMetaRow m={m} readMin={readMin} />
 
       {m.heroImage && (
         <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" />
@@ -351,11 +357,7 @@ function ComparisonLayout({ m, readMin }) {
   return (
     <>
       <h1>{m.title}</h1>
-      <div className="post-meta-row">
-        {m.postMeta && <span className="post-meta">{m.postMeta}</span>}
-        <span className="reading-time">⏱ 읽기 {readMin}분</span>
-        {m.lastModified && <span className="last-updated">📅 최종 업데이트: {m.lastModified}</span>}
-      </div>
+      <PostMetaRow m={m} readMin={readMin} />
 
       {m.summary && <Visual visual={{ type: 'summary', ...m.summary }} />}
 
@@ -397,7 +399,7 @@ export default function GroundedArticle({ model }) {
     author: { 
       "@type": "Organization", 
       name: "머니통",
-      url: "https://moneytong.com/contact",
+      url: "https://moneytong.com/about",
       description: "머니통은 정부지원금, 세무, 대출, 연금 등 공공 금융 정보를 알기 쉽게 전달하는 금융 정보 가이드입니다."
     },
     publisher: {

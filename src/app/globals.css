@@ -2491,3 +2491,71 @@ nav .links a:hover {
   .v2-update-actions { flex-direction: column; align-items: stretch; }
   .v2-update-btn { width: 100%; }
 }
+
+/* ---- 2026-12: 신뢰 페이지(/about·/editorial-policy·/corrections)와 공통 편집 byline ---- */
+.editorial-byline { font-size: .82rem; color: var(--muted, #8e8e93); }
+.editorial-byline a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.editorial-byline a:hover { color: var(--primary-hover); }
+.trust-page { max-width: 980px; }
+.trust-page h3 {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 2.4rem 0 0.7rem;
+  color: var(--foreground);
+  word-break: keep-all;
+}
+.trust-page p,
+.trust-page li {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--foreground);
+  word-break: keep-all;
+}
+.trust-page ul,
+.trust-page ol {
+  max-width: 860px;
+  margin: 0 0 1.3rem;
+  padding-left: 1.35rem;
+}
+.trust-page li { margin-bottom: 0.45rem; }
+.trust-page a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.trust-page a:hover { color: var(--primary-hover); }
+.trust-page .post-meta { margin-bottom: 1.6rem; }
+.trust-page ul.correction-cases {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trust-page .correction-cases li {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.trust-page .correction-cases a { display: inline-block; margin-bottom: 4px; text-decoration: none; }
+.trust-page .correction-cases a strong { color: var(--primary); }
+.trust-page .correction-cases span {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--foreground);
+}
+@media (max-width: 520px) {
+  .trust-page { padding: 2rem 1.25rem 4rem; }
+  .trust-page h1 { font-size: 1.9rem; }
+  .trust-page h3 { font-size: 1.2rem; margin-top: 2rem; }
+  .trust-page p,
+  .trust-page li { font-size: 1rem; }
+}
