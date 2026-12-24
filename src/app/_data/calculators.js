@@ -58,11 +58,19 @@ export const CALCULATORS = [
     icon: '🚗',
   },
   {
+    slug: 'electricity-bill',
+    name: '에어컨 전기세 계산기',
+    desc: '월 사용량과 계절 구간으로 여름철 누진제 3단계 주택용 전기요금을 참고 계산합니다.',
+    tag: '전기요금',
+    icon: '❄️',
+  },
+  {
     slug: 'contract-power-calculator',
     name: '상가 계약전력 안내',
     desc: '월 사용량만으로 계약전력을 정할 수 없는 이유와 한전 계약 조건을 확인합니다.',
     tag: '전기요금',
     icon: '🔌',
+    kind: 'guide',
   },
   {
     slug: 'ev-charging-calculator',

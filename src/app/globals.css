@@ -2383,3 +2383,15 @@ nav .links a:hover {
   .checklist-page .checklist-next li, .checklist-page .checklist-verify li { font-size: 6.9pt; line-height: 1.35; margin-bottom: 0.5mm; color: #111; }
   .checklist-page p.checklist-print-note { display: block; margin: 0; font-size: 6.2pt; line-height: 1.3; color: #555; }
 }
+
+/* 계산기 임베드 코드 안내(계산기 글 3곳) */
+.embed-code-box { margin: 26px 0 8px; padding: 12px 16px; border: 1px solid #dbe4f0; border-radius: 10px; background: #f7f9fc; font-size: .9rem; color: #4a5366; }
+.embed-code-box summary { cursor: pointer; font-weight: 700; color: #1f2a44; }
+.embed-code-box p { margin: 10px 0; line-height: 1.6; word-break: keep-all; }
+.embed-code-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8em; }
+.embed-code-box pre { margin: 10px 0; padding: 12px; overflow-x: auto; border-radius: 8px; background: #0f172a; color: #e2e8f0; font-size: .76rem; line-height: 1.55; -webkit-overflow-scrolling: touch; }
+.embed-code-box pre code { font-size: inherit; }
+.embed-code-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.embed-code-copy { background: #2b7cff; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.embed-code-copy:hover { background: #1b5e9c; }
+.embed-code-note { font-size: .78rem; color: #6a7285; }

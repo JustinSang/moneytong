@@ -1,0 +1,57 @@
+/* 계산기 임베드(/embed/[slug]) 전용. 이 CSS는 embed 라우트에서만 로드된다. */
+.mt-nav,
+.site-footer,
+ins.adsbygoogle,
+.adsbygoogle {
+  display: none !important;
+}
+html,
+body {
+  background: #ffffff !important;
+}
+main.content {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+.embed-root {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 14px 18px;
+  background: #ffffff;
+  color: #1f2d3d;
+}
+.embed-root .calc-box {
+  margin: 0;
+}
+.embed-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.embed-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e5ea;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #4a5366;
+  text-align: center;
+}
+.embed-origin {
+  display: inline-block;
+  font-weight: 700;
+  color: #1b5e9c;
+  text-decoration: underline;
+}
+.embed-footer p {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}

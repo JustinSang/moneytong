@@ -9,6 +9,7 @@
 6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
+9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
 import glob
@@ -800,22 +801,65 @@ for new_slug in NEW_SLUGS:
     check(os.path.exists(sitemap_path) and f"/blog/{new_slug}<" in open(sitemap_path, encoding="utf-8").read(),
           f"{new_slug}: sitemap.xml에 없음")
 
-# 계산기 허브(/calculators): 10개 계산기 링크·참고용 안내 문구와 각 계산기 글 하단의 허브 링크 확인
+# 계산기 허브(/calculators): 11개 항목(입력형 계산기 10개 + 상가 계약전력 안내 1개) 링크·참고용 안내 문구와 각 계산기 글 하단의 허브 링크 확인
 CALCULATOR_SLUGS = ("salary-calculator", "severance-pay-calculator", "loan-calculator", "interest-calculator",
-                    "acquisition-tax-calculator", "property-tax-calculator", "car-tax-calculator",
+                    "acquisition-tax-calculator", "property-tax-calculator", "car-tax-calculator", "electricity-bill",
                     "contract-power-calculator", "ev-charging-calculator", "dcc-calculator")
 hub_path = os.path.join(OUT, "calculators.html")
 check(os.path.exists(hub_path), "계산기 허브 페이지(calculators.html) 없음")
 if os.path.exists(hub_path):
     hub_raw = open(hub_path, encoding="utf-8").read()
+    hub_text = html.unescape(hub_raw).replace("<!-- -->", "")
     check("계산 결과는 참고용이며 실제 세액·조건과 다를 수 있습니다" in hub_raw,
           "계산기 허브: 참고용 안내 문구 없음")
+    check("계산기 11개" in hub_text, "계산기 허브: '계산기 11개' 문구 없음")
+    check("계산기 10개" not in hub_text.replace("입력형 계산기 10개", ""), "계산기 허브: 옛 '계산기 10개' 문구가 남아 있음")
+    check("입력형 계산기 10개" in hub_text and "상가 계약전력 안내 1개" in hub_text,
+          "계산기 허브: 입력형 10개 + 안내 1개 구성 설명 없음")
+    check("상가 계약전력 안내" in hub_text, "계산기 허브: '상가 계약전력 안내' 이름 없음")
     for calc_slug in CALCULATOR_SLUGS:
         check(f'href="/blog/{calc_slug}"' in hub_raw, f"계산기 허브: {calc_slug} 링크 없음")
         check(calc_slug in pages and 'href="/calculators"' in pages[calc_slug] and "다른 계산기" in pages[calc_slug],
               f"{calc_slug}: 계산기 허브 '다른 계산기' 링크 없음")
     check("/calculators<" in open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read(),
           "계산기 허브: sitemap.xml에 없음")
+# 계산기 임베드(/embed/[slug]): 계산기 컴포넌트가 있는 11개 슬러그만 정적 생성, noindex·원본 글 canonical·안내 문구·입력값 비전송 확인
+EMBED_SLUGS = CALCULATOR_SLUGS
+sitemap_raw = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
+embed_ok = 0
+for embed_slug in EMBED_SLUGS:
+    embed_path = os.path.join(OUT, "embed", f"{embed_slug}.html")
+    if not os.path.exists(embed_path):
+        check(False, f"임베드 페이지 없음: embed/{embed_slug}.html")
+        continue
+    embed_ok += 1
+    embed_raw = open(embed_path, encoding="utf-8").read()
+    robots_match = re.search(r'<meta[^>]+name="robots"[^>]+content="([^"]*)"', embed_raw)
+    robots_val = robots_match.group(1) if robots_match else ""
+    check("noindex" in robots_val and "follow" in robots_val,
+          f"embed/{embed_slug}: robots noindex, follow 메타 없음 → {robots_val!r}")
+    check(f'rel="canonical" href="https://moneytong.com/blog/{embed_slug}"' in embed_raw,
+          f"embed/{embed_slug}: canonical이 https://moneytong.com/blog/{embed_slug}가 아님")
+    check("원본 계산기: 머니통" in embed_raw, f"embed/{embed_slug}: '원본 계산기: 머니통' 링크 없음")
+    check("계산 결과는 참고용이며 실제 세액·조건과 다를 수 있습니다." in embed_raw,
+          f"embed/{embed_slug}: 참고용 안내 문구 없음")
+    check("입력값은 브라우저에서만 계산되며 서버로 보내지 않습니다." in embed_raw,
+          f"embed/{embed_slug}: 입력값 비전송 문구 없음")
+    check('type="email"' not in embed_raw and 'type="tel"' not in embed_raw,
+          f"embed/{embed_slug}: 이메일·전화번호 입력란 존재")
+    check(f"/embed/{embed_slug}" not in sitemap_raw, f"embed/{embed_slug}: sitemap.xml에 포함됨")
+check("/embed/" not in sitemap_raw, "sitemap.xml: /embed/ URL이 포함됨")
+# 계산기 글 3곳 하단 임베드 코드 박스(iframe 코드·UTM 예시·복사 버튼) 확인, 다른 글에는 없음
+EMBED_CODE_SLUGS = ("salary-calculator", "severance-pay-calculator", "loan-calculator")
+for code_slug in EMBED_CODE_SLUGS:
+    code_raw = html.unescape(pages.get(code_slug, ""))
+    check("이 계산기를 다른 곳에 붙여 넣기" in code_raw, f"{code_slug}: 임베드 코드 박스 제목 없음")
+    check(f"/embed/{code_slug}?utm_source=partner&utm_medium=embed" in code_raw,
+          f"{code_slug}: 임베드 iframe 코드·UTM 예시 없음")
+    check("코드 복사" in code_raw, f"{code_slug}: 임베드 코드 복사 버튼 없음")
+embed_code_pages = sum("이 계산기를 다른 곳에 붙여 넣기" in html.unescape(v) for v in pages.values())
+check(embed_code_pages == len(EMBED_CODE_SLUGS),
+      f"임베드 코드 박스가 있는 글이 {len(EMBED_CODE_SLUGS)}개가 아님: {embed_code_pages}")
 
 # 2027년 하반기 세금·금융 체크리스트(/checklists/2027-h2): 페이지·인쇄용 CSS·허브·관련 글·사이트맵 연결 확인
 checklist_path = os.path.join(OUT, "checklists", "2027-h2.html")
@@ -900,7 +944,9 @@ print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
 print(f"- 새 글 {', '.join(NEW_SLUGS)}: 블로그 목록·홈·sitemap.xml에 노출")
-print(f"- 계산기 허브 /calculators: 계산기 {len(CALCULATOR_SLUGS)}개 링크·참고용 안내 문구·각 계산기 글의 '다른 계산기' 링크·sitemap.xml 확인")
+print(f"- 계산기 허브 /calculators: 계산기 {len(CALCULATOR_SLUGS)}개 링크(입력형 10 + 안내 1)·'계산기 11개' 문구·참고용 안내 문구·각 계산기 글의 '다른 계산기' 링크·sitemap.xml 확인")
+print(f"- 계산기 임베드 /embed/[slug]: {embed_ok}개 정적 페이지·robots noindex/follow·canonical=/blog/{{slug}}·원본 링크·참고용/비전송 문구·이메일/전화 입력란 없음·sitemap 제외 확인")
+print(f"- 임베드 코드 박스: {', '.join(EMBED_CODE_SLUGS)} 3개 글에만 iframe 코드·UTM 예시·복사 버튼 확인")
 if print_checklist_note:
     print(f"- 체크리스트 /checklists/2027-h2: 8~12월 5개 월 섹션·체크박스 {checkbox_count}개·최종 확인 문구·PDF 링크·계산기 허브 일정/체크리스트 링크·관련 글 3곳·sitemap.xml 확인")
 print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")

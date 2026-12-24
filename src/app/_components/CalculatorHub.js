@@ -5,12 +5,14 @@ import { H2_CHECKLIST } from '../_data/checklists';
 
 // 계산기 허브 — 시리즈 허브(SeriesHub)와 같은 카드·히어로·목차 스타일을 재사용한다.
 export default function CalculatorHub() {
+  const guideCount = CALCULATORS.filter((item) => item.kind === 'guide').length;
+  const calcCount = CALCULATORS.length - guideCount;
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: CALCULATOR_HUB.title,
     description:
-      '급여·퇴직금·대출·예금·취득세·재산세·자동차세·전기요금·DCC까지 머니통 계산기 10개를 한 곳에서 확인하세요.',
+      `급여·퇴직금·대출·예금·취득세·재산세·자동차세·전기요금·DCC까지 머니통 계산기 ${CALCULATORS.length}개를 한 곳에서 확인하세요.`,
     url: `https://moneytong.com${CALCULATOR_HUB.href}`,
     dateModified: `${CALCULATOR_HUB.updated}T00:00:00.000Z`,
     inLanguage: 'ko-KR',
@@ -52,7 +54,7 @@ export default function CalculatorHub() {
             돈이 새는 곳,<br />
             <em>숫자로 먼저 확인</em>
           </p>
-          <p className="sub">급여·퇴직금·대출·세금·전기요금까지 계산기 10개를 한 곳에 모았습니다.</p>
+          <p className="sub">급여·퇴직금·대출·세금·전기요금까지 계산기 {CALCULATORS.length}개를 한 곳에 모았습니다.</p>
         </div>
         <p className="series-hub-intro">
           연봉 실수령액, 퇴직금, 대출 상환액, 예금 이자, 취득세·재산세·자동차세, 상가 전기요금과 해외결제 DCC까지
@@ -69,7 +71,9 @@ export default function CalculatorHub() {
 
         <section className="series-group" aria-label="계산기 목록">
           <h2>계산기 {CALCULATORS.length}개</h2>
-          <p className="series-group-desc">카드를 누르면 해당 계산기와 계산 기준 설명으로 이동합니다.</p>
+          <p className="series-group-desc">
+            입력형 계산기 {calcCount}개와 상가 계약전력 안내 {guideCount}개, 총 {CALCULATORS.length}개입니다. 카드를 누르면 해당 계산기와 계산 기준 설명으로 이동합니다.
+          </p>
           <div className="blog-post-grid calculator-grid">
             {CALCULATORS.map((item) => (
               <Link key={item.slug} href={`/blog/${item.slug}`} className="blog-post-card calculator-card">
