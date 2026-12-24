@@ -116,6 +116,7 @@ const model = {
     note: '12개월 만기라면 단리와 월복리 차이는 세후 4,797원에 그칩니다. 복리 효과는 기간이 길어질수록 커지므로 3년·5년 상품은 같은 방식으로 다시 계산해 보는 것이 좋습니다. 이자소득이 커지면 <a href="/blog/health-insurance-dependent">피부양자 금융소득 기준</a>과 <a href="/blog/loan-calculator">대출 금리</a>도 함께 비교해 보십시오.',
   },
   changelog: [
+    { date: '2026-12-24', note: '2027년 1월 1일 시행 예정인 전세대출 보증 제한 글을 문맥 링크로 연결했습니다.' },
     { date: '2026-12-24', note: '2027년 2월 25일 금통위·예금 만기(예금자보호 1억 원) 글을 문맥 링크로 연결했습니다.' },
     { date: '2026-12-23', note: '일반과세 15.4%와 예금자보호 한도 1억 원 기준을 다시 확인했습니다.' },
     { date: '2026-12-24', note: '1,000만 원·3.5%·12개월 단리와 월복리를 세후까지 검산하는 예시를 추가하고, 생산적금융 ISA 비과세와 비교하는 문맥 링크를 넣었습니다.' },
@@ -133,7 +134,7 @@ const model = {
   },
   bridge: {
     heading: '세율과 한도는 가입 전에 확인하세요',
-    body: '일반과세 15.4%를 단순 가정한 참고 계산기입니다. 비과세·세금우대·금융상품별 지급조건과 건강보험 자격은 반영되지 않으므로 금융회사 및 관계 기관의 공식 기준을 확인하세요. 2027년 2월 25일 금통위와 예금 만기 전 점검은 <a href="/blog/2027-february-bok-rate-deposit-maturity">2027년 2월 25일 금통위·예금 만기 — 기준금리 3.25%, 예금자보호 1억</a>에서 이어서 볼 수 있습니다.',
+    body: '일반과세 15.4%를 단순 가정한 참고 계산기입니다. 비과세·세금우대·금융상품별 지급조건과 건강보험 자격은 반영되지 않으므로 금융회사 및 관계 기관의 공식 기준을 확인하세요. 2027년 2월 25일 금통위와 예금 만기 전 점검은 <a href="/blog/2027-february-bok-rate-deposit-maturity">2027년 2월 25일 금통위·예금 만기 — 기준금리 3.25%, 예금자보호 1억</a>에서 이어서 볼 수 있습니다. 전세대출을 받았거나 받을 예정이라면 <a href="/blog/2027-jeonse-loan-guarantee-restriction">2027년 전세대출 보증 제한 — 비거주 1주택자, 1주택자 보증비율 70%</a>에서 보증비율과 제한 대상을 함께 확인하세요.',
   },
   byline:
     '기준 확인일: 2026-12-23. 계산기는 일반과세 15.4% 단순 추정이며 비과세·세금우대·상품별 이자지급 및 중도해지 조건은 미지원입니다. 직접 근거: <a href="' + INTEREST_TAX_URL + '" target="_blank" rel="noopener noreferrer">소득세법 제129조</a>, <a href="' + LOCAL_TAX_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제103조의13</a>, <a href="' + DEPOSIT_PROTECTION_URL + '" target="_blank" rel="noopener noreferrer">금융위원회 예금보호 안내</a>, <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">조세특례제한법 제88조의2</a>, <a href="' + COOP_DEPOSIT_URL + '" target="_blank" rel="noopener noreferrer">제89조의3</a>, <a href="' + HEALTH_DEPENDENT_URL + '" target="_blank" rel="noopener noreferrer">건강보험 시행규칙 별표 1의2</a>. 실제 적용은 금융회사·관계 기관에서 확인하세요.',
