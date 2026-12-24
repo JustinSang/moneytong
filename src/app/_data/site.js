@@ -57,6 +57,7 @@ export const CATEGORIES = [
       { slug: "year-end-tax", title: "연말정산 환급금 극대화 — 13월의 월급 절세 항목 가이드", desc: "신용카드·체크카드 황금비율, 연금저축·IRP 세액공제 한도.", calc: false },
       { slug: "2026-year-end-tax-changes", title: "2026년 귀속 연말정산 변경사항 7가지와 2027년 일정", desc: "월세·보육수당·교육비·카드·국민성장펀드 소득공제 등 국세청 기준과 적용일을 확인합니다.", calc: false },
       { slug: "2027-minimum-wage", title: "2027년 최저임금 10,700원 — 월 2,236,300원·주휴수당·알바 계산", desc: "고용노동부 고시와 최저임금위원회 기준으로 시간급·월 환산·주휴수당을 정리합니다.", calc: false },
+      { slug: "credit-card-loss-report-guide", title: "신용카드를 잃어버렸다면? 60일 보상 기준과 신고 뒤 할 일", desc: "신고 전 60일은 신고 기한이 아니라 보상 검토 기간입니다. 여신전문금융업법·현행 표준약관상 회원 부담 사유, 보상처리수수료, 이의제기와 분쟁조정 절차를 정리합니다.", calc: false },
     ],
   },
 ];

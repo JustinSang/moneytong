@@ -179,9 +179,10 @@ function Visual({ visual }) {
 }
 
 // 글별 계산 예시 — 숫자를 단계별로 검산할 수 있게 표로 보여준다.
-// rows: [[단계, 계산식, 금액], ...], total: [라벨, 금액]
+// rows: [[단계, 계산식, 금액], ...], total: [라벨, 금액], columns: [선택적 열 제목]
 function WorkedExample({ ex }) {
   if (!ex || !ex.rows || ex.rows.length === 0) return null;
+  const columns = ex.columns || ['단계', '계산', '금액'];
   return (
     <section className="worked-example">
       <h2>{ex.heading || '숫자로 따라 해 보는 계산 예시'}</h2>
@@ -189,7 +190,7 @@ function WorkedExample({ ex }) {
       <div className="we-scroll">
         <table className="post-table we-table">
           <thead>
-            <tr><th>단계</th><th>계산</th><th>금액</th></tr>
+            <tr>{columns.map((c, i) => <th key={i}>{c}</th>)}</tr>
           </thead>
           <tbody>
             {ex.rows.map((r, i) => (
