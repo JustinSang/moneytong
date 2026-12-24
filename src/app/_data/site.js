@@ -72,6 +72,7 @@ export const CATEGORIES = [
       { slug: "2027-june-fomc-exchange-rate", series: "2027-money-guide", tags: ["exchange", "finance"], title: "2027년 6월 FOMC·원/달러 환율 — 6월 8~9일, 한은 5월 27일", desc: "2027년 6월 FOMC는 6월 8~9일(미국 시간), 성명은 한국시간 6월 10일 오전 3시입니다. 한국은행 기준금리 결정회의는 5월 27일·7월 15일이고 6월에는 없습니다. 현행 기준금리 3.25%(2026년 11월 26일)와 환전 비용 가정 계산을 정리하고, 금리·환율 전망은 다루지 않습니다.", calc: false },
       { slug: "2027-july-national-pension-standard-income", series: "2027-money-guide", tags: ["pension", "salary"], title: "2027년 7월 국민연금 기준소득월액 — 보험료율 10%, 7월은 기준 변경", desc: "2027년 국민연금 보험료율 10%는 1월부터 적용됐고, 7월에는 기준소득월액이 바뀝니다. 2026년 7월~2027년 6월 상한 659만·하한 41만 원과 2027년 7월 고시 전 상태, 직장 5%+5%·지역 10% 차이, 가정 계산을 정리했습니다.", calc: false },
       { slug: "2027-august-sincerity-installment-corporate-interim", series: "2027-money-guide", tags: ["tax", "business"], title: "2027년 8월 성실신고 종합소득세 분납·법인세 중간예납 — 8월 31일, 누가 내나", desc: "2027년 8월 2일은 5월 신고분 종합소득세 분납, 8월 31일은 성실신고확인서 제출자 분납과 12월 결산법인 법인세 중간예납입니다. 개인 소득세 중간예납은 11월 30일. 1,000만 원 초과 분납 기준과 2027년 미확인 사항을 정리했습니다.", calc: false },
+      { slug: "2027-september-property-tax-second-half", series: "2027-housing-finance", tags: ["housing", "property-tax"], title: "2027년 9월 재산세 후반기 — 7월에 낸 1/2, 9월에 또 내나", desc: "2027년 9월 재산세는 주택분 재산세 나머지 1/2과 별도 토지분입니다. 6월 1일(화) 현재 소유자가 9월 16일(목)~30일(목)에 납부하고, 9월 30일은 목요일입니다. 250만 원 초과 시 3개월 이내 분할납부, 1세대 1주택 특례는 국회 통과 전, 지자체 고지서 확인 사항을 정리했습니다.", calc: false },
     ],
   },
 ];
