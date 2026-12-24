@@ -1,3 +1,4 @@
+/* Hallmark · editorial polish · posture: restrained · nav: brand bar, text links · footer: legal links, hairline · hero: settled */
 :root {
   --background: #fdfdfd;
   --foreground: #1c1c1e;
@@ -7,6 +8,12 @@
   --accent: #ffe27a;
   --border: #e5e5ea;
   --card-bg: #ffffff;
+  --surface-soft: #f5f7fa;
+  --surface-strong: #eef1f5;
+  --muted: #6b6b70;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --font-sans: 'Inter', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* 다크 팔레트 — 시스템 자동(사용자 미선택)일 때만 미디어쿼리로 */
@@ -18,6 +25,10 @@
     --primary-hover: #2a7fc9;
     --border: #2c2c2e;
     --card-bg: #1c1c1e;
+    --surface-soft: #17181b;
+    --surface-strong: #24262b;
+    --muted: #a1a1a6;
+    --nav-bg: rgba(28, 28, 30, 0.92);
   }
 }
 /* 수동 다크 선택(data-theme="dark") — OS 설정과 무관하게 강제 */
@@ -28,14 +39,22 @@
   --primary-hover: #2a7fc9;
   --border: #2c2c2e;
   --card-bg: #1c1c1e;
+  --surface-soft: #17181b;
+  --surface-strong: #24262b;
+  --muted: #a1a1a6;
+  --nav-bg: rgba(28, 28, 30, 0.92);
 }
 
-html, body {
-  max-width: 100vw;
-  overflow-x: hidden;
+html {
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  max-width: 100%;
+  overflow-x: clip;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
   line-height: 1.6;
@@ -57,6 +76,22 @@ h1, h2, h3, h4 {
   margin-top: 1.5em;
   margin-bottom: 0.5em;
   letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pay-row .bar { width: var(--target-width) !important; }
 }
 
 p {
@@ -81,16 +116,16 @@ nav {
   top: 0;
   z-index: 100;
   backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--nav-bg);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) nav {
-    background: rgba(28, 28, 30, 0.9);
+    background: var(--nav-bg);
   }
 }
 :root[data-theme="dark"] nav {
-  background: rgba(28, 28, 30, 0.9);
+  background: var(--nav-bg);
 }
 
 nav .logo {
@@ -124,7 +159,7 @@ nav .links a:hover {
   padding: 3rem 1rem;
   margin-top: 4rem;
   border-top: 1px solid var(--border);
-  color: #8e8e93;
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -146,7 +181,7 @@ nav .links a:hover {
 
 .site-footer .disclaimer-text {
   font-size: 0.75rem;
-  color: var(--secondary);
+  color: var(--muted);
   max-width: 600px;
   margin: 0 auto 0.5rem auto;
   line-height: 1.4;
@@ -176,7 +211,7 @@ nav .links a:hover {
 }
 
 .post-meta {
-  color: #8e8e93;
+  color: var(--muted);
   font-size: 0.95rem;
   margin-bottom: 2rem;
 }
@@ -503,19 +538,14 @@ nav .links a:hover {
   position: relative;
   height: 38px;
   border-radius: 8px;
-  background: linear-gradient(90deg, #2a7fc9, #3fa7d6);
+  background: var(--primary);
   display: flex;
   align-items: center;
   justify-content: flex-end;
   padding-right: 12px;
   color: #fff;
   font-weight: 800;
-  animation: fillBar 1s ease-out forwards;
-  width: 0;
-}
-
-@keyframes fillBar {
-  to { width: var(--target-width); }
+  width: var(--target-width);
 }
 
 .pay-row.single .bar { --target-width: 50%; }
@@ -1557,7 +1587,7 @@ nav .links a:hover {
   display: inline-flex; align-items: center; gap: 6px; padding: 0.5rem 0.95rem;
   border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg);
   color: var(--foreground); font-size: 0.88rem; font-weight: 600; cursor: pointer;
-  font-family: inherit; transition: all 0.15s; white-space: nowrap;
+  font-family: inherit; transition: border-color 0.15s, color 0.15s, background-color 0.15s; white-space: nowrap;
 }
 .mt-chip:hover { border-color: var(--primary); color: var(--primary); }
 .mt-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -1886,7 +1916,7 @@ nav .links a:hover {
   font-weight: 600;
   color: var(--foreground);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .podcast-speed-btn.active {
@@ -1939,7 +1969,7 @@ nav .links a:hover {
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2000,7 +2030,7 @@ nav .links a:hover {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .podcast-chapter-chip:hover {
@@ -2409,11 +2439,11 @@ nav .links a:hover {
 }
 
 /* 계산기 임베드 코드 안내(계산기 글 3곳) */
-.embed-code-box { margin: 26px 0 8px; padding: 12px 16px; border: 1px solid #dbe4f0; border-radius: 10px; background: #f7f9fc; font-size: .9rem; color: #4a5366; }
+.embed-code-box { min-width: 0; margin: 26px 0 8px; padding: 12px 16px; border: 1px solid #dbe4f0; border-radius: 10px; background: #f7f9fc; font-size: .9rem; color: #4a5366; }
 .embed-code-box summary { cursor: pointer; font-weight: 700; color: #1f2a44; }
-.embed-code-box p { margin: 10px 0; line-height: 1.6; word-break: keep-all; }
-.embed-code-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8em; }
-.embed-code-box pre { margin: 10px 0; padding: 12px; overflow-x: auto; border-radius: 8px; background: #0f172a; color: #e2e8f0; font-size: .76rem; line-height: 1.55; -webkit-overflow-scrolling: touch; }
+.embed-code-box p { margin: 10px 0; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.embed-code-box code { font-family: var(--font-mono); font-size: .8em; overflow-wrap: anywhere; word-break: break-word; }
+.embed-code-box pre { max-width: 100%; margin: 10px 0; padding: 12px; overflow-x: auto; border-radius: 8px; background: #0f172a; color: #e2e8f0; font-size: .76rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-overflow-scrolling: touch; }
 .embed-code-box pre code { font-size: inherit; }
 .embed-code-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .embed-code-copy { background: #2b7cff; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-size: .86rem; font-weight: 700; cursor: pointer; }
