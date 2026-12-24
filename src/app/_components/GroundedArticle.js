@@ -255,7 +255,7 @@ function PostMetaRow({ m, readMin }) {
       <span className="reading-time">⏱ 읽기 {readMin}분</span>
       {m.lastModified && <span className="last-updated">📅 최종 업데이트: {m.lastModified}</span>}
       <span className="editorial-byline">
-        머니통 편집팀 · <a href="/editorial-policy">편집 원칙</a>
+        머니통 편집팀 <a href="/editorial-policy">편집 원칙</a>
       </span>
     </div>
   );
@@ -500,7 +500,7 @@ export default function GroundedArticle({ model }) {
             <summary>이 글을 고친 기록</summary>
             <ul>
               {m.changelog.map((c, i) => (
-                <li key={i}><b>{c.date}</b> — <LinkedText text={c.note} /></li>
+                <li key={i}><b>{c.date}</b>: <LinkedText text={c.note} /></li>
               ))}
             </ul>
           </details>

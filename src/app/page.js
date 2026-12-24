@@ -19,7 +19,7 @@ export default function HomeV2() {
             머니통이 찾아드립니다
           </h1>
           <p className="v2-hero-sub">
-            머니통에서 정부지원금·환급금·금융세제 정보를 한눈에 확인하세요.
+            머니통에서 정부지원금, 환급금, 금융세제 정보를 한눈에 확인하세요.
           </p>
 
           {/* 정보 특성 지표 */}
@@ -63,7 +63,7 @@ export default function HomeV2() {
       <section className="v2-newsletter">
         <div className="v2-newsletter-inner">
           <h3>📬 업데이트 알림</h3>
-          <p>새 체크리스트와 세금·금융 가이드를 PDF와 RSS로 바로 확인할 수 있습니다.</p>
+          <p>새 체크리스트와 세금, 금융 가이드를 PDF와 RSS로 바로 확인할 수 있습니다.</p>
           <NewsletterForm />
         </div>
       </section>
