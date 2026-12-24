@@ -384,6 +384,11 @@ const model = {
         href: '/blog/2028-january-tax-calendar',
         why: '2월 달력으로 넘어가기 전에 1월의 부가세·지급명세서·설 연휴 일정을 먼저 확인할 수 있습니다.',
       },
+      {
+        label: '2028년 2월 금융 일정 — 2월 FOMC는 없고, 금통위는 아직',
+        href: '/blog/2028-february-finance-calendar',
+        why: '같은 달의 금융 일정입니다. 2028년 2월에는 FOMC가 없고(첫 FOMC 1월 25~26일) 한국은행 금통위 일정도 아직 나오지 않았습니다.',
+      },
     ],
   },
   bridge: {

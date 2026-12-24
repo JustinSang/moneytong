@@ -296,6 +296,11 @@ const model = {
         href: '/blog/2027-january-tax-calendar',
         why: '1월 세금 일정을 마치고 2월 25일 금통위와 예금 만기 일정을 함께 확인할 수 있습니다.',
       },
+      {
+        label: '2028년 2월 금융 일정 — 2월 FOMC는 없고, 금통위는 아직',
+        href: '/blog/2028-february-finance-calendar',
+        why: '2027년 2월 25일 금통위와 예금 만기에 이어, 2028년 2월에는 FOMC가 없고 금통위 일정도 아직 나오지 않았다는 점을 정리했습니다.',
+      },
     ],
   },
   bridge: {

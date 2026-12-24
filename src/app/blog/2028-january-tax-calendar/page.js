@@ -376,6 +376,11 @@ const model = {
         href: '/blog/loan-calculator',
         why: '납부 일정에 맞춰 월 상환액과 이자를 계산해 볼 수 있습니다.',
       },
+      {
+        label: '2028년 2월 금융 일정 — 2월 FOMC는 없고, 금통위는 아직',
+        href: '/blog/2028-february-finance-calendar',
+        why: '2028년 1월 25~26일 FOMC와 설 연휴에 이어, 2월에는 FOMC·설 연휴가 없고 금통위 일정이 아직 공표되지 않았다는 점을 확인할 수 있습니다.',
+      },
     ],
   },
   bridge: {
