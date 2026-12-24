@@ -11,7 +11,7 @@
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
 10) 2028년 1월 월급·연말정산 체크리스트 PDF의 존재·%PDF 헤더·크기, 새 글·계산기 허브·체크리스트 페이지의 PDF 링크, 홈의 PDF/RSS 링크·이메일 입력란 없음·sitemap 제외 확인
-11) /about·/editorial-policy·/corrections 정적 페이지의 필수 문구·title/description/canonical/OG·BreadcrumbList, 금지·미확인 문구 없음, sitemap.xml lastmod, 푸터·문의 페이지 링크, 공통 편집 byline('머니통 편집팀 · 편집 원칙') 확인
+11) /about·/editorial-policy·/corrections 정적 페이지의 필수 문구·title/description/canonical/OG·BreadcrumbList, 금지·미확인 문구 없음, sitemap.xml lastmod, 푸터·문의 페이지 링크, 공통 편집 byline('머니통 편집팀' + '편집 원칙' 링크) 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
 import glob
@@ -1499,6 +1499,6 @@ print(f"- 2028년 1월 체크리스트 PDF: {PDF_2028} ({os.path.getsize(pdf_202
 print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")
 print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate 확인, 홈 alternate 링크 존재")
 print("- 신뢰 페이지 /about·/editorial-policy·/corrections: 3개 정적 페이지·필수 문구·title/description/canonical/OG·BreadcrumbList·쓰지 않은 문구 없음·sitemap lastmod·푸터/문의 페이지 링크 확인")
-print(f"- 공통 편집 byline: {byline_ok}개 글에 '머니통 편집팀 · 편집 원칙'(/editorial-policy) 링크, 대표 글 {', '.join(BYLINE_SLUGS)} 확인")
+print(f"- 공통 편집 byline: {byline_ok}개 글에 '머니통 편집팀'과 '편집 원칙'(/editorial-policy) 링크, 대표 글 {', '.join(BYLINE_SLUGS)} 확인")
 print("- 재산세 계산기(2027년 7월): 제목 2026년 제거·연장/종료 2모드·본회의 전 배지·2027년 7월/9월 일정 링크, 가정 A 859,200원·가정 B 1,476,000원(차이 616,800원·71.8%) 재계산 일치 확인")
 print("- 기초연금(2027): 2026년 현행 vs 2027년 4월 개편안(본회의 전) 3열 비교표·고시 전 배지·3구간 38/35.9/35만 원 표기, 349,700원·279,760원·559,520원·차이 209,820원 재계산 일치 확인")
