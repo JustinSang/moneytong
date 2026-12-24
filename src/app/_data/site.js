@@ -66,6 +66,7 @@ export const CATEGORIES = [
       { slug: "2027-housing-pension-safetrust", series: "2027-housing-finance", tags: ["housing", "pension"], title: "2027년 주택연금+전월세 안심신탁 — 수도권 집 세놓고 지방 이주", desc: "2027년 1월 1일부터 신청합니다. 수도권 담보주택, 2년 이상 실거주, 부부 모두 비수도권 이주, 저당권 방식, 주택연금 먼저 가입이 조건입니다. 월 463만 원은 8억 2,000만 원 아파트·76세·72세·예치금 5억 2,000만 원 가정의 공식 예시이며, 4.35%는 공고 약정수익률입니다. 2027년 3월 월지급금 조정 여부는 미확인입니다.", calc: false },
       { slug: "2027-housing-subscription-conversion", series: "2027-housing-finance", tags: ["housing", "subscription"], title: "2027년 청약통장 전환 — 9월 30일 전, 전환 즉시 3.1%", desc: "청약예금·부금·저축의 주택청약종합저축 전환기한이 2027년 9월 30일까지 1년 연장됐습니다. 전환은 선택이며 국민·민영 모두 청약 가능, 기존 유형은 기존 실적 인정, 종전 가입기간을 합산해 전환 즉시 최고금리 3.1%가 적용됩니다. 9월 30일 이후 미전환 처리·명의변경·소득공제는 미확인입니다.", calc: false },
       { slug: "2027-april-health-insurance-settlement", series: "2027-money-guide", tags: ["health-insurance", "salary"], title: "2027년 4월 직장가입자 건강보험료 정산 — 4월 급여명세서에서 달라지는 것", desc: "2027년 건강보험료율은 7.19%로 동결됐습니다. 4월 급여의 건강보험료 변화는 요율 인상이 아니라 2026년 보수총액과 기납부 보험료의 차이를 정산한 결과입니다. 2026년 사례(62% 추가 납부, 평균 218,574원, 최대 12회 분할)와 2027년 미확인 사항을 구분했습니다.", calc: false },
+      { slug: "2027-may-card-point-local-voucher", series: "2027-money-guide", tags: ["card"], title: "2027년 5월 카드포인트 → 지역사랑상품권 전환 — 2.1조 원, 9개 카드사", desc: "금융위원회는 카드포인트를 지역사랑상품권으로 바꾸는 서비스를 2027년 5월 개통 목표로 추진합니다. 현금 지급이 아니며 통합조회→신청→다음 날 충전 3단계입니다. 정확한 개시일·참여 카드사·지역별 한도·인센티브는 확인 전입니다.", calc: false },
     ],
   },
 ];
