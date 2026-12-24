@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """머니통 개선 후보 검증 스크립트.
 
-1) 계산 예시가 있는 45개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
+1) 계산 예시가 있는 48개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
 2) 계산기 컴포넌트와 같은 공식(전기요금·대출·이자·연봉 4대보험)으로 교차 확인
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
@@ -305,6 +305,9 @@ EXPECT = {
         "400,000원", "1,500,000원", "1,700,000원", "200,000원", "1,800,000원",
         "800,000원", "1,200,000원",
     ],
+    "2027-july-vat-final-return": [
+        "8,000,000원", "10,500,000원", "2,500,000원", "1,000,000원", "3,500,000원",
+    ],
 }
 
 # 계산기 컴포넌트 공식과 교차 확인(글 예시가 도구 결과와 같은지)
@@ -488,8 +491,28 @@ check((date(2027, 6, 1).weekday(), date(2027, 7, 16).weekday(),
 check((3_000_000 - 2_500_000, 4_000_000 - 2_500_000, 6_000_000 // 2,
        2_500_000 + 500_000 + 3_000_000) == (500_000, 1_500_000, 3_000_000, 6_000_000),
       "2027년 재산세 분할납부 가정 계산 불일치")
+
+# 부가가치세 확정신고: 2027-07-25 일요일 → 07-26 월요일, 법정 환급 08-25(30일)·08-10(15일)
+check((date(2027, 7, 25).weekday(), date(2027, 7, 26).weekday(),
+       date(2027, 8, 25).weekday(), date(2027, 8, 10).weekday()) == (6, 0, 2, 1),
+      "2027년 부가가치세 확정신고 기한·법정 환급 날짜와 요일 불일치")
+check((date(2027, 7, 26) + timedelta(days=30), date(2027, 7, 26) + timedelta(days=15)) ==
+      (date(2027, 8, 25), date(2027, 8, 10)),
+      "2027년 부가가치세 법정 환급 30일·15일 계산 불일치")
+# 2026년 1기: 07-25 토요일 → 07-27 월요일, 법정 환급 08-26·08-11, 실제 08-14·08-06
+check((date(2026, 7, 25).weekday(), date(2026, 7, 27).weekday(),
+       date(2026, 8, 26).weekday(), date(2026, 8, 11).weekday(),
+       date(2026, 8, 14).weekday(), date(2026, 8, 6).weekday()) == (5, 0, 2, 1, 4, 3),
+      "2026년 부가가치세 확정신고 기한·법정·실제 환급 날짜와 요일 불일치")
+check((date(2026, 7, 27) + timedelta(days=30), date(2026, 7, 27) + timedelta(days=15)) ==
+      (date(2026, 8, 26), date(2026, 8, 11)),
+      "2026년 부가가치세 법정 환급 30일·15일 계산 불일치")
+# 2026년 1기 신고 692만 명(개인 일반 556만 + 법인 136만), 2027년 1기 환급 가정
+check((5_560_000 + 1_360_000, 8_000_000 - 10_500_000,
+       2_500_000 + 1_000_000) == (6_920_000, -2_500_000, 3_500_000),
+      "2026년 1기 부가가치세 신고 인원·2027년 환급 가정 계산 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
