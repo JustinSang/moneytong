@@ -65,6 +65,7 @@ export const POST_DATES = {
   '2027-february-bok-rate-deposit-maturity': '2026-12-24',
   '2027-gen5-health-insurance-conversion': '2026-12-24',
   '2027-april-health-insurance-settlement': '2026-12-24',
+  '2027-may-card-point-local-voucher': '2026-12-24',
   'acquisition-tax-calculator': '2026-08-15',
   'property-tax-calculator': '2026-08-20',
   'loan-calculator': '2026-09-02',
@@ -84,7 +85,7 @@ export const SERIES = {
     heroBig: '2027년 돈 관리,<br /><em>한 곳에서</em>',
     heroSub: '세금·급여·건강보험·연금을 달력 순서로 연결했습니다.',
     description:
-      '2027년 1월 연말정산·자동차세 연납부터 4월 건강보험 정산, 5월 종합소득세까지. 세금·급여·건강보험·연금 글을 한 곳에서 확인하세요.',
+      '2027년 1월 연말정산·자동차세 연납부터 4월 건강보험 정산, 5월 종합소득세·카드포인트 전환까지. 세금·급여·건강보험·연금·생활금융 글을 한 곳에서 확인하세요.',
     updated: '2026-12-24',
     highlights: [
       { date: '1월 15일', label: '연말정산 간소화 개통 예정', href: '/blog/2027-january-tax-calendar' },
@@ -92,6 +93,7 @@ export const SERIES = {
       { date: '4월 26일', label: '1기 부가가치세 예정신고', href: '/blog/2027-april-vat-prepayment' },
       { date: '5월 22일', label: '5세대 실손보험 전환 마감', href: '/blog/2027-gen5-health-insurance-conversion' },
       { date: '5월 31일', label: '종합소득세 확정신고', href: '/blog/2027-may-comprehensive-income-tax-prep' },
+      { date: '2027년 5월', label: '카드포인트 → 지역사랑상품권 개통 목표', href: '/blog/2027-may-card-point-local-voucher' },
     ],
     groups: [
       {
@@ -162,6 +164,7 @@ export const SERIES = {
           'interest-calculator',
           '2027-february-bok-rate-deposit-maturity',
           'credit-card-loss-report-guide',
+          '2027-may-card-point-local-voucher',
           '2027-lunar-new-year-overseas-payment',
           'electricity-bill',
           'contract-power-calculator',
@@ -209,6 +212,7 @@ export const SERIES = {
       '2027-february-bok-rate-deposit-maturity': { labels: ['2027.2.25', '금통위·예금'], check: ['기준금리 3.25%', '예금 만기·우대조건', '예금자보호 1억 원'] },
       '2027-gen5-health-insurance-conversion': { labels: ['1·2세대 실손', '2027.5.22 마감'], check: ['5세대 전환 기간', '3년 50% 할인', '3년 후 100% 부담'] },
       '2027-april-health-insurance-settlement': { labels: ['직장가입자', '4월 정산'], check: ['4월 급여명세서', '2026년 보수총액 정산', '분할납부 신청 기한'] },
+      '2027-may-card-point-local-voucher': { labels: ['2027년 5월 목표', '카드포인트'], check: ['현금 아닌 지역사랑상품권', '통합조회→신청→다음 날 충전', '개시일·참여사 확인 필요'] },
     },
   },
   '2027-housing-finance': {
