@@ -73,6 +73,7 @@ export const CATEGORIES = [
       { slug: "2027-july-national-pension-standard-income", series: "2027-money-guide", tags: ["pension", "salary"], title: "2027년 7월 국민연금 기준소득월액 — 보험료율 10%, 7월은 기준 변경", desc: "2027년 국민연금 보험료율 10%는 1월부터 적용됐고, 7월에는 기준소득월액이 바뀝니다. 2026년 7월~2027년 6월 상한 659만·하한 41만 원과 2027년 7월 고시 전 상태, 직장 5%+5%·지역 10% 차이, 가정 계산을 정리했습니다.", calc: false },
       { slug: "2027-august-sincerity-installment-corporate-interim", series: "2027-money-guide", tags: ["tax", "business"], title: "2027년 8월 성실신고 종합소득세 분납·법인세 중간예납 — 8월 31일, 누가 내나", desc: "2027년 8월 2일은 5월 신고분 종합소득세 분납, 8월 31일은 성실신고확인서 제출자 분납과 12월 결산법인 법인세 중간예납입니다. 개인 소득세 중간예납은 11월 30일. 1,000만 원 초과 분납 기준과 2027년 미확인 사항을 정리했습니다.", calc: false },
       { slug: "2027-september-property-tax-second-half", series: "2027-housing-finance", tags: ["housing", "property-tax"], title: "2027년 9월 재산세 후반기 — 7월에 낸 1/2, 9월에 또 내나", desc: "2027년 9월 재산세는 주택분 재산세 나머지 1/2과 별도 토지분입니다. 6월 1일(화) 현재 소유자가 9월 16일(목)~30일(목)에 납부하고, 9월 30일은 목요일입니다. 250만 원 초과 시 3개월 이내 분할납부, 1세대 1주택 특례는 국회 통과 전, 지자체 고지서 확인 사항을 정리했습니다.", calc: false },
+      { slug: "2027-october-vat-preliminary-notice", series: "2027-money-guide", tags: ["tax", "business"], title: "2027년 10월 2기 부가가치세 예정고지 — 고지서 받는 사람과 직접 신고하는 사람", desc: "2027년 2기 예정신고·납부는 10월 25일(월). 법인은 7~9월 실적 예정신고, 개인 일반·직전 공급가액 1억 5천만 원 미만 소규모 법인은 2027년 1기 납부세액 50% 예정고지. 예정고지 납부기한은 고지서 확인, 1월 확정신고에서 정산.", calc: false },
     ],
   },
 ];

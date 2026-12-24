@@ -79,6 +79,7 @@ export const POST_DATES = {
   '2027-july-national-pension-standard-income': '2026-12-24',
   '2027-august-sincerity-installment-corporate-interim': '2026-12-24',
   '2027-september-property-tax-second-half': '2026-12-24',
+  '2027-october-vat-preliminary-notice': '2026-12-24',
 };
 
 export const SERIES = {
@@ -105,6 +106,7 @@ export const SERIES = {
       { date: '7월 1일', label: '국민연금 기준소득월액 변경', href: '/blog/2027-july-national-pension-standard-income' },
       { date: '7월 26일', label: '1기 부가가치세 확정신고', href: '/blog/2027-july-vat-final-return' },
       { date: '8월 2일·31일', label: '성실신고 분납·법인세 중간예납', href: '/blog/2027-august-sincerity-installment-corporate-interim' },
+      { date: '10월 25일', label: '2기 부가가치세 예정신고', href: '/blog/2027-october-vat-preliminary-notice' },
     ],
     groups: [
       {
@@ -127,6 +129,7 @@ export const SERIES = {
           '2027-minimum-wage',
           '2027-july-vat-final-return',
           '2027-august-sincerity-installment-corporate-interim',
+          '2027-october-vat-preliminary-notice',
         ],
       },
       {
@@ -234,6 +237,7 @@ export const SERIES = {
       '2027-june-fomc-exchange-rate': { labels: ['2027년 6월', 'FOMC·환율'], check: ['6월 8~9일 FOMC', '한은 5월 27일·7월 15일', '기준금리 3.25%·환전 비용'] },
       '2027-july-national-pension-standard-income': { labels: ['2027년 7월', '국민연금 기준'], check: ['요율 10%는 1월부터', '상한 659만·하한 41만(2026.7~2027.6)', '2027년 7월 상·하한 고시 전'] },
       '2027-august-sincerity-installment-corporate-interim': { labels: ['2027년 8월', '성실신고·법인세'], check: ['8월 2일 5월 신고분 분납', '8월 31일 성실신고·법인세 중간예납', '개인 소득세 중간예납은 11월 30일'] },
+      '2027-october-vat-preliminary-notice': { labels: ['2027년 10월', '2기 부가세 예정고지'], check: ['10월 25일 예정신고', '개인 일반·소규모 법인은 예정고지', '예정고지 기한은 고지서 확인'] },
     },
   },
   '2027-housing-finance': {
