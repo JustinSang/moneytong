@@ -114,6 +114,17 @@ def salary_insurance(annual_man, taxfree_man=20):
     return taxable, pension, health, care, employ
 
 
+def salary_insurance_2027(annual_man, taxfree_man=20):
+    """2027년 1월분: 국민연금 5.0%(총 10%, 2027년 6월까지 상한 659만 원), 건강 3.595%(7.19%), 장기요양 13.90%, 고용 0.9%."""
+    monthly = round(annual_man * 10000 / 12)
+    taxable = monthly - taxfree_man * 10000
+    pension = round(min(taxable, 6590000) * 0.05)
+    health = round(taxable * 0.03595)
+    care = round(health * 0.139)
+    employ = round(taxable * 0.009)
+    return taxable, pension, health, care, employ
+
+
 def vat_prepayment(prior_tax):
     """부가가치세법 제48조 제3항: 직전 과세기간 납부세액의 50%, 1,000원 미만 단수 버림. 징수할 금액 50만 원 미만이면 고지 제외."""
     decided = math.floor(prior_tax * 0.5 / 1000) * 1000
@@ -167,6 +178,9 @@ def retirement_tax_2027(pay, years):
 e450, e451 = electricity(450), electricity(451)
 m30 = loan_payment(100_000_000, 4.0, 30)
 s_taxable, s_pen, s_health, s_care, s_emp = salary_insurance(5000)
+s27_taxable, s27_pen, s27_health, s27_care, s27_emp = salary_insurance_2027(5000)
+s26_zero = salary_insurance(5000, 0)
+s27_zero = salary_insurance_2027(5000, 0)
 g_simple, t_simple, n_simple = deposit(10_000_000, 3.5, 12)
 g_comp, t_comp, n_comp = deposit(10_000_000, 3.5, 12, compound=True)
 isa_2028_partial = isa_annual_limit(1, 10_000_000)
@@ -270,10 +284,17 @@ EXPECT = {
                                  won(round(1_528_200 * 0.15)), won(round(2_512_900 * 0.15) - round(1_528_200 * 0.15))],
     "national-pension": [won(1_000_000), won(700_000), won(1_360_000), won(660_000)],
     "property-tax-calculator": [won(264_000_000), won(408_000), won(369_600), won(81_600), won(859_200)],
-    "salary-calculator": [won(s_pen), won(s_health), won(s_care), won(s_emp), won(s_pen + s_health + s_care + s_emp)],
+    "salary-calculator": [won(s_pen), won(s_health), won(s_care), won(s_emp), won(s_pen + s_health + s_care + s_emp),
+                          won(s27_pen), won(s27_care), won(s27_pen + s27_health + s27_care + s27_emp),
+                          "+" + won((s27_pen + s27_health + s27_care + s27_emp) - (s_pen + s_health + s_care + s_emp)),
+                          won(s27_pen - s_pen), won(s27_care - s_care),
+                          won(sum(s26_zero[1:])), won(sum(s27_zero[1:])),
+                          "+" + won(sum(s27_zero[1:]) - sum(s26_zero[1:])),
+                          won(s27_zero[1] - s26_zero[1]), won(s27_zero[3] - s26_zero[3])],
     "severance-pay-calculator": [won(int(3_000_000 * 3 / 91.25)), won(round((3_000_000 * 3 / 91.25) * 30 * 1095 / 365)),
                                  won(round((3_000_000 * 3 / 91.25) * 30 * 1095 / 365 / 10000) * 10000)],
-    "unemployment-benefits": ["66,048원/일", won(66_048 * 120), "68,100원/일", won(68_100 * 270), won(68_100 - 66_048)],
+    "unemployment-benefits": ["66,048원/일", won(66_048 * 120), "68,100원/일", won(68_100 * 270), won(68_100 - 66_048),
+                               "68,480원/일", won(68_480 * 120), won(68_480 - 66_048), won(68_480 - 68_100)],
     "work-incentive": [won(1_000_000), won(500_000), "0원", won(950_000)],
     "year-end-tax": [won(round(9_000_000 * 0.165)), won(round(9_000_000 * 0.132)), won(2_000_000 - 1_485_000), won(800_000 - 515_000)],
     "2027-minimum-wage": [won(256_800), won(1_115_857), won(1_076_229), won(39_628)],
@@ -362,6 +383,26 @@ check(e450["total"] == 85740 and e451["total"] == 92530, "전기요금 계산기
 check(e451["total"] - e450["total"] == 6790, "전기요금 450→451 차이 불일치")
 check(m30 == 477415, "대출 계산기 월 상환액 불일치")
 check((s_pen, s_health, s_care, s_emp) == (188417, 142602, 18738, 35700), "연봉 4대보험료 계산 불일치")
+# 구직급여 하한·상한: 2027년 최저임금 10,700원·2026년 10,320원 기준 재계산
+check((round(10_700 * 8 * 0.8), round(10_320 * 8 * 0.8)) == (68_480, 66_048),
+      "구직급여 하한액(2027년 68,480원·2026년 66,048원) 계산 불일치")
+check((round(10_700 * 0.8), round(10_700 * 4 * 0.8), round(10_320 * 0.8), round(10_320 * 4 * 0.8)) == (8_560, 34_240, 8_256, 33_024),
+      "구직급여 시간별 하한액(1시간·4시간) 계산 불일치")
+check((68_480 - 68_100, 68_100 - 66_048, 68_480 - 66_048, 68_480 * 120, 66_048 * 120, 68_100 * 270) ==
+      (380, 2_052, 2_432, 8_217_600, 7_925_760, 18_387_000),
+      "구직급여 하한·상한 차이와 수령액 계산 불일치")
+check((s27_pen, s27_health, s27_care, s27_emp) == (198333, 142602, 19822, 35700),
+      "2027년 연봉 4대보험료 계산 불일치")
+check((s_taxable, s27_taxable) == (3966667, 3966667), "연봉 5,000만 원 과세 기준액 불일치")
+check((s27_pen + s27_health + s27_care + s27_emp) - (s_pen + s_health + s_care + s_emp) == 11000,
+      "비과세 20만 원 기준 2026→2027년 4대보험료 증가액(11,000원) 불일치")
+check((s27_pen - s_pen, s27_care - s_care) == (9916, 1084),
+      "비과세 20만 원 기준 국민연금 9,916원·장기요양 1,084원 증가액 불일치")
+check((s26_zero[0], s27_zero[0]) == (4166667, 4166667), "비과세 0원 과세 기준액 불일치")
+check((sum(s26_zero[1:]), sum(s27_zero[1:])) == (404892, 416446),
+      "비과세 0원 기준 2026년 404,892원·2027년 416,446원 불일치")
+check((s27_zero[1] - s26_zero[1], s27_zero[3] - s26_zero[3], sum(s27_zero[1:]) - sum(s26_zero[1:])) == (10416, 1138, 11554),
+      "비과세 0원 기준 증가액(국민연금 10,416원·장기요양 1,138원·합계 11,554원) 불일치")
 check((g_simple, t_simple, n_simple) == (350000, 53900, 296100), "예금 단리 계산 불일치")
 check((isa_2028_partial, isa_2028_full, isa_2028_zero) == (30_000_000, 20_000_000, 40_000_000),
       "생산적금융 ISA 연간 한도 계산 불일치")
@@ -1160,6 +1201,136 @@ for slug, raw in pages.items():
               f"{slug}: byline의 '편집 원칙' 링크가 /editorial-policy가 아님")
 check(byline_ok >= len(pages) - 1,
       f"공통 편집 byline이 적용된 글이 {byline_ok}개뿐(공통 컴포넌트 사용 글 {len(pages) - 1}개 이상이어야 함)")
+# ---------- 8차 초기 글 개선: 연봉 실수령액 계산기(2027년 1월분 기본·2026년 모드) ----------
+salary_raw = pages.get("salary-calculator", "")
+salary_art = re.search(r"<article[^>]*>(.*?)</article>", salary_raw, re.S)
+salary_body = salary_art.group(1) if salary_art else ""
+salary_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", salary_body, flags=re.S)
+salary_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", salary_body_nolog)))
+salary_title_m = re.search(r"<title>(.*?)</title>", salary_raw, re.S)
+salary_title = html.unescape(salary_title_m.group(1)) if salary_title_m else ""
+salary_desc_m = re.search(r'<meta name="description" content="(.*?)"', salary_raw, re.S)
+salary_desc = html.unescape(salary_desc_m.group(1)) if salary_desc_m else ""
+check("2027 연봉 실수령액 계산기" in salary_title, "salary-calculator: 제목에 '2027 연봉 실수령액 계산기' 없음")
+check("2027년 1월분 국민연금 5.0%·장기요양 13.90% 기준, 2026년 모드 전환 가능" in salary_desc,
+      "salary-calculator: 설명 메타에 2027년 요율·2026년 모드 문구 없음")
+check("og-salary-calculator-2027.png" in salary_raw, "salary-calculator: OG 이미지가 2027용으로 바뀌지 않음")
+for token in ("2027년 1월분 (기본)", "2026년", "2027년 7월", "659만 원", "404,892원", "416,446원", "11,554원", "참고용"):
+    check(token in salary_text, f"salary-calculator: 본문에 '{token}' 없음")
+check("2026 4대보험·세금" not in salary_text and "2026년 요율 기준" not in salary_text,
+      "salary-calculator: 2026년 기준이라는 옛 문구가 남아 있음")
+check("<b>" not in salary_text and "<br" not in salary_text and "&lt;b&gt;" not in salary_text,
+      "salary-calculator: 본문에 태그가 글자로 노출됨")
+check("이 계산기를 다른 곳에 붙여 넣기" in salary_raw, "salary-calculator: 임베드 코드 박스 없음")
+embed_salary_path = os.path.join(OUT, "embed", "salary-calculator.html")
+check(os.path.exists(embed_salary_path), "embed/salary-calculator.html 없음")
+if os.path.exists(embed_salary_path):
+    embed_salary_raw = open(embed_salary_path, encoding="utf-8").read()
+    check("2027년 1월분 (기본)" in embed_salary_raw and "2026년" in embed_salary_raw,
+          "embed/salary-calculator.html: 2027/2026 연도 토글 없음")
+
+# ---------- 8차 초기 글 개선: 구직급여 2027년 하한·상한 비교 ----------
+unemp_raw = pages.get("unemployment-benefits", "")
+unemp_art = re.search(r"<article[^>]*>(.*?)</article>", unemp_raw, re.S)
+unemp_body = unemp_art.group(1) if unemp_art else ""
+unemp_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", unemp_body, flags=re.S)
+unemp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", unemp_body_nolog)))
+unemp_title_m = re.search(r"<title>(.*?)</title>", unemp_raw, re.S)
+unemp_title = html.unescape(unemp_title_m.group(1)) if unemp_title_m else ""
+check("2027 구직급여(실업급여) — 하한 68,480원·상한 68,100원" in unemp_title,
+      "unemployment-benefits: 제목에 2027 구직급여·하한 68,480원·상한 68,100원 없음")
+for token in ("68,480원", "68,100원", "380원", "66,048원", "2,052원", "2027년 1월 1일 이후 이직자",
+              "2026년 이직자", "103%", "법령 개정 전", "고용노동부", "8,560원", "34,240원", "8,217,600원"):
+    check(token in unemp_text, f"unemployment-benefits: 본문에 '{token}' 없음")
+check("2026년 이직자 기준" not in unemp_text, "unemployment-benefits: 2026년 이직자 기준이라는 옛 표현이 남아 있음")
+check("<b>" not in unemp_text and "<br" not in unemp_text and "&lt;b&gt;" not in unemp_text,
+      "unemployment-benefits: 본문에 태그가 글자로 노출됨")
+for link in ("/blog/2027-minimum-wage", "/blog/2027-january-paystub", "/blog/salary-calculator"):
+    check(f'href="{link}"' in unemp_raw, f"unemployment-benefits: 내부링크 {link} 없음")
+unemp_tables = re.findall(r"<table[^>]*>(.*?)</table>", unemp_raw, re.S)
+unemp_first = unemp_tables[0] if unemp_tables else ""
+check("2026년 이직자" in unemp_first and "2027년 1월 1일 이후 이직자" in unemp_first,
+      "unemployment-benefits: 첫 표가 2026년·2027년 이직자 비교표가 아님")
+check("2027년 1월 1일 이후 이직자" in unemp_text and "법령 개정 전" in unemp_text,
+      "unemployment-benefits: 이직일 기준·개정 전 표시 없음")
+
+# ---------- 8차 초기 글 개선: 근로장려금 2027년 귀속 개정 금액·신청 시점 ----------
+wi_raw = pages.get("work-incentive", "")
+wi_art = re.search(r"<article[^>]*>(.*?)</article>", wi_raw, re.S)
+wi_body = wi_art.group(1) if wi_art else ""
+wi_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", wi_body, flags=re.S)
+wi_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", wi_body_nolog)))
+wi_title_m = re.search(r"<title>(.*?)</title>", wi_raw, re.S)
+wi_title = html.unescape(wi_title_m.group(1)) if wi_title_m else ""
+wi_desc_m = re.search(r'<meta name="description" content="(.*?)"', wi_raw, re.S)
+wi_desc = html.unescape(wi_desc_m.group(1)) if wi_desc_m else ""
+check("2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터" in wi_title,
+      "work-incentive: 제목에 '2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터' 없음")
+for token in ("2027년 9월 신청분부터", "165/285/330만 원", "2026년 귀속"):
+    check(token in wi_desc, f"work-incentive: 설명 메타에 '{token}' 없음")
+for token in ("2,600만 원", "3,700만 원", "5,200만 원", "180만 원", "310만 원", "360만 원",
+              "2,200만 원", "3,200만 원", "4,400만 원", "165만 원", "285만 원", "330만 원",
+              "2027년 9월 신청분", "2028년 5월 정기신청분", "2026년 귀속", "지급일이 아닙니다",
+              "국세청 공지 전", "임금근로자", "소상공인"):
+    check(token in wi_text, f"work-incentive: 본문에 '{token}' 없음")
+check("2026 근로장려금 조건" not in wi_text and "2026 근로장려금 조건" not in wi_title,
+      "work-incentive: 2026년 기준 제목이 남아 있음")
+check("<b>" not in wi_text and "<br" not in wi_text and "&lt;b&gt;" not in wi_text,
+      "work-incentive: 본문에 태그가 글자로 노출됨")
+for link in ("/blog/2027-minimum-wage", "/blog/basic-pension-deduction", "/blog/2027-january-paystub"):
+    check(f'href="{link}"' in wi_raw, f"work-incentive: 내부링크 {link} 없음")
+wi_rel = re.search(r'<div class="rel-cards">(.*?)</div>', wi_raw, re.S)
+check(wi_rel and wi_rel.group(1).count('class="rel-card"') >= 4,
+      "work-incentive: 관련 글 카드가 4개 미만")
+
+# 표의 2026년·2027년 금액을 원 단위 상수에서 다시 계산해 셀과 대조
+def man(n):
+    return f"{n // 10000:,}만 원"
+wi_income = {"단독": (2200, 2600), "홑벌이": (3200, 3700), "맞벌이": (4400, 5200)}
+wi_max = {"단독": (165, 180), "홑벌이": (285, 310), "맞벌이": (330, 360)}
+wi_tables = re.findall(r"<table[^>]*>(.*?)</table>", wi_raw, re.S)
+wi_first = wi_tables[0] if wi_tables else ""
+wi_rows = re.findall(r"<tr>(.*?)</tr>", wi_first, re.S)
+wi_cells = [[html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c))).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)] for r in wi_rows]
+wi_cells = [c for c in wi_cells if c]
+check(wi_cells and wi_cells[0][1:] == ["2026년 귀속 (2027년 5월 정기신청)", "2027년 귀속 (임금근로자 2027년 9월 신청분부터)"],
+      "work-incentive: 첫 표 헤더가 2026년 귀속·2027년 귀속 두 열이 아님")
+for kind in ("단독", "홑벌이", "맞벌이"):
+    row_i = next((c for c in wi_cells if c and f"{kind} 소득요건" in c[0]), None)
+    exp_i = [f"{man(wi_income[kind][0] * 10000)} 미만", f"{man(wi_income[kind][1] * 10000)} 미만"]
+    check(row_i and row_i[1:] == exp_i, f"work-incentive: {kind} 소득요건 셀 값이 재계산과 다름({exp_i})")
+    row_m = next((c for c in wi_cells if c and f"{kind} 최대 지급액" in c[0]), None)
+    exp_m = [man(wi_max[kind][0] * 10000), man(wi_max[kind][1] * 10000)]
+    check(row_m and row_m[1:] == exp_m, f"work-incentive: {kind} 최대지급액 셀 값이 재계산과 다름({exp_m})")
+check(wi_max["단독"][1] - wi_max["단독"][0] == 15 and wi_max["홑벌이"][1] - wi_max["홑벌이"][0] == 25
+      and wi_max["맞벌이"][1] - wi_max["맞벌이"][0] == 30,
+      "work-incentive: 최대지급액 인상폭(15/25/30만 원) 계산 불일치")
+check(wi_income["단독"][1] - wi_income["단독"][0] == 400 and wi_income["홑벌이"][1] - wi_income["홑벌이"][0] == 500
+      and wi_income["맞벌이"][1] - wi_income["맞벌이"][0] == 800,
+      "work-incentive: 소득요건 인상폭(400/500/800만 원) 계산 불일치")
+
+# 화면 FAQ와 FAQPage 구조화 데이터가 같은 4문항인지 확인
+wi_faq_visible = re.findall(r"<p><strong>Q(\d)\.\s*(.*?)</strong>", wi_body_nolog, re.S)
+wi_ld = []
+for raw_ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', wi_raw, re.S):
+    try:
+        wi_ld.append(json.loads(raw_ld))
+    except Exception as exc:
+        check(False, f"work-incentive: JSON-LD 파싱 실패 {exc}")
+wi_faq_schema = next((d for d in wi_ld if isinstance(d, dict) and d.get("@type") == "FAQPage"), None)
+check(wi_faq_schema is not None, "work-incentive: FAQPage 구조화 데이터 없음")
+if wi_faq_schema:
+    wi_qs = wi_faq_schema.get("mainEntity", [])
+    check(len(wi_qs) == 4, f"work-incentive: FAQPage 문항 수가 4가 아님({len(wi_qs)})")
+    check(len(wi_faq_visible) == 4, f"work-incentive: 화면 FAQ 문항 수가 4가 아님({len(wi_faq_visible)})")
+    check([q.get("name", "") for q in wi_qs] == [html.unescape(t).strip() for _, t in wi_faq_visible],
+          "work-incentive: FAQPage 질문이 화면 FAQ 질문과 다름")
+    wi_answers = [html.unescape(re.sub(r"\s+", " ", a)).strip() for a in re.findall(r"A\d\.\s*(.*?)</p>", wi_body_nolog, re.S)]
+    wi_schema_answers = [q.get("acceptedAnswer", {}).get("text", "") for q in wi_qs]
+    check(len(wi_answers) == 4 and wi_answers == wi_schema_answers,
+          "work-incentive: FAQPage 답변이 화면 FAQ 답변과 다름")
+    check("2027년 9월 신청분부터 금액이 오르나요?" in wi_text, "work-incentive: 화면 FAQ에 2027년 9월 신청분 문항 없음")
+check(wi_raw.count('type="application/ld+json"') == 3, "work-incentive: 구조화 데이터 스크립트가 Article·Breadcrumb·FAQ 3개가 아님")
 
 if errors:
     print(f"검증 실패 {len(errors)}건:")
@@ -1169,7 +1340,10 @@ if errors:
 
 print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개)")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
-print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험, 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
+print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 396,457원, 비과세 0원 404,892원→416,446원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
+print(f"- 연봉 실수령액 계산기: 2027년 1월분 기본·2026년 모드 토글, 2027년 7월 기준소득월액 고시 전 안내, OG 2027 이미지, 임베드 페이지 토글 확인")
+print(f"- 구직급여: 2027년 하한 68,480원·현행 상한 68,100원(380원 차) 첫 비교표, 시간별 하한 8,560·34,240원, TF 제안 법령 개정 전 표시, 2026년 이직자 종전 기준, 내부링크 확인")
+print(f"- 근로장려금: 2026년 귀속(2,200/3,200/4,400만·165/285/330만)과 2027년 귀속(2,600/3,700/5,200만·180/310/360만) 표 재계산, 임금근로자 2027년 9월 신청분·소상공인 2028년 5월 정기신청분 구분, 화면 FAQ 4개=FAQPage 4문항, 내부링크 확인")
 print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 {len(EXPECT)}종")
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")

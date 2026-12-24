@@ -135,9 +135,9 @@ const model = {
     heading: '연말정산과 함께 준비할 것',
     items: [
       { label: '2026년 귀속 연말정산 변경사항 7가지와 2027년 일정', href: '/blog/2026-year-end-tax-changes', why: '월세·보육수당·교육비·카드 공제 한도 등 2026년 귀속분부터 달라지는 요건을 적용일 기준으로 정리했습니다.' },
-      { label: '연봉 실수령액 계산기 — 2026 4대보험·세금', href: '/blog/salary-calculator', why: '매달 떼는 소득세와 4대보험료를 알면 환급 규모를 가늠하기 쉽습니다.' },
+      { label: '2027 연봉 실수령액 계산기 — 4대보험·세금', href: '/blog/salary-calculator', why: '매달 떼는 소득세와 4대보험료를 알면 환급 규모를 가늠하기 쉽습니다.' },
       { label: '예금 이자 계산기 — 세후 이자·만기 수령액', href: '/blog/interest-calculator', why: '이자소득은 원천징수로 끝나 근로소득 연말정산 대상과 구분됩니다.' },
-      { label: '2026 근로장려금 조건·지급액·신청 일정', href: '/blog/work-incentive', why: '연말정산과 별개로 국세청이 지급하는 환급성 지원금입니다.' },
+      { label: '2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터', href: '/blog/work-incentive', why: '연말정산과 별개로 국세청이 지급하는 환급성 지원금입니다.' },
     ],
   },
   bridge: {
