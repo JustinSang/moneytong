@@ -173,7 +173,7 @@ const model = {
       { label: '2027년 9월 재산세 후반기 — 7월에 낸 1/2, 9월에 또 내나', href: '/blog/2027-september-property-tax-second-half', why: '7월 1기분을 낸 뒤 9월 2기분과 토지분 고지서에서 다시 확인할 항목입니다.' },
       { label: '취득세 계산기 — 주택 취득세·생애최초 감면', href: '/blog/acquisition-tax-calculator', why: '취득세는 취득할 때 한 번, 재산세는 6월 1일 기준으로 매년 부과됩니다.' },
       { label: '기초연금 소득인정액 — 근로소득·재산 공제', href: '/blog/basic-pension-deduction', why: '공시가격은 재산세 과표뿐 아니라 기초연금 재산 환산액에도 쓰입니다.' },
-      { label: '2026 기초연금 — 기준연금액·선정기준액·신청', href: '/blog/basic-pension', why: '집값이 오르면 재산 환산액이 커져 기초연금 수급 여부가 달라질 수 있습니다.' },
+      { label: '2027 기초연금 — 2026년 기준연금액과 2027년 4월 개편안 비교', href: '/blog/basic-pension', why: '집값이 오르면 재산 환산액이 커져 기초연금 수급 여부가 달라질 수 있습니다.' },
       { label: '자동차세 계산기 — 배기량·차령으로 내 차 세금', href: '/blog/car-tax-calculator', why: '7월에는 재산세와 자동차세 정기분 고지서가 함께 나오는 가구가 많습니다.' },
       { label: '2027년 자동차세 연납 — 1월 16일~2월 1일 절감액', href: '/blog/2027-car-tax-prepayment', why: '6월·12월 자동차세 정기분을 1월에 미리 낼 때의 공제액과 환급 절차를 확인할 수 있습니다.' },
     ],

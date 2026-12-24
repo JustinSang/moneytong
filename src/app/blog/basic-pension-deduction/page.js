@@ -131,7 +131,7 @@ const model = {
     type: 'related',
     heading: '소득인정액을 더 파고들 때',
     items: [
-      { label: '2026 기초연금 — 기준연금액·선정기준액·신청', href: '/blog/basic-pension', why: '소득인정액이 선정기준액 아래인지가 수급 여부를 가르는 마지막 단계입니다.' },
+      { label: '2027 기초연금 — 2026년 기준연금액과 2027년 4월 개편안 비교', href: '/blog/basic-pension', why: '소득인정액이 선정기준액 아래인지가 수급 여부를 가르는 마지막 단계입니다.' },
       { label: '국민연금 예상수령액 — 수령 나이·조회 방법', href: '/blog/national-pension', why: '국민연금 수령액이 소득인정액의 연금소득 항목에 반영됩니다.' },
       { label: '노인장기요양보험 등급별 한도·본인부담', href: '/blog/long-term-care-insurance', why: '재산 환산액에 쓰는 기본재산액은 기초연금과 장기요양이 서로 다릅니다.' },
     ],

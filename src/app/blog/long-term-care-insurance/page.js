@@ -147,7 +147,7 @@ const model = {
     items: [
       { label: '국민건강보험 본인부담상한제 환급금 조회', href: '/blog/health-insurance-refund', why: '요양병원 120일 초과 입원비는 상한제로 돌려받을 수 있어 본인부담이 겹칩니다.' },
       { label: '건강보험 피부양자 자격과 임의계속가입', href: '/blog/health-insurance-dependent', why: '장기요양보험료는 건강보험료에 연동되어 자격 변화에 영향을 받습니다.' },
-      { label: '2026 기초연금 — 기준연금액·선정기준액·신청', href: '/blog/basic-pension', why: '재가급여를 이용해도 기초연금 수급 여부는 소득인정액으로 따로 판단합니다.' },
+      { label: '2027 기초연금 — 2026년 기준연금액과 2027년 4월 개편안 비교', href: '/blog/basic-pension', why: '재가급여를 이용해도 기초연금 수급 여부는 소득인정액으로 따로 판단합니다.' },
     ],
   },
   bridge: {

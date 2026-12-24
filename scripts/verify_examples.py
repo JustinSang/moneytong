@@ -1405,6 +1405,75 @@ check(pt_400["base"] == 176_000_000 and pt_400["main"] == 232_000,
 check(pt_calc(1_000_000_000, "A")["main"] == 1_170_000,
       "property-tax-calculator: 공시가 9억 초과 가정 A는 표준세율(0.40%−630,000)이어야 함")
 
+# ── r8b ② basic-pension: 2026년 현행 vs 2027년 4월 개편안(본회의 전)·고시 전 검산 ──
+bp_raw = pages.get("basic-pension", "")
+bp_art = re.search(r"<article[^>]*>(.*?)</article>", bp_raw, re.S)
+bp_body = bp_art.group(1) if bp_art else ""
+bp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", bp_body)))
+bp_title_m = re.search(r"<title>(.*?)</title>", bp_raw, re.S)
+bp_title = html.unescape(bp_title_m.group(1)) if bp_title_m else ""
+bp_desc_m = re.search(r'<meta name="description" content="(.*?)"', bp_raw, re.S)
+bp_desc = html.unescape(bp_desc_m.group(1)) if bp_desc_m else ""
+bp_badge_m = re.search(r'<p class="status-badge">(.*?)</p>', bp_raw, re.S)
+bp_badge = html.unescape(re.sub(r"<[^>]+>", "", bp_badge_m.group(1))) if bp_badge_m else ""
+check("2027 기초연금" in bp_title and "2026년 기준연금액" in bp_title and "2027년 4월 개편안 비교" in bp_title,
+      "basic-pension: 제목이 2027 기초연금·2026년 기준연금액·2027년 4월 개편안 비교 기준이 아님")
+check("확정" not in bp_title, "basic-pension: 제목에 '확정' 표현이 있음")
+check(bp_badge == "2027년 4월 시행 추진 · 2026년 12월 24일 기준 본회의 전",
+      f"basic-pension: 상단 배지가 '2027년 4월 시행 추진 · 2026년 12월 24일 기준 본회의 전'이 아님({bp_badge})")
+check("확정" not in bp_badge, "basic-pension: 배지에 '확정' 표현이 있음")
+for token in ("2026년 기초연금 기준연금액", "34만 9,700원", "247만", "395만 2,000원", "2027년 4월 개편안", "본회의 전", "고시 전"):
+    check(token in bp_desc, f"basic-pension: 설명 메타에 '{token}' 없음")
+check("확정" not in bp_desc, "basic-pension: 설명 메타에 '확정' 표현이 있음")
+check("2027년 확정" not in bp_text and "2027년 4월 확정" not in bp_text,
+      "basic-pension: 본문에 '2027년 확정'·'2027년 4월 확정' 표현이 있음")
+# 첫 표: 2026년 현행 vs 2027년 4월 개편안(본회의 전)
+bp_tables = re.findall(r"<table[^>]*>(.*?)</table>", bp_body, re.S)
+bp_first = bp_tables[0] if bp_tables else ""
+bp_head = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<th[^>]*>(.*?)</th>", bp_first, re.S)]
+check(bp_head == ["구분", "2026년 현행", "2027년 4월 개편안 (본회의 전)"],
+      f"basic-pension: 첫 표 머리글이 3열 비교표가 아님({bp_head})")
+bp_rows = []
+for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", bp_first, re.S):
+    cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+    if cells:
+        bp_rows.append(cells)
+check(len(bp_rows) == 4, f"basic-pension: 첫 표 데이터 행이 4개가 아님({len(bp_rows)})")
+bp_expect_rows = [
+    ["기준연금액", "349,700원", "3구간 38만·35.9만·35만 원 구조"],
+    ["선정기준액", "단독 247만·부부 395.2만 원", "개편안에 따른 조정 여부 확인 필요"],
+    ["시행 시점", "현행", "2027년 4월 시행 추진"],
+    ["소급", "—", "1~3월 물가상승분 소급 지급 방안 논의"],
+]
+for i, exp in enumerate(bp_expect_rows):
+    got = bp_rows[i] if i < len(bp_rows) else []
+    check(got == exp, f"basic-pension: 첫 표 {i + 1}행이 다름({got} != {exp})")
+# 2026년 현행 금액 검산
+bp_single = 349_700
+bp_couple_each = round(bp_single * 0.8)
+bp_couple = bp_couple_each * 2
+check((bp_couple_each, bp_couple, bp_couple - bp_single) == (279_760, 559_520, 209_820),
+      "basic-pension: 부부감액 20% 검산 불일치")
+bp_we = re.search(r'<section class="worked-example">(.*?)</section>', bp_raw, re.S)
+bp_we_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", bp_we.group(1)))) if bp_we else ""
+for value in (bp_single, bp_couple_each, bp_couple, bp_couple - bp_single):
+    check(won(value) in bp_we_text, f"basic-pension: 계산 예시에 {won(value)} 없음")
+check("349,700 × (1 − 20%)" in bp_we_text and "279,760 × 2" in bp_we_text,
+      "basic-pension: 계산 예시 산식 표기 없음")
+for token in ("2027년 기준연금액", "고시 전", "의안번호 2224166", "38만 원은 법률에 숫자로 적힌 금액이 아니라 정부안 수치",
+              "부부감액 10% 완화는 하위 45% 이하에만", "2027년 4월 시행 추진", "1~3월 물가상승분 소급 지급 방안 논의",
+              "2027년 4월 개편안 (본회의 전)", "고시가 나오면 이 표와 계산 예시를 다시 업데이트"):
+    check(token in bp_text, f"basic-pension: 본문에 '{token}' 없음")
+for link in ("/blog/2027-april-basic-pension-reform", "/blog/basic-pension-deduction", "/blog/national-pension"):
+    check(f'href="{link}"' in bp_raw, f"basic-pension: 내부링크 {link} 없음")
+bp_rel = re.search(r'<div class="rel-cards">(.*?)</div>', bp_raw, re.S)
+check(bp_rel and bp_rel.group(1).count('class="rel-card"') >= 4,
+      "basic-pension: 관련 글 카드가 4개 미만")
+check("2027 기초연금, 신청 전에 많이 묻는 5가지" in bp_text and "Q5. 2027년 기준연금액은 얼마인가요?" in bp_text,
+      "basic-pension: 화면 FAQ 5문항 확인 실패")
+check("아직 확정되지 않았습니다" in bp_text and "국회 본회의 전입니다" in bp_text,
+      "basic-pension: 개편안 확정 아님·본회의 전 안내 없음")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -1432,3 +1501,4 @@ print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate
 print("- 신뢰 페이지 /about·/editorial-policy·/corrections: 3개 정적 페이지·필수 문구·title/description/canonical/OG·BreadcrumbList·쓰지 않은 문구 없음·sitemap lastmod·푸터/문의 페이지 링크 확인")
 print(f"- 공통 편집 byline: {byline_ok}개 글에 '머니통 편집팀 · 편집 원칙'(/editorial-policy) 링크, 대표 글 {', '.join(BYLINE_SLUGS)} 확인")
 print("- 재산세 계산기(2027년 7월): 제목 2026년 제거·연장/종료 2모드·본회의 전 배지·2027년 7월/9월 일정 링크, 가정 A 859,200원·가정 B 1,476,000원(차이 616,800원·71.8%) 재계산 일치 확인")
+print("- 기초연금(2027): 2026년 현행 vs 2027년 4월 개편안(본회의 전) 3열 비교표·고시 전 배지·3구간 38/35.9/35만 원 표기, 349,700원·279,760원·559,520원·차이 209,820원 재계산 일치 확인")
