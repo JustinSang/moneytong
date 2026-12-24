@@ -414,6 +414,11 @@ const model = {
       },
     ],
   },
+  pdfDownload: {
+    href: '/downloads/2028-january-paycheck-checklist.pdf',
+    label: '2028년 1월 월급·연말정산 체크리스트 PDF 다운로드',
+    note: 'A4 1장 · 기준일 2026년 12월 24일 · 2027년 8~12월 발표 반영 예정',
+  },
   bridge: {
     heading: '2027년 귀속 연말정산, 바뀌는 것은 세 가지입니다',
     body:

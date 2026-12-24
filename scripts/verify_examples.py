@@ -10,6 +10,7 @@
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
+10) 2028년 1월 월급·연말정산 체크리스트 PDF의 존재·%PDF 헤더·크기, 새 글·계산기 허브·체크리스트 페이지의 PDF 링크, 홈의 PDF/RSS 링크·이메일 입력란 없음·sitemap 제외 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
 import glob
@@ -905,6 +906,39 @@ if os.path.exists(checklist_path):
 else:
     print_checklist_note = False
 
+# 2028년 1월 월급·연말정산 체크리스트 PDF 배포: 정적 PDF·새 글/허브/체크리스트 링크·홈 업데이트 알림·sitemap 제외 확인
+PDF_2028 = "downloads/2028-january-paycheck-checklist.pdf"
+pdf_2028_out = os.path.join(OUT, PDF_2028)
+pdf_2028_src = os.path.join("public", PDF_2028)
+for pdf_label, pdf_file in (("빌드 PDF", pdf_2028_out), ("원본 PDF", pdf_2028_src)):
+    check(os.path.exists(pdf_file), f"{pdf_label} 없음: {PDF_2028}")
+    if os.path.exists(pdf_file):
+        check(os.path.getsize(pdf_file) > 50000, f"{pdf_label} 크기 부족: {os.path.getsize(pdf_file)} bytes")
+        check(open(pdf_file, "rb").read(5) == b"%PDF-", f"{pdf_label} 파일 형식 오류(%PDF 헤더 없음)")
+
+tax_pdf_raw = pages.get("2027-year-end-tax-changes", "")
+tax_pdf_text = html.unescape(tax_pdf_raw).replace("<!-- -->", "")
+check(f'href="/{PDF_2028}"' in tax_pdf_raw, "2027-year-end-tax-changes: 2028년 1월 체크리스트 PDF 링크 없음")
+check(re.search(r'<a[^>]*href="/downloads/2028-january-paycheck-checklist\.pdf"[^>]*download', tax_pdf_raw),
+      "2027-year-end-tax-changes: PDF 링크에 download 속성 없음")
+check("2028년 1월 월급·연말정산 체크리스트 PDF 다운로드" in tax_pdf_text,
+      "2027-year-end-tax-changes: PDF 다운로드 버튼 문구 없음")
+
+if os.path.exists(hub_path):
+    check(f'href="/{PDF_2028}"' in hub_raw, "계산기 허브: 2028년 1월 체크리스트 PDF 링크 없음")
+    check(re.search(r'<a[^>]*href="/downloads/2028-january-paycheck-checklist\.pdf"[^>]*download', hub_raw),
+          "계산기 허브: 2028년 1월 체크리스트 PDF 링크에 download 속성 없음")
+    check('href="/checklists/2027-h2-tax-checklist.pdf"' in hub_raw, "계산기 허브: 기존 2027-h2 PDF 링크 없음")
+
+if os.path.exists(checklist_path):
+    check(f'href="/{PDF_2028}"' in checklist_raw, "체크리스트: 2028년 1월 체크리스트 PDF 링크 없음")
+    check(re.search(r'<a[^>]*href="/downloads/2028-january-paycheck-checklist\.pdf"[^>]*download', checklist_raw),
+          "체크리스트: 2028년 1월 체크리스트 PDF 링크에 download 속성 없음")
+    check('href="/checklists/2027-h2-tax-checklist.pdf"' in checklist_raw, "체크리스트: 기존 2027-h2 PDF 링크 없음")
+
+check(f"/{PDF_2028}" not in sitemap_raw and "/downloads/" not in sitemap_raw,
+      "sitemap.xml: 2028년 1월 체크리스트 PDF가 포함됨")
+
 # RSS 피드 확인
 rss_path = os.path.join(OUT, "rss.xml")
 check(os.path.exists(rss_path), "rss.xml 없음")
@@ -933,6 +967,13 @@ if os.path.exists(rss_path):
 index_raw = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
 check('rel="alternate"' in index_raw and 'application/rss+xml' in index_raw and '/rss.xml' in index_raw,
       "index.html: RSS alternate 링크 없음")
+check(re.search(r'<a[^>]*href="/downloads/2028-january-paycheck-checklist\.pdf"[^>]*download', index_raw),
+      "홈: 2028년 1월 체크리스트 PDF 다운로드 링크 없음")
+check(re.search(r'<a[^>]*href="/rss\.xml"', index_raw), "홈: RSS 구독 링크 없음")
+check("업데이트 알림" in index_raw, "홈: '업데이트 알림' 제목 없음")
+check('type="email"' not in index_raw, "홈: 이메일 입력란(type=email)이 존재함")
+check("뉴스레터 구독" not in index_raw, "홈: '뉴스레터 구독' 문구가 남아 있음")
+check("곧 발송" not in index_raw, "홈: '곧 발송' 약속 문구가 있음")
 
 if errors:
     print(f"검증 실패 {len(errors)}건:")
@@ -952,5 +993,6 @@ print(f"- 계산기 임베드 /embed/[slug]: {embed_ok}개 정적 페이지·rob
 print(f"- 임베드 코드 박스: {', '.join(EMBED_CODE_SLUGS)} 3개 글에만 iframe 코드·UTM 예시·복사 버튼 확인")
 if print_checklist_note:
     print(f"- 체크리스트 /checklists/2027-h2: 8~12월 5개 월 섹션·체크박스 {checkbox_count}개·최종 확인 문구·PDF 링크·계산기 허브 일정/체크리스트 링크·관련 글 3곳·sitemap.xml 확인")
+print(f"- 2028년 1월 체크리스트 PDF: {PDF_2028} ({os.path.getsize(pdf_2028_out):,} bytes, %PDF) · 새 글/계산기 허브/체크리스트 링크·홈 PDF/RSS·이메일 입력란 없음·sitemap 제외 확인")
 print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")
 print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate 확인, 홈 alternate 링크 존재")

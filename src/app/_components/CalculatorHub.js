@@ -142,6 +142,10 @@ export default function CalculatorHub() {
               <strong className="rel-card-title">📄 체크리스트 PDF 내려받기</strong>
               <span className="rel-card-why">A4 인쇄용 PDF · 2026년 12월 24일 기준</span>
             </a>
+            <a className="rel-card" href="/downloads/2028-january-paycheck-checklist.pdf" download>
+              <strong className="rel-card-title">📄 2028년 1월 월급·연말정산 체크리스트 PDF</strong>
+              <span className="rel-card-why">A4 1장 · 2027년 귀속 연말정산·2028년 1월 급여명세서·1~2월 세금 일정 · 2026년 12월 24일 기준</span>
+            </a>
           </div>
         </section>
       </article>
