@@ -75,6 +75,7 @@ export const POST_DATES = {
   '2027-housing-subscription-conversion': '2026-12-24',
   '2027-july-property-tax': '2026-12-24',
   '2027-july-vat-final-return': '2026-12-24',
+  '2027-june-fomc-exchange-rate': '2026-12-24',
 };
 
 export const SERIES = {
@@ -97,6 +98,7 @@ export const SERIES = {
       { date: '5월 22일', label: '5세대 실손보험 전환 마감', href: '/blog/2027-gen5-health-insurance-conversion' },
       { date: '5월 31일', label: '종합소득세 확정신고', href: '/blog/2027-may-comprehensive-income-tax-prep' },
       { date: '2027년 5월', label: '카드포인트 → 지역사랑상품권 개통 목표', href: '/blog/2027-may-card-point-local-voucher' },
+      { date: '6월 8~9일', label: 'FOMC·한은 5월 27일', href: '/blog/2027-june-fomc-exchange-rate' },
       { date: '7월 26일', label: '1기 부가가치세 확정신고', href: '/blog/2027-july-vat-final-return' },
     ],
     groups: [
@@ -175,6 +177,7 @@ export const SERIES = {
           'electricity-bill',
           'contract-power-calculator',
           'ev-charging-calculator',
+          '2027-june-fomc-exchange-rate',
         ],
       },
     ],
@@ -221,6 +224,7 @@ export const SERIES = {
       '2027-april-health-insurance-settlement': { labels: ['직장가입자', '4월 정산'], check: ['4월 급여명세서', '2026년 보수총액 정산', '분할납부 신청 기한'] },
       '2027-may-card-point-local-voucher': { labels: ['2027년 5월 목표', '카드포인트'], check: ['현금 아닌 지역사랑상품권', '통합조회→신청→다음 날 충전', '개시일·참여사 확인 필요'] },
       '2027-july-vat-final-return': { labels: ['2027년 7월', '부가세 확정신고'], check: ['7월 26일 월요일', '개인 1~6월·법인 구분', '4월 예정고지 기납부세액'] },
+      '2027-june-fomc-exchange-rate': { labels: ['2027년 6월', 'FOMC·환율'], check: ['6월 8~9일 FOMC', '한은 5월 27일·7월 15일', '기준금리 3.25%·환전 비용'] },
     },
   },
   '2027-housing-finance': {
