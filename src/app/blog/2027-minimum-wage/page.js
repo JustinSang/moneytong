@@ -9,11 +9,11 @@ const MOEL_1350_HOLIDAY_URL = 'https://1350.moel.go.kr/rtmview.do?id=1000059852'
 const MOEL_1350_PART_TIME_URL = 'https://1350.moel.go.kr/rtmview.do?id=1000324737';
 
 export const metadata = {
-  title: '2027년 최저임금 10,700원 — 월 2,236,300원·주휴수당·알바 계산',
+  title: '2027년 최저임금 10,700원: 월 2,236,300원·주휴수당·알바 계산',
   description:
     '2027년 최저임금 시간급 10,700원과 월 환산 2,236,300원(209시간)을 고용노동부 고시로 확인합니다. 주휴수당 요건, 시간제 근로자 가정 계산, 2026년과의 차이를 정리했습니다.',
   openGraph: {
-    title: '2027년 최저임금 10,700원 — 월 2,236,300원·주휴수당·알바 계산',
+    title: '2027년 최저임금 10,700원: 월 2,236,300원·주휴수당·알바 계산',
     description: '2027년 1월 1일부터 적용되는 최저임금과 주휴수당, 시간제 근로자 계산 예시를 공식 자료로 확인합니다.',
     url: 'https://moneytong.com/blog/2027-minimum-wage',
     type: 'article',

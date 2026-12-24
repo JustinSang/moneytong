@@ -23,11 +23,11 @@ const MOLEG_URL =
   'https://www.moleg.go.kr/lawinfo/makingInfo.mo?mid=a10104010000&lawSeq=89364&lawCd=0&lawType=TYPE5&pageCnt=40&currentPage=1&keyField=&keyWord=&stYdFmt=&edYdFmt=&lsClsCd=&cptOfiOrgCd=';
 
 export const metadata = {
-  title: '2027년 자동차세 연납 4.58% — 1월 16일~2월 1일, 배기량별 절감액',
+  title: '2027년 자동차세 연납 4.58%: 1월 16일~2월 1일, 배기량별 절감액',
   description:
     '2027년 자동차세 연납 공제는 법정 이자율 5%를 2월~12월 남은 기간에 적용해 실효 약 4.58%입니다. 1월 16일~2월 1일 기간과 1,600·2,000·2,500cc 절감액, 신청·환급 방법을 공식 자료로 확인합니다.',
   openGraph: {
-    title: '2027년 자동차세 연납 4.58% — 1월 16일~2월 1일, 배기량별 절감액',
+    title: '2027년 자동차세 연납 4.58%: 1월 16일~2월 1일, 배기량별 절감액',
     description:
       '법정 5%가 아니라 실효 4.58%인 이유와 1,600·2,000·2,500cc 1월 연납 절감액, 위택스 신청과 환급 절차를 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-car-tax-prepayment',

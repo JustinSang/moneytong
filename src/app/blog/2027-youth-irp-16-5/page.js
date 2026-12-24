@@ -10,11 +10,11 @@ const ENFORCEMENT_URL = 'https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=003956&
 const FSS_URL = 'https://eiec.kdi.re.kr/policy/materialView.do?num=219577';
 
 export const metadata = {
-  title: '2027년 청년 IRP 16.5% — 1월 1일 이후 납입분, 연금저축과 차이',
+  title: '2027년 청년 IRP 16.5%: 1월 1일 이후 납입분, 연금저축과 차이',
   description:
     '2027년 1월 1일 이후 퇴직연금계좌(IRP·DC형) 납입분부터 대통령령으로 정하는 청년은 소득 요건 없이 세액공제율 15%(지방소득세 포함 16.5%)가 적용됩니다. 연금저축은 청년 우대 대상이 아니고, 2026년 납입분은 기존 13.2%·16.5% 그대로입니다. 청년 범위는 시행령 미공포로 확정 전이며, 한도는 연 900만 원 유지, 2026년 vs 2027년 가정 계산을 정리했습니다.',
   openGraph: {
-    title: '2027년 청년 IRP 16.5% — 1월 1일 이후 납입분, 연금저축과 차이',
+    title: '2027년 청년 IRP 16.5%: 1월 1일 이후 납입분, 연금저축과 차이',
     description:
       '2027년 1월 1일 이후 퇴직연금계좌 납입분부터 청년 15%(지방세 포함 16.5%). 연금저축은 제외, 2026년 납입분은 기존 공제율, 한도는 900만 원 그대로입니다.',
     url: 'https://moneytong.com/blog/2027-youth-irp-16-5',
@@ -31,7 +31,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 청년 IRP 16.5% — 1월 1일 이후 납입분, 연금저축과 차이',
+  title: '2027년 청년 IRP 16.5%: 1월 1일 이후 납입분, 연금저축과 차이',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-youth-irp-16-5',

@@ -6,11 +6,11 @@ const APPLYHOME_URL = 'https://www.applyhome.co.kr';
 const NHUF_URL = 'https://nhuf.molit.go.kr';
 
 export const metadata = {
-  title: '2027년 청약통장 전환 — 9월 30일 전, 전환 즉시 3.1%',
+  title: '2027년 청약통장 전환: 9월 30일 전, 전환 즉시 3.1%',
   description:
     '청약예금·부금·저축의 주택청약종합저축 전환기한이 2027년 9월 30일까지 1년 연장됐습니다. 전환은 선택이며, 국민·민영 모두 청약 가능, 기존 유형은 기존 가입기간·납입실적 인정, 종전 가입기간을 합산해 전환 즉시 최고금리 3.1%가 적용되는 구조입니다. 9월 30일 이후 미전환 처리·명의변경·소득공제 적용은 미확인입니다.',
   openGraph: {
-    title: '2027년 청약통장 전환 — 9월 30일 전, 전환 즉시 3.1%',
+    title: '2027년 청약통장 전환: 9월 30일 전, 전환 즉시 3.1%',
     description:
       '전환기한 2027년 9월 30일(목). 청약예금·부금·저축을 종합저축으로 바꾸면 국민·민영 모두 청약 가능하고, 기존 유형은 기존 실적이 인정됩니다. 종전 가입기간을 인정받아 전환 즉시 3.1%도 확인하세요. 9월 30일 이후 처리·명의변경·소득공제는 미확인입니다.',
     url: 'https://moneytong.com/blog/2027-housing-subscription-conversion',
@@ -27,7 +27,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 청약통장 전환 — 9월 30일 전, 전환 즉시 3.1%',
+  title: '2027년 청약통장 전환: 9월 30일 전, 전환 즉시 3.1%',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-housing-subscription-conversion',

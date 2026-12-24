@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '2026년 귀속 연말정산의 연금계좌 세액공제 한도와 월세·대중교통·교육비 요건을 정리했습니다. 최대 공제액은 실제 환급액과 다르며, 개인별 세액과 기납부세액에 따라 정산 결과가 달라집니다.',
   openGraph: {
-    title: '2026 귀속 연말정산 — 공제 요건과 실제 정산 안내',
+    title: '2026 귀속 연말정산: 공제 요건과 실제 정산 안내',
     description: '2026 귀속 연말정산 공제 요건을 살펴보세요. 공제액과 실제 환급액은 다를 수 있습니다.',
     url: 'https://moneytong.com/blog/year-end-tax',
     type: 'article',
@@ -29,7 +29,7 @@ const SOURCE_URLS = [
 ];
 
 const model = {
-  title: '2026 귀속 연말정산 — 연금계좌·월세·카드 공제 확인하기',
+  title: '2026 귀속 연말정산: 연금계좌·월세·카드 공제 확인하기',
   postMeta: '2026-09-02 · 머니통',
   articleType: 'guide',
   slug: 'year-end-tax',

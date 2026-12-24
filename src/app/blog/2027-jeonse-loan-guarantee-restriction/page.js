@@ -7,11 +7,11 @@ const FSC_GUIDANCE_URL =
   'https://better.fsc.go.kr/fsc_new/file/displayFile.do?filePath=/2026/08/28&orgFileName=260813_%EC%A3%BC%ED%83%9D%EB%8B%B4%EB%B3%B4%EB%8C%80%EC%B6%9C%EC%97%90%20%EB%8C%80%ED%95%9C%20%EB%A6%AC%EC%8A%A4%ED%81%AC%20%EA%B4%80%EB%A6%AC%20%EA%B8%B0%EC%A4%80%20%ED%96%89%EC%A0%95%EC%A7%80%EB%8F%84.pdf&sysFileName=9150b4d6f5564462ab5cf218254697e9.pdf';
 
 export const metadata = {
-  title: '2027년 전세대출 보증 제한 — 비거주 1주택자, 1주택자 보증비율 70%',
+  title: '2027년 전세대출 보증 제한: 비거주 1주택자, 1주택자 보증비율 70%',
   description:
     '2027년 1월 1일 시행 예정인 금융위원회 전세대출 보증 제한을 정리합니다. 수도권·규제지역 아파트를 임대 중이고 부부 모두 실거주한 적이 없는 비거주 1주택자 3조건, 예외 5가지, 1주택자 보증비율 80%→70%·90%→80%, 2027년 이전 대출 경과조치의 확인 상태를 구분합니다.',
   openGraph: {
-    title: '2027년 전세대출 보증 제한 — 비거주 1주택자, 1주택자 보증비율 70%',
+    title: '2027년 전세대출 보증 제한: 비거주 1주택자, 1주택자 보증비율 70%',
     description:
       '2027년 1월 1일 시행 예정. 비거주 1주택자 제한은 3조건을 모두 충족해야 하고, 1주택자 보증비율은 수도권·규제지역 80%→70%, 그 외 90%→80%입니다. 무주택자는 현행 그대로입니다.',
     url: 'https://moneytong.com/blog/2027-jeonse-loan-guarantee-restriction',
@@ -28,7 +28,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 전세대출 보증 제한 — 비거주 1주택자, 1주택자 보증비율 70%',
+  title: '2027년 전세대출 보증 제한: 비거주 1주택자, 1주택자 보증비율 70%',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-jeonse-loan-guarantee-restriction',

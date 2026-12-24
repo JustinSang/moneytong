@@ -14,11 +14,11 @@ const LAW_INCOME_URL =
   'https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=292829';
 
 export const metadata = {
-  title: '2027년 귀속 간소화 서비스 — 2028년 1월 15일은 토요일',
+  title: '2027년 귀속 간소화 서비스: 2028년 1월 15일은 토요일',
   description:
     '2028년 1월 15일은 토요일입니다. 2026년 귀속 간소화 서비스는 국세청이 2027년 1월 15일(금) 개통 예정으로 안내했고 공제자료는 46종(국민성장펀드 납입액 포함)입니다. 2027년 귀속 개통일은 2026년 12월 24일 기준 발표되지 않았습니다. 2028년 1월 14일(금)·17일(월)은 추정일이고, 2028년 3월 10일(금) 지급명세서 기한도 예상일입니다.',
   openGraph: {
-    title: '2027년 귀속 간소화 서비스 — 2028년 1월 15일은 토요일',
+    title: '2027년 귀속 간소화 서비스: 2028년 1월 15일은 토요일',
     description:
       '2026년 귀속은 2027년 1월 15일(금) 개통 예정·공제자료 46종, 일괄제공은 명단 등록 1월 14일·근로자 동의 1월 19일·회사 자료 제공 1월 20일. 2027년 귀속 개통일은 미발표이고 2028년 1월 15일은 토요일입니다. 간소화는 조회 가능한 자료일 뿐 공제 요건을 자동으로 확인해 주지 않습니다.',
     url: 'https://moneytong.com/blog/2027-year-end-tax-simplified-service',
@@ -35,7 +35,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 귀속 간소화 서비스 — 2028년 1월 15일은 토요일',
+  title: '2027년 귀속 간소화 서비스: 2028년 1월 15일은 토요일',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-year-end-tax-simplified-service',

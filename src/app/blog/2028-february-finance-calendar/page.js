@@ -15,11 +15,11 @@ const KASI_2028_URL =
   'https://astro.kasi.re.kr/life/post/calendarData?search_year=2028';
 const FSC_DEPOSIT_URL = 'https://www.fsc.go.kr/edu/news/85077';
 export const metadata = {
-  title: '2028년 2월 금융 일정 — 2월 FOMC는 없고, 금통위는 아직',
+  title: '2028년 2월 금융 일정: 2월 FOMC는 없고, 금통위는 아직',
   description:
     '2028년 2월에는 FOMC가 없습니다. 2028년 첫 FOMC는 1월 25~26일(연준 페이지 잠정 표기)이고, 한국은행 2월 금통위는 2026년 12월 24일 기준 일정이 나오지 않았습니다. 2028년은 윤년이라 2월 29일이 화요일이고, 설 연휴는 1월 26~28일이라 2월에는 없습니다. 국세청 2028년 2월 세무일정에는 2월 29일 지급명세서 5건만 올라와 있습니다.',
   openGraph: {
-    title: '2028년 2월 금융 일정 — 2월 FOMC는 없고, 금통위는 아직',
+    title: '2028년 2월 금융 일정: 2월 FOMC는 없고, 금통위는 아직',
     description:
       '2028년 2월 FOMC 없음(첫 FOMC 1월 25~26일, 잠정) · 한국은행 2월 금통위 일정 미공표(2027년은 2월 25일) · 2028년 윤년 2월 29일 화요일 · 설 연휴는 1월 26~28일 · 국세청 2월 페이지는 2월 29일 지급명세서 5건만 등재.',
     url: 'https://moneytong.com/blog/2028-february-finance-calendar',
@@ -35,7 +35,7 @@ export const metadata = {
   },
 };
 const model = {
-  title: '2028년 2월 금융 일정 — 2월 FOMC는 없고, 금통위는 아직',
+  title: '2028년 2월 금융 일정: 2월 FOMC는 없고, 금통위는 아직',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2028-february-finance-calendar',

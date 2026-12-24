@@ -18,11 +18,11 @@ const DONGA_URL =
   'https://www.donga.com/news/Economy/article/all/20260928/134744865/1';
 
 export const metadata = {
-  title: '생산적금융 ISA, 법은 1월 1일 시행인데 계좌는 언제 열리나 — 가입 전 6가지',
+  title: '생산적금융 ISA, 법은 1월 1일 시행인데 계좌는 언제 열리나: 가입 전 6가지',
   description:
     '2026년 12월 24일 기준 생산적금융 ISA는 법률 제22152호로 2027년 1월 1일 시행됩니다. 계좌 출시일과 시행령 세부 요건은 아직 확정 전입니다. 가입 대상·납입한도·비과세·편입 상품·중도해지·계좌 이전 6가지를 공식 법조문으로 정리했습니다.',
   openGraph: {
-    title: '생산적금융 ISA, 법은 1월 1일 시행인데 계좌는 언제 열리나 — 가입 전 6가지',
+    title: '생산적금융 ISA, 법은 1월 1일 시행인데 계좌는 언제 열리나: 가입 전 6가지',
     description:
       '법 시행일은 2027년 1월 1일, 계좌 출시일은 공식 확정 전입니다. 총 2억 원·미사용 한도 이월·이자·배당 비과세·청년 소득공제까지 6가지를 확인합니다.',
     url: 'https://moneytong.com/blog/2027-productive-finance-isa',
@@ -39,7 +39,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '생산적금융 ISA — 법은 1월 1일 시행, 계좌 출시일은 아직 확정 전입니다',
+  title: '생산적금융 ISA: 법은 1월 1일 시행, 계좌 출시일은 아직 확정 전입니다',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-productive-finance-isa',

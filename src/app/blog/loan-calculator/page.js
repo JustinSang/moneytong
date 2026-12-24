@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '대출 상환방식별 월 납입액과 총이자의 수학적 비교 예시, 스트레스 DSR 적용범위 확인 방법과 금융소비자보호법상 중도상환수수료 안내를 제공합니다.',
   openGraph: {
-    title: '대출 계산기 — 원리금균등 vs 원금균등 월 상환액 및 총이자 비교',
+    title: '대출 계산기: 원리금균등 vs 원금균등 월 상환액 및 총이자 비교',
     description: '원금·이율·기간으로 월 상환액과 총이자를 비교하고, 대출 규정·수수료는 공식 출처로 확인하세요.',
     url: 'https://moneytong.com/blog/loan-calculator',
     type: 'article',
@@ -21,7 +21,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '대출 계산기 — 원리금균등 vs 원금균등 월 상환액·총이자 비교 및 DSR 참고',
+  title: '대출 계산기: 원리금균등 vs 원금균등 월 상환액·총이자 비교 및 DSR 참고',
   postMeta: '2026-09-02 · 머니통',
   articleType: 'calculator',
   slug: 'loan-calculator',

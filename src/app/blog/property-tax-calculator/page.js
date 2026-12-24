@@ -1,11 +1,11 @@
 import GroundedArticle from '../../_components/GroundedArticle';
 
 export const metadata = {
-  title: '2027년 7월 재산세 계산기 — 1주택 특례 연장 가정/종료 가정',
+  title: '2027년 7월 재산세 계산기: 1주택 특례 연장 가정/종료 가정',
   description:
     '2027년 7월 주택 재산세를 공시가격으로 두 가지 가정으로 추정합니다. A는 1세대 1주택 특례 연장 가정(공정시장가액비율 43~45%, 세율 0.05%p 인하·누진공제), B는 특례 종료 가정(일반 비율 60%·표준세율)입니다. 2026년 12월 24일 기준 연장 법안은 국회 본회의 전이며, 결과는 가정에 따른 추정으로 실제 고지는 2027년 7월 지자체 고지서로 확인해야 합니다.',
   openGraph: {
-    title: '2027년 7월 재산세 계산기 — 특례 연장·종료 두 가정으로 추정',
+    title: '2027년 7월 재산세 계산기: 특례 연장·종료 두 가정으로 추정',
     description: '1주택 특례 연장(가정 A)과 종료(가정 B)를 각각 계산합니다. 2026년 12월 24일 기준 연장 법안은 본회의 전, 2027년 공시가격·비율은 확정 전입니다.',
     url: 'https://moneytong.com/blog/property-tax-calculator',
     type: 'article',
@@ -29,7 +29,7 @@ const YONHAP_URL = 'https://www.yna.co.kr/view/AKR20261221073300001';
 const WETAX_URL = 'https://www.wetax.go.kr/';
 
 const model = {
-  title: '2027년 7월 재산세 계산기 — 1주택 특례 연장 가정/종료 가정',
+  title: '2027년 7월 재산세 계산기: 1주택 특례 연장 가정/종료 가정',
   postMeta: '2026-08-20 · 머니통',
   articleType: 'calculator',
   slug: 'property-tax-calculator',

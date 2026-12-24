@@ -28,7 +28,7 @@ const sources = {
 };
 
 const model = {
-  title: '건강보험 환급금 조회·신청 — 본인부담상한제와 과오납 환급',
+  title: '건강보험 환급금 조회·신청: 본인부담상한제와 과오납 환급',
   postMeta: '2026-09-02 · 머니통',
   articleType: 'comparison',
   slug: 'health-insurance-refund',

@@ -22,11 +22,11 @@ const YNA_CAR_URL = 'https://www.yna.co.kr/view/AKR20240205132600530';
 const NHIS_SETTLE_URL = 'https://www.nhis.or.kr/renewal_popup/poster/20230125_poster_longdesc_1.html';
 
 export const metadata = {
-  title: '2027년 건강보험 지역가입자·피부양자 — 1월 고지서 전에 확인할 3가지',
+  title: '2027년 건강보험 지역가입자·피부양자: 1월 고지서 전에 확인할 3가지',
   description:
     '2027년 건강보험료율 7.19%·지역가입자 재산점수당 211.5원은 동결이고 장기요양보험료율만 0.9994%(건강보험료 대비 13.90%)로 오릅니다. 1월 고지서의 소득·재산은 2026년 11월에 반영된 자료가 2027년 10월까지 이어지며, 자동차보험료는 2024년 2월부터 폐지됐습니다. 피부양자 소득·재산 요건, 자격 변동 신고, 퇴사 후 임의계속가입까지 공식 자료로 정리했습니다.',
   openGraph: {
-    title: '2027년 건강보험 지역가입자·피부양자 — 1월 고지서 전에 확인할 3가지',
+    title: '2027년 건강보험 지역가입자·피부양자: 1월 고지서 전에 확인할 3가지',
     description:
       '건강보험료율 7.19%·점수당 211.5원 동결, 장기요양만 13.90%로 인상. 1월 고지서에 반영된 소득·재산, 피부양자 요건과 자격 변동, 퇴사 후 임의계속가입을 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-regional-health-insurance-january',
@@ -43,7 +43,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 건강보험 지역가입자·피부양자 — 1월 고지서 전에 확인할 3가지',
+  title: '2027년 건강보험 지역가입자·피부양자: 1월 고지서 전에 확인할 3가지',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-regional-health-insurance-january',

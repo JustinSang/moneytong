@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '월 사용량과 계절 구간을 기준으로 주택용 저압 요금을 참고 계산합니다. 전력산업기반기금은 현행 시행령의 2.7%이며 실제 청구액은 최신 한전 요금표와 계약조건을 확인하세요.',
   openGraph: {
-    title: '에어컨 전기세 계산기 — 여름 전기요금 한 달 얼마?',
+    title: '에어컨 전기세 계산기: 여름 전기요금 한 달 얼마?',
     description: '사용량만 넣으면 누진제·기후환경·부가세까지 예상액 바로 계산. 한전 공식 요율표와 여름철 누진제 절약 가이드.',
     url: 'https://moneytong.com/blog/electricity-bill',
     type: 'article',
@@ -23,7 +23,7 @@ export const metadata = {
 const SOURCE_URL = 'https://cyber.kepco.co.kr';
 
 const model = {
-  title: '에어컨 전기세 계산기 — 여름 전기요금 한 달 얼마 나올까?',
+  title: '에어컨 전기세 계산기: 여름 전기요금 한 달 얼마 나올까?',
   postMeta: '2026-08-10 · 머니통',
   articleType: 'calculator',
   slug: 'electricity-bill',

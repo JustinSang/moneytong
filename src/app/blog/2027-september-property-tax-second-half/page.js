@@ -25,11 +25,11 @@ const GOV24_URL = 'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000
 const WETAX_URL = 'https://www.wetax.go.kr/';
 
 export const metadata = {
-  title: '2027년 9월 재산세 후반기 — 7월에 낸 1/2, 9월에 또 내나',
+  title: '2027년 9월 재산세 후반기: 7월에 낸 1/2, 9월에 또 내나',
   description:
     '2027년 9월 재산세는 주택분 재산세 나머지 1/2과 별도 토지분입니다. 6월 1일(화) 현재 소유자가 9월 16일(목)~30일(목)에 납부하고, 9월 30일은 목요일입니다. 250만 원 초과 시 3개월 이내 분할납부, 1세대 1주택 특례는 국회 통과 전, 지자체 고지서 확인 사항을 정리했습니다.',
   openGraph: {
-    title: '2027년 9월 재산세 후반기 — 7월에 낸 1/2, 9월에 또 내나',
+    title: '2027년 9월 재산세 후반기: 7월에 낸 1/2, 9월에 또 내나',
     description:
       '9월 재산세는 토지만이 아니라 주택 나머지 1/2과 별도 토지분입니다. 9월 16일(목)~30일(목), 9월 30일 목요일, 250만 원 초과 분할납부, 1세대 1주택 특례 확정 전을 공식 자료로 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-september-property-tax-second-half',
@@ -46,7 +46,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 9월 재산세 후반기 — 7월에 낸 1/2, 9월에 또 내나',
+  title: '2027년 9월 재산세 후반기: 7월에 낸 1/2, 9월에 또 내나',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-september-property-tax-second-half',

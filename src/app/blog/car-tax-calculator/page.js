@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '비영업용 승용차의 법정 표준세율·차령 경감으로 2026년 자동차세를 단순 추정합니다. 지자체 조례상 세율 가산, 차량별 감면 및 실제 연납 고지액은 반영하지 않으므로 관할 지자체에서 확인하세요.',
   openGraph: {
-    title: '자동차세 계산기 — 비영업용 승용차 표준세율 참고 추정',
+    title: '자동차세 계산기: 비영업용 승용차 표준세율 참고 추정',
     description: '비영업용 승용차 법정 표준세율·차령경감의 참고 추정입니다. 조례 가산·감면·실제 연납 고지액은 미반영입니다.',
     url: 'https://moneytong.com/blog/car-tax-calculator',
     type: 'article',
@@ -27,7 +27,7 @@ const DISABILITY_URL = 'https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=0
 const VETERAN_URL = 'https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1000175200';
 
 const model = {
-  title: '자동차세 계산기 — 비영업용 승용차 표준세율 추정',
+  title: '자동차세 계산기: 비영업용 승용차 표준세율 추정',
   postMeta: '2026-08-22 · 머니통',
   articleType: 'calculator',
   slug: 'car-tax-calculator',

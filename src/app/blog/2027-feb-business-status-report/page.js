@@ -11,11 +11,11 @@ const LAW_INCOME_22151_URL = 'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292829
 const SEJUNG_22151_URL = 'https://www.sejungilbo.com/news/articleView.html?idxno=61415';
 
 export const metadata = {
-  title: '2027년 2월 10일 사업장현황신고 — 면세사업자·주택임대, 2026귀속 달라지는 간주임대료',
+  title: '2027년 2월 10일 사업장현황신고: 면세사업자·주택임대, 2026귀속 달라지는 간주임대료',
   description:
     '2026년 귀속 부가가치세 면세사업자 사업장현황신고는 2027년 2월 10일(수)이 기한입니다. 의료·학원·주택임대·유튜버·캐디·대리운전 대상, 무실적 신고, 사업장현황신고서·업종별 수입금액 검토표, 가산세와 2026년 귀속부터 기준시가 12억 원 이하 주택을 뺀 2주택 보증금 12억 원 초과 시 간주임대료가 과세되는 변화를 정리합니다. 2026년 귀속 이자율은 아직 고시 전입니다.',
   openGraph: {
-    title: '2027년 2월 10일 사업장현황신고 — 면세사업자·주택임대, 2026귀속 달라지는 간주임대료',
+    title: '2027년 2월 10일 사업장현황신고: 면세사업자·주택임대, 2026귀속 달라지는 간주임대료',
     description:
       '부가가치세 신고는 없지만 사업장현황신고는 있습니다. 2월 10일(수) 기한, 대상 업종과 제외 대상, 2026년 귀속부터 기준시가 12억 원 이하 주택을 뺀 2주택 보증금 12억 원 초과 시 간주임대료 과세, 이자율은 고시 확인 필요.',
     url: 'https://moneytong.com/blog/2027-feb-business-status-report',
@@ -32,7 +32,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 2월 10일 사업장현황신고 — 부가세 신고는 없어도 사업장현황신고는 있습니다',
+  title: '2027년 2월 10일 사업장현황신고: 부가세 신고는 없어도 사업장현황신고는 있습니다',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-feb-business-status-report',

@@ -14,11 +14,11 @@ const MT_2026_04_22_URL =
 const NHI_DECREE_URL = 'https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=69490';
 
 export const metadata = {
-  title: '2027년 4월 직장가입자 건강보험료 정산 — 4월 급여명세서에서 달라지는 것',
+  title: '2027년 4월 직장가입자 건강보험료 정산: 4월 급여명세서에서 달라지는 것',
   description:
     '2027년 건강보험료율은 7.19%로 동결됐습니다. 4월 급여의 건강보험료 변화는 요율 인상이 아니라 2026년 보수총액과 기납부 보험료의 차이를 정산한 결과입니다. 2026년 사례(62% 추가 납부, 평균 218,574원, 최대 12회 분할)와 2027년 미확인 사항을 구분했습니다.',
   openGraph: {
-    title: '2027년 4월 직장가입자 건강보험료 정산 — 4월 급여명세서에서 달라지는 것',
+    title: '2027년 4월 직장가입자 건강보험료 정산: 4월 급여명세서에서 달라지는 것',
     description:
       '2027년 요율 7.19% 동결. 4월 정산은 2026년 보수총액과 기납부 보험료의 차이입니다. 2026년에는 62%가 평균 218,574원을 추가 납부했습니다. 2027년 정산액·분할 하한액·정확한 일정은 확인 필요입니다.',
     url: 'https://moneytong.com/blog/2027-april-health-insurance-settlement',
@@ -35,7 +35,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 4월 직장가입자 건강보험료 정산 — 4월 급여명세서에서 달라지는 것',
+  title: '2027년 4월 직장가입자 건강보험료 정산: 4월 급여명세서에서 달라지는 것',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-april-health-insurance-settlement',

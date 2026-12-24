@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CATEGORIES } from '../_data/site';
 
 export const metadata = {
-  title: '블로그 — 정부지원금·세금·연금 가이드 총정리',
+  title: '블로그: 정부지원금·세금·연금 가이드 총정리',
   description: '정부지원금, 세금 계산기, 연금 복지 등 생활 금융 정보를 카테고리별로 모아볼 수 있습니다. 공식 자료를 참고한 가이드와 무료 계산기를 확인하세요.',
 };
 

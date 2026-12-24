@@ -12,11 +12,11 @@ const BOK_FAQ_URL =
 const SHINHAN_FX_URL = 'https://bank.shinhan.com/index.jsp?cr=011205010000';
 
 export const metadata = {
-  title: '2027년 6월 FOMC·원/달러 환율 — 6월 8~9일, 한은 5월 27일',
+  title: '2027년 6월 FOMC·원/달러 환율: 6월 8~9일, 한은 5월 27일',
   description:
     '2027년 6월 FOMC는 6월 8~9일(미국 시간), 성명은 한국시간 6월 10일 오전 3시입니다. 한국은행 기준금리 결정회의는 5월 27일·7월 15일이고 6월에는 없습니다. 현재 기준금리 3.25%(2026년 11월 26일)와 환전 비용 가정 계산을 정리하고, 금리·환율 전망은 다루지 않습니다.',
   openGraph: {
-    title: '2027년 6월 FOMC·원/달러 환율 — 6월 8~9일, 한은 5월 27일',
+    title: '2027년 6월 FOMC·원/달러 환율: 6월 8~9일, 한은 5월 27일',
     description:
       '6월 FOMC는 6월 8~9일, 성명은 한국시간 6월 10일 오전 3시입니다. 한은 결정회의는 5월 27일·7월 15일이고 6월에는 없습니다. 금리·환율 전망 없이 일정과 환전 비용 점검만 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-june-fomc-exchange-rate',
@@ -33,7 +33,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 6월 FOMC·원/달러 환율 — 6월 8~9일, 한은 5월 27일',
+  title: '2027년 6월 FOMC·원/달러 환율: 6월 8~9일, 한은 5월 27일',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-june-fomc-exchange-rate',

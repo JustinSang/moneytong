@@ -9,11 +9,11 @@ const SHINHAN_DCC_URL =
 const KB_DCC_URL = 'https://m.kbcard.com/SVC/DVIEW/MSDMCXHIASVCD0027?selectedTap=0';
 
 export const metadata = {
-  title: '2027년 설 연휴 해외결제 — 2월 6~9일 4일 연휴, 원화 결제 3~8% 더',
+  title: '2027년 설 연휴 해외결제: 2월 6~9일 4일 연휴, 원화 결제 3~8% 더',
   description:
     '2027년 설날은 2월 7일(일), 설 연휴는 2월 6~9일 4일입니다. 2월 5일 연차를 내면 5일이지만 공휴일은 아닙니다. 해외 가맹점에서 원화로 결제할 때 붙는 DCC 3~8% 공식 범위와 차단서비스, 카드별 신청, 해외서비스 수수료 별도 확인을 정리합니다.',
   openGraph: {
-    title: '2027년 설 연휴 해외결제 — 2월 6~9일 4일 연휴, 원화 결제 3~8% 더',
+    title: '2027년 설 연휴 해외결제: 2월 6~9일 4일 연휴, 원화 결제 3~8% 더',
     description:
       '2월 6~9일 4일 연휴, 2월 5일 연차는 선택입니다. 원화 결제에는 DCC 3~8% 수준, 차단은 카드별 신청, 현지통화 결제는 가능합니다. 카드사별 수수료는 별도 확인하세요.',
     url: 'https://moneytong.com/blog/2027-lunar-new-year-overseas-payment',
@@ -30,7 +30,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 설 연휴 해외결제 — 2월 6~9일 4일 연휴, 원화 결제 3~8% 더',
+  title: '2027년 설 연휴 해외결제: 2월 6~9일 4일 연휴, 원화 결제 3~8% 더',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-lunar-new-year-overseas-payment',

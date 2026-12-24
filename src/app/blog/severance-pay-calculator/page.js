@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '월평균임금과 재직기간을 넣어 퇴직금을 간편 추정하고, 평균임금·연차수당 산입 기준과 2026년 IRP 연금수령 세율을 공식 안내와 함께 확인합니다. 계산 결과는 법정 산정액이나 세후 수령액을 보장하지 않습니다.',
   openGraph: {
-    title: '퇴직금 간편 추정 — 평균임금 산정과 IRP 안내',
+    title: '퇴직금 간편 추정: 평균임금 산정과 IRP 안내',
     description: '입력한 월평균임금과 재직기간을 바탕으로 한 참고용 추정치입니다. 실제 법정 산정액과 다를 수 있습니다.',
     url: 'https://moneytong.com/blog/severance-pay-calculator',
     type: 'article',
@@ -30,7 +30,7 @@ const SOURCE_URLS = [
 ];
 
 const model = {
-  title: '퇴직금 계산기 — 월급·재직기간으로 예상 퇴직금 바로 계산',
+  title: '퇴직금 계산기: 월급·재직기간으로 예상 퇴직금 바로 계산',
   postMeta: '2026-09-01 · 머니통',
   articleType: 'calculator',
   slug: 'severance-pay-calculator',

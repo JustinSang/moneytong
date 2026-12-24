@@ -3,6 +3,7 @@ import { CALCULATORS, CALCULATOR_HUB } from '../_data/calculators';
 import { SERIES } from '../_data/series';
 import { H2_CHECKLIST } from '../_data/checklists';
 import Icon from './Icon';
+import MetaText from './MetaText';
 
 // 계산기 허브 — 시리즈 허브(SeriesHub)와 같은 카드·히어로·목차 스타일을 재사용한다.
 export default function CalculatorHub() {
@@ -45,7 +46,7 @@ export default function CalculatorHub() {
       <article className="post post--guide series-hub calculator-hub">
         <h1>세금·생활금융 계산기 모음</h1>
         <div className="post-meta-row">
-          <span className="post-meta">기준일 {CALCULATOR_HUB.updated} · 머니통</span>
+          <span className="post-meta"><MetaText text={`기준일 ${CALCULATOR_HUB.updated} · 머니통`} /></span>
           <span className="reading-time">계산기 허브</span>
           <span className="last-updated">계산기 {CALCULATORS.length}개</span>
         </div>

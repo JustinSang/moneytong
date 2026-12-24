@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SERIES, getSeriesPosts } from '../_data/series';
+import MetaText from './MetaText';
 
 // 시리즈 허브 공용 렌더러. 기존 블로그 카드·히어로·목차 스타일을 그대로 재사용한다.
 export default function SeriesHub({ seriesId }) {
@@ -47,13 +48,13 @@ export default function SeriesHub({ seriesId }) {
       <article className="post post--guide series-hub">
         <h1>{series.title}</h1>
         <div className="post-meta-row">
-          <span className="post-meta">기준일 {series.updated} · 머니통</span>
+          <span className="post-meta"><MetaText text={`기준일 ${series.updated} · 머니통`} /></span>
           <span className="reading-time">시리즈 허브</span>
           <span className="last-updated">글 {posts.length}개</span>
         </div>
 
         <div className="hero-card">
-          <span className="tag">{series.badge} · {series.subtitle}</span>
+          <span className="tag"><MetaText text={`${series.badge} · ${series.subtitle}`} /></span>
           <p className="big" dangerouslySetInnerHTML={{ __html: series.heroBig }} />
           <p className="sub">{series.heroSub}</p>
         </div>

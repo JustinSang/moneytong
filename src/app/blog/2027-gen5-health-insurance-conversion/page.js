@@ -6,11 +6,11 @@ const FSC_PDF_URL =
 const INSURANCE_FIND_URL = 'https://cont.insure.or.kr';
 
 export const metadata = {
-  title: '2027년 5세대 실손보험 전환 — 5월 22일 마감, 3년 50% 할인',
+  title: '2027년 5세대 실손보험 전환: 5월 22일 마감, 3년 50% 할인',
   description:
     '2026년 11월 23일 시작해 2027년 5월 22일 마감하는 5세대 실손보험 전환 할인을 정리합니다. 2013년 3월 이전 약관변경(재가입) 조건이 없는 1·2세대 실손 가입자가 대상이며, 5세대 보험료의 50%를 3년간 할인합니다. 3년 후 100% 부담, 기존 특약 해지 시 할인 종료 가능성, 보험사별 접수 마감 미확인을 구분합니다.',
   openGraph: {
-    title: '2027년 5세대 실손보험 전환 — 5월 22일 마감, 3년 50% 할인',
+    title: '2027년 5세대 실손보험 전환: 5월 22일 마감, 3년 50% 할인',
     description:
       '2026년 11월 23일~2027년 5월 22일. 2013년 3월 이전 재가입 조건이 없는 1·2세대 실손 가입자가 5세대로 전환하면 5세대 보험료의 50%를 3년간 할인합니다. 3년 후에는 100%를 냅니다.',
     url: 'https://moneytong.com/blog/2027-gen5-health-insurance-conversion',
@@ -27,7 +27,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 5세대 실손보험 전환 — 5월 22일 마감, 3년 50% 할인',
+  title: '2027년 5세대 실손보험 전환: 5월 22일 마감, 3년 50% 할인',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-gen5-health-insurance-conversion',

@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '2026년 장기요양등급별 재가급여 월 한도액, 일반 본인부담률, 신청 자격과 판정 절차를 보건복지부와 국민건강보험공단 자료로 정리했습니다.',
   openGraph: {
-    title: '2026 노인장기요양보험 — 등급·재가급여·신청',
+    title: '2026 노인장기요양보험: 등급·재가급여·신청',
     description: '등급별 재가급여 한도액과 신청·판정 절차를 공식 기준으로 확인하세요.',
     url: 'https://moneytong.com/blog/long-term-care-insurance',
     type: 'article',
@@ -27,7 +27,7 @@ const NHIS_COPAY_URL = 'https://www.nhis.or.kr/static/html/wbda/c/wbdac05.html';
 const LAW_URL = 'https://www.law.go.kr/법령/노인장기요양보험법';
 
 const model = {
-  title: '2026 노인장기요양보험 — 등급별 재가급여 한도와 신청 절차',
+  title: '2026 노인장기요양보험: 등급별 재가급여 한도와 신청 절차',
   postMeta: '2026-09-02 · 머니통',
   articleType: 'comparison',
   slug: 'long-term-care-insurance',

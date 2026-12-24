@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '월 사용량만으로 적정 계약전력이나 초과사용부가금을 단정할 수 없습니다. 한전 공식 안내를 확인하기 위한 자료와 적용조건을 정리합니다.',
   openGraph: {
-    title: '상가 계약전력 안내 — 한전 공식 계약조건 확인',
+    title: '상가 계약전력 안내: 한전 공식 계약조건 확인',
     description: '월 사용량을 계약전력으로 환산하는 잘못된 계산을 바로잡고 한전 안내로 연결합니다.',
     url: 'https://moneytong.com/blog/contract-power-calculator',
     type: 'article',
@@ -23,7 +23,7 @@ export const metadata = {
 const SOURCE_URL = 'https://cyber.kepco.co.kr';
 
 const model = {
-  title: '상가 계약전력 안내 — 한전 공식 계약조건 확인',
+  title: '상가 계약전력 안내: 한전 공식 계약조건 확인',
   postMeta: '2026-09-03 · 머니통',
   articleType: 'calculator',
   slug: 'contract-power-calculator',

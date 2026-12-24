@@ -10,11 +10,11 @@ const BASIC_PENSION_LAW_URL = 'https://www.law.go.kr/법령/기초연금법';
 const BASIC_PENSION_SITE_URL = 'https://basicpension.mohw.go.kr/';
 
 export const metadata = {
-  title: '2027년 4월 기초연금 개편 — 38만 원 확정일까, 4월부터 달라지는 것',
+  title: '2027년 4월 기초연금 개편: 38만 원 확정일까, 4월부터 달라지는 것',
   description:
     '2027년 기초연금 38만 원은 아직 정부안입니다. 예산은 확정됐지만 기초연금법 개정안은 2026년 12월 24일 오전 국회 의안정보시스템 기준 본회의 계류입니다. 하위 30%·30% 초과~45%·45% 초과~70% 구간, 부부감액, 하위 45% 대상 1~3월 소급 예산과 지급 시점 미확인을 구분해 정리합니다.',
   openGraph: {
-    title: '2027년 4월 기초연금 개편 — 38만 원 확정일까, 4월부터 달라지는 것',
+    title: '2027년 4월 기초연금 개편: 38만 원 확정일까, 4월부터 달라지는 것',
     description:
       '예산 확정과 법안 계류, 정부안 38만 원과 법률상 고시 위임, 하위 45% 이하 부부감액 10%, 1~3월 물가연동분 소급 예산 반영을 구분합니다.',
     url: 'https://moneytong.com/blog/2027-april-basic-pension-reform',
@@ -31,7 +31,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 4월 기초연금 개편 — 38만 원 확정일까, 4월부터 달라지는 것',
+  title: '2027년 4월 기초연금 개편: 38만 원 확정일까, 4월부터 달라지는 것',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-april-basic-pension-reform',

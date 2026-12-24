@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '주행거리·전비와 선택한 충전 단가를 바탕으로 월 충전비를 단순 추정합니다. 공공 충전요금의 적용 범위와 구독 상품 확인 항목도 안내합니다.',
   openGraph: {
-    title: '전기차 충전 요금 계산기 — 단가별 충전비 시나리오 추정',
+    title: '전기차 충전 요금 계산기: 단가별 충전비 시나리오 추정',
     description: '선택한 충전 단가와 휘발유 가격 가정에 따른 단순 비용 시나리오입니다.',
     url: 'https://moneytong.com/blog/ev-charging-calculator',
     type: 'article',
@@ -21,7 +21,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '전기차 충전 요금 계산기 — 단가별 충전비 시나리오 추정',
+  title: '전기차 충전 요금 계산기: 단가별 충전비 시나리오 추정',
   postMeta: '2026-09-05 · 머니통',
   articleType: 'calculator',
   slug: 'ev-charging-calculator',

@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '일반적인 1주택 유상취득의 취득세·지방교육세를 추정합니다. 다주택 중과와 감면은 계산하지 않으며, 생애최초 감면·농어촌특별세는 법정 요건과 지역·주택 조건을 별도로 확인해야 합니다. 2026년 12월 23일 확인 기준.',
   openGraph: {
-    title: '취득세 계산기 — 1주택 유상취득 추정·조건별 감면 안내',
+    title: '취득세 계산기: 1주택 유상취득 추정·조건별 감면 안내',
     description: '일반 1주택 유상취득 일부 세액의 참고 추정입니다. 중과·감면·지역별 농특세 요건은 별도 확인하세요.',
     url: 'https://moneytong.com/blog/acquisition-tax-calculator',
     type: 'article',
@@ -26,7 +26,7 @@ const TEMP_TWO_HOME_URL = 'https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=01
 const WETAX_URL = 'https://www.wetax.go.kr/tcp/loi/J030801M01.do';
 
 const model = {
-  title: '취득세 계산기 — 1주택 유상취득 예상액 계산',
+  title: '취득세 계산기: 1주택 유상취득 예상액 계산',
   postMeta: '2026-08-15 · 머니통',
   articleType: 'calculator',
   slug: 'acquisition-tax-calculator',

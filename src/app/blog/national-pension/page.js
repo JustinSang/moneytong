@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '출생연도별 노령연금 지급개시연령, 2026년 소득활동 감액 기준, 조기·연기연금 조건과 예상액 조회 경로를 국민연금공단 자료로 정리했습니다.',
   openGraph: {
-    title: '국민연금 예상수령액 — 수령 나이·조회·조기·연기연금',
+    title: '국민연금 예상수령액: 수령 나이·조회·조기·연기연금',
     description: '노령연금 지급연령과 2026년 소득 기준, 조기·연기 조건을 공식 기준으로 확인하세요.',
     url: 'https://moneytong.com/blog/national-pension',
     type: 'article',
@@ -27,7 +27,7 @@ const NPS_HOME = 'https://www.nps.or.kr';
 const LAW_URL = 'https://www.law.go.kr/LSW/lsInfoP.do?lsId=001781&ancYnChk=0';
 
 const model = {
-  title: '국민연금 예상수령액 — 몇 살부터, 얼마나, 어떻게 확인하나',
+  title: '국민연금 예상수령액: 몇 살부터, 얼마나, 어떻게 확인하나',
   postMeta: '2026-08-03 · 머니통',
   articleType: 'guide',
   slug: 'national-pension',

@@ -8,11 +8,11 @@ const FSC_CASHPOINT_URL =
   'https://www.fsc.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=75079&fileTy=ATTACH&fileNo=8';
 
 export const metadata = {
-  title: '2027년 5월 카드포인트 → 지역사랑상품권 전환 — 2.1조 원, 9개 카드사',
+  title: '2027년 5월 카드포인트 → 지역사랑상품권 전환: 2.1조 원, 9개 카드사',
   description:
     '금융위원회는 카드포인트를 지역사랑상품권으로 바꾸는 서비스를 2027년 5월 개통 목표로 추진합니다. 현금 지급이 아니며, 통합조회→신청→다음 날 충전 3단계입니다. 정확한 개시일·참여 카드사·지역별 한도·인센티브는 아직 확인 전입니다.',
   openGraph: {
-    title: '2027년 5월 카드포인트 → 지역사랑상품권 전환 — 2.1조 원, 9개 카드사',
+    title: '2027년 5월 카드포인트 → 지역사랑상품권 전환: 2.1조 원, 9개 카드사',
     description:
       '2027년 5월 개통 목표, 정확한 날짜는 미정입니다. 카드포인트는 현금이 아니라 지역사랑상품권으로 전환되고, 인센티브·한도는 지자체가 정합니다. 3단계 절차와 기존 현금화 차이를 공식 자료로 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-may-card-point-local-voucher',
@@ -29,7 +29,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 5월 카드포인트 → 지역사랑상품권 전환 — 2.1조 원, 9개 카드사',
+  title: '2027년 5월 카드포인트 → 지역사랑상품권 전환: 2.1조 원, 9개 카드사',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-may-card-point-local-voucher',

@@ -15,11 +15,11 @@ const FED_FOMC_URL =
   'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm';
 const LAW_BASIC_5_URL = 'https://www.law.go.kr/법령/국세기본법/제5조';
 export const metadata = {
-  title: '2028년 1월 세금 달력 — 1월 25일 부가세·1월 말 지급명세서',
+  title: '2028년 1월 세금 달력: 1월 25일 부가세·1월 말 지급명세서',
   description:
     '2028년 1월은 토요일 1월 1일로 시작해 월요일 1월 31일로 끝납니다. 국세청 2028년 1월 세무일정에는 1월 10일 ICL 원천공제, 1월 25일 2027년 2기 부가가치세 확정신고(2027년 7~12월분), 1월 31일 2027년 12월 지급분 지급명세서 5건이 올라와 있습니다. 1월 11일 원천세·ICL·인지세는 아직 없어 2027년 패턴상 예상으로 표시했습니다.',
   openGraph: {
-    title: '2028년 1월 세금 달력 — 1월 25일 부가세·1월 말 지급명세서',
+    title: '2028년 1월 세금 달력: 1월 25일 부가세·1월 말 지급명세서',
     description:
       '2028년 1월 10일(월) ICL 원천공제, 1월 11일(화) 원천세·ICL·인지세는 2028년 페이지에 아직 없음(예상), 1월 15일(토)은 간소화 서비스 개통일이 발표되지 않은 토요일, 1월 25일(화) 2027년 2기 부가세 확정신고와 미국 FOMC 첫날, 1월 31일(월) 2027년 12월 지급분 지급명세서 5건. 1월 26~28일은 설 연휴입니다.',
     url: 'https://moneytong.com/blog/2028-january-tax-calendar',
@@ -35,7 +35,7 @@ export const metadata = {
   },
 };
 const model = {
-  title: '2028년 1월 세금 달력 — 1월 25일 부가세·1월 말 지급명세서',
+  title: '2028년 1월 세금 달력: 1월 25일 부가세·1월 말 지급명세서',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2028-january-tax-calendar',

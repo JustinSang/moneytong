@@ -1,11 +1,11 @@
 import GroundedArticle from '../../_components/GroundedArticle';
 
 export const metadata = {
-  title: '2027 연봉 실수령액 계산기 — 4대보험·세금 공제 후 월급',
+  title: '2027 연봉 실수령액 계산기: 4대보험·세금 공제 후 월급',
   description:
     '2027년 1월분 국민연금 5.0%·장기요양 13.90% 기준, 2026년 모드 전환 가능. 연봉·비과세·가족 수를 입력해 4대보험료와 예상 월 실수령액을 간편 추정합니다. 계산 결과는 참고용이며 실제 원천징수액은 급여명세서·간이세액표에 따라 달라집니다.',
   openGraph: {
-    title: '2027 연봉 실수령액 계산기 — 4대보험·세금 공제 후 월급',
+    title: '2027 연봉 실수령액 계산기: 4대보험·세금 공제 후 월급',
     description: '2027년 1월분 국민연금 5.0%·장기요양 13.90% 기준, 2026년 모드 전환 가능. 계산 결과는 참고용 추정치입니다.',
     url: 'https://moneytong.com/blog/salary-calculator',
     type: 'article',
@@ -32,7 +32,7 @@ const SOURCE_URLS = [
 ];
 
 const model = {
-  title: '2027 연봉 실수령액 계산기 — 국민연금 5.0%·장기요양 13.90%, 월급에서 얼마나 빠질까?',
+  title: '2027 연봉 실수령액 계산기: 국민연금 5.0%·장기요양 13.90%, 월급에서 얼마나 빠질까?',
   postMeta: '2026-08-25 · 머니통',
   articleType: 'calculator',
   slug: 'salary-calculator',

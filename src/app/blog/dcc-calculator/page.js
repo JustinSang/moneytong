@@ -10,7 +10,7 @@ export const metadata = {
   description:
     '해외 결제금액(달러 등 외화)과 환율, DCC 수수료율(공식 범위 3~8%)을 입력해 원화 결제 시 추가 부담과 현지통화 결제 대비 차이를 계산합니다. 카드사별 실제 수수료는 카드사에서 확인하세요.',
   openGraph: {
-    title: 'DCC 계산기 — 해외 원화 결제 3~8% 추가 부담 계산',
+    title: 'DCC 계산기: 해외 원화 결제 3~8% 추가 부담 계산',
     description:
       '결제금액·환율·DCC 수수료율을 넣어 원화 결제 시 추가 부담을 계산합니다. 공식 범위 3~8%, 카드사별 실제 수수료는 카드사 확인.',
     url: 'https://moneytong.com/blog/dcc-calculator',
@@ -27,7 +27,7 @@ export const metadata = {
 };
 
 const model = {
-  title: 'DCC 계산기 — 해외 원화 결제 3~8% 추가 부담·현지통화 차이',
+  title: 'DCC 계산기: 해외 원화 결제 3~8% 추가 부담·현지통화 차이',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'calculator',
   slug: 'dcc-calculator',

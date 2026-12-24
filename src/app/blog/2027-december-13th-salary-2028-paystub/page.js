@@ -14,11 +14,11 @@ const NTS_GUIDE_URL = 'https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=eb0
 const LAW_137_URL = 'https://www.law.go.kr/법령/소득세법/제137조';
 
 export const metadata = {
-  title: '2027년 12월 13월의 월급·2028년 1월 월급명세서 — 최저임금·건보료율은 이미 정해졌나',
+  title: '2027년 12월 13월의 월급·2028년 1월 월급명세서: 최저임금·건보료율은 이미 정해졌나',
   description:
     '2027년 12월의 13월의 월급은 2027년 귀속 연말정산으로 2028년 1~2월에 정산되고 환급 또는 추가 납부가 될 수 있습니다. 2028년 최저임금과 건강보험료율은 2026년 12월 24일 기준 미결정이고, 2028년 국민연금 10.5%는 법정 일정입니다. 공식 발표 전 수치는 비워 두고 확인 시점을 정리했습니다.',
   openGraph: {
-    title: '2027년 12월 13월의 월급·2028년 1월 월급명세서 — 최저임금·건보료율은 이미 정해졌나',
+    title: '2027년 12월 13월의 월급·2028년 1월 월급명세서: 최저임금·건보료율은 이미 정해졌나',
     description:
       '13월의 월급은 환급 또는 추가 납부. 2028년 최저임금·건보료율은 2027년 7~9월 결정 예정으로 아직 미정, 2028년 국민연금 10.5%는 법정 일정. 2026년 12월 24일 기준 정리.',
     url: 'https://moneytong.com/blog/2027-december-13th-salary-2028-paystub',
@@ -35,7 +35,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 12월 13월의 월급·2028년 1월 월급명세서 — 최저임금·건보료율은 이미 정해졌나',
+  title: '2027년 12월 13월의 월급·2028년 1월 월급명세서: 최저임금·건보료율은 이미 정해졌나',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-december-13th-salary-2028-paystub',

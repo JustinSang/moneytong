@@ -18,6 +18,7 @@ import PodcastPlayer from './PodcastPlayer';
 import SeriesRelated from './SeriesRelated';
 import EmbedCodeBox from './EmbedCodeBox';
 import { stripEmoji } from './Icon';
+import MetaText from './MetaText';
 
 // 고정된 글 데이터의 안전한 링크만 변환한다. 다른 HTML은 실행하지 않는다.
 function LinkedText({ text }) {
@@ -250,11 +251,11 @@ function TableOfContents({ sections }) {
 function PostMetaRow({ m, readMin }) {
   return (
     <div className="post-meta-row">
-      {m.postMeta && <span className="post-meta">{m.postMeta}</span>}
+      {m.postMeta && <span className="post-meta"><MetaText text={m.postMeta} /></span>}
       <span className="reading-time">읽기 {readMin}분</span>
       {m.lastModified && <span className="last-updated">최종 업데이트: {m.lastModified}</span>}
       <span className="editorial-byline">
-        머니통 편집팀 · <a href="/editorial-policy">편집 원칙</a>
+        머니통 편집팀 <a href="/editorial-policy">편집 원칙</a>
       </span>
     </div>
   );
@@ -275,7 +276,7 @@ function CalculatorLayout({ m, readMin }) {
 
       {m.hero && (
         <div className="hero-card hero-card--calc">
-          {m.hero.tag && <span className="tag">{stripEmoji(m.hero.tag)}</span>}
+          {m.hero.tag && <span className="tag"><MetaText text={stripEmoji(m.hero.tag)} /></span>}
           {m.hero.big && <p className="big" dangerouslySetInnerHTML={{ __html: m.hero.big }} />}
           {m.hero.sub && <p className="sub">{m.hero.sub}</p>}
         </div>
@@ -327,7 +328,7 @@ function GuideLayout({ m, readMin }) {
 
       {m.hero && (
         <div className="hero-card">
-          {m.hero.tag && <span className="tag">{stripEmoji(m.hero.tag)}</span>}
+          {m.hero.tag && <span className="tag"><MetaText text={stripEmoji(m.hero.tag)} /></span>}
           {m.hero.big && <p className="big" dangerouslySetInnerHTML={{ __html: m.hero.big }} />}
           {m.hero.sub && <p className="sub">{m.hero.sub}</p>}
         </div>

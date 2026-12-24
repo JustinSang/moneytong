@@ -10,11 +10,11 @@ const NTS_INCOME = 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2240&cn
 const LAW_137 = 'https://www.law.go.kr/법령/소득세법/제137조';
 
 export const metadata = {
-  title: '2026년 귀속 연말정산 환급, 언제 들어오나 — 회사 제출 후 확인·지연·직접 신청',
+  title: '2026년 귀속 연말정산 환급, 언제 들어오나: 회사 제출 후 확인·지연·직접 신청',
   description:
     '2027년 연말정산 환급은 회사가 3월 10일까지 지급명세서 제출·환급신청을 하고, 법정 지급기한은 4월 9일입니다. 2026년 3월 18일 조기 지급은 2025년 귀속 사례일 뿐 2027년 일정은 아직 미정입니다. 내 통장 입금일이 회사별로 다른 이유, 홈택스 지급명세서 확인, 지연 시 점검, 부도·폐업·임금체불 시 직접 신청, 5월 종합소득세 대상을 국세청 자료로 정리했습니다.',
   openGraph: {
-    title: '2026년 귀속 연말정산 환급, 언제 들어오나 — 회사 제출 후 확인·지연·직접 신청',
+    title: '2026년 귀속 연말정산 환급, 언제 들어오나: 회사 제출 후 확인·지연·직접 신청',
     description:
       '3월 10일은 회사가 제출·환급신청하는 기한, 법정 지급기한은 4월 9일입니다. 내 통장 입금일은 회사가 정합니다. 2027년 조기 지급일은 아직 발표되지 않았습니다.',
     url: 'https://moneytong.com/blog/2026-year-end-tax-refund-timing',
@@ -31,7 +31,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '연말정산 환급, 언제 들어오나 — 3월 10일은 회사 제출, 4월 9일은 법정 지급기한',
+  title: '연말정산 환급, 언제 들어오나: 3월 10일은 회사 제출, 4월 9일은 법정 지급기한',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2026-year-end-tax-refund-timing',

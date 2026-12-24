@@ -13,11 +13,11 @@ const NPS_NOTICE_LIST_URL =
 const NPS_BLOG_URL = 'https://blog.naver.com/pro_nps/224319657361';
 
 export const metadata = {
-  title: '2027년 7월 국민연금 기준소득월액 — 보험료율 10%, 7월은 기준 변경',
+  title: '2027년 7월 국민연금 기준소득월액: 보험료율 10%, 7월은 기준 변경',
   description:
     '2027년 국민연금 보험료율 10%는 1월부터 적용됐고, 7월에는 기준소득월액이 바뀝니다. 2026년 7월~2027년 6월 상한 659만·하한 41만 원과 2027년 7월 고시 전 상태, 직장 5%+5%·지역 10% 차이, 가정 계산을 정리했습니다.',
   openGraph: {
-    title: '2027년 7월 국민연금 기준소득월액 — 보험료율 10%, 7월은 기준 변경',
+    title: '2027년 7월 국민연금 기준소득월액: 보험료율 10%, 7월은 기준 변경',
     description:
       '10%는 2027년 1월부터, 7월은 기준소득월액 변경입니다. 2026년 7월~2027년 6월 상한 659만·하한 41만 원과 2027년 7월 고시 전 상태를 구분했습니다.',
     url: 'https://moneytong.com/blog/2027-july-national-pension-standard-income',
@@ -34,7 +34,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 7월 국민연금 기준소득월액 — 보험료율 10%, 7월은 기준 변경',
+  title: '2027년 7월 국민연금 기준소득월액: 보험료율 10%, 7월은 기준 변경',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-july-national-pension-standard-income',

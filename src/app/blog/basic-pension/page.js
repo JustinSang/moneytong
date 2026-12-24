@@ -1,11 +1,11 @@
 import GroundedArticle from '../../_components/GroundedArticle';
 
 export const metadata = {
-  title: '2027 기초연금 — 2026년 기준연금액과 2027년 4월 개편안 비교',
+  title: '2027 기초연금: 2026년 기준연금액과 2027년 4월 개편안 비교',
   description:
     '2026년 기초연금 기준연금액 월 34만 9,700원과 선정기준액(단독 247만·부부 395만 2,000원)을 정리하고, 2027년 4월 개편안(본회의 전, 3구간 38만·35.9만·35만 원 구조, 2027년 4월 시행 추진)과 나란히 비교했습니다. 2027년 기준연금액·선정기준액은 고시 전입니다.',
   openGraph: {
-    title: '2027 기초연금 — 2026년 기준연금액과 2027년 4월 개편안 비교',
+    title: '2027 기초연금: 2026년 기준연금액과 2027년 4월 개편안 비교',
     description: '2026년 기준연금액 349,700원·선정기준액과 2027년 4월 개편안(본회의 전, 3구간 38만·35.9만·35만 원)을 비교합니다. 2027년 기준연금액은 고시 전입니다.',
     url: 'https://moneytong.com/blog/basic-pension',
     type: 'article',
@@ -27,7 +27,7 @@ const NOTICE_URL = 'https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000
 const ASSEMBLY_BILL_URL = 'https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_8AD472FE553F45389AF8159694651C';
 
 const model = {
-  title: '2027 기초연금 — 2026년 기준연금액과 2027년 4월 개편안 비교',
+  title: '2027 기초연금: 2026년 기준연금액과 2027년 4월 개편안 비교',
   postMeta: '2026-08-01 · 머니통',
   articleType: 'guide',
   slug: 'basic-pension',

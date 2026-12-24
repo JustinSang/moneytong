@@ -17,11 +17,11 @@ const LAW_BASIC_5_URL = 'https://www.law.go.kr/법령/국세기본법/제5조';
 const HOMETAX_URL = 'https://www.hometax.go.kr/';
 
 export const metadata = {
-  title: '2027년 7월 1기 부가가치세 확정신고 — 7월 26일 월요일',
+  title: '2027년 7월 1기 부가가치세 확정신고: 7월 26일 월요일',
   description:
     '2027년 1기 부가가치세 확정신고·납부 기한은 7월 26일(월)입니다. 7월 25일이 일요일이기 때문입니다. 개인 일반과세자는 1~6월, 법인은 예정고지 대상이면 1~6월·미대상이면 4~6월, 간이과세자는 원칙적으로 내년 1월이지만 유형 전환·세금계산서 발급 등 예외가 있습니다. 4월 예정고지·예정신고 납부액은 기납부세액으로 차감하고, 환급은 법정 30일·조기 15일 기준으로 정리했습니다.',
   openGraph: {
-    title: '2027년 7월 1기 부가가치세 확정신고 — 7월 26일 월요일',
+    title: '2027년 7월 1기 부가가치세 확정신고: 7월 26일 월요일',
     description:
       '2027년 7월 25일은 일요일, 국세기본법 제5조에 따라 7월 26일(월)이 기한입니다. 대상 구분, 4월 예정고지 기납부세액, 법정 환급 30일·조기 15일, 2026년 사례와 2027년 미확인 사항을 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-july-vat-final-return',
@@ -38,7 +38,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 7월 1기 부가가치세 확정신고 — 7월 26일 월요일',
+  title: '2027년 7월 1기 부가가치세 확정신고: 7월 26일 월요일',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-july-vat-final-return',

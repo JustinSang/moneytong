@@ -20,11 +20,11 @@ const YNA_RESERVE_URL = 'https://www.yna.co.kr/view/AKR20261214156700001';
 const TAXTIMES_RESERVE_URL = 'https://www.taxtimes.co.kr/news/article.html?no=278262';
 
 export const metadata = {
-  title: '2027년 5월 종합소득세 미리 준비 — 3월까지 챙길 것',
+  title: '2027년 5월 종합소득세 미리 준비: 3월까지 챙길 것',
   description:
     '2026년 귀속 종합소득세 확정신고는 2027년 5월 1일~31일, 5월 31일이 월요일이라 순연 없습니다. 프리랜서 3.3%·기타·연금·금융·임대소득 신고 대상, 3월 10일 지급명세서와 3월 31일 간이지급명세서, 2027년 지급분부터 2.2% 원천징수, 분납·성실신고까지 국세청 자료로 정리했습니다.',
   openGraph: {
-    title: '2027년 5월 종합소득세 미리 준비 — 3월까지 챙길 것',
+    title: '2027년 5월 종합소득세 미리 준비: 3월까지 챙길 것',
     description:
       '2026년 귀속 종합소득세는 2027년 5월 1일~31일 신고·납부. 5월 31일 월요일로 순연 없음. 3월 10일 지급명세서, 3월 31일 간이지급명세서, 프리랜서 2.2%는 2027년 지급분부터.',
     url: 'https://moneytong.com/blog/2027-may-comprehensive-income-tax-prep',
@@ -41,7 +41,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 5월 종합소득세 미리 준비 — 3월까지 챙길 것',
+  title: '2027년 5월 종합소득세 미리 준비: 3월까지 챙길 것',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-may-comprehensive-income-tax-prep',

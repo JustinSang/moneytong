@@ -9,11 +9,11 @@ const HF_PENSION_URL = 'https://www.hf.go.kr/ko/sub03/sub03_01_01_01.do';
 const HF_APPLY_URL = 'https://bank.hf.go.kr';
 
 export const metadata = {
-  title: '2027년 주택연금+전월세 안심신탁 — 수도권 집 세놓고 지방 이주',
+  title: '2027년 주택연금+전월세 안심신탁: 수도권 집 세놓고 지방 이주',
   description:
     '2027년 1월 1일부터 신청하는 전월세 안심신탁·주택연금 연계를 정리합니다. 수도권 담보주택, 2년 이상 실거주, 부부 모두 비수도권 이주, 저당권 방식, 주택연금 먼저 가입이 조건입니다. 월 463만 원은 8억 2,000만 원 아파트·76세·72세·예치금 5억 2,000만 원 가정의 공식 예시이며, 4.35%는 공고 약정수익률입니다.',
   openGraph: {
-    title: '2027년 주택연금+전월세 안심신탁 — 수도권 집 세놓고 지방 이주',
+    title: '2027년 주택연금+전월세 안심신탁: 수도권 집 세놓고 지방 이주',
     description:
       '2027년 1월 1일 신청 시작. 수도권 집을 안심신탁으로 임대하고 비수도권으로 이주하면 요건 충족·HF 승인 후 주택연금을 계속 받으면서 임대수익도 받습니다. 월 463만 원은 공식 예시, 4.35%는 공고 약정수익률입니다.',
     url: 'https://moneytong.com/blog/2027-housing-pension-safetrust',
@@ -30,7 +30,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 주택연금+전월세 안심신탁 — 수도권 집 세놓고 지방 이주',
+  title: '2027년 주택연금+전월세 안심신탁: 수도권 집 세놓고 지방 이주',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-housing-pension-safetrust',

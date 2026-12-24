@@ -5,7 +5,7 @@ export const metadata = {
   description:
     '예치 원금·금리·기간으로 일반과세 15.4%를 단순 적용한 세후 이자를 추정합니다. 비과세·세금우대 계산은 제공하지 않습니다. 예금자보호 한도와 상품별 세제 요건은 공식 자료를 확인하세요.',
   openGraph: {
-    title: '예금 이자 계산기 — 일반과세 세후 이자 추정',
+    title: '예금 이자 계산기: 일반과세 세후 이자 추정',
     description: '일반과세 15.4%를 단순 적용한 예금 이자 추정입니다. 비과세·금융소득종합과세·건강보험 판정은 별도 확인하세요.',
     url: 'https://moneytong.com/blog/interest-calculator',
     type: 'article',
@@ -29,7 +29,7 @@ const INTEREST_TAX_URL = 'https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1
 const LOCAL_TAX_URL = 'https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031061107';
 
 const model = {
-  title: '예금 이자 계산기 — 일반과세 세후 이자·만기 수령액 추정',
+  title: '예금 이자 계산기: 일반과세 세후 이자·만기 수령액 추정',
   postMeta: '2026-09-02 · 머니통',
   articleType: 'calculator',
   slug: 'interest-calculator',

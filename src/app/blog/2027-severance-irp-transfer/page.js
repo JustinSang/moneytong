@@ -17,11 +17,11 @@ const LAW_KRW_24_URL = 'https://www.law.go.kr/법령/근로자퇴직급여보장
 const LAW_40_2_URL = 'https://www.law.go.kr/법령/소득세법시행령/제40조의2';
 
 export const metadata = {
-  title: '2027년 퇴직금 IRP 이전 — 60일 안에 옮기면 퇴직소득세 이연, 55세·300만 원 예외',
+  title: '2027년 퇴직금 IRP 이전: 60일 안에 옮기면 퇴직소득세 이연, 55세·300만 원 예외',
   description:
     '회사는 2022년 4월 14일부터 퇴직금을 원칙적으로 근로자가 지정한 IRP 계좌로 지급합니다. 55세 이후 퇴직, 300만 원 이하 등은 예외입니다. 일반계좌로 받았다면 퇴직금을 지급받은 날부터 60일 안에 IRP에 넣으면 연금 외 수령 전까지 퇴직소득세가 이연되고, 이미 뗀 세금은 환급 절차가 있습니다. 2028~2030년 사외적립 의무화는 법 통과 전 추진안입니다.',
   openGraph: {
-    title: '2027년 퇴직금 IRP 이전 — 60일 안에 옮기면 퇴직소득세 이연, 55세·300만 원 예외',
+    title: '2027년 퇴직금 IRP 이전: 60일 안에 옮기면 퇴직소득세 이연, 55세·300만 원 예외',
     description:
       '회사의 IRP 지급 의무와 예외 5가지, 지급받은 날부터 60일 과세이연, 이미 원천징수된 세금의 환급 절차, IRP에서 연금·연금 외로 받을 때의 과세, 2028~2030년 사외적립 추진안을 공식 자료로 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-severance-irp-transfer',
@@ -38,7 +38,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 퇴직금 IRP 이전 — 60일 안에 옮기면 퇴직소득세 이연, 55세·300만 원 예외',
+  title: '2027년 퇴직금 IRP 이전: 60일 안에 옮기면 퇴직소득세 이연, 55세·300만 원 예외',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-severance-irp-transfer',

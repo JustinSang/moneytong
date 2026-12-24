@@ -10,11 +10,11 @@ const MOIS_LOCAL_TAX_URL = 'https://www.korea.kr/news/policyNewsView.do?newsId=1
 const KBS_PENDING_URL = 'https://news.kbs.co.kr/news/view.do?ncd=8747216';
 
 export const metadata = {
-  title: '2027년 10월 국정감사 세법 개정 워치리스트 — 2028년 세금은 아직 아니다',
+  title: '2027년 10월 국정감사 세법 개정 워치리스트: 2028년 세금은 아직 아니다',
   description:
     '국정감사는 세법을 논의·지적하는 자리이고, 세법 개정은 국회 본회의 의결을 거쳐야 합니다. 2026년 사례는 국정감사 10월 6~27일, 정부 세법개정안 9월 3일 제출, 본회의 12월 2일 의결이었습니다. 2026년 12월 24일 기준 2027년 국정감사 일정과 2027년 세법개정안은 공고 전이고, 2028년 세법도 확정되지 않았습니다. 2026년 지방세제 개편안은 본회의·공포 전입니다.',
   openGraph: {
-    title: '2027년 10월 국정감사 세법 개정 워치리스트 — 2028년 세금은 아직 아니다',
+    title: '2027년 10월 국정감사 세법 개정 워치리스트: 2028년 세금은 아직 아니다',
     description:
       '국정감사는 논의, 확정은 12월 본회의. 2026년 사례(국감 10월 6~27일, 본회의 12월 2일)와 2027년 미공고 일정을 구분하고, 2026년 12월 24일 기준 2028년 세법이 미확정임을 정리했습니다. 2028년 검토 후보 6가지와 2026년 지방세제 개편안의 본회의 전 상태도 확인합니다.',
     url: 'https://moneytong.com/blog/2027-october-audit-tax-watchlist',
@@ -31,7 +31,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 10월 국정감사 세법 개정 워치리스트 — 2028년 세금은 아직 아니다',
+  title: '2027년 10월 국정감사 세법 개정 워치리스트: 2028년 세금은 아직 아니다',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-october-audit-tax-watchlist',

@@ -22,11 +22,11 @@ const LAW_CORP_64_URL =
   'https://www.law.go.kr/lsLinkProc.do?joNo=006400&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95&mode=11';
 
 export const metadata = {
-  title: '2027년 8월 성실신고 종합소득세 분납·법인세 중간예납 — 8월 31일, 누가 내나',
+  title: '2027년 8월 성실신고 종합소득세 분납·법인세 중간예납: 8월 31일, 누가 내나',
   description:
     '2027년 8월 2일은 5월 신고분 종합소득세 분납, 8월 31일은 성실신고확인서 제출자 분납과 12월 결산법인 법인세 중간예납입니다. 개인 소득세 중간예납은 11월 30일입니다. 1,000만 원 초과 분납 기준, 고지납부와 중간결산 비교, 2027년 미확인 사항을 정리했습니다.',
   openGraph: {
-    title: '2027년 8월 성실신고 종합소득세 분납·법인세 중간예납 — 8월 31일, 누가 내나',
+    title: '2027년 8월 성실신고 종합소득세 분납·법인세 중간예납: 8월 31일, 누가 내나',
     description:
       '8월은 성실신고 분납·법인세 중간예납, 개인 소득세 중간예납은 11월 30일입니다. 8월 2일 5월 신고분 분납, 8월 31일 성실신고·법인세 일정과 1,000만 원 초과 분납 기준을 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-august-sincerity-installment-corporate-interim',
@@ -43,7 +43,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 8월 성실신고 종합소득세 분납·법인세 중간예납 — 8월 31일, 누가 내나',
+  title: '2027년 8월 성실신고 종합소득세 분납·법인세 중간예납: 8월 31일, 누가 내나',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-august-sincerity-installment-corporate-interim',

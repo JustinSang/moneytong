@@ -17,11 +17,11 @@ const NTS_DEC_URL =
   'https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?taxYear=2027&taxMonth=12&mi=2201';
 
 export const metadata = {
-  title: '2027년 11월 연말정산 미리보기·연금저축·ISA 만기 — 12월 31일 전에 할 일',
+  title: '2027년 11월 연말정산 미리보기·연금저축·ISA 만기: 12월 31일 전에 할 일',
   description:
     '2027년 귀속 연말정산은 2028년 1~2월 정산이고, 2027년 귀속 미리보기 일정은 2026년 12월 24일 기준 미공지입니다. 12월 31일 전에 챙길 연금저축·IRP 세액공제(2026년 기준 900만 원, 16.5%·13.2%)와 계좌별로 만기가 다른 ISA, ISA 만기 연금계좌 전환 제도를 확인합니다.',
   openGraph: {
-    title: '2027년 11월 연말정산 미리보기·연금저축·ISA 만기 — 12월 31일 전에 할 일',
+    title: '2027년 11월 연말정산 미리보기·연금저축·ISA 만기: 12월 31일 전에 할 일',
     description:
       '2027년 귀속 연말정산 미리보기 일정은 미공지. 연금저축·IRP 세액공제 한도·공제율은 2026년 기준이며 2027년 세법 확인이 필요합니다. ISA는 계좌별 만기로 2027년 전면 만기가 아닙니다. 12월 31일 전 3단계 체크리스트를 정리했습니다.',
     url: 'https://moneytong.com/blog/2027-november-year-end-tax-isa',
@@ -38,7 +38,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 11월 연말정산 미리보기·연금저축·ISA 만기 — 12월 31일 전에 할 일',
+  title: '2027년 11월 연말정산 미리보기·연금저축·ISA 만기: 12월 31일 전에 할 일',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-november-year-end-tax-isa',

@@ -19,11 +19,11 @@ const NHI_ACT_76_URL =
   'https://www.law.go.kr/lsLinkProc.do?lsClsCd=L&mode=11&lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&joNo=007600';
 
 export const metadata = {
-  title: '2027년 건강보험료율 7.19% 동결 — 장기요양 0.9994%, 월급별 공제 계산',
+  title: '2027년 건강보험료율 7.19% 동결: 장기요양 0.9994%, 월급별 공제 계산',
   description:
     '2027년 건강보험료율 7.19% 동결과 장기요양보험료율 0.9994% 인상을 보건복지부·국민건강보험공단 자료로 확인합니다. 직장·지역가입자 계산과 월급별 공제 가정을 정리했습니다.',
   openGraph: {
-    title: '2027년 건강보험료율 7.19% 동결 — 장기요양 0.9994%, 월급별 공제 계산',
+    title: '2027년 건강보험료율 7.19% 동결: 장기요양 0.9994%, 월급별 공제 계산',
     description:
       '2027년 1월분 소득월액부터 적용되는 건강보험료율과 장기요양보험료율, 월급에서 빠지는 금액을 공식 자료로 확인합니다.',
     url: 'https://moneytong.com/blog/2027-health-insurance-rate',

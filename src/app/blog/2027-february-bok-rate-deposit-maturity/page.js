@@ -8,11 +8,11 @@ const FSC_START_URL = 'https://www.fsc.go.kr/no010101/85200';
 const FSS_FINLIFE_URL = 'https://finlife.fss.or.kr/finlife/svings/fdrmDpst/list.do?menuNo=700002';
 
 export const metadata = {
-  title: '2027년 2월 25일 금통위·예금 만기 — 기준금리 3.25%, 예금자보호 1억',
+  title: '2027년 2월 25일 금통위·예금 만기: 기준금리 3.25%, 예금자보호 1억',
   description:
     '2027년 2월 25일 한국은행 금통위는 통화정책방향 결정회의를 엽니다. 기준금리는 2026년 11월 26일 3.25%로 인상됐고, 2월 25일 결과는 아직 미정입니다. 예금 만기 전 금리·우대조건·예금자보호 1억 원(2025년 9월 1일 시행)을 점검하는 순서를 정리합니다.',
   openGraph: {
-    title: '2027년 2월 25일 금통위·예금 만기 — 기준금리 3.25%, 예금자보호 1억',
+    title: '2027년 2월 25일 금통위·예금 만기: 기준금리 3.25%, 예금자보호 1억',
     description:
       '2월 25일 금통위 결과는 미정입니다. 기준금리 3.25%는 2026년 11월 26일 기준이고, 예금 금리는 상품별로 다릅니다. 만기 전 5문 체크와 예금자보호 1억 원 기준을 확인하세요.',
     url: 'https://moneytong.com/blog/2027-february-bok-rate-deposit-maturity',
@@ -29,7 +29,7 @@ export const metadata = {
 };
 
 const model = {
-  title: '2027년 2월 25일 금통위·예금 만기 — 기준금리 3.25%, 예금자보호 1억',
+  title: '2027년 2월 25일 금통위·예금 만기: 기준금리 3.25%, 예금자보호 1억',
   postMeta: '2026-12-24 · 머니통',
   articleType: 'guide',
   slug: '2027-february-bok-rate-deposit-maturity',
