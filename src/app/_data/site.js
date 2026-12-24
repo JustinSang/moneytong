@@ -32,7 +32,7 @@ export const CATEGORIES = [
     blurb: "취득·재산·자동차세·연봉·대출 바로 계산",
     posts: [
       { slug: "acquisition-tax-calculator", series: "2027-housing-finance", tags: ["housing", "acquisition-tax", "calculator"], title: "취득세 계산기 — 주택 취득세·생애최초 감면 안내", desc: "입력한 가정에 따른 주택 취득세 예상액을 확인합니다.", calc: true },
-      { slug: "property-tax-calculator", series: "2027-housing-finance", tags: ["housing", "property-tax", "calculator"], title: "재산세 계산기 — 주택 공시가격으로 세금 바로 계산", desc: "1주택 특례세율·공정시장가액비율·도시지역분 반영.", calc: true },
+      { slug: "property-tax-calculator", series: "2027-housing-finance", tags: ["housing", "property-tax", "calculator"], title: "2027년 7월 재산세 계산기 — 1주택 특례 연장 가정/종료 가정", desc: "특례 연장(가정 A: 43~45%·0.05%p 인하)과 종료(가정 B: 60%·표준세율)로 추정. 2026년 12월 24일 기준 연장안은 본회의 전.", calc: true },
       { slug: "car-tax-calculator", series: "2027-money-guide", tags: ["tax", "calculator"], title: "자동차세 계산기 — 배기량·차령으로 내 차 세금 계산", desc: "배기량별 세액과 차령 경감, 연납 제도를 안내합니다.", calc: true },
       { slug: "2027-car-tax-prepayment", series: "2027-money-guide", tags: ["tax", "seasonal"], title: "2027년 자동차세 연납 4.58% — 1월 16일~2월 1일, 배기량별 절감액", desc: "법정 5%가 실효 4.58%가 되는 이유와 1,600·2,000·2,500cc 절감액, 위택스 신청·환급 절차를 공식 자료로 확인합니다.", calc: false },
       { slug: "2027-january-tax-calendar", series: "2027-money-guide", tags: ["tax", "seasonal"], title: "2027년 1월 세금·신고 달력 — 1월 15일 연말정산, 1월 25일 부가세, 1월 16일 자동차세 연납", desc: "국세청 세무일정과 공식 보도자료로 1월 11일 원천세, 1월 15일 간소화 개통 예정, 1월 25일 부가세, 2월 1일 간이지급명세서와 기한 연장 기준을 날짜순으로 정리합니다.", calc: false },

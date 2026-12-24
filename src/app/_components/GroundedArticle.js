@@ -272,6 +272,8 @@ function CalculatorLayout({ m, readMin }) {
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
 
+      {m.statusBadge && <p className="status-badge">{m.statusBadge}</p>}
+
       {m.hero && (
         <div className="hero-card hero-card--calc">
           {m.hero.tag && <span className="tag">{m.hero.tag}</span>}
@@ -318,6 +320,8 @@ function GuideLayout({ m, readMin }) {
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
 
+      {m.statusBadge && <p className="status-badge">{m.statusBadge}</p>}
+
       {m.heroImage && (
         <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" />
       )}
@@ -358,6 +362,8 @@ function ComparisonLayout({ m, readMin }) {
     <>
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
+
+      {m.statusBadge && <p className="status-badge">{m.statusBadge}</p>}
 
       {m.summary && <Visual visual={{ type: 'summary', ...m.summary }} />}
 

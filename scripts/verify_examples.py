@@ -1332,6 +1332,79 @@ if wi_faq_schema:
     check("2027년 9월 신청분부터 금액이 오르나요?" in wi_text, "work-incentive: 화면 FAQ에 2027년 9월 신청분 문항 없음")
 check(wi_raw.count('type="application/ld+json"') == 3, "work-incentive: 구조화 데이터 스크립트가 Article·Breadcrumb·FAQ 3개가 아님")
 
+# ── r8b ① property-tax-calculator: 2027년 7월·특례 연장/종료 2모드·본회의 전 배지 검산 ──
+pt_raw = pages.get("property-tax-calculator", "")
+pt_art = re.search(r"<article[^>]*>(.*?)</article>", pt_raw, re.S)
+pt_body = pt_art.group(1) if pt_art else ""
+pt_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", pt_body)))
+pt_title_m = re.search(r"<title>(.*?)</title>", pt_raw, re.S)
+pt_title = html.unescape(pt_title_m.group(1)) if pt_title_m else ""
+pt_desc_m = re.search(r'<meta name="description" content="(.*?)"', pt_raw, re.S)
+pt_desc = html.unescape(pt_desc_m.group(1)) if pt_desc_m else ""
+check("2027년 7월 재산세 계산기" in pt_title and "특례 연장" in pt_title and "종료" in pt_title,
+      "property-tax-calculator: 제목이 2027년 7월·연장/종료 가정 기준이 아님")
+check("2026년" not in pt_title, "property-tax-calculator: 제목에 2026년이 남아 있음")
+for token in ("가정", "본회의 전", "2026년 12월 24일"):
+    check(token in pt_desc, f"property-tax-calculator: 설명 메타에 '{token}' 없음")
+check('class="status-badge"' in pt_body and "1주택 특례 연장안 본회의 전" in pt_text,
+      "property-tax-calculator: 글 상단 본회의 전 배지 없음")
+check('class="calc-badge"' in pt_body and "1주택 특례 연장안은 본회의 전" in pt_text,
+      "property-tax-calculator: 계산기 상단 본회의 전 배지 없음")
+check('class="active" aria-pressed="true">A 특례 연장 가정 (기본)</button>' in pt_raw,
+      "property-tax-calculator: 계산기 기본 모드가 가정 A로 활성화되어 있지 않음")
+check(">B 특례 종료 가정</button>" in pt_raw, "property-tax-calculator: 가정 B 전환 버튼 없음")
+for token in ("2026년 12월 24일 기준 · 1주택 특례 연장안 본회의 전", "가정에 따른 추정입니다. 실제 고지는 2027년 7월 지자체 고지서로 확인하세요",
+              "2027년 공시가격은 아직 공시 전", "2027년 공정시장가액비율은 시행령으로 따로 정해지므로"):
+    check(token in pt_text, f"property-tax-calculator: 본문에 '{token}' 없음")
+check("2026년 주택 재산세 일부" not in pt_text, "property-tax-calculator: 2026년 기준 계산기 문구가 남아 있음")
+for token in ("2027년 6월 1일(화)", "2027년 7월 16일(금) ~ 31일(토)", "2027년 9월 16일(목) ~ 30일(목)", "8월 2일(월)"):
+    check(token in pt_text, f"property-tax-calculator: 본문에 '{token}' 없음")
+for link in ("/blog/2027-july-property-tax", "/blog/2027-september-property-tax-second-half", "/blog/acquisition-tax-calculator"):
+    check(f'href="{link}"' in pt_raw, f"property-tax-calculator: 내부링크 {link} 없음")
+pt_calc_note = re.search(r'<p class="calc-note">(.*?)</p>', pt_raw, re.S)
+pt_calc_note = pt_calc_note.group(1) if pt_calc_note else ""
+check("/blog/2027-july-property-tax" in pt_calc_note and "/blog/2027-september-property-tax-second-half" in pt_calc_note,
+      "property-tax-calculator: 계산기 안내에 2027년 7월·9월 일정 링크 없음")
+pt_rel = re.search(r'<div class="rel-cards">(.*?)</div>', pt_raw, re.S)
+check(pt_rel and pt_rel.group(1).count('class="rel-card"') >= 6,
+      "property-tax-calculator: 관련 글 카드가 6개 미만")
+
+# 계산기 공식 그대로 두 가정을 재계산해 계산 예시·안내 숫자와 대조
+def pt_calc(gongsi, mode):
+    if mode == "A":
+        ratio = 43 if gongsi <= 300_000_000 else 44 if gongsi <= 600_000_000 else 45
+        special = gongsi <= 900_000_000
+    else:
+        ratio, special = 60, False
+    base = gongsi * ratio // 100
+    table = ([(60_000_000, 5, 0), (150_000_000, 10, 30_000), (300_000_000, 20, 120_000), (10**15, 35, 420_000)]
+             if special else
+             [(60_000_000, 10, 0), (150_000_000, 15, 30_000), (300_000_000, 25, 180_000), (10**15, 40, 630_000)])
+    rate, deduct = next((r, d) for cap, r, d in table if base <= cap)
+    main = max(0, base * rate // 10000 - deduct)
+    edu = main * 20 // 100
+    urban = base * 14 // 10000
+    return {"ratio": ratio, "base": base, "main": main, "urban": urban, "edu": edu, "total": main + edu + urban}
+pt_a = pt_calc(600_000_000, "A")
+pt_b = pt_calc(600_000_000, "B")
+check(pt_a == {"ratio": 44, "base": 264_000_000, "main": 408_000, "urban": 369_600, "edu": 81_600, "total": 859_200},
+      f"property-tax-calculator: 가정 A 재계산이 계산 예시와 다름({pt_a})")
+check(pt_b == {"ratio": 60, "base": 360_000_000, "main": 810_000, "urban": 504_000, "edu": 162_000, "total": 1_476_000},
+      f"property-tax-calculator: 가정 B 재계산이 계산 예시와 다름({pt_b})")
+pt_we = re.search(r'<section class="worked-example">(.*?)</section>', pt_raw, re.S)
+pt_we_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", pt_we.group(1)))) if pt_we else ""
+for value in (pt_a["base"], pt_a["main"], pt_a["urban"], pt_a["edu"], pt_a["total"],
+              pt_b["base"], pt_b["main"], pt_b["urban"], pt_b["edu"], pt_b["total"], pt_b["total"] - pt_a["total"]):
+    check(won(value) in pt_we_text, f"property-tax-calculator: 계산 예시에 {won(value)} 없음")
+pt_gap_pct = round((pt_b["total"] - pt_a["total"]) / pt_a["total"] * 100, 1)
+check(f"{pt_gap_pct}%" in pt_we_text and f"{pt_gap_pct}%" in pt_text,
+      f"property-tax-calculator: 가정 A 대비 가정 B 차이 비율 {pt_gap_pct}% 표기 없음")
+pt_400 = pt_calc(400_000_000, "A")
+check(pt_400["base"] == 176_000_000 and pt_400["main"] == 232_000,
+      f"property-tax-calculator: 공시가 4억 가정 A(과표 1.76억·본세 232,000원) 검산 불일치({pt_400})")
+check(pt_calc(1_000_000_000, "A")["main"] == 1_170_000,
+      "property-tax-calculator: 공시가 9억 초과 가정 A는 표준세율(0.40%−630,000)이어야 함")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -1358,3 +1431,4 @@ print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·
 print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate 확인, 홈 alternate 링크 존재")
 print("- 신뢰 페이지 /about·/editorial-policy·/corrections: 3개 정적 페이지·필수 문구·title/description/canonical/OG·BreadcrumbList·쓰지 않은 문구 없음·sitemap lastmod·푸터/문의 페이지 링크 확인")
 print(f"- 공통 편집 byline: {byline_ok}개 글에 '머니통 편집팀 · 편집 원칙'(/editorial-policy) 링크, 대표 글 {', '.join(BYLINE_SLUGS)} 확인")
+print("- 재산세 계산기(2027년 7월): 제목 2026년 제거·연장/종료 2모드·본회의 전 배지·2027년 7월/9월 일정 링크, 가정 A 859,200원·가정 B 1,476,000원(차이 616,800원·71.8%) 재계산 일치 확인")
