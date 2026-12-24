@@ -84,6 +84,18 @@ h1, h2, h3, h4 {
   outline-offset: 2px;
 }
 
+.ui-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  line-height: 1;
+  vertical-align: -0.12em;
+}
+.ui-icon svg { display: block; width: 100%; height: 100%; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1551,6 +1563,7 @@ nav .links a:hover {
 .mt-cat-ic {
   width: 50px; height: 50px; border-radius: 14px; display: flex;
   align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 0.65rem;
+  background: var(--surface-soft); color: var(--primary); border: 1px solid var(--border);
 }
 .mt-cat-name { font-weight: 700; font-size: 1rem; }
 .mt-cat-blurb { font-size: 0.82rem; color: #8e8e93; line-height: 1.35; }
@@ -1567,7 +1580,6 @@ nav .links a:hover {
   font-size: 0.78rem; font-weight: 700; color: #8e8e93; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 6px;
 }
-.mt-roadmap-label::before { content: "🚧"; }
 .mt-roadmap-items { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .mt-roadmap-chip {
   display: inline-flex; align-items: center; gap: 6px;

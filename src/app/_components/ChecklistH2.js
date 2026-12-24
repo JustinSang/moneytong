@@ -28,10 +28,10 @@ export default function ChecklistH2() {
         <div className="checklist-toolbar checklist-screen-only">
           <PrintButton />
           <a className="checklist-pdf-btn" href={c.pdf} download>
-            📄 PDF 내려받기
+            PDF 내려받기
           </a>
           <a className="checklist-pdf-btn" href="/downloads/2028-january-paycheck-checklist.pdf" download>
-            📄 2028년 1월 월급·연말정산 PDF
+            2028년 1월 월급·연말정산 PDF
           </a>
           <span className="checklist-toolbar-note">PDF가 열리지 않으면 인쇄 화면에서 ‘PDF로 저장’을 선택하세요.</span>
         </div>
@@ -39,7 +39,6 @@ export default function ChecklistH2() {
         <p className="checklist-intro">{c.intro}</p>
 
         <div className="callout checklist-notice" role="note">
-          <span className="ic" aria-hidden>📌</span>
           <div>
             <strong>인쇄 전에 확인하세요</strong>
             <p>
@@ -63,7 +62,7 @@ export default function ChecklistH2() {
                     {it.href && (
                       <>
                         {' '}
-                        <a className="checklist-more" href={it.href}>자세히 보기 →</a>
+                        <a className="checklist-more" href={it.href}>자세히 보기</a>
                       </>
                     )}
                   </li>

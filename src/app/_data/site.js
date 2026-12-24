@@ -5,9 +5,8 @@ export const CATEGORIES = [
   {
     id: "gov-pension",
     label: "정부지원·연금복지",
-    icon: "🏛️",
+    icon: "building",
     color: "blue",
-    gradient: "linear-gradient(135deg, #667eea, #764ba2)",
     blurb: "환급·지원금·연금 제도 안내",
     posts: [
       { slug: "basic-pension", series: "2027-money-guide", tags: ["pension", "welfare"], title: "2027 기초연금 — 2026년 기준연금액과 2027년 4월 개편안 비교", desc: "2026년 기준연금액 349,700원·선정기준액과 2027년 4월 개편안(본회의 전) 비교. 2027년 기준연금액은 고시 전." },
@@ -26,9 +25,8 @@ export const CATEGORIES = [
   {
     id: "tax-calc",
     label: "세금·생활금융 계산기",
-    icon: "🧮",
+    icon: "calculator",
     color: "purple",
-    gradient: "linear-gradient(135deg, #fa709a, #fee140)",
     blurb: "취득·재산·자동차세·연봉·대출 바로 계산",
     posts: [
       { slug: "acquisition-tax-calculator", series: "2027-housing-finance", tags: ["housing", "acquisition-tax", "calculator"], title: "취득세 계산기 — 주택 취득세·생애최초 감면 안내", desc: "입력한 가정에 따른 주택 취득세 예상액을 확인합니다.", calc: true },
@@ -88,8 +86,8 @@ export const CATEGORIES = [
 
 // 확장 로드맵 — 다음에 추가될 카테고리(대표님 승인 후 활성화).
 export const PLANNED_CATEGORIES = [
-  { id: "insurance", label: "보험·실손", icon: "🛡️", blurb: "실손·보험료 비교" },
-  { id: "realestate", label: "부동산·청약", icon: "🏠", blurb: "청약·전세·대출" },
+  { id: "insurance", label: "보험·실손", icon: "shield", blurb: "실손·보험료 비교" },
+  { id: "realestate", label: "부동산·청약", icon: "home", blurb: "청약·전세·대출" },
 ];
 
 // 주요 글 바로가기 — 실제 존재하는 글로 연결.

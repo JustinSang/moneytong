@@ -94,7 +94,6 @@ export const SERIES = {
   '2027-money-guide': {
     id: '2027-money-guide',
     href: '/series/2027-money-guide',
-    emoji: '🧾',
     badge: '2027 머니 가이드',
     title: '2027년 돈 관리 가이드',
     subtitle: '세금·급여·건강보험·연금을 달력 순서로 정리했습니다.',
@@ -270,7 +269,6 @@ export const SERIES = {
   '2027-housing-finance': {
     id: '2027-housing-finance',
     href: '/series/2027-housing-finance',
-    emoji: '🏠',
     badge: '2027 주거·대출',
     title: '2027년 주거·대출 가이드',
     subtitle: '주택·대출·청약·재산세를 신청·만기·전환 순서로 정리했습니다.',

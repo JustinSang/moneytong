@@ -53,7 +53,7 @@ export default function SeriesHub({ seriesId }) {
         </div>
 
         <div className="hero-card">
-          <span className="tag">{series.emoji} {series.badge} · {series.subtitle}</span>
+          <span className="tag">{series.badge} · {series.subtitle}</span>
           <p className="big" dangerouslySetInnerHTML={{ __html: series.heroBig }} />
           <p className="sub">{series.heroSub}</p>
         </div>
@@ -61,7 +61,7 @@ export default function SeriesHub({ seriesId }) {
         <p className="series-hub-intro">{series.description}</p>
 
         <nav className="toc-nav" aria-label="시리즈 목차">
-          <strong className="toc-title">📑 이 시리즈의 글</strong>
+          <strong className="toc-title">이 시리즈의 글</strong>
           <ol className="toc-list">
             {series.groups.map((group) => (
               <li key={group.id}>
@@ -78,7 +78,7 @@ export default function SeriesHub({ seriesId }) {
               <Link key={`${item.date}-${item.label}`} href={item.href} className="rel-card series-highlight">
                 <span className="series-highlight-date">{item.date}</span>
                 <strong className="rel-card-title">{item.label}</strong>
-                <span className="rel-card-why">해당 글에서 자세히 보기 →</span>
+                <span className="rel-card-why">해당 글에서 자세히 보기</span>
               </Link>
             ))}
           </div>
@@ -108,7 +108,7 @@ export default function SeriesHub({ seriesId }) {
                     )}
                     <div className="blog-post-card-meta">
                       <span>{post.calc ? '계산기' : '가이드'}</span>
-                      <span>읽어보기 →</span>
+                      <span>읽어보기</span>
                     </div>
                   </Link>
                 ))}
@@ -120,9 +120,9 @@ export default function SeriesHub({ seriesId }) {
         {other && (
           <Link className="series-hub-banner" href={other.href}>
             <span className="series-hub-banner-kicker">다른 시리즈</span>
-            <strong className="series-hub-banner-title">{other.emoji} {other.title}</strong>
+            <strong className="series-hub-banner-title">{other.title}</strong>
             <span className="series-hub-banner-sub">{other.subtitle}</span>
-            <span className="series-hub-banner-more">허브 보기 →</span>
+            <span className="series-hub-banner-more">허브 보기</span>
           </Link>
         )}
       </article>

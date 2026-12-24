@@ -62,7 +62,7 @@ export default function HomeV2() {
       {/* 5. 업데이트 알림 섹션 */}
       <section className="v2-newsletter">
         <div className="v2-newsletter-inner">
-          <h3>📬 업데이트 알림</h3>
+          <h3>업데이트 알림</h3>
           <p>새 체크리스트와 세금·금융 가이드를 PDF와 RSS로 바로 확인할 수 있습니다.</p>
           <NewsletterForm />
         </div>
