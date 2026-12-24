@@ -139,7 +139,7 @@ const model = {
     type: 'related',
     heading: '퇴직 전후에 함께 계산할 것',
     items: [
-      { label: '연봉 실수령액 계산기 — 2026 세금·4대보험', href: '/blog/salary-calculator', why: '월평균임금의 기준이 되는 세전 급여를 먼저 확인할 수 있습니다.' },
+      { label: '2027 연봉 실수령액 계산기 — 4대보험·세금', href: '/blog/salary-calculator', why: '월평균임금의 기준이 되는 세전 급여를 먼저 확인할 수 있습니다.' },
       { label: '2026 실업급여 수급요건 및 하루 지급액', href: '/blog/unemployment-benefits', why: '퇴직금과 구직급여는 별개 제도이므로 수급 요건을 따로 확인해야 합니다.' },
       { label: '국민연금 예상수령액 — 수령 나이·조회 방법', href: '/blog/national-pension', why: 'IRP로 이전한 퇴직금은 연금 수령 연차에 따라 세율이 달라집니다.' },
     ],

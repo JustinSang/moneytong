@@ -159,7 +159,7 @@ const model = {
     heading: '퇴사 후 함께 확인할 제도',
     items: [
       { label: '퇴직금 계산기 — 월급·재직기간으로 예상 퇴직금', href: '/blog/severance-pay-calculator', why: '퇴직금은 회사가, 구직급여는 고용보험에서 지급하는 별개 제도입니다.' },
-      { label: '연봉 실수령액 계산기 — 2026 세금·4대보험', href: '/blog/salary-calculator', why: '퇴사 전후 소득과 고용보험료를 확인할 수 있습니다.' },
+      { label: '2027 연봉 실수령액 계산기 — 4대보험·세금', href: '/blog/salary-calculator', why: '퇴사 전후 소득과 고용보험료를 확인할 수 있습니다.' },
       { label: '2026 근로장려금 조건·지급액·신청 일정', href: '/blog/work-incentive', why: '재취업이 늦어지면 근로장려금 대상 여부도 함께 확인해 볼 수 있습니다.' },
       { label: '2027년 최저임금 10,700원 — 주휴수당·알바 계산', href: '/blog/2027-minimum-wage', why: '재취업 전 시간제 근로의 시간급과 주휴수당 기준을 확인할 수 있습니다.' },
     ],

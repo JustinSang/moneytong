@@ -1395,8 +1395,13 @@ nav .links a:hover {
 .calc-note a { color:#2b7cff; }
 .calc-box label.calc-check { flex-direction:row; align-items:center; gap:8px; font-size:.9rem; }
 .calc-box label.calc-check input { width:auto; padding:0; }
+.calc-toggle { display:flex; gap:8px; flex-wrap:wrap; }
+.calc-box .calc-toggle button { flex:1 1 0; min-width:0; background:#fff; color:#1f2d3d; border:1px solid #cfd8e3; padding:10px 8px; font-size:.92rem; }
+.calc-box .calc-toggle button.active { background:#2b7cff; color:#fff; border-color:#2b7cff; }
+.calc-toggle-note { margin:0; font-size:.85rem; color:#4a5a70; line-height:1.45; }
 .calc-breakdown { display:flex; flex-direction:column; gap:8px; text-align:left; }
 .calc-breakdown span { display:flex; justify-content:space-between; align-items:baseline; }
+.calc-breakdown span.calc-rate { display:block; font-size:.84rem; color:#4a5a70; border-bottom:1px solid #e3e9f2; padding-bottom:6px; line-height:1.45; }
 .calc-total { border-top:1px solid #dbe4f0; padding-top:8px; margin-top:2px; font-size:1.1rem; color:#1b5e9c; }
 .rel-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:20px 0; }
 .rel-card { display:block; background:#fff; border:1px solid #e6e6ea; border-radius:10px; padding:14px; font-size:.9rem; color:#444; text-decoration:none; box-shadow:0 1px 4px rgba(0,0,0,.04); }

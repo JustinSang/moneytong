@@ -171,7 +171,7 @@ export default function WorkIncentivePage() {
           <h2>근로장려금과 함께 확인할 제도</h2>
           <div className="rel-cards">
             <a className="rel-card" href="/blog/year-end-tax"><strong className="rel-card-title">연말정산 — 13월의 월급 원리와 주요 공제</strong><span className="rel-card-why">연말정산 환급과 근로장려금은 같은 국세청 제도이지만 신청과 계산 방식이 다릅니다.</span></a>
-            <a className="rel-card" href="/blog/salary-calculator"><strong className="rel-card-title">연봉 실수령액 계산기 — 2026 4대보험·세금</strong><span className="rel-card-why">총소득 기준을 판단할 때 월급에서 실제로 빠지는 금액을 함께 확인할 수 있습니다.</span></a>
+            <a className="rel-card" href="/blog/salary-calculator"><strong className="rel-card-title">2027 연봉 실수령액 계산기 — 4대보험·세금</strong><span className="rel-card-why">총소득 기준을 판단할 때 월급에서 실제로 빠지는 금액을 함께 확인할 수 있습니다.</span></a>
             <a className="rel-card" href="/blog/basic-pension-deduction"><strong className="rel-card-title">기초연금 소득인정액 — 근로소득·재산 공제</strong><span className="rel-card-why">근로소득을 공제하는 방식이 제도마다 어떻게 다른지 비교해 볼 수 있습니다.</span></a>
           </div>
         </section>
