@@ -198,6 +198,7 @@ const model = {
       { label: '연말정산 환급의 원리와 주요 공제 항목', href: '/blog/year-end-tax' },
       { label: '연봉 실수령액과 급여 공제 항목 안내', href: '/blog/salary-calculator' },
       { label: '2027년 1월 세금·신고 달력 — 1월 15일 연말정산·1월 25일 부가세', href: '/blog/2027-january-tax-calendar' },
+      { label: '2027년 귀속 연말정산 변경점 3가지 — 월세 1,400·부양가족 300·청년 IRP 15%', href: '/blog/2027-year-end-tax-changes' },
     ],
   },
   bridge: {
