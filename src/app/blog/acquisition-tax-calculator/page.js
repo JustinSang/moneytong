@@ -148,6 +148,7 @@ const model = {
     type: 'related',
     heading: '취득세 낸 뒤 이어서 확인할 세금',
     items: [
+      { label: '2027년 7월 주택 재산세 — 6월 1일 기준, 7월 31일 토요일', href: '/blog/2027-july-property-tax', why: '취득 후 첫 재산세는 6월 1일 현재 소유자에게 부과됩니다. 7월 납부 일정과 분할납부를 확인하십시오.' },
       { label: '재산세 계산기 — 공시가격으로 주택 재산세', href: '/blog/property-tax-calculator', why: '취득세는 살 때 한 번, 재산세는 매년 6월 1일 기준으로 부과됩니다.' },
       { label: '대출 계산기 — 원리금균등·원금균등 비교', href: '/blog/loan-calculator', why: '취득세까지 포함한 자기자금 계획과 함께 월 상환액을 비교해 볼 수 있습니다.' },
     ],

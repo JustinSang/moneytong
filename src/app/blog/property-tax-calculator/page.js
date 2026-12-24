@@ -144,6 +144,7 @@ const model = {
     type: 'related',
     heading: '보유세를 계산할 때 함께 보는 글',
     items: [
+      { label: '2027년 7월 주택 재산세 — 6월 1일 기준, 7월 31일 토요일', href: '/blog/2027-july-property-tax', why: '계산한 세액이 실제 고지서와 다르면 과세기준일·납부기한·분할납부부터 확인해 보십시오.' },
       { label: '취득세 계산기 — 주택 취득세·생애최초 감면', href: '/blog/acquisition-tax-calculator', why: '취득세는 취득할 때 한 번, 재산세는 6월 1일 기준으로 매년 부과됩니다.' },
       { label: '기초연금 소득인정액 — 근로소득·재산 공제', href: '/blog/basic-pension-deduction', why: '공시가격은 재산세 과표뿐 아니라 기초연금 재산 환산액에도 쓰입니다.' },
       { label: '2026 기초연금 — 기준연금액·선정기준액·신청', href: '/blog/basic-pension', why: '집값이 오르면 재산 환산액이 커져 기초연금 수급 여부가 달라질 수 있습니다.' },
