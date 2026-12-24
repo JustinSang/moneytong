@@ -30,6 +30,9 @@ export default function ChecklistH2() {
           <a className="checklist-pdf-btn" href={c.pdf} download>
             📄 PDF 내려받기
           </a>
+          <a className="checklist-pdf-btn" href="/downloads/2028-january-paycheck-checklist.pdf" download>
+            📄 2028년 1월 월급·연말정산 PDF
+          </a>
           <span className="checklist-toolbar-note">PDF가 열리지 않으면 인쇄 화면에서 ‘PDF로 저장’을 선택하세요.</span>
         </div>
 

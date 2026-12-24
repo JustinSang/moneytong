@@ -470,6 +470,16 @@ export default function GroundedArticle({ model }) {
           </section>
         )}
 
+        {m.pdfDownload && (
+          <section className="post-pdf-download" aria-label="체크리스트 PDF 다운로드">
+            <div>
+              <strong>PDF로 내려받기</strong>
+              {m.pdfDownload.note && <span>{m.pdfDownload.note}</span>}
+            </div>
+            <a href={m.pdfDownload.href} download>{m.pdfDownload.label}</a>
+          </section>
+        )}
+
         {m.bridge && (
           <div className="bridge-box">
             {m.bridge.heading && <h3>{m.bridge.heading}</h3>}

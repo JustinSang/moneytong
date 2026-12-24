@@ -59,11 +59,11 @@ export default function HomeV2() {
       {/* 3+4. 카테고리 타일 + 필터 탐색 그리드 */}
       <BrowseSection />
 
-      {/* 5. 정보 알림 섹션 */}
+      {/* 5. 업데이트 알림 섹션 */}
       <section className="v2-newsletter">
         <div className="v2-newsletter-inner">
-          <h3>📬 머니통 주요 금융·복지 가이드</h3>
-          <p>정부지원금·연금·세제 혜택 등 놓치기 쉬운 금융 정보를 알기 쉽게 정리해 드립니다.</p>
+          <h3>📬 업데이트 알림</h3>
+          <p>새 체크리스트와 세금·금융 가이드를 PDF와 RSS로 바로 확인할 수 있습니다.</p>
           <NewsletterForm />
         </div>
       </section>
