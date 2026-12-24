@@ -115,11 +115,12 @@ export default function ChecklistH2() {
         <p className="checklist-related checklist-screen-only">
           계산기와 함께 보기: <Link href="/blog/salary-calculator">연봉 실수령액 계산기</Link> ·{' '}
           <Link href="/blog/property-tax-calculator">재산세 계산기</Link> ·{' '}
-          <Link href="/calculators">계산기 허브의 2027년 하반기 세금 일정</Link>
+          <Link href="/calculators">계산기 허브의 2027년 하반기 세금 일정</Link> ·{' '}
+          <Link href="/calendar/2027">2027년 세금·신고·금융 달력</Link>
         </p>
 
         <p className="checklist-notice-line checklist-screen-only">
-          발행 알림 기능은 아직 준비 중입니다. 준비되는 대로 이 페이지에서 안내하겠습니다.
+          새 글을 받아보는 방법은 <Link href="/subscribe">RSS·이메일 알림 안내</Link>에서 확인하세요. 이메일 뉴스레터 자동 발송은 아직 준비 중입니다.
         </p>
 
         <p className="checklist-print-note">머니통 · moneytong.com{c.href} · {c.updated} 기준</p>

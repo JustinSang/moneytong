@@ -125,6 +125,12 @@ export default function SeriesHub({ seriesId }) {
             <span className="series-hub-banner-more">허브 보기 →</span>
           </Link>
         )}
+        <Link className="series-hub-banner" href="/calendar/2027">
+          <span className="series-hub-banner-kicker">한 해 일정 한눈에</span>
+          <strong className="series-hub-banner-title">🗓️ 2027년 세금·신고·금융 달력</strong>
+          <span className="series-hub-banner-sub">1월부터 12월까지 마감일과 제도 시행일을 월별로 정리했습니다.</span>
+          <span className="series-hub-banner-more">달력 보기 →</span>
+        </Link>
       </article>
     </>
   );

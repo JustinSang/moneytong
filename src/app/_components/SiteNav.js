@@ -41,6 +41,10 @@ export default function SiteNav() {
             <span className="mt-nav-emoji">🧮</span>
             계산기
           </Link>
+          <Link href="/subscribe" className="mt-nav-top" onClick={closeAll}>
+            <span className="mt-nav-emoji">📡</span>
+            구독
+          </Link>
 
           <div className={`mt-nav-item ${openId === 'series' ? 'open' : ''}`}>
             <button
