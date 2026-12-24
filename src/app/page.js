@@ -1,11 +1,13 @@
 import Link from "next/link";
 import BrowseSection from "./_components/BrowseSection";
 import NewsletterForm from "./_components/NewsletterForm";
+import HomeSchema from "./_components/HomeSchema";
 import { TRENDING } from "./_data/site";
 
 export default function HomeV2() {
   return (
     <div className="v2-container">
+      <HomeSchema />
       {/* 1. 다크 프리미엄 히어로 */}
       <section className="v2-hero">
         <div className="v2-hero-inner">

@@ -1,3 +1,8 @@
+# 머니통 robots.txt
+# 프로덕션(moneytong.com)에서는 Cloudflare Managed robots.txt가 이 파일 앞에 자동으로 붙습니다.
+# 학습용 크롤러 차단(Content-Signal: ai-train=no, GPTBot·ClaudeBot·Google-Extended 등 Disallow)은
+# Cloudflare 대시보드의 AI Crawl Control 설정에서 관리되며 이 파일로는 바꿀 수 없습니다.
+
 User-agent: *
 Allow: /
 Disallow: /sudoku
@@ -8,5 +13,35 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 Disallow: /sudoku
+
+# AI 검색·사용자 요청형 크롤러 — 검색 결과와 AI 답변에서 머니통 페이지를 인용할 수 있게 명시적으로 허용
+# (학습용 크롤러 GPTBot·ClaudeBot 등은 위 Cloudflare 관리 영역에서 계속 차단됩니다)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# 한국·글로벌 검색엔진
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: Bingbot
+Allow: /
 
 Sitemap: https://moneytong.com/sitemap.xml

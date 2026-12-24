@@ -1,6 +1,8 @@
 export const metadata = {
-  title: '서비스 소개 및 문의하기 | 머니통 (MoneyTong)',
-  description: '머니통 사이트 소개와 문의 안내.',
+  title: { absolute: '서비스 소개 및 문의하기 | 머니통 (MoneyTong)' },
+  description:
+    '머니통 운영 주체와 콘텐츠 범위, 문의·오류 신고 방법을 안내합니다. 이메일 support@moneytong.com으로 제보해 주시면 확인 후 정정합니다.',
+  alternates: { canonical: '/contact' },
 };
 
 export default function ContactPage() {
