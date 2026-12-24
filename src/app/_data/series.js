@@ -86,6 +86,7 @@ export const POST_DATES = {
   '2027-year-end-tax-changes': '2026-12-24',
   '2027-year-end-tax-simplified-service': '2026-12-24',
   '2028-february-tax-calendar': '2026-12-24',
+  '2028-january-tax-calendar': '2026-12-24',
 };
 
 export const SERIES = {
@@ -145,6 +146,7 @@ export const SERIES = {
           '2027-year-end-tax-changes',
           '2027-year-end-tax-simplified-service',
           '2028-february-tax-calendar',
+          '2028-january-tax-calendar',
         ],
       },
       {
@@ -259,6 +261,7 @@ export const SERIES = {
       '2027-year-end-tax-changes': { labels: ['2027년 귀속', '연말정산 변경 3가지'], check: ['월세 1,400만 원·청년 17%', '부양가족 소득금액 300만 원', '청년 IRP 15%·시행령 확인 전'] },
       '2027-year-end-tax-simplified-service': { labels: ['2027년 귀속', '간소화 서비스'], check: ['2028년 1월 15일은 토요일', '2027년 귀속 개통일 미발표', '1월 14일(금)·17일(월)은 추정일'] },
       '2028-february-tax-calendar': { labels: ['2028년 2월', '세금 일정'], check: ['2월 1일은 중간예납분 분납', '2028년은 윤년·2월 29일', '2월 29일 최종 기한 단정 안 함'] },
+      '2028-january-tax-calendar': { labels: ['2028년 1월', '부가세·지급명세서'], check: ['1월 25일 부가세 확정신고', '1월 31일 지급명세서 5건', '1월 11일 원천세는 2028년 페이지에 아직 없음'] },
     },
   },
   '2027-housing-finance': {

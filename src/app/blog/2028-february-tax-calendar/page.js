@@ -379,6 +379,11 @@ const model = {
         href: '/blog/loan-calculator',
         why: '분납·납부 일정에 맞춰 월 상환액과 이자를 계산해 볼 수 있습니다.',
       },
+      {
+        label: '2028년 1월 세금 달력 — 1월 25일 부가세·1월 말 지급명세서',
+        href: '/blog/2028-january-tax-calendar',
+        why: '2월 달력으로 넘어가기 전에 1월의 부가세·지급명세서·설 연휴 일정을 먼저 확인할 수 있습니다.',
+      },
     ],
   },
   bridge: {
