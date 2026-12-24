@@ -51,6 +51,7 @@ export const CATEGORIES = [
       { slug: "severance-pay-calculator", series: "2027-money-guide", tags: ["salary", "calculator"], title: "퇴직금 계산기 — 3개월 평균임금 기준 예상 퇴직금", desc: "근로기준법 법정 산식 및 IRP 이전 절세 팁.", calc: true },
       { slug: "loan-calculator", series: "2027-housing-finance", tags: ["housing", "loan", "calculator"], title: "대출 계산기 — 원리금균등 vs 원금균등 월 상환액·이자", desc: "원금·이율·기간만 넣으면 상환 스케줄 3초 계산.", calc: true },
       { slug: "interest-calculator", series: "2027-money-guide", tags: ["deposit", "calculator"], title: "예금 이자 계산기 — 세후 수령액 안내", desc: "단리·복리와 과세 조건에 따른 예상 이자를 확인합니다.", calc: true },
+      { slug: "dcc-calculator", series: "2027-money-guide", tags: ["card", "calculator"], title: "DCC 계산기 — 해외 원화 결제 3~8% 추가 부담·현지통화 차이", desc: "결제금액·환율·DCC 수수료율로 원화 결제 시 추가 부담을 계산합니다. 공식 범위 3~8%, 카드사별 실제 수수료는 카드사 확인.", calc: true },
       { slug: "electricity-bill", series: "2027-money-guide", tags: ["electricity", "calculator"], title: "에어컨 전기세 계산기 — 여름 누진제 3단계 전기요금", desc: "사용량별 한전 누진요율·기후환경요금·부가세 일괄 계산.", calc: true },
       { slug: "contract-power-calculator", series: "2027-money-guide", tags: ["electricity", "calculator"], title: "상가 계약전력 안내 — 계약전력과 전기요금", desc: "계약전력 확인과 초과사용 요금의 적용 조건을 살펴봅니다.", calc: true },
       { slug: "ev-charging-calculator", series: "2027-money-guide", tags: ["electricity", "calculator"], title: "전기차 충전 요금 계산기 — 완속 vs 급속 vs 구독 비교", desc: "주행거리·전비 기준 계절별·충전방식별 월 충전비 비교.", calc: true },

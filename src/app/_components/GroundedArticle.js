@@ -13,6 +13,7 @@ import SalaryCalculator from './SalaryCalculator';
 import ElectricityCalculator from './ElectricityCalculator';
 import ContractPowerCalculator from './ContractPowerCalculator';
 import EvChargingCalculator from './EvChargingCalculator';
+import DccCalculator from './DccCalculator';
 import PodcastPlayer from './PodcastPlayer';
 import SeriesRelated from './SeriesRelated';
 
@@ -96,6 +97,8 @@ function Visual({ visual }) {
       return <ContractPowerCalculator />;
     case 'evChargingCalc':
       return <EvChargingCalculator />;
+    case 'dccCalc':
+      return <DccCalculator />;
     case 'related':
       if (!visual.items || visual.items.length === 0) return null;
       return (
