@@ -57,7 +57,7 @@ export default function BrowseSection() {
       </section>
 
       {/* 필터칩 + 카드 그리드 */}
-      <section className="mt-explorer" ref={gridRef}>
+      <section className="mt-explorer" id="explore" ref={gridRef}>
         <div className="mt-section-head">
           <h2>전체 콘텐츠</h2>
           <p>주제 필터로 원하는 정보만 빠르게 찾아보세요.</p>
@@ -90,7 +90,6 @@ export default function BrowseSection() {
               </div>
               <h3>{p.title}</h3>
               <p>{p.desc}</p>
-              <span className="mt-card-more">자세히 보기</span>
             </Link>
           ))}
         </div>

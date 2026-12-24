@@ -85,10 +85,6 @@ export default function CalculatorHub() {
                 </div>
                 <h3>{item.name}</h3>
                 <p className="blog-post-card-desc">{item.desc}</p>
-                <div className="blog-post-card-meta">
-                  <span>계산기</span>
-                  <span>바로 계산하기</span>
-                </div>
               </Link>
             ))}
           </div>
