@@ -1237,7 +1237,7 @@ unemp_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", 
 unemp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", unemp_body_nolog)))
 unemp_title_m = re.search(r"<title>(.*?)</title>", unemp_raw, re.S)
 unemp_title = html.unescape(unemp_title_m.group(1)) if unemp_title_m else ""
-check("2027 구직급여(실업급여) — 하한 68,480원·상한 68,100원" in unemp_title,
+check("2027 구직급여(실업급여): 하한 68,480원, 상한 68,100원" in unemp_title,
       "unemployment-benefits: 제목에 2027 구직급여·하한 68,480원·상한 68,100원 없음")
 for token in ("68,480원", "68,100원", "380원", "66,048원", "2,052원", "2027년 1월 1일 이후 이직자",
               "2026년 이직자", "103%", "법령 개정 전", "고용노동부", "8,560원", "34,240원", "8,217,600원"):
@@ -1264,7 +1264,7 @@ wi_title_m = re.search(r"<title>(.*?)</title>", wi_raw, re.S)
 wi_title = html.unescape(wi_title_m.group(1)) if wi_title_m else ""
 wi_desc_m = re.search(r'<meta name="description" content="(.*?)"', wi_raw, re.S)
 wi_desc = html.unescape(wi_desc_m.group(1)) if wi_desc_m else ""
-check("2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터" in wi_title,
+check("2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터" in wi_title,
       "work-incentive: 제목에 '2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터' 없음")
 for token in ("2027년 9월 신청분부터", "165/285/330만 원", "2026년 귀속"):
     check(token in wi_desc, f"work-incentive: 설명 메타에 '{token}' 없음")
@@ -1419,8 +1419,8 @@ bp_badge = html.unescape(re.sub(r"<[^>]+>", "", bp_badge_m.group(1))) if bp_badg
 check("2027 기초연금" in bp_title and "2026년 기준연금액" in bp_title and "2027년 4월 개편안 비교" in bp_title,
       "basic-pension: 제목이 2027 기초연금·2026년 기준연금액·2027년 4월 개편안 비교 기준이 아님")
 check("확정" not in bp_title, "basic-pension: 제목에 '확정' 표현이 있음")
-check(bp_badge == "2027년 4월 시행 추진 · 2026년 12월 24일 기준 본회의 전",
-      f"basic-pension: 상단 배지가 '2027년 4월 시행 추진 · 2026년 12월 24일 기준 본회의 전'이 아님({bp_badge})")
+check(bp_badge == "2027년 4월 시행 추진, 2026년 12월 24일 기준 본회의 전",
+      f"basic-pension: 상단 배지가 '2027년 4월 시행 추진, 2026년 12월 24일 기준 본회의 전'이 아님({bp_badge})")
 check("확정" not in bp_badge, "basic-pension: 배지에 '확정' 표현이 있음")
 for token in ("2026년 기초연금 기준연금액", "34만 9,700원", "247만", "395만 2,000원", "2027년 4월 개편안", "본회의 전", "고시 전"):
     check(token in bp_desc, f"basic-pension: 설명 메타에 '{token}' 없음")
