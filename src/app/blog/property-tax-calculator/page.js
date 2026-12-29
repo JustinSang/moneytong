@@ -36,7 +36,7 @@ const model = {
   lastModified: '2026-12-24',
   statusBadge: '2026년 12월 24일 기준, 1주택 특례 연장안 본회의 전',
   faqHeading: '재산세 고지서, 매년 나오는 4가지 질문',
-  heroImage: '/images/property-tax-hero.png',
+  heroImage: '/images/property-tax-hero.webp',
   heroImageAlt: '가족이 아파트 앞에서 달력을 확인하며 밝게 웃는 따뜻한 일러스트',
   hero: {
     tag: '2027년 7월 주택 재산세',

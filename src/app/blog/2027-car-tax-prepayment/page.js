@@ -49,7 +49,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-car-tax-prepayment',
   lastModified: '2026-12-24',
-  heroImage: '/images/car-tax-prepayment-2027-hero.png',
+  heroImage: '/images/car-tax-prepayment-2027-hero.webp',
   heroImageAlt: '2027년 자동차세 연납 실효 공제율 4.58%와 1월 16일~2월 1일 기간을 안내하는 카드',
   hero: {
     tag: '2027년 1월 자동차세 연납',

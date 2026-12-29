@@ -40,7 +40,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-december-13th-salary-2028-paystub',
   lastModified: '2026-12-24',
-  heroImage: '/images/december-13th-salary-2028-paystub-hero.png',
+  heroImage: '/images/december-13th-salary-2028-paystub-hero.webp',
   heroImageAlt:
     '2027년 12월 13월의 월급과 2028년 1월 월급명세서 카드. 13월의 월급은 환급 또는 추가 납부, 2028년 최저임금과 건보료율은 미결정, 국민연금 10.5%는 법정 일정.',
   hero: {

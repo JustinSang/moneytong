@@ -29,7 +29,7 @@ const model = {
   slug: 'electricity-bill',
   lastModified: '2026-12-24',
   faqHeading: '에어컨 전기세, 시기별로 많이 묻는 4가지',
-  heroImage: '/images/electricity-bill-hero.png',
+  heroImage: '/images/electricity-bill-hero.webp',
   heroImageAlt: '에어컨이 켜진 시원한 거실에서 전기세 고지서를 확인하며 안도하는 가족 일러스트',
   hero: {
     tag: '주택용 전기요금',

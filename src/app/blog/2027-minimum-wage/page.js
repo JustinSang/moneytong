@@ -34,7 +34,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-minimum-wage',
   lastModified: '2026-12-24',
-  heroImage: '/images/minimum-wage-hero.png',
+  heroImage: '/images/minimum-wage-hero.webp',
   heroImageAlt: '2027년 최저임금 10,700원과 월 환산 2,236,300원을 안내하는 급여명세서 일러스트',
   hero: {
     tag: '2027년 최저임금 확정',

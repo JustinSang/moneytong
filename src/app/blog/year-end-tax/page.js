@@ -35,7 +35,7 @@ const model = {
   slug: 'year-end-tax',
   lastModified: '2026-12-24',
   faqHeading: '연말정산, 환급 전에 많이 묻는 4가지',
-  heroImage: '/images/year-end-tax-hero.png',
+  heroImage: '/images/year-end-tax-hero.webp',
   heroImageAlt: '서류와 카드를 정리하며 연말정산을 준비하는 따뜻한 일러스트',
   hero: {
     tag: '2026년 귀속 근로소득 연말정산',

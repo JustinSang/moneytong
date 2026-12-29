@@ -32,7 +32,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-housing-subscription-conversion',
   lastModified: '2026-12-24',
-  heroImage: '/images/housing-subscription-conversion-hero.png',
+  heroImage: '/images/housing-subscription-conversion-hero.webp',
   heroImageAlt:
     '2027년 청약통장 전환 안내 카드. 9월 30일 전 전환 즉시 3.1%, 청약예금, 부금, 저축 3종과 전환 혜택.',
   hero: {

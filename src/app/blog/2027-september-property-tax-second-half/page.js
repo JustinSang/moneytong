@@ -51,7 +51,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-september-property-tax-second-half',
   lastModified: '2026-12-24',
-  heroImage: '/images/september-property-tax-2027-hero.png',
+  heroImage: '/images/september-property-tax-2027-hero.webp',
   heroImageAlt:
     '2027년 9월 재산세 안내 카드. 7월에 낸 주택 재산세의 나머지 1/2과 토지분, 9월 16일~30일, 250만 원 초과 분할납부.',
   hero: {

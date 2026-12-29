@@ -35,7 +35,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-housing-pension-safetrust',
   lastModified: '2026-12-24',
-  heroImage: '/images/housing-pension-safetrust-hero.png',
+  heroImage: '/images/housing-pension-safetrust-hero.webp',
   heroImageAlt:
     '2027년 주택연금과 전월세 안심신탁 안내 카드. 수도권 집 세놓고 지방 이주, 2027년 1월 1일 신청 시작, 주택연금 계속 수령, 임대수익 별도.',
   hero: {

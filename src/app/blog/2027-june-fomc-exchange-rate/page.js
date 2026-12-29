@@ -38,7 +38,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-june-fomc-exchange-rate',
   lastModified: '2026-12-24',
-  heroImage: '/images/june-fomc-exchange-rate-2027-hero.png',
+  heroImage: '/images/june-fomc-exchange-rate-2027-hero.webp',
   heroImageAlt:
     '2027년 6월 FOMC와 원/달러 환율 안내 카드. 6월 8~9일 FOMC, 성명은 한국시간 6월 10일 오전 3시, 한국은행 결정회의는 5월 27일과 7월 15일, 현재 기준금리 3.25%.',
   hero: {

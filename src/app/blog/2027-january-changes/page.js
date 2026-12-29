@@ -30,7 +30,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-january-changes',
   lastModified: '2026-12-31',
-  heroImage: '/images/january-changes-hero.png',
+  heroImage: '/images/january-changes-hero.webp',
   heroImageAlt:
     '2027년 1월부터 달라지는 것 안내 카드. 국민연금 10%, 고용보험 2.0%, 최저임금 10,700원, 외래진료 300회 본인부담 90%, 1월 15일 연말정산 간소화, 1월 16일 자동차세 연납.',
   hero: {

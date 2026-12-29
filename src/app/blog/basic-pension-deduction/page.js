@@ -33,7 +33,7 @@ const model = {
   slug: 'basic-pension-deduction',
   lastModified: '2026-12-24',
   faqHeading: '소득인정액, 자주 헷갈리는 4가지',
-  heroImage: '/images/basic-pension-deduction-hero.png',
+  heroImage: '/images/basic-pension-deduction-hero.webp',
   heroImageAlt: '기초연금 안내를 함께 확인하는 어르신 부부의 일러스트',
   hero: {
     tag: '기초연금과 소득인정액',

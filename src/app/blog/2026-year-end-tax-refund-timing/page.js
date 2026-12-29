@@ -36,7 +36,7 @@ const model = {
   articleType: 'guide',
   slug: '2026-year-end-tax-refund-timing',
   lastModified: '2026-12-24',
-  heroImage: '/images/year-end-tax-refund-2027-hero.png',
+  heroImage: '/images/year-end-tax-refund-2027-hero.webp',
   heroImageAlt: '2026년 귀속 연말정산 환급 일정을 정리한 카드. 3월 10일 회사 제출과 환급신청, 4월 9일 법정 지급기한, 입금일은 회사별로 다르다고 안내합니다.',
   hero: {
     tag: '2026년 귀속 연말정산 환급, 2026.12.24 기준',

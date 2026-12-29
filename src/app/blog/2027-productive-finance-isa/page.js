@@ -44,7 +44,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-productive-finance-isa',
   lastModified: '2026-12-24',
-  heroImage: '/images/isa-2027-hero.png',
+  heroImage: '/images/isa-2027-hero.webp',
   heroImageAlt: '생산적금융 ISA 가입 전 확인할 6가지와 법 시행일과 계좌 출시일 구분을 안내하는 카드',
   hero: {
     tag: '생산적금융 ISA, 2026.12.24 기준',

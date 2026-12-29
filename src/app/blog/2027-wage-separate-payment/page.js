@@ -39,7 +39,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-wage-separate-payment',
   lastModified: '2026-12-30',
-  heroImage: '/images/wage-separate-payment-hero.png',
+  heroImage: '/images/wage-separate-payment-hero.webp',
   heroImageAlt:
     '2027년 임금구분지급제 확대 안내 카드. 공공 건설공사에만 적용되던 제도가 2027년 1월 1일부터 민간 건설공사와 조선업 도급 사업까지 확대되고, 도급인은 임금비용을 구분해 매월 지급합니다.',
   hero: {

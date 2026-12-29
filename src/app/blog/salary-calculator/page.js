@@ -40,7 +40,7 @@ const model = {
   lastModified: '2026-12-29',
   embedCode: true,
   faqHeading: '급여명세서, 입사 전후로 많이 묻는 4가지',
-  heroImage: '/images/salary-calculator-hero.png',
+  heroImage: '/images/salary-calculator-hero.webp',
   heroImageAlt: '급여명세서와 계산기를 보며 실수령액을 확인하는 따뜻한 일러스트',
   hero: {
     tag: '2027 연봉 실수령액 계산기',

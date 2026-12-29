@@ -43,7 +43,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-july-vat-final-return',
   lastModified: '2026-12-24',
-  heroImage: '/images/july-vat-final-return-2027-hero.png',
+  heroImage: '/images/july-vat-final-return-2027-hero.webp',
   heroImageAlt:
     '2027년 7월 1기 부가가치세 확정신고 안내 카드. 7월 26일 월요일, 개인 일반과세자 1~6월, 법인은 예정고지 대상 여부에 따라 1~6월 또는 4~6월, 간이과세자는 원칙 1월이고 예외 7월.',
   hero: {

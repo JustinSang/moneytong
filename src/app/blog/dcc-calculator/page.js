@@ -33,7 +33,7 @@ const model = {
   slug: 'dcc-calculator',
   lastModified: '2026-12-24',
   faqHeading: '해외 원화 결제 DCC, 많이 묻는 5가지',
-  heroImage: '/images/dcc-calculator-hero.png',
+  heroImage: '/images/dcc-calculator-hero.webp',
   heroImageAlt: '원화로 결제하면 3~8% 추가, DCC 계산기 5가지 입력 항목을 안내하는 카드 이미지',
   hero: {
     tag: '해외결제 DCC, 2026.12.24 기준',

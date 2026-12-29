@@ -33,7 +33,7 @@ const model = {
   slug: 'car-tax-calculator',
   lastModified: '2026-12-24',
   faqHeading: '자동차세, 상황별로 많이 묻는 4가지',
-  heroImage: '/images/car-tax-hero.png',
+  heroImage: '/images/car-tax-hero.webp',
   heroImageAlt: '자동차 앞에서 스마트폰으로 자동차세를 확인하는 따뜻한 일러스트',
   hero: {
     tag: '자동차세(소유분)',

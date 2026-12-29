@@ -43,7 +43,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-november-year-end-tax-isa',
   lastModified: '2026-12-24',
-  heroImage: '/images/november-year-end-tax-isa-2027-hero.png',
+  heroImage: '/images/november-year-end-tax-isa-2027-hero.webp',
   heroImageAlt:
     '2027년 11월 연말정산 미리보기, 연금저축, ISA 만기 카드. 2027년 귀속 연말정산은 2028년 2월, 미리보기 일정은 미공지. 연금저축, IRP 2026년 기준 900만 원, ISA는 계좌별 만기. 2027년 12월 31일은 금요일.',
   hero: {

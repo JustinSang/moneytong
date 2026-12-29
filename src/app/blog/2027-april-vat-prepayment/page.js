@@ -35,7 +35,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-april-vat-prepayment',
   lastModified: '2026-12-24',
-  heroImage: '/images/april-vat-prepayment-2027-hero.png',
+  heroImage: '/images/april-vat-prepayment-2027-hero.webp',
   heroImageAlt: '2027년 4월 부가가치세를 정리한 카드. 예정신고와 납부 4월 26일, 법인은 예정신고, 개인 일반과 소규모 법인은 직전 납부세액의 50% 예정고지, 예정고지는 신고가 아니라 고지서 금액을 납부, 대상과 개별 기한은 고지서로 확인.',
   hero: {
     tag: '2027년 4월 부가가치세, 2026.12.24 기준',

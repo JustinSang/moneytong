@@ -29,7 +29,7 @@ const model = {
   articleType: 'guide',
   slug: '2026-year-end-tax-changes',
   lastModified: '2026-12-24',
-  heroImage: '/images/year-end-tax-hero.png',
+  heroImage: '/images/year-end-tax-hero.webp',
   heroImageAlt: '연말정산 서류와 세금 자료를 살펴보는 가족 일러스트',
   hero: {
     tag: '2026년 귀속 연말정산',

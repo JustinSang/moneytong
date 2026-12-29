@@ -40,7 +40,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-april-health-insurance-settlement',
   lastModified: '2026-12-24',
-  heroImage: '/images/health-insurance-settlement-2027-hero.png',
+  heroImage: '/images/health-insurance-settlement-2027-hero.webp',
   heroImageAlt:
     '2027년 4월 직장가입자 건강보험료 정산 안내 카드. 7.19% 동결, 4월 정산은 2026년 보수총액 차이, 2026년 62% 추가 납부.',
   hero: {

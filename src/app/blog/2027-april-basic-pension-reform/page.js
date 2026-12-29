@@ -36,7 +36,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-april-basic-pension-reform',
   lastModified: '2026-12-24',
-  heroImage: '/images/basic-pension-reform-2027-hero.png',
+  heroImage: '/images/basic-pension-reform-2027-hero.webp',
   heroImageAlt: '2027년 기초연금 개편 확인 카드. 예산 확정, 법안은 2026년 12월 24일 오전 국회 의안정보시스템 기준 본회의 계류, 38만 원은 정부안, 소득 하위 45% 대상 소급분은 예산 반영과 지급 일정 미확인.',
   hero: {
     tag: '2027년 4월 기초연금, 2026.12.24 기준',

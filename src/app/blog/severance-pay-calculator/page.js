@@ -37,7 +37,7 @@ const model = {
   lastModified: '2026-12-24',
   embedCode: true,
   faqHeading: '퇴직금, 퇴사 전후로 많이 묻는 4가지',
-  heroImage: '/images/severance-pay-hero.png',
+  heroImage: '/images/severance-pay-hero.webp',
   heroImageAlt: '퇴직 후 새로운 인생을 준비하며 미소 짓는 직장인의 따뜻한 일러스트',
   hero: {
     tag: '법정 퇴직금',

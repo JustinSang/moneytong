@@ -58,7 +58,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-january-tax-calendar',
   lastModified: '2026-12-29',
-  heroImage: '/images/january-tax-calendar-2027-hero.png',
+  heroImage: '/images/january-tax-calendar-2027-hero.webp',
   heroImageAlt: '2027년 1월 세금과 신고 달력: 1월 15일 연말정산, 1월 25일 부가세, 1월 16일 자동차세 연납을 안내하는 카드',
   hero: {
     tag: '2027년 1월 세금과 신고 달력',

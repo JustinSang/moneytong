@@ -50,7 +50,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-july-property-tax',
   lastModified: '2026-12-24',
-  heroImage: '/images/july-property-tax-2027-hero.png',
+  heroImage: '/images/july-property-tax-2027-hero.webp',
   heroImageAlt:
     '2027년 7월 주택 재산세 안내 카드. 6월 1일 기준, 7월 16일~31일, 7월 31일 토요일이라 8월 2일 월요일까지, 250만 원 초과 분할납부.',
   hero: {

@@ -45,7 +45,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-health-insurance-rate',
   lastModified: '2026-12-24',
-  heroImage: '/images/health-insurance-2027-hero.png',
+  heroImage: '/images/health-insurance-2027-hero.webp',
   heroImageAlt: '2027년 건강보험료율 7.19% 동결과 장기요양보험료율 0.9994%를 안내하는 카드',
   hero: {
     tag: '2027년 보험료율 확정',

@@ -33,7 +33,7 @@ const model = {
   slug: 'national-pension',
   lastModified: '2026-12-24',
   faqHeading: '국민연금 수령나이와 감액, 자주 묻는 4가지',
-  heroImage: '/images/national-pension-hero.png',
+  heroImage: '/images/national-pension-hero.webp',
   heroImageAlt: '노부부가 스마트폰으로 연금을 확인하는 따뜻한 일러스트',
   hero: {
     tag: '국민연금',

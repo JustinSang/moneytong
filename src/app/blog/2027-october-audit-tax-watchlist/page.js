@@ -36,7 +36,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-october-audit-tax-watchlist',
   lastModified: '2026-12-24',
-  heroImage: '/images/october-audit-tax-watchlist-2027-hero.png',
+  heroImage: '/images/october-audit-tax-watchlist-2027-hero.webp',
   heroImageAlt:
     '2027년 10월 국정감사 세법 개정 워치리스트 카드. 국정감사는 논의와 지적, 세법 개정은 국회 본회의 의결. 2026년 사례는 국감 10월 6~27일, 본회의 12월 2일. 2027년 국정감사 일정과 2028년 세법은 2026년 12월 24일 기준 미확정.',
   hero: {

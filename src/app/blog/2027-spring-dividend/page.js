@@ -46,7 +46,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-spring-dividend',
   lastModified: '2026-12-29',
-  heroImage: '/images/spring-dividend-2027-hero.png',
+  heroImage: '/images/spring-dividend-2027-hero.webp',
   heroImageAlt:
     '2027년 봄 배당금 일정 안내 카드. 12월 28일 매수 마감, 12월 29일 배당락일, 12월 31일 배당기준일, 4월 지급 예상.',
   hero: {

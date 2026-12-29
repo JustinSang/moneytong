@@ -40,7 +40,7 @@ const model = {
   articleType: 'guide',
   slug: '2028-january-tax-calendar',
   lastModified: '2026-12-24',
-  heroImage: '/images/january-2028-tax-hero.png',
+  heroImage: '/images/january-2028-tax-hero.webp',
   heroImageAlt:
     '2028년 1월 세금 달력 카드. 1월 10일 ICL 원천공제, 1월 11일 원천세, ICL, 인지세는 2028년 페이지에 아직 없음(예상), 1월 15일은 토요일이고 간소화 개통일은 미발표, 1월 25일 2기 부가세 확정신고와 미국 FOMC 첫날, 1월 31일 12월 지급분 지급명세서 5건, 1월 26~28일 설 연휴를 표시했습니다.',
   hero: {

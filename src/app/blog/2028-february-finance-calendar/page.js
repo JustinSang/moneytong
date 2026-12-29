@@ -40,7 +40,7 @@ const model = {
   articleType: 'guide',
   slug: '2028-february-finance-calendar',
   lastModified: '2026-12-24',
-  heroImage: '/images/february-2028-finance-hero.png',
+  heroImage: '/images/february-2028-finance-hero.webp',
   heroImageAlt:
     '2028년 2월 금융 일정 카드. 2월 FOMC 없음, 첫 FOMC 1월 25~26일(잠정), 한국은행 2월 금통위 일정 미공표, 2028년 윤년 2월 29일 화요일, 설 연휴는 1월 26~28일, 국세청 2월 세무일정은 2월 29일 지급명세서 5건만 등재.',
   hero: {
