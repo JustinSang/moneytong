@@ -69,7 +69,7 @@ const model = {
       note:
         '출처: <a href="' +
         MOEL_URL +
-        '" target="_blank" rel="noopener noreferrer">고용노동부 보도자료(2026-12-29, 고용보험법 시행령 등 6건 국무회의 의결)</a> · <a href="/blog/2027-january-paystub">2027년 1월 월급명세서</a> · <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a>. 2026년 국민연금 요율은 2026년 1월분부터 9.5%였고, 2027년에는 10%가 됩니다. 월급 300만 원은 계산을 위한 가정입니다.',
+        '" target="_blank" rel="noopener noreferrer">고용노동부 보도자료(2026-12-29, 고용보험법 시행령 등 6건 국무회의 의결)</a>, <a href="/blog/2027-january-paystub">2027년 1월 월급명세서</a>, <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a>. 2026년 국민연금 요율은 2026년 1월분부터 9.5%였고, 2027년에는 10%가 됩니다. 월급 300만 원은 계산을 위한 가정입니다.',
     },
     {
       h2: '② 일자리·노동: 고용보험 가입기준 80만 원, 최저임금 10,700원',
@@ -130,7 +130,7 @@ const model = {
         ],
       },
       note:
-        '출처: <a href="/blog/2026-year-end-tax-changes">2026년 귀속 연말정산 변경사항 7가지와 2027년 일정</a> · <a href="/blog/2027-year-end-tax-changes">2027년 귀속 연말정산 변경점 3가지</a> · <a href="/blog/2027-january-tax-calendar">2027년 1월 세금과 신고 달력</a>. 두 연말정산 글은 기획재정부 세제개편안과 국세청 보도참고자료, 소득세법·조세특례제한법 개정문을 근거로 작성했습니다. 2027년 귀속 간소화 개통일은 2026년 12월 24일 기준 미공지입니다.',
+        '출처: <a href="/blog/2026-year-end-tax-changes">2026년 귀속 연말정산 변경사항 7가지와 2027년 일정</a>, <a href="/blog/2027-year-end-tax-changes">2027년 귀속 연말정산 변경점 3가지</a>, <a href="/blog/2027-january-tax-calendar">2027년 1월 세금과 신고 달력</a>. 두 연말정산 글은 기획재정부 세제개편안과 국세청 보도참고자료, 소득세법·조세특례제한법 개정문을 근거로 작성했습니다. 2027년 귀속 간소화 개통일은 2026년 12월 24일 기준 미공지입니다.',
     },
     {
       h2: '⑤ 투자·연금·지원금: 생산적금융 ISA, 청년 IRP 16.5%, 청년미래적금 3차',
@@ -139,14 +139,14 @@ const model = {
       visual: {
         type: 'cards',
         cards: [
-          { icon: '📗', title: '생산적금융 ISA', body: '법 시행 2027년 1월 1일. 총 2억 원, 이자·배당 비과세, 3년 이상 계약, 청년은 납입금 10% 소득공제. 계좌 출시일은 미정.' },
-          { icon: '📘', title: '청년 IRP 16.5%', body: '2027년 1월 1일 이후 퇴직연금계좌 납입분부터. 소득 요건 없이 15%(지방소득세 포함 16.5%), 연금저축은 제외, 한도는 900만 원.' },
-          { icon: '📙', title: '청년미래적금 3차', body: '2027년 1분기 예정, 날짜 미정. 일반형 소득 요건 폐지, 우대형 기여금 15%, 지방 중소기업 재직 청년 25%.' },
-          { icon: '📊', title: '근로장려금', body: '2027년 9월 신청분부터 임금근로자 최대 180만·310만·360만 원. 2026년 귀속은 165만·285만·330만 원.' },
+          { title: '생산적금융 ISA', body: '법 시행 2027년 1월 1일. 총 2억 원, 이자·배당 비과세, 3년 이상 계약, 청년은 납입금 10% 소득공제. 계좌 출시일은 미정.' },
+          { title: '청년 IRP 16.5%', body: '2027년 1월 1일 이후 퇴직연금계좌 납입분부터. 소득 요건 없이 15%(지방소득세 포함 16.5%), 연금저축은 제외, 한도는 900만 원.' },
+          { title: '청년미래적금 3차', body: '2027년 1분기 예정, 날짜 미정. 일반형 소득 요건 폐지, 우대형 기여금 15%, 지방 중소기업 재직 청년 25%.' },
+          { title: '근로장려금', body: '2027년 9월 신청분부터 임금근로자 최대 180만·310만·360만 원. 2026년 귀속은 165만·285만·330만 원.' },
         ],
       },
       note:
-        '출처: <a href="/blog/2027-productive-finance-isa">생산적금융 ISA</a> · <a href="/blog/2027-youth-irp-16-5">2027년 청년 IRP 16.5%</a> · <a href="/blog/2027-youth-future-savings-3rd">2027년 청년미래적금 3차 모집</a> · <a href="/blog/work-incentive">2027 근로장려금</a>. 각 글은 법률 개정문, 금융위원회 보도참고, 국세청 안내를 근거로 작성했습니다. 계좌 출시일, 청년 IRP의 청년 범위, 청년미래적금 3차 모집일은 2026년 12월 24일 기준 미정·확인 전입니다.',
+        '출처: <a href="/blog/2027-productive-finance-isa">생산적금융 ISA</a>, <a href="/blog/2027-youth-irp-16-5">2027년 청년 IRP 16.5%</a>, <a href="/blog/2027-youth-future-savings-3rd">2027년 청년미래적금 3차 모집</a>, <a href="/blog/work-incentive">2027 근로장려금</a>. 각 글은 법률 개정문, 금융위원회 보도참고, 국세청 안내를 근거로 작성했습니다. 계좌 출시일, 청년 IRP의 청년 범위, 청년미래적금 3차 모집일은 2026년 12월 24일 기준 미정·확인 전입니다.',
     },
     {
       h2: '⑥ 주거·금융: 전세대출 보증 제한, 주택연금 안심신탁, 5세대 실손 전환',
@@ -163,7 +163,7 @@ const model = {
         ],
       },
       note:
-        '출처: <a href="/blog/2027-jeonse-loan-guarantee-restriction">2027년 전세대출 보증 제한</a> · <a href="/blog/2027-housing-pension-safetrust">2027년 주택연금+전월세 안심신탁</a> · <a href="/blog/2027-gen5-health-insurance-conversion">2027년 5세대 실손보험 전환</a> · <a href="/blog/2027-housing-subscription-conversion">2027년 청약통장 전환</a>. 각 글은 금융위원회 보도자료, 주택금융공사 공고, 국토교통부 안내를 근거로 작성했습니다. 전세대출 보증 제한은 2026년 12월 24일 기준 시행 예정으로 표시했습니다.',
+        '출처: <a href="/blog/2027-jeonse-loan-guarantee-restriction">2027년 전세대출 보증 제한</a>, <a href="/blog/2027-housing-pension-safetrust">2027년 주택연금+전월세 안심신탁</a>, <a href="/blog/2027-gen5-health-insurance-conversion">2027년 5세대 실손보험 전환</a>, <a href="/blog/2027-housing-subscription-conversion">2027년 청약통장 전환</a>. 각 글은 금융위원회 보도자료, 주택금융공사 공고, 국토교통부 안내를 근거로 작성했습니다. 전세대출 보증 제한은 2026년 12월 24일 기준 시행 예정으로 표시했습니다.',
     },
     {
       h2: '⑦ 요금·생활: 에너지 세금 연장, 설 연휴 해외결제, 2월 금통위',
@@ -183,7 +183,7 @@ const model = {
       note:
         '출처: <a href="' +
         KOREA_URL +
-        '" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑 제56회 국무회의 브리핑(2026-12-29)</a> · <a href="/blog/2027-lunar-new-year-overseas-payment">2027년 설 연휴 해외결제</a> · <a href="/blog/2027-february-bok-rate-deposit-maturity">2027년 2월 25일 금통위와 예금 만기</a>. 에너지 세금 조치는 2026년 12월 29일 국무회의 의결 기준이며, 소매요금 반영 시점은 확인되지 않았습니다.',
+        '" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑 제56회 국무회의 브리핑(2026-12-29)</a>, <a href="/blog/2027-lunar-new-year-overseas-payment">2027년 설 연휴 해외결제</a>, <a href="/blog/2027-february-bok-rate-deposit-maturity">2027년 2월 25일 금통위와 예금 만기</a>. 에너지 세금 조치는 2026년 12월 29일 국무회의 의결 기준이며, 소매요금 반영 시점은 확인되지 않았습니다.',
     },
     {
       h2: '⑧ 2027년 1~2월 달력: 날짜별로 무엇을 해야 하나',
@@ -217,7 +217,7 @@ const model = {
         ],
       },
       note:
-        '출처: <a href="/blog/2027-january-tax-calendar">2027년 1월 세금과 신고 달력</a> · <a href="/blog/2027-feb-business-status-report">2027년 2월 10일 사업장현황신고</a> · <a href="/blog/2027-car-tax-prepayment">2027년 자동차세 연납</a> · <a href="/blog/2027-march-tax-calendar">2027년 3월 세금 달력</a> 등 각 글의 국세청·지방자치단체 일정을 옮겼습니다. 2027년 3월 이후 일정은 각 글에서 공식 일정으로 확인한 날짜만 적었습니다.',
+        '출처: <a href="/blog/2027-january-tax-calendar">2027년 1월 세금과 신고 달력</a>, <a href="/blog/2027-feb-business-status-report">2027년 2월 10일 사업장현황신고</a>, <a href="/blog/2027-car-tax-prepayment">2027년 자동차세 연납</a>, <a href="/blog/2027-march-tax-calendar">2027년 3월 세금 달력</a> 등 각 글의 국세청·지방자치단체 일정을 옮겼습니다. 2027년 3월 이후 일정은 각 글에서 공식 일정으로 확인한 날짜만 적었습니다.',
     },
     {
       h2: '⑨ 2027년 1월에 달라지지 않는 것: 미리 헷갈리지 않도록',
@@ -236,12 +236,12 @@ const model = {
         ],
       },
       note:
-        '출처: <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a> · <a href="/blog/2027-regional-health-insurance-january">2027년 건강보험 지역가입자와 피부양자</a> · <a href="/blog/2027-year-end-tax-changes">2027년 귀속 연말정산 변경점 3가지</a> · <a href="/blog/2027-july-national-pension-standard-income">2027년 7월 국민연금 기준소득월액</a> · <a href="/blog/2027-december-13th-salary-2028-paystub">2027년 12월 13월의 월급, 2028년 1월 급여</a>. 2028년 최저임금과 건강보험료율은 2026년 12월 29일 기준 미정입니다.',
+        '출처: <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a>, <a href="/blog/2027-regional-health-insurance-january">2027년 건강보험 지역가입자와 피부양자</a>, <a href="/blog/2027-year-end-tax-changes">2027년 귀속 연말정산 변경점 3가지</a>, <a href="/blog/2027-july-national-pension-standard-income">2027년 7월 국민연금 기준소득월액</a>, <a href="/blog/2027-december-13th-salary-2028-paystub">2027년 12월 13월의 월급, 2028년 1월 급여</a>. 2028년 최저임금과 건강보험료율은 2026년 12월 29일 기준 미정입니다.',
     },
     {
       h2: '⑩ 머니통 2027 가이드 66편, 주제별로 찾아보기',
       prose:
-        '이 글에서 연결한 머니통의 2027년 가이드 66편을 주제별로 모았습니다. 각 글의 제목을 누르면 해당 글로 이동합니다.\n\n<b>월급·보험료</b>: <a href="/blog/2027-january-paystub">2027년 1월 월급명세서</a> · <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a> · <a href="/blog/salary-calculator">연봉 실수령액 계산기</a> · <a href="/blog/2027-april-health-insurance-settlement">4월 건강보험료 정산</a> · <a href="/blog/2027-july-national-pension-standard-income">7월 국민연금 기준소득월액</a> · <a href="/blog/2027-regional-health-insurance-january">지역가입자·피부양자 1월 고지서</a> · <a href="/blog/2027-health-outpatient-300">외래진료 300회</a> · <a href="/blog/health-insurance-refund">본인부담상한제 환급금</a> · <a href="/blog/health-insurance-dependent">피부양자 자격 조건</a> · <a href="/blog/long-term-care-insurance">노인장기요양보험</a> · <a href="/blog/2027-gen5-health-insurance-conversion">5세대 실손 전환</a>\n\n<b>일자리·퇴직</b>: <a href="/blog/2027-employment-insurance-80man">고용보험 가입기준 개편</a> · <a href="/blog/unemployment-benefits">구직급여(실업급여)</a> · <a href="/blog/2027-minimum-wage">최저임금 10,700원</a> · <a href="/blog/2027-wage-separate-payment">임금구분지급제 확대</a> · <a href="/blog/severance-pay-calculator">퇴직금 계산기</a> · <a href="/blog/2027-severance-irp-transfer">퇴직금 IRP 이전</a>\n\n<b>세금·신고</b>: <a href="/blog/2026-year-end-tax-changes">2026년 귀속 연말정산 변경 7가지</a> · <a href="/blog/year-end-tax">연말정산 절세 항목</a> · <a href="/blog/2027-year-end-tax-changes">2027년 귀속 연말정산 변경 3가지</a> · <a href="/blog/2027-year-end-tax-simplified-service">2027년 귀속 간소화 서비스</a> · <a href="/blog/2026-year-end-tax-refund-timing">연말정산 환급 시기</a> · <a href="/blog/2027-january-tax-calendar">1월 세금 달력</a> · <a href="/blog/2027-march-tax-calendar">3월 세금 달력</a> · <a href="/blog/2027-may-comprehensive-income-tax-prep">5월 종합소득세 준비</a> · <a href="/blog/2027-feb-business-status-report">2월 10일 사업장현황신고</a> · <a href="/blog/2027-midyear-leaver-year-end-tax">중도퇴사·이직자 연말정산</a> · <a href="/blog/2027-april-vat-prepayment">4월 부가세 예정신고</a> · <a href="/blog/2027-july-vat-final-return">7월 부가세 확정신고</a> · <a href="/blog/2027-october-vat-preliminary-notice">10월 2기 부가세 예정고지</a> · <a href="/blog/2027-august-sincerity-installment-corporate-interim">8월 성실신고 분납·법인세 중간예납</a> · <a href="/blog/2027-october-audit-tax-watchlist">국정감사 세법 워치리스트</a> · <a href="/blog/2027-november-year-end-tax-isa">11월 연말정산 미리보기·ISA</a> · <a href="/blog/2027-december-13th-salary-2028-paystub">12월 13월의 월급·2028년 1월 급여</a> · <a href="/blog/2028-january-tax-calendar">2028년 1월 세금 달력</a> · <a href="/blog/2028-february-tax-calendar">2028년 2월 세금 일정</a> · <a href="/blog/work-incentive">근로장려금</a> · <a href="/blog/2027-car-tax-prepayment">자동차세 연납</a> · <a href="/blog/car-tax-calculator">자동차세 계산기</a>\n\n<b>연금·자산</b>: <a href="/blog/basic-pension">기초연금</a> · <a href="/blog/2027-april-basic-pension-reform">2027년 4월 기초연금 개편</a> · <a href="/blog/national-pension">국민연금 예상수령액</a> · <a href="/blog/basic-pension-deduction">기초연금 소득인정액</a> · <a href="/blog/2027-youth-irp-16-5">청년 IRP 16.5%</a> · <a href="/blog/2027-youth-future-savings-3rd">청년미래적금 3차</a> · <a href="/blog/2027-productive-finance-isa">생산적금융 ISA</a> · <a href="/blog/2027-spring-dividend">2027년 봄 배당금</a>\n\n<b>주거·대출</b>: <a href="/blog/2027-jeonse-loan-guarantee-restriction">전세대출 보증 제한</a> · <a href="/blog/2027-housing-pension-safetrust">주택연금+전월세 안심신탁</a> · <a href="/blog/2027-housing-subscription-conversion">청약통장 전환</a> · <a href="/blog/2027-july-property-tax">7월 주택 재산세</a> · <a href="/blog/2027-september-property-tax-second-half">9월 재산세 후반기</a> · <a href="/blog/property-tax-calculator">재산세 계산기</a> · <a href="/blog/acquisition-tax-calculator">취득세 계산기</a> · <a href="/blog/loan-calculator">대출 계산기</a>\n\n<b>생활금융·요금</b>: <a href="/blog/interest-calculator">예금 이자 계산기</a> · <a href="/blog/2027-february-bok-rate-deposit-maturity">2월 금통위·예금 만기</a> · <a href="/blog/credit-card-loss-report-guide">카드 분실 신고</a> · <a href="/blog/2027-may-card-point-local-voucher">카드포인트 지역사랑상품권 전환</a> · <a href="/blog/2027-lunar-new-year-overseas-payment">설 연휴 해외결제</a> · <a href="/blog/dcc-calculator">DCC 계산기</a> · <a href="/blog/electricity-bill">전기요금 계산기</a> · <a href="/blog/contract-power-calculator">상가 계약전력</a> · <a href="/blog/ev-charging-calculator">전기차 충전 요금 계산기</a> · <a href="/blog/2027-june-fomc-exchange-rate">6월 FOMC·환율</a> · <a href="/blog/2028-february-finance-calendar">2028년 2월 금융 일정</a>',
+        '이 글에서 연결한 머니통의 2027년 가이드 66편을 주제별로 모았습니다. 각 글의 제목을 누르면 해당 글로 이동합니다.\n\n<b>월급·보험료</b>: <a href="/blog/2027-january-paystub">2027년 1월 월급명세서</a>, <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a>, <a href="/blog/salary-calculator">연봉 실수령액 계산기</a>, <a href="/blog/2027-april-health-insurance-settlement">4월 건강보험료 정산</a>, <a href="/blog/2027-july-national-pension-standard-income">7월 국민연금 기준소득월액</a>, <a href="/blog/2027-regional-health-insurance-january">지역가입자·피부양자 1월 고지서</a>, <a href="/blog/2027-health-outpatient-300">외래진료 300회</a>, <a href="/blog/health-insurance-refund">본인부담상한제 환급금</a>, <a href="/blog/health-insurance-dependent">피부양자 자격 조건</a>, <a href="/blog/long-term-care-insurance">노인장기요양보험</a>, <a href="/blog/2027-gen5-health-insurance-conversion">5세대 실손 전환</a>\n\n<b>일자리·퇴직</b>: <a href="/blog/2027-employment-insurance-80man">고용보험 가입기준 개편</a>, <a href="/blog/unemployment-benefits">구직급여(실업급여)</a>, <a href="/blog/2027-minimum-wage">최저임금 10,700원</a>, <a href="/blog/2027-wage-separate-payment">임금구분지급제 확대</a>, <a href="/blog/severance-pay-calculator">퇴직금 계산기</a>, <a href="/blog/2027-severance-irp-transfer">퇴직금 IRP 이전</a>\n\n<b>세금·신고</b>: <a href="/blog/2026-year-end-tax-changes">2026년 귀속 연말정산 변경 7가지</a>, <a href="/blog/year-end-tax">연말정산 절세 항목</a>, <a href="/blog/2027-year-end-tax-changes">2027년 귀속 연말정산 변경 3가지</a>, <a href="/blog/2027-year-end-tax-simplified-service">2027년 귀속 간소화 서비스</a>, <a href="/blog/2026-year-end-tax-refund-timing">연말정산 환급 시기</a>, <a href="/blog/2027-january-tax-calendar">1월 세금 달력</a>, <a href="/blog/2027-march-tax-calendar">3월 세금 달력</a>, <a href="/blog/2027-may-comprehensive-income-tax-prep">5월 종합소득세 준비</a>, <a href="/blog/2027-feb-business-status-report">2월 10일 사업장현황신고</a>, <a href="/blog/2027-midyear-leaver-year-end-tax">중도퇴사·이직자 연말정산</a>, <a href="/blog/2027-april-vat-prepayment">4월 부가세 예정신고</a>, <a href="/blog/2027-july-vat-final-return">7월 부가세 확정신고</a>, <a href="/blog/2027-october-vat-preliminary-notice">10월 2기 부가세 예정고지</a>, <a href="/blog/2027-august-sincerity-installment-corporate-interim">8월 성실신고 분납·법인세 중간예납</a>, <a href="/blog/2027-october-audit-tax-watchlist">국정감사 세법 워치리스트</a>, <a href="/blog/2027-november-year-end-tax-isa">11월 연말정산 미리보기·ISA</a>, <a href="/blog/2027-december-13th-salary-2028-paystub">12월 13월의 월급·2028년 1월 급여</a>, <a href="/blog/2028-january-tax-calendar">2028년 1월 세금 달력</a>, <a href="/blog/2028-february-tax-calendar">2028년 2월 세금 일정</a>, <a href="/blog/work-incentive">근로장려금</a>, <a href="/blog/2027-car-tax-prepayment">자동차세 연납</a>, <a href="/blog/car-tax-calculator">자동차세 계산기</a>\n\n<b>연금·자산</b>: <a href="/blog/basic-pension">기초연금</a>, <a href="/blog/2027-april-basic-pension-reform">2027년 4월 기초연금 개편</a>, <a href="/blog/national-pension">국민연금 예상수령액</a>, <a href="/blog/basic-pension-deduction">기초연금 소득인정액</a>, <a href="/blog/2027-youth-irp-16-5">청년 IRP 16.5%</a>, <a href="/blog/2027-youth-future-savings-3rd">청년미래적금 3차</a>, <a href="/blog/2027-productive-finance-isa">생산적금융 ISA</a>, <a href="/blog/2027-spring-dividend">2027년 봄 배당금</a>\n\n<b>주거·대출</b>: <a href="/blog/2027-jeonse-loan-guarantee-restriction">전세대출 보증 제한</a>, <a href="/blog/2027-housing-pension-safetrust">주택연금+전월세 안심신탁</a>, <a href="/blog/2027-housing-subscription-conversion">청약통장 전환</a>, <a href="/blog/2027-july-property-tax">7월 주택 재산세</a>, <a href="/blog/2027-september-property-tax-second-half">9월 재산세 후반기</a>, <a href="/blog/property-tax-calculator">재산세 계산기</a>, <a href="/blog/acquisition-tax-calculator">취득세 계산기</a>, <a href="/blog/loan-calculator">대출 계산기</a>\n\n<b>생활금융·요금</b>: <a href="/blog/interest-calculator">예금 이자 계산기</a>, <a href="/blog/2027-february-bok-rate-deposit-maturity">2월 금통위·예금 만기</a>, <a href="/blog/credit-card-loss-report-guide">카드 분실 신고</a>, <a href="/blog/2027-may-card-point-local-voucher">카드포인트 지역사랑상품권 전환</a>, <a href="/blog/2027-lunar-new-year-overseas-payment">설 연휴 해외결제</a>, <a href="/blog/dcc-calculator">DCC 계산기</a>, <a href="/blog/electricity-bill">전기요금 계산기</a>, <a href="/blog/contract-power-calculator">상가 계약전력</a>, <a href="/blog/ev-charging-calculator">전기차 충전 요금 계산기</a>, <a href="/blog/2027-june-fomc-exchange-rate">6월 FOMC·환율</a>, <a href="/blog/2028-february-finance-calendar">2028년 2월 금융 일정</a>',
       note:
         '위 66편은 2026년 12월 29일 기준 머니통에 발행된 블로그 글 전체입니다. 이 글은 그 글들의 내용을 요약해 연결한 허브이며, 새로 확인한 사실은 ①~③과 ⑦의 공식 자료(고용노동부·보건복지부 보도자료, 정책브리핑 국무회의 브리핑)에서 가져왔습니다.',
     },
@@ -346,9 +346,9 @@ const model = {
   byline:
     '이 글은 2026년 12월 29일 기준 고용노동부 보도자료(고용보험법 시행령 등 고용노동부 소관 시행령안 6건 국무회의 심의·의결), 보건복지부 보도자료(국민건강보험법 시행령 일부개정령안 국무회의 의결), 대한민국 정책브리핑 제56회 국무회의 브리핑을 확인해 작성했습니다. 그 밖의 요율과 일정은 머니통이 2026년 12월까지 발행한 66편의 글에서 확인한 내용이며, 각 항목의 자세히 보기 링크로 원문을 연결했습니다. 2026년 12월 29일 기준으로 확인하지 못한 항목은 미공고·미확인으로 표시했고, 계산 예시는 모두 가정입니다. 공식 자료: <a href="' +
     MOEL_URL +
-    '" target="_blank" rel="noopener noreferrer">고용노동부 보도자료(2026-12-29)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">고용노동부 보도자료(2026-12-29)</a>, <a href="' +
     MOHW_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 보도자료(2026-12-29)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 보도자료(2026-12-29)</a>, <a href="' +
     KOREA_URL +
     '" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑 제56회 국무회의 브리핑(2026-12-29)</a>.',
 };
