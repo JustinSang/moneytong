@@ -1583,10 +1583,10 @@ bp_badge = html.unescape(re.sub(r"<[^>]+>", "", bp_badge_m.group(1))) if bp_badg
 check("2027 기초연금" in bp_title and "2026년 기준연금액" in bp_title and "2027년 4월 개편안 비교" in bp_title,
       "basic-pension: 제목이 2027 기초연금·2026년 기준연금액·2027년 4월 개편안 비교 기준이 아님")
 check("확정" not in bp_title, "basic-pension: 제목에 '확정' 표현이 있음")
-check(bp_badge == "2027년 4월 시행 추진, 2026년 12월 24일 기준 본회의 전",
-      f"basic-pension: 상단 배지가 '2027년 4월 시행 추진, 2026년 12월 24일 기준 본회의 전'이 아님({bp_badge})")
+check(bp_badge == "2027년 4월 시행 추진, 2026년 12월 30일 기준 본회의 표결 전",
+      f"basic-pension: 상단 배지가 '2027년 4월 시행 추진, 2026년 12월 30일 기준 본회의 표결 전'이 아님({bp_badge})")
 check("확정" not in bp_badge, "basic-pension: 배지에 '확정' 표현이 있음")
-for token in ("2026년 기초연금 기준연금액", "34만 9,700원", "247만", "395만 2,000원", "2027년 4월 개편안", "본회의 전", "고시 전"):
+for token in ("2026년 기초연금 기준연금액", "34만 9,700원", "247만", "395만 2,000원", "2027년 4월 개편안", "본회의 표결 전", "고시 전"):
     check(token in bp_desc, f"basic-pension: 설명 메타에 '{token}' 없음")
 check("확정" not in bp_desc, "basic-pension: 설명 메타에 '확정' 표현이 있음")
 check("2027년 확정" not in bp_text and "2027년 4월 확정" not in bp_text,
@@ -1595,7 +1595,7 @@ check("2027년 확정" not in bp_text and "2027년 4월 확정" not in bp_text,
 bp_tables = re.findall(r"<table[^>]*>(.*?)</table>", bp_body, re.S)
 bp_first = bp_tables[0] if bp_tables else ""
 bp_head = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<th[^>]*>(.*?)</th>", bp_first, re.S)]
-check(bp_head == ["구분", "2026년 현행", "2027년 4월 개편안 (본회의 전)"],
+check(bp_head == ["구분", "2026년 현행", "2027년 4월 개편안 (본회의 표결 전)"],
       f"basic-pension: 첫 표 머리글이 3열 비교표가 아님({bp_head})")
 bp_rows = []
 for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", bp_first, re.S):
@@ -1626,8 +1626,13 @@ check("349,700 × (1 − 20%)" in bp_we_text and "279,760 × 2" in bp_we_text,
       "basic-pension: 계산 예시 산식 표기 없음")
 for token in ("2027년 기준연금액", "고시 전", "의안번호 2224166", "38만 원은 법률에 숫자로 적힌 금액이 아니라 정부안 수치",
               "부부감액 10% 완화는 하위 45% 이하에만", "2027년 4월 시행 추진", "1~3월 물가상승분 소급 지급 방안 논의",
-              "2027년 4월 개편안 (본회의 전)", "고시가 나오면 이 표와 계산 예시를 다시 업데이트"):
+              "2027년 4월 개편안 (본회의 표결 전)", "고시가 나오면 이 표와 계산 예시를 다시 업데이트"):
     check(token in bp_text, f"basic-pension: 본문에 '{token}' 없음")
+for token in ("2027년 1월 기초연금은 얼마인가요?", "35만 8,790원", "35만 9,140원", "기초연금법 제5조", "12월 29일 본회의",
+              "2027년 1월 기준연금액 (2026년 12월 30일 기준)", "지급일은 매월 25일", "고시 전"):
+    check(token in bp_text, f"basic-pension: 2027년 1월 물가연동 문단에 '{token}' 없음")
+check(int(349_700 * 1.026) // 10 * 10 == 358_790 and int(349_700 * 1.027) // 10 * 10 == 359_140,
+      "basic-pension: 2027년 1월 물가연동 가정 계산(358,790원·359,140원) 검산 불일치")
 for link in ("/blog/2027-april-basic-pension-reform", "/blog/basic-pension-deduction", "/blog/national-pension"):
     check(f'href="{link}"' in bp_raw, f"basic-pension: 내부링크 {link} 없음")
 bp_rel = re.search(r'<div class="rel-cards">(.*?)</div>', bp_raw, re.S)
@@ -1635,9 +1640,32 @@ check(bp_rel and bp_rel.group(1).count('class="rel-card"') >= 4,
       "basic-pension: 관련 글 카드가 4개 미만")
 check("2027 기초연금, 신청 전에 많이 묻는 5가지" in bp_text and "Q5. 2027년 기준연금액은 얼마인가요?" in bp_text,
       "basic-pension: 화면 FAQ 5문항 확인 실패")
-check("아직 확정되지 않았습니다" in bp_text and "국회 본회의 전입니다" in bp_text,
-      "basic-pension: 개편안 확정 아님·본회의 전 안내 없음")
+check("아직 확정되지 않았습니다" in bp_text and "국회 본회의 표결 전입니다" in bp_text,
+      "basic-pension: 개편안 확정 아님·본회의 표결 전 안내 없음")
 
+# ── 2027-april-basic-pension-reform: 12·29 본회의 미처리·2027년 1월 물가연동 쟁점 검산 ──
+rf_raw = pages.get("2027-april-basic-pension-reform", "")
+rf_art = re.search(r"<article[^>]*>(.*?)</article>", rf_raw, re.S)
+rf_body = rf_art.group(1) if rf_art else ""
+rf_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", rf_body)))
+check("2026년 12월 30일" in rf_text, "2027-april-basic-pension-reform: 본문에 '2026년 12월 30일' 없음")
+check("2026년 12월 24일 오전 국회" not in rf_text,
+      "2027-april-basic-pension-reform: 본문에 '2026년 12월 24일 오전 국회' 표현이 남아 있음")
+check("본회의 계류" not in rf_text, "2027-april-basic-pension-reform: 본문에 '본회의 계류' 표현이 남아 있음")
+check("12월 29일 본회의" in rf_text, "2027-april-basic-pension-reform: 본문에 '12월 29일 본회의' 없음")
+check("본회의 표결 전" in rf_text, "2027-april-basic-pension-reform: 본문에 '본회의 표결 전' 없음")
+check("358,790원" in rf_text and "359,140원" in rf_text,
+      "2027-april-basic-pension-reform: 2027년 1월 물가연동 가정 계산(358,790원·359,140원) 없음")
+check("기초연금법 제5조" in rf_text and "고시 전" in rf_text,
+      "2027-april-basic-pension-reform: 기초연금법 제5조·고시 전 안내 없음")
+check("349,700원 × 1.026" in rf_text and "349,700원 × 1.027" in rf_text,
+      "2027-april-basic-pension-reform: 물가연동 가정 계산 산식 표기 없음")
+check(int(349_700 * 1.026) // 10 * 10 == 358_790 and int(349_700 * 1.027) // 10 * 10 == 359_140,
+      "2027-april-basic-pension-reform: 물가연동 가정 계산 검산 불일치")
+for token in ("349,700", "380,000", "559,520", "684,000", "30,300"):
+    check(token in rf_text, f"2027-april-basic-pension-reform: 기존 EXPECT 숫자 {token} 없음")
+check('href="https://www.edaily.co.kr/News/Read?newsId=04323046645683440&mediaCodeNo=257"' in html.unescape(rf_raw),
+      "2027-april-basic-pension-reform: 이데일리 출처 링크 없음")
 # 2027년 등록면허세 면허분 정기분 빌드 HTML 확인.
 rlt_raw = pages.get("2027-registration-license-tax", "")
 rlt_text = html.unescape(re.sub(r"<[^>]+>", " ", rlt_raw))
@@ -1943,7 +1971,8 @@ print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate
 print("- 신뢰 페이지 /about·/editorial-policy·/corrections: 3개 정적 페이지·필수 문구·title/description/canonical/OG·BreadcrumbList·쓰지 않은 문구 없음·sitemap lastmod·푸터/문의 페이지 링크 확인")
 print(f"- 공통 편집 byline: {byline_ok}개 글에 '머니통 편집팀'과 '편집 원칙'(/editorial-policy) 링크, 대표 글 {', '.join(BYLINE_SLUGS)} 확인")
 print("- 재산세 계산기(2027년 7월): 제목 2026년 제거·연장/종료 2모드·본회의 전 배지·2027년 7월/9월 일정 링크, 가정 A 859,200원·가정 B 1,476,000원(차이 616,800원·71.8%) 재계산 일치 확인")
-print("- 기초연금(2027): 2026년 현행 vs 2027년 4월 개편안(본회의 전) 3열 비교표·고시 전 배지·3구간 38/35.9/35만 원 표기, 349,700원·279,760원·559,520원·차이 209,820원 재계산 일치 확인")
+print("- 기초연금(2027): 2026년 현행 vs 2027년 4월 개편안(본회의 표결 전) 3열 비교표·고시 전 배지·3구간 38/35.9/35만 원 표기, 349,700원·279,760원·559,520원·차이 209,820원 재계산 일치 확인·2027년 1월 물가연동 2.6%·2.7% 가정(35만 8,790원·35만 9,140원)과 기초연금법 제5조·12월 29일 본회의 표결 전 확인")
+print("- 기초연금 개편(2027년 4월): 2026년 12월 30일 기준 본회의 표결 전·12월 29일 본회의 미처리·필리버스터, 기초연금법 제5조 물가연동과 358,790원·359,140원 가정 계산, 기존 349,700·380,000·559,520·684,000·30,300원 숫자 유지 확인")
 print("- 2027년 고용보험 가입기준 개편: 월 60시간에서 월 보수 80만 원 전환·한 사업장 80만 원 이상 가입·여러 곳 합산 본인 신청·실업급여 보험료율 2.0%(노사 각 1.0%)·구직급여 상한 103% 연동(계산값 70,534원)·기존 가입자 전환과 관보 공개 미확인 표기 확인")
 print("- 2027년 외래진료 300회 초과 본인부담 90%: 301회째부터 요양급여비용 총액 90%·예외 대상 인정 기간 연도 말까지(18세 도달 연도·임신 연도·출산 6개월 연도)·지역 가산분 본인부담 면제·보험료 부과제척기간 3년/6년·후속 고시와 관보 공개 미확인 표기 확인")
 print("- 2027년 기준 중위소득과 생계급여: 2027년 6.70% 인상(4인 6,929,885원), 생계급여 1인 875,533원·4인 2,217,563원, 7인·8인 계산값, 소득인정액 계산 예시 319,933원, 지급일 1월 20일(수), 신청·이의신청 90일, 미확인 항목 표기 확인")
