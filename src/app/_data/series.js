@@ -65,7 +65,7 @@ export const POST_DATES = {
   'credit-card-loss-report-guide': '2026-12-24',
   '2027-lunar-new-year-overseas-payment': '2026-12-24',
   '2027-february-bok-rate-deposit-maturity': '2026-12-24',
-  '2027-gen5-health-insurance-conversion': '2026-12-24',
+  '2027-gen5-health-insurance-conversion': '2026-12-30',
   '2027-april-health-insurance-settlement': '2026-12-24',
   '2027-may-card-point-local-voucher': '2026-12-24',
   '2027-spring-dividend': '2026-12-29',
