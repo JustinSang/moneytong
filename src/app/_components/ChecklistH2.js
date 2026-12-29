@@ -81,10 +81,10 @@ export default function ChecklistH2() {
               </ul>
               {m.caution && <p className="checklist-caution">{m.caution}</p>}
               <p className="checklist-source">
-                지자체 고지서·국세청 안내로 최종 확인 ·{' '}
+                지자체 고지서·국세청 안내로 최종 확인.{' '}
                 {m.links.map((l, i) => (
                   <span key={l.href}>
-                    {i > 0 && ' · '}
+                    {i > 0 && ', '}
                     <a href={l.href}>{l.label}</a>
                   </span>
                 ))}
@@ -112,9 +112,9 @@ export default function ChecklistH2() {
         </section>
 
         <p className="checklist-related checklist-screen-only">
-          계산기와 함께 보기: <Link href="/blog/salary-calculator">연봉 실수령액 계산기</Link> ·{' '}
-          <Link href="/blog/property-tax-calculator">재산세 계산기</Link> ·{' '}
-          <Link href="/calculators">계산기 허브의 2027년 하반기 세금 일정</Link> ·{' '}
+          계산기와 함께 보기: <Link href="/blog/salary-calculator">연봉 실수령액 계산기</Link>,{' '}
+          <Link href="/blog/property-tax-calculator">재산세 계산기</Link>,{' '}
+          <Link href="/calculators">계산기 허브의 2027년 하반기 세금 일정</Link>,{' '}
           <Link href="/calendar/2027">2027년 세금·신고·금융 달력</Link>
         </p>
 
@@ -122,7 +122,7 @@ export default function ChecklistH2() {
           새 글을 받아보는 방법은 <Link href="/subscribe">RSS·이메일 알림 안내</Link>에서 확인하세요. 이메일 뉴스레터 자동 발송은 아직 준비 중입니다.
         </p>
 
-        <p className="checklist-print-note">머니통 · moneytong.com{c.href} · {c.updated} 기준</p>
+        <p className="checklist-print-note">머니통(moneytong.com{c.href}) · {c.updated} 기준</p>
       </article>
     </>
   );

@@ -1,10 +1,10 @@
 export const metadata = {
-  title: { absolute: '정정 안내 — 오류 신고와 수정 기록 | 머니통' },
+  title: { absolute: '정정 안내: 오류 신고와 수정 기록 | 머니통' },
   description:
     '머니통의 오류 신고 방법, 확인·수정 절차, 글 하단 수정 기록 표기 방식과 실제로 확인된 정정 사례를 안내합니다.',
   alternates: { canonical: '/corrections' },
   openGraph: {
-    title: '정정 안내 — 오류 신고와 수정 기록',
+    title: '정정 안내: 오류 신고와 수정 기록',
     description:
       '머니통의 오류 신고 방법과 처리 절차, 수정 기록 표기 방식, 공개된 정정 사례를 안내합니다.',
     url: 'https://moneytong.com/corrections',
@@ -58,7 +58,7 @@ export default function CorrectionsPage() {
 
       <h3>수정 기록 표기 방식</h3>
       <p>
-        각 글 하단의 &lsquo;이 글을 고친 기록&rsquo; 접이식 영역에 수정 날짜와 바뀐 내용을 &lsquo;날짜 — 내용&rsquo;
+        각 글 하단의 &lsquo;이 글을 고친 기록&rsquo; 접이식 영역에 수정 날짜와 바뀐 내용을 &lsquo;날짜: 내용&rsquo;
         형식으로 남깁니다. 글의 기준일과 공식 출처는 하단의 안내·출처 고지에 표시하며, 수정 기록에는 무엇을 왜
         바꿨는지 함께 적습니다.
       </p>
@@ -95,8 +95,8 @@ export default function CorrectionsPage() {
         </li>
       </ul>
       <p>
-        정정 요청: <a href="mailto:support@moneytong.com">support@moneytong.com</a> · 편집 기준:{' '}
-        <a href="/editorial-policy">편집 원칙</a> · 운영 주체: <a href="/about">머니통 소개</a>
+        정정 요청: <a href="mailto:support@moneytong.com">support@moneytong.com</a>, 편집 기준:{' '}
+        <a href="/editorial-policy">편집 원칙</a>, 운영 주체: <a href="/about">머니통 소개</a>
       </p>
     </div>
   );

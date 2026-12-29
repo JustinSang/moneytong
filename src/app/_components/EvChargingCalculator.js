@@ -103,7 +103,7 @@ export default function EvChargingCalculator() {
           <div className="calc-breakdown">
             <span>필요 전력량 (주행거리를 전비로 나눈 값)<b>{out.monthlyKwh.toLocaleString()}kWh</b></span>
             <span>충전 단가 가정 ({out.rate.toLocaleString()}원/kWh)<b>{out.chargingCost.toLocaleString()}원/월</b></span>
-            <span>비교용 가솔린 비용 가정 ({out.petrol.toLocaleString()}원/L · {out.petrolEfficiency}km/L)<b>{out.gasolineCost.toLocaleString()}원/월</b></span>
+            <span>비교용 가솔린 비용 가정 ({out.petrol.toLocaleString()}원/L, {out.petrolEfficiency}km/L)<b>{out.gasolineCost.toLocaleString()}원/월</b></span>
             <span className="calc-total">가솔린 시나리오와의 차이<b>{Math.abs(out.monthlyDifference).toLocaleString()}원/월 {out.monthlyDifference >= 0 ? '차이만큼 낮음' : '차이만큼 높음'}</b></span>
             <span>같은 가정을 12개월 적용한 차이<b>{Math.abs(out.annualDifference).toLocaleString()}원/년</b></span>
           </div>
