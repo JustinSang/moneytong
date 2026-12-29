@@ -71,7 +71,7 @@ export const POST_DATES = {
   '2027-employment-insurance-80man': '2026-12-30',
   '2027-wage-separate-payment': '2026-12-30',
   '2027-health-outpatient-300': '2026-12-30',
-  '2027-january-changes': '2026-12-31',
+  '2027-january-changes': '2026-12-30',
   '2027-medical-expense-credit': '2026-12-30',
   '2027-median-income-livelihood': '2026-12-30',
   '2027-registration-license-tax': '2026-12-30',
@@ -111,7 +111,7 @@ export const SERIES = {
     heroSub: '세금·급여·건강보험·연금을 달력 순서로 연결했습니다.',
     description:
       '2027년 1월 연말정산·자동차세 연납부터 4월 건강보험 정산, 5월 종합소득세·카드포인트 전환까지. 세금·급여·건강보험·연금·생활금융 글을 한 곳에서 확인하세요.',
-    updated: '2026-12-31',
+    updated: '2026-12-30',
     highlights: [
       { date: '2027년 1월 1일', label: '2027년 1월부터 달라지는 것 한눈에', href: '/blog/2027-january-changes' },
       { date: '1월 15일', label: '연말정산 간소화 개통 예정', href: '/blog/2027-january-tax-calendar' },
