@@ -3605,6 +3605,106 @@ check(hsub_add_months(date(2027, 1, 15), 12) == date(2028, 1, 15)
       and (date(2027, 9, 30) - date(2026, 12, 30)).days == 274
       and date(2027, 1, 1).weekday() == 4 and date(2027, 9, 30).weekday() == 3,
       "housing2027: 전환 후 1순위 도달일과 274일 계산 불일치")
+# 2027 카드포인트 지역사랑상품권 전환 보강(2026-12-30): 잔액별 계산 사례, 카드사별 대표 포인트와 경로, 상품권 사용·환불 규정, 소멸·세금, 2027년 발행 목표와 할인율
+cp_raw = pages.get("2027-may-card-point-local-voucher", "")
+cp_art = re.search(r"<article[^>]*>(.*?)</article>", cp_raw, re.S)
+cp_body = cp_art.group(1) if cp_art else ""
+cp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cp_body)))
+cp_desc_m = re.search(r'<meta name="description" content="(.*?)"', cp_raw, re.S)
+cp_desc = html.unescape(cp_desc_m.group(1)) if cp_desc_m else ""
+check("최종 업데이트: 2026-12-30" in cp_text, "cardpoint2027: 수정일 2026-12-30 없음")
+check('class="status-badge"' in cp_raw and "2026년 12월 30일 기준" in cp_text,
+      "cardpoint2027: 기준일 배지 없음")
+CP_NEW_HEADINGS = [
+    "9. 잔액별 전환 금액: 1만, 5만, 10만, 50만 포인트 계산 사례",
+    "10. 카드사 9개와 대표 포인트: 조회와 신청 경로는 어디인가",
+    "11. 지역사랑상품권 지류·모바일·카드형: 사용처, 유효기간, 환불, 잔액",
+    "12. 전환 전에 확인할 것: 소멸 예정 포인트, 현금 환급, 세금",
+    "13. 2.1조 원의 재원 구조와 2027년 할인 14%: 지자체와 소상공인에 미치는 영향",
+]
+CP_HEADINGS = [
+    "1. 2.1조 원이 잠자고 있다. 2027년 5월은 개통 목표입니다",
+    "2. 카드포인트가 지역사랑상품권으로: 현금 지급은 아닙니다",
+    "3. 이용 절차는 3단계: 신청하면 포인트가 먼저 차감됩니다",
+    "4. 카드사 9개, 지역화폐 대행사 10개: 명단은 아직 확인 전입니다",
+    "5. 인센티브와 한도는 지자체가 정합니다. 전국 공통 수치가 아닙니다",
+    "6. 기존 현금화와 무엇이 다른가: 두 서비스는 별개입니다",
+    "7. 2027년 5월 전에 확인할 체크리스트: 내 카드와 지역부터",
+    "8. 아직 확인되지 않은 것: 2027년 5월 전 공식 안내를 기다려야 합니다",
+    CP_NEW_HEADINGS[0], CP_NEW_HEADINGS[1], CP_NEW_HEADINGS[2], CP_NEW_HEADINGS[3], CP_NEW_HEADINGS[4],
+    "가정: 10만 카드포인트를 지역사랑상품권으로 바꾸면",
+    "2027년 5월 카드포인트 전환, 많이 묻는 9가지",
+    "카드포인트 전환과 함께 보는 글",
+]
+cp_pos = [cp_text.find(h) for h in CP_HEADINGS]
+check(all(p >= 0 for p in cp_pos) and len(set(cp_pos)) == len(CP_HEADINGS),
+      "cardpoint2027: 기존 섹션 8개와 새 섹션 5개, 계산 예시·FAQ·관련 글 제목 확인 실패")
+for heading in CP_NEW_HEADINGS:
+    check(heading in cp_text, f"cardpoint2027: 새 섹션 제목 '{heading}' 없음")
+for token in ["2.1조 원", "카드사 9개사", "대행사 10개사", "2027년 5월", "1포인트당 1원",
+              "10,000원", "50,000원", "100,000원", "500,000원",
+              "11,400원", "57,000원", "114,000원", "570,000원",
+              "11,900원", "59,500원", "119,000원", "595,000원",
+              "10포인트리", "10만 포인트리", "54개 지자체", "45개 지자체",
+              "L.POINT", "TOP포인트", "보너스포인트", "마이신한포인트", "위비꿀머니", "하나머니",
+              "H-Coin", "포인트리", "NH포인트", "씨티포인트", "우체국포인트", "서울페이플러스",
+              "67.3%", "24.5%", "8.2%", "237.4만 개", "195개 지자체", "30억 원",
+              "발행일부터 5년", "60% 이상 80% 이하", "5,018억 1,600만 원", "647억 원",
+              "2조 3,000억 원", "32.6조 원", "2.56조 원", "14%", "19%", "81,000원", "86만 원",
+              "6.44%", "0.2%", "9.38%", "31.2조 원", "미확인", "발표 전",
+              "2027년 5월 카드포인트 전환, 많이 묻는 9가지"]:
+    check(token in cp_text, f"cardpoint2027: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in cp_text for i in range(1, 10)) and cp_body.count('class="faq-item"') == 9,
+      "cardpoint2027: FAQ 9문항 확인 실패")
+for q in ["Q7. 1만 포인트처럼 적은 금액도 지역사랑상품권으로 바꿀 수 있나요?",
+          "Q8. 전환한 상품권은 현금으로 환불받거나 다음 해로 넘길 수 있나요?",
+          "Q9. 카드포인트를 상품권으로 바꾸면 세금이나 소득공제에서 불리해지나요?"]:
+    check(q in cp_text, f"cardpoint2027: FAQ 문항 '{q}' 없음")
+cp_rel_block = cp_raw.split("카드포인트 전환과 함께 보는 글")[1].split("2027년 5월은 목표, 현금이 아니라 지역사랑상품권입니다")[0]
+check(cp_rel_block.count('class="rel-card"') == 6, "cardpoint2027: 관련 글 카드가 6개가 아님")
+for link in ["/blog/credit-card-loss-report-guide", "/blog/2027-lunar-new-year-overseas-payment",
+             "/blog/2027-productive-finance-isa", "/blog/2027-youth-future-savings-3rd",
+             "/blog/2027-january-changes", "/blog/2027-year-end-tax-changes"]:
+    check(f'href="{link}"' in cp_rel_block, f"cardpoint2027: 관련 글 링크 {link} 없음")
+cp_sources = html.unescape(cp_raw)
+for source in ["fsc.go.kr/no010101/88142", "fsc.go.kr/po010101/88269", "nttId=131645", "nttId=131689",
+               "upperNo=75079", "localVoucher/screen.do", "atchFileId=FILE_00138723lcLtSqy",
+               "BBSMSTR_000000000008", "newsId=148912671", "csmSeq=1816",
+               "bloter.net/news/articleView.html?idxno=675093",
+               "ilovepcbang.com/news/articleView.html?idxno=129498",
+               "pinpointnews.co.kr/news/articleView.html?idxno=509649",
+               "ncd=8713328", "blog.naver.com/blogfsc/224499312022",
+               "AKR20261221144800530", "cntntsId=7794"]:
+    check(source in cp_sources, f"cardpoint2027: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있을 수 있어 금지어 검사는 새 섹션 9~13과 새 FAQ Q7~Q9에만 적용한다.
+cp_p1 = cp_text.find(CP_NEW_HEADINGS[0])
+cp_p2 = cp_text.find(CP_NEW_HEADINGS[0], cp_p1 + 1)
+cp_we = cp_text.find("가정: 10만 카드포인트를 지역사랑상품권으로 바꾸면")
+check(cp_p1 >= 0 and cp_p2 > cp_p1 and cp_we > cp_p2, "cardpoint2027: 새 섹션 9~13 구간 확인 실패")
+cp_q7 = cp_text.find("Q7. 1만 포인트처럼 적은 금액도 지역사랑상품권으로 바꿀 수 있나요?")
+cp_qend = cp_text.find("카드포인트 전환과 함께 보는 글")
+check(cp_q7 > 0 and cp_qend > cp_q7, "cardpoint2027: FAQ Q7~Q9 구간 확인 실패")
+cp_new_text = cp_text[cp_p2:cp_we] + " " + cp_text[cp_q7:cp_qend]
+check(all(word not in cp_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "cardpoint2027: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("발표 전" in cp_new_text and "미확인" in cp_new_text,
+      "cardpoint2027: 발표 전·미확인 구분 없음")
+check(len(cp_desc) <= 160 and "계산 사례" in cp_desc and "환불" in cp_desc,
+      f"cardpoint2027: 설명 메타 확인 실패({len(cp_desc)}자)")
+cp_article_text = cp_text.split("카드포인트 전환과 함께 보는 글")[0]
+cp_chars = len(re.sub(r"\s", "", cp_article_text))
+check(cp_chars >= 11_000, f"cardpoint2027: 공백 제외 본문 글자수 부족({cp_chars}자)")
+check(round(10_000 * 1.14) == 11_400 and round(50_000 * 1.14) == 57_000
+      and round(100_000 * 1.14) == 114_000 and round(500_000 * 1.14) == 570_000
+      and round(10_000 * 1.19) == 11_900 and round(50_000 * 1.19) == 59_500
+      and round(100_000 * 1.19) == 119_000 and round(500_000 * 1.19) == 595_000,
+      "cardpoint2027: 잔액별 전환 계산 불일치")
+check(abs(2.1 / 32.6 * 100 - 6.44) < 0.01 and abs(647 / 326_000 * 100 - 0.2) < 0.01
+      and abs(2.1 / 22.4 * 100 - 9.38) < 0.01,
+      "cardpoint2027: 2.1조 원 비율 재계산 불일치")
+check(100_000 * 0.19 == 19_000 and 100_000 - 19_000 == 81_000 and 1_000_000 * 0.86 == 860_000
+      and abs(32.6 / 24 - 1 - 0.358) < 0.001,
+      "cardpoint2027: 2027년 할인율과 발행 목표 재계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
