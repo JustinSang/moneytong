@@ -115,13 +115,13 @@ def salary_insurance(annual_man, taxfree_man=20):
 
 
 def salary_insurance_2027(annual_man, taxfree_man=20):
-    """2027년 1월분: 국민연금 5.0%(총 10%, 2027년 6월까지 상한 659만 원), 건강 3.595%(7.19%), 장기요양 13.90%, 고용 0.9%."""
+    """2027년 1월분: 국민연금 5.0%(총 10%, 2027년 6월까지 상한 659만 원), 건강 3.595%(7.19%), 장기요양 13.90%, 고용 1.0%(실업급여 2.0%)."""
     monthly = round(annual_man * 10000 / 12)
     taxable = monthly - taxfree_man * 10000
     pension = round(min(taxable, 6590000) * 0.05)
     health = round(taxable * 0.03595)
     care = round(health * 0.139)
-    employ = round(taxable * 0.009)
+    employ = round(taxable * 0.010)
     return taxable, pension, health, care, employ
 
 
@@ -291,14 +291,14 @@ EXPECT = {
     "salary-calculator": [won(s_pen), won(s_health), won(s_care), won(s_emp), won(s_pen + s_health + s_care + s_emp),
                           won(s27_pen), won(s27_care), won(s27_pen + s27_health + s27_care + s27_emp),
                           "+" + won((s27_pen + s27_health + s27_care + s27_emp) - (s_pen + s_health + s_care + s_emp)),
-                          won(s27_pen - s_pen), won(s27_care - s_care),
+                          won(s27_pen - s_pen), won(s27_care - s_care), won(s27_emp), won(s27_emp - s_emp),
                           won(sum(s26_zero[1:])), won(sum(s27_zero[1:])),
                           won(sum(s27_zero[1:]) - sum(s26_zero[1:])) + " 늘어납니다",
-                          won(s27_zero[1] - s26_zero[1]), won(s27_zero[3] - s26_zero[3])],
+                          won(s27_zero[1] - s26_zero[1]), won(s27_zero[3] - s26_zero[3]), won(s27_zero[4] - s26_zero[4])],
     "severance-pay-calculator": [won(int(3_000_000 * 3 / 91.25)), won(round((3_000_000 * 3 / 91.25) * 30 * 1095 / 365)),
                                  won(round((3_000_000 * 3 / 91.25) * 30 * 1095 / 365 / 10000) * 10000)],
     "unemployment-benefits": ["66,048원/일", won(66_048 * 120), "68,100원/일", won(68_100 * 270), won(68_100 - 66_048),
-                               "68,480원/일", won(68_480 * 120), won(68_480 - 66_048), won(68_480 - 68_100)],
+                               "68,480원/일", won(68_480 * 120), won(68_480 - 66_048), "약 70,534원"],
     "work-incentive": [won(1_000_000), won(500_000), "0원", won(950_000)],
     "year-end-tax": [won(round(9_000_000 * 0.165)), won(round(9_000_000 * 0.132)), won(2_000_000 - 1_485_000), won(800_000 - 515_000)],
     "2027-minimum-wage": [won(256_800), won(1_115_857), won(1_076_229), won(39_628)],
@@ -315,7 +315,7 @@ EXPECT = {
     ],
     "2027-january-paystub": [
         "142,500원", "150,000원", "107,850원", "14,171원", "14,991원",
-        "27,000원", "291,521원", "299,841원", "8,320원",
+        "27,000원", "30,000원", "291,521원", "302,841원", "11,320원",
     ],
     "2027-productive-finance-isa": [
         won(20_000_000), won(10_000_000), won(40_000_000), won(isa_2028_partial), won(200_000_000),
@@ -395,18 +395,18 @@ check((round(10_700 * 0.8), round(10_700 * 4 * 0.8), round(10_320 * 0.8), round(
 check((68_480 - 68_100, 68_100 - 66_048, 68_480 - 66_048, 68_480 * 120, 66_048 * 120, 68_100 * 270) ==
       (380, 2_052, 2_432, 8_217_600, 7_925_760, 18_387_000),
       "구직급여 하한·상한 차이와 수령액 계산 불일치")
-check((s27_pen, s27_health, s27_care, s27_emp) == (198333, 142602, 19822, 35700),
+check((s27_pen, s27_health, s27_care, s27_emp) == (198333, 142602, 19822, 39667),
       "2027년 연봉 4대보험료 계산 불일치")
 check((s_taxable, s27_taxable) == (3966667, 3966667), "연봉 5,000만 원 과세 기준액 불일치")
-check((s27_pen + s27_health + s27_care + s27_emp) - (s_pen + s_health + s_care + s_emp) == 11000,
-      "비과세 20만 원 기준 2026→2027년 4대보험료 증가액(11,000원) 불일치")
-check((s27_pen - s_pen, s27_care - s_care) == (9916, 1084),
-      "비과세 20만 원 기준 국민연금 9,916원·장기요양 1,084원 증가액 불일치")
+check((s27_pen + s27_health + s27_care + s27_emp) - (s_pen + s_health + s_care + s_emp) == 14967,
+      "비과세 20만 원 기준 2026→2027년 4대보험료 증가액(14,967원) 불일치")
+check((s27_pen - s_pen, s27_care - s_care, s27_emp - s_emp) == (9916, 1084, 3967),
+      "비과세 20만 원 기준 국민연금 9,916원·장기요양 1,084원·고용보험 3,967원 증가액 불일치")
 check((s26_zero[0], s27_zero[0]) == (4166667, 4166667), "비과세 0원 과세 기준액 불일치")
-check((sum(s26_zero[1:]), sum(s27_zero[1:])) == (404892, 416446),
-      "비과세 0원 기준 2026년 404,892원·2027년 416,446원 불일치")
-check((s27_zero[1] - s26_zero[1], s27_zero[3] - s26_zero[3], sum(s27_zero[1:]) - sum(s26_zero[1:])) == (10416, 1138, 11554),
-      "비과세 0원 기준 증가액(국민연금 10,416원·장기요양 1,138원·합계 11,554원) 불일치")
+check((sum(s26_zero[1:]), sum(s27_zero[1:])) == (404892, 420613),
+      "비과세 0원 기준 2026년 404,892원·2027년 420,613원 불일치")
+check((s27_zero[1] - s26_zero[1], s27_zero[3] - s26_zero[3], s27_zero[4] - s26_zero[4], sum(s27_zero[1:]) - sum(s26_zero[1:])) == (10416, 1138, 4167, 15721),
+      "비과세 0원 기준 증가액(국민연금 10,416원·장기요양 1,138원·고용보험 4,167원·합계 15,721원) 불일치")
 check((g_simple, t_simple, n_simple) == (350000, 53900, 296100), "예금 단리 계산 불일치")
 check((isa_2028_partial, isa_2028_full, isa_2028_zero) == (30_000_000, 20_000_000, 40_000_000),
       "생산적금융 ISA 연간 한도 계산 불일치")
@@ -1229,7 +1229,7 @@ check("2027 연봉 실수령액 계산기" in salary_title, "salary-calculator: 
 check("2027년 1월분 국민연금 5.0%, 장기요양 13.90% 기준, 2026년 모드 전환 가능" in salary_desc,
       "salary-calculator: 설명 메타에 2027년 요율·2026년 모드 문구 없음")
 check("og-salary-calculator-2027.png" in salary_raw, "salary-calculator: OG 이미지가 2027용으로 바뀌지 않음")
-for token in ("2027년 1월분 (기본)", "2026년", "2027년 7월", "659만 원", "404,892원", "416,446원", "11,554원", "참고용"):
+for token in ("2027년 1월분 (기본)", "2026년", "2027년 7월", "659만 원", "404,892원", "420,613원", "15,721원", "400,424원", "14,967원", "참고용"):
     check(token in salary_text, f"salary-calculator: 본문에 '{token}' 없음")
 check("2026 4대보험·세금" not in salary_text and "2026년 요율 기준" not in salary_text,
       "salary-calculator: 2026년 기준이라는 옛 문구가 남아 있음")
@@ -1251,10 +1251,11 @@ unemp_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", 
 unemp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", unemp_body_nolog)))
 unemp_title_m = re.search(r"<title>(.*?)</title>", unemp_raw, re.S)
 unemp_title = html.unescape(unemp_title_m.group(1)) if unemp_title_m else ""
-check("2027 구직급여(실업급여): 하한 68,480원, 상한 68,100원" in unemp_title,
-      "unemployment-benefits: 제목에 2027 구직급여·하한 68,480원·상한 68,100원 없음")
+check("2027 구직급여(실업급여): 하한 68,480원, 상한 103% 연동" in unemp_title,
+      "unemployment-benefits: 제목에 2027 구직급여·하한 68,480원·상한 103% 연동 없음")
 for token in ("68,480원", "68,100원", "380원", "66,048원", "2,052원", "2027년 1월 1일 이후 이직자",
-              "2026년 이직자", "103%", "법령 개정 전", "고용노동부", "8,560원", "34,240원", "8,217,600원"):
+              "2026년 이직자", "103%", "70,534원", "2027년 고시", "국무회의", "월 보수 80만 원",
+              "법령 개정 전", "제안 단계", "고용노동부", "8,560원", "34,240원", "8,217,600원"):
     check(token in unemp_text, f"unemployment-benefits: 본문에 '{token}' 없음")
 check("2026년 이직자 기준" not in unemp_text, "unemployment-benefits: 2026년 이직자 기준이라는 옛 표현이 남아 있음")
 check("<b>" not in unemp_text and "<br" not in unemp_text and "&lt;b&gt;" not in unemp_text,
@@ -1267,6 +1268,10 @@ check("2026년 이직자" in unemp_first and "2027년 1월 1일 이후 이직자
       "unemployment-benefits: 첫 표가 2026년·2027년 이직자 비교표가 아님")
 check("2027년 1월 1일 이후 이직자" in unemp_text and "법령 개정 전" in unemp_text,
       "unemployment-benefits: 이직일 기준·개정 전 표시 없음")
+check("상한 103% 연동은 확정, 주 6일 지급은 제안 단계입니다" in unemp_text,
+      "unemployment-benefits: 확정(상한 103% 연동)과 제안 단계(주 6일 지급) 구분 제목 없음")
+check("고용보험 가입기준 변경" in unemp_text and "수급요건이나 지급액을 정하는 기준이 아닙니다" in unemp_text,
+      "unemployment-benefits: 가입기준 변경을 수급요건과 구분한 항목 없음")
 
 # ---------- 8차 초기 글 개선: 근로장려금 2027년 귀속 개정 금액·신청 시점 ----------
 wi_raw = pages.get("work-incentive", "")
@@ -1496,9 +1501,9 @@ if errors:
 
 print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개)")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
-print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 396,457원, 비과세 0원 404,892원→416,446원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
+print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 400,424원, 비과세 0원 404,892원→420,613원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
 print(f"- 연봉 실수령액 계산기: 2027년 1월분 기본·2026년 모드 토글, 2027년 7월 기준소득월액 고시 전 안내, OG 2027 이미지, 임베드 페이지 토글 확인")
-print(f"- 구직급여: 2027년 하한 68,480원·현행 상한 68,100원(380원 차) 첫 비교표, 시간별 하한 8,560·34,240원, TF 제안 법령 개정 전 표시, 2026년 이직자 종전 기준, 내부링크 확인")
+print(f"- 구직급여: 2027년 하한 68,480원·상한 하한의 103% 연동(계산값 70,534원, 2027년 고시로 확정) 첫 비교표, 시간별 하한 8,560·34,240원, 주 6일 지급은 제안 단계·법령 개정 전 표시, 가입기준 월 보수 80만 원 별도 항목, 2026년 이직자 종전 기준, 내부링크 확인")
 print(f"- 근로장려금: 2026년 귀속(2,200/3,200/4,400만·165/285/330만)과 2027년 귀속(2,600/3,700/5,200만·180/310/360만) 표 재계산, 임금근로자 2027년 9월 신청분·소상공인 2028년 5월 정기신청분 구분, 화면 FAQ 4개=FAQPage 4문항, 내부링크 확인")
 print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 {len(EXPECT)}종")
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
