@@ -33,7 +33,7 @@ export const POST_DATES = {
   'basic-pension-deduction': '2026-09-02',
   'long-term-care-insurance': '2026-09-02',
   'health-insurance-dependent': '2026-09-02',
-  'health-insurance-refund': '2026-09-02',
+  'health-insurance-refund': '2026-12-30',
   '2027-health-insurance-rate': '2026-12-24',
   '2027-january-paystub': '2026-12-24',
   'work-incentive': '2026-12-24',

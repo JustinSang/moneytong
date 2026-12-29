@@ -15,7 +15,7 @@ export const CATEGORIES = [
       { slug: "basic-pension-deduction", series: "2027-money-guide", tags: ["pension", "welfare"], title: "기초연금 감액 피하는 소득인정액 계산법 및 공제 총정리", desc: "기본재산공제, 금융재산 공제, 국민연금 연계감액 방어 실무 팁." },
       { slug: "long-term-care-insurance", series: "2027-money-guide", tags: ["health-insurance", "welfare"], title: "2027 노인장기요양보험 등급별 재가급여 월 한도액과 본인부담", desc: "2027년 1등급 2,891,400원부터 인지지원등급 700,200원까지 재가급여 월 한도액과 15% 본인부담 참고액, 등급 판정 기준과 신청 절차를 정리했습니다." },
       { slug: "health-insurance-dependent", series: "2027-money-guide", tags: ["health-insurance"], title: "건강보험 피부양자 자격 조건 안내", desc: "소득과 재산 요건과 자격 변동 시 확인할 사항." },
-      { slug: "health-insurance-refund", series: "2027-money-guide", tags: ["health-insurance"], title: "국민건강보험 본인부담상한제 환급금 조회, 신청법", desc: "본인부담상한제의 상한액과 환급금 조회 방법." },
+      { slug: "health-insurance-refund", series: "2027-money-guide", tags: ["health-insurance"], title: "국민건강보험 본인부담상한제 환급금 조회, 신청법", desc: "2026년 상한액과 2027년 고시 전 상태, 환급금 계산과 조회·신청 방법." },
       { slug: "2027-health-insurance-rate", series: "2027-money-guide", tags: ["health-insurance", "salary"], title: "2027년 건강보험료율 7.19% 동결: 장기요양 0.9994%, 월급별 공제", desc: "건강보험료율 동결과 장기요양보험료율 인상, 직장과 지역가입자 계산 예시를 공식 자료로 확인합니다." },
       { slug: "2027-january-paystub", series: "2027-money-guide", tags: ["salary", "health-insurance", "pension"], title: "2027년 1월 월급명세서: 국민연금 10%, 장기요양 0.9994%, 얼마 더 빠지나", desc: "국민연금 10%(근로자 5%)와 장기요양 0.9994%가 1월 급여에서 얼마를 더 빼는지, 월급 300만, 400만, 500만 원 가정으로 비교합니다." },
       { slug: "work-incentive", series: "2027-money-guide", tags: ["welfare", "tax"], title: "2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터", desc: "2026년 귀속은 165/285/330만 원, 2027년 귀속 임금근로자는 2027년 9월 신청분부터. 소득과 재산 요건과 신청 일정 안내." },

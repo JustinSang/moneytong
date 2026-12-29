@@ -340,7 +340,7 @@ EXPECT = {
                                won(round(1500 / 5.0 * 393.1) - round(1500 / 5.0 * 295.0)),
                                won((round(1500 / 5.0 * 393.1) - round(1500 / 5.0 * 295.0)) * 12)],
     "health-insurance-dependent": ["3억 1,500만 원", "5억 8,500만 원", "연소득 1,000만 원 이하"],
-    "health-insurance-refund": [won(2_000_000 - 1_120_000), won(5_000_000 - 4_460_000)],
+    "health-insurance-refund": [won(2_000_000 - 1_120_000), won(5_000_000 - 4_460_000), won(10_000_000 - 8_430_000)],
     "interest-calculator": [won(g_simple), won(t_simple), won(n_simple), won(g_comp), won(t_comp), won(n_comp), won(n_comp - n_simple)],
     "dcc-calculator": ["700,000원", "21,000원", "35,000원", "56,000원", "735,000원"],
     "loan-calculator": [won(m30), won(m30 * 360 - 100_000_000), won(611_111), won(60_166_667), won(120_000_000),
@@ -2064,6 +2064,52 @@ check(electricity(500, False)["total"] == 126160 and electricity(400, False)["to
       and electricity(200, False)["total"] == 31220 and electricity(500, True)["total"] == 110280
       and electricity(300, True)["total"] == 46320 and electricity(300, False)["total"] == 57760,
       "electricity-bill: 겨울·여름 시나리오 재계산 불일치")
+# 건강보험 환급금 글 보강(2026-12-30): 2027년 상한액 미발표, 결정 구조, 공제 전후 계산, 조회와 신청, 2027년 변경 확인
+hir_raw = pages.get("health-insurance-refund", "")
+hir_art = re.search(r"<article[^>]*>(.*?)</article>", hir_raw, re.S)
+hir_body = hir_art.group(1) if hir_art else ""
+hir_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", hir_body)))
+check("최종 업데이트: 2026-12-30" in hir_text, "health-insurance-refund: 수정일 2026-12-30 없음")
+check("2027년 본인부담상한액은 2026년 12월 30일 기준 미발표" in hir_text,
+      "health-insurance-refund: 2027년 상한액 미발표 배지 없음")
+check('class="status-badge"' in hir_raw and "2026년 12월 30일 기준" in hir_text,
+      "health-insurance-refund: 기준일 배지 없음")
+for heading in ["상한액이 정해지는 구조: 1월 고시와 8월 산정, 2027년은 아직 미발표",
+                "환급금 계산 예시: 공제 전 병원비에서 상한액을 빼는 순서",
+                "환급 대상 확인과 지급 방식: 건강보험25시, 정부24, 1577-1000",
+                "자주 헷갈리는 제도: 실손보험, 재난적의료비, 산정특례",
+                "2027년 1월부터 달라지는 점: 외래 300회, 지역 가산분 면제"]:
+    check(heading in hir_text, f"health-insurance-refund: 새 섹션 제목 '{heading}' 없음")
+for token in ["미발표", "매년 1월 경", "559만 원", "90% 같은 별도 지급률", "체납 보험료", "3,240,000원",
+              "226만 1,271명", "131만 2,819명", "58%", "정부24", "1577-1000", "건강보험25시",
+              "3년", "실손의료보험", "재난적의료비", "산정특례", "금융분쟁조정위원회", "2010년 제69호",
+              "300회", "지역 가산분", "제44조 제3항", "2026년 10월 8일", "2026년 12월 30일"]:
+    check(token in hir_text, f"health-insurance-refund: 본문에 '{token}' 없음")
+check("자주 묻는 9가지" in hir_text and all(f"Q{i}." in hir_text for i in range(1, 10))
+      and hir_body.count('class="faq-item"') == 9, "health-insurance-refund: FAQ 9문항 확인 실패")
+check(hir_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "health-insurance-refund: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2026-year-end-tax-changes", "/blog/long-term-care-insurance",
+             "/blog/health-insurance-dependent", "/blog/2027-health-outpatient-300",
+             "/blog/2027-april-health-insurance-settlement", "/blog/2027-medical-expense-credit"]:
+    check(f'href="{link}"' in hir_raw, f"health-insurance-refund: 관련 글 링크 {link} 없음")
+for source in ["wbhapa01000m01.do?mode=view&articleNo=10946900",
+               "wbhaea01600m01.do?mode=view&articleNo=11013234",
+               "minwonServiceBoard.do?mode=view&articleNo=10945830", "wbmac0211.html", "wbmac0209.html",
+               "articleNo=10946880", "20260701_poster_longdesc_1.html",
+               "kiri.or.kr/report/downloadFile.do?docId=14839",
+               "gov.kr/portal/service/serviceInfo/PTR000050350", "list_no=1491727", "list_no=1493364",
+               "joNo=004400", "lsJoLnkSeq=1000841709", "lspttninfSeq=139335"]:
+    check(source in html.unescape(hir_raw), f"health-insurance-refund: 공식 출처 {source} 없음")
+check(all(word not in hir_text for word in ("확정", "무조건", "완벽")),
+      "health-insurance-refund: 과장·단정 표현('확정'·'무조건'·'완벽') 남음")
+check(12_000_000 - 3_000_000 - 1_000_000 - 1_000_000 == 7_000_000
+      and 7_000_000 - 900_000 == 6_100_000 and 7_000_000 - 1_120_000 == 5_880_000
+      and 7_000_000 - 1_730_000 == 5_270_000 and 7_000_000 - 3_260_000 == 3_740_000
+      and 7_000_000 - 4_460_000 == 2_540_000 and 7_000_000 - 5_360_000 == 1_640_000
+      and 3_740_000 - 500_000 == 3_240_000 and 7_700_000 - 2_110_000 == 5_590_000
+      and abs(1_312_819 / 2_261_271 - 0.58) < 0.001,
+      "health-insurance-refund: 보강 계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -2103,3 +2149,4 @@ print("- 2027년 1학기 국가장학금: 1차 신청 1월 7일(목) 18시·서�
 print("- 2027년 개인정보 전송요구권 민간 전 분야: 2027년 2월 20일 시행·평균매출액 1,800억 원 초과와 100만 명 이상(민감정보 5만 명)·본인전송요구 먼저·제3자전송 보건의료, 통신, 에너지 3개 분야·지체 없이 전송과 3년 보관·거절 사유 11가지·118과 1833-6972·교육과 고용 시행 여부 미확인 표기·가정 6곳 판정 확인")
 print("- DCC 계산기(2026-12-30 보강): 금감원 2025.7.25·2024.8.1 자료와 IBK·BC·하나·KB국민카드 안내, IBK 가정 예시 1,081,920원·현지통화 1,010,000원·차이 71,920원(약 7.1%), 2021년 통계, 새 섹션 5개·FAQ 8문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 전기요금 계산기(2026-12-30 보강): 겨울 기타 계절 200/400kWh 구간과 1~2월 시나리오(500kWh 126,160원·하계 110,280원 차이 15,880원), 2027년 1분기 연료비조정단가 월 500kWh 2,820원, 동절기 에너지바우처·등유·LPG 14만 7천원, 한전ON·파워플래너·에너지마켓플레이스, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 건강보험 환급금(2026-12-30 보강): 2027년 상한액 미발표 배지, 1월 고시와 8월 산정 구조, 공제 전 1,200만 원에서 700만 원·분위별 초과액 6,100,000/5,880,000/5,270,000/3,740,000/2,540,000/1,640,000원, 체납 50만 원 공제 후 3,240,000원, 공단 예시 559만 원, 지급동의계좌 131만 2,819명(58%), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
