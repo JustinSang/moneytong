@@ -3499,6 +3499,101 @@ check(round(104_000 * 334 / 365 * 0.05) == 4_758 and 104_000 - 4_758 == 99_242
       and round(496_208 * 0.05 / 2) == 12_405 and round(496_208 * 0.10 / 2) == 24_810
       and round(260_000 * 16 / 12 * 0.07) == 24_267 and round(260_000 * 16 / 12 * 0.05) == 17_333,
       "car-tax-prepayment: 보강 계산 불일치")
+# 2027 전세대출 보증 제한 보강(2026-12-30): 보증금별 한도 계산, 해당 여부 체크리스트, 세 기관 비교, 대안, 갱신.
+jlg_raw = pages.get("2027-jeonse-loan-guarantee-restriction", "")
+jlg_art = re.search(r"<article[^>]*>(.*?)</article>", jlg_raw, re.S)
+jlg_body = jlg_art.group(1) if jlg_art else ""
+jlg_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", jlg_body, flags=re.S)
+jlg_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", jlg_body_nolog, flags=re.S)
+jlg_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", jlg_body_notoc)))
+check("최종 업데이트: 2026-12-30" in jlg_text, "jeonse-loan-guarantee-restriction: 수정일 2026-12-30 없음")
+JLG_HEADINGS = [
+    "1. 2027년 1월 1일, 전세대출 보증 기준 두 가지가 바뀝니다",
+    "2. 비거주 1주택자 제한: 세 조건을 모두 충족해야 합니다",
+    "3. 비거주 1주택자 해당 여부 확인 체크리스트: 주택 수, 실거주 이력, 전입 시점",
+    "4. 1주택자 보증비율: 80%에서 70%로, 90%에서 80%로",
+    "5. 보증금 3억, 4억, 5억 원일 때 보증비율 70%와 80%의 차이",
+    "6. 제한 대상이어도 예외 5가지: 요건과 증빙",
+    "7. HUG, HF, SGI 세 기관 비교와 신혼부부, 다자녀 우대",
+    "8. 무주택자, 1주택자, 비거주 1주택자: 한눈에 비교",
+    "9. 제한 대상일 때 대안: 전세보증금 반환보증, 보증금 조정, 다른 대출",
+    "10. 2027년 이전 대출과 경과조치: 공식 문구와 미확인 사항",
+    "11. 계약 갱신과 묵시적 갱신: 갱신청구권과 보증 심사",
+    "12. 1월 1일 전 체크리스트: 주택 수, 임대, 실거주, 보증비율 8가지",
+]
+JLG_NEW_HEADINGS = [JLG_HEADINGS[i] for i in (2, 4, 6, 8, 10)]
+jlg_sorted = sorted((jlg_text.find(h), h) for h in JLG_HEADINGS)
+check(all(pos >= 0 for pos, _ in jlg_sorted) and [h for _, h in jlg_sorted] == JLG_HEADINGS,
+      "jeonse-loan-guarantee-restriction: 섹션 12개 제목과 순서 확인 실패")
+for token in ["1억 6,000만 원", "1억 4,000만 원", "1억 4,400만 원", "1억 2,600만 원", "1,800만 원",
+              "1억 9,200만 원", "2억 5,600만 원", "3억 2,000만 원", "2,400만 원", "3,200만 원", "4,000만 원",
+              "2억 5,000만 원", "2억 2,500만 원", "1억 2,000만 원", "12만 4,000원", "107만 원", "64만 2,000원",
+              "연 0.031%", "0.097%에서 0.211%", "0.04%", "0.11%", "0.18%", "0.06%에서 0.20%",
+              "7억 원", "5억 원", "5.21%에서 5.29%", "8/9", "무주택", "미확인", "2026년 12월 30일",
+              "주택임대차보호법 제6조", "제6조의3", "갱신청구권", "묵시적 갱신"]:
+    check(token in jlg_text, f"jeonse-loan-guarantee-restriction: 보강 본문에 '{token}' 없음")
+check("많이 묻는 9가지" in jlg_text
+      and all(f"Q{i}." in jlg_text for i in range(1, 10))
+      and jlg_body.count('class="faq-item"') == 9, "jeonse-loan-guarantee-restriction: FAQ 9문항 확인 실패")
+for q in ["Q7. 보증금 3억 원인데 1주택자 HUG 대출 한도가 2억 원이면 보증비율 70%가 적용돼도 2억 원을 빌릴 수 있나요?",
+          "Q8. 신혼부부나 다자녀 가구는 비거주 1주택자 제한에서 예외인가요?",
+          "Q9. 전세 계약이 묵시적 갱신이나 갱신청구권으로 이어지면 2027년 1월 1일 이후 계약으로 보나요?"]:
+    check(q in jlg_text, f"jeonse-loan-guarantee-restriction: FAQ 문항 '{q}' 없음")
+check(jlg_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "jeonse-loan-guarantee-restriction: 관련 글 카드가 6개가 아님")
+for link in ["/blog/loan-calculator", "/blog/interest-calculator",
+             "/blog/2027-february-bok-rate-deposit-maturity", "/blog/2027-housing-pension-safetrust",
+             "/blog/2027-housing-subscription-conversion", "/blog/2027-july-property-tax"]:
+    check(f'href="{link}"' in jlg_raw, f"jeonse-loan-guarantee-restriction: 관련 글 링크 {link} 없음")
+for source in ["fsc.go.kr/po010101/87517", "better.fsc.go.kr", "khug.or.kr/hug/web/ig/dl/igdl000001.jsp",
+               "khug.or.kr/hug/web/ig/dr/igdr000001.jsp", "hf.go.kr/ko/sub02/sub02_01_02.do",
+               "hf.go.kr/ko/sub02/sub02_01_05.do", "hf.go.kr/ko/sub02/sub02_01_10.do",
+               "hf.go.kr/ko/sub02/sub02_05_01.do", "obank.kbstar.com/quics?page=C060283",
+               "hanabank.com/cont/mall/mall08", "law.go.kr/lsLinkProc.do", "joNo=000600", "joNo=000603"]:
+    check(source in html.unescape(jlg_raw), f"jeonse-loan-guarantee-restriction: 공식 출처 {source} 없음")
+# 기존 본문에 금지 표현이 없으므로 새로 쓴 섹션 5개와 Q7~Q9에 적용한다.
+jlg_chunks = []
+for jlg_i, (jlg_start, jlg_h) in enumerate(jlg_sorted):
+    if jlg_h in JLG_NEW_HEADINGS:
+        jlg_end = jlg_sorted[jlg_i + 1][0] if jlg_i + 1 < len(jlg_sorted) else len(jlg_text)
+        jlg_chunks.append(jlg_text[jlg_start:jlg_end])
+jlg_q7 = jlg_text.find("Q7. 보증금 3억 원인데 1주택자 HUG 대출 한도가 2억 원이면 보증비율 70%가 적용돼도 2억 원을 빌릴 수 있나요?")
+jlg_qend = jlg_text.find("전세대출과 주거비 준비에 함께 보는 글")
+check(jlg_q7 >= 0 and jlg_qend > jlg_q7, "jeonse-loan-guarantee-restriction: FAQ Q7~Q9 구간 확인 실패")
+jlg_new_text = " ".join(jlg_chunks) + " " + jlg_text[jlg_q7:jlg_qend]
+check(all(word not in jlg_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "jeonse-loan-guarantee-restriction: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+jlg_desc_m = re.search(r'<meta name="description" content="(.*?)"', jlg_raw, re.S)
+jlg_desc = html.unescape(jlg_desc_m.group(1)) if jlg_desc_m else ""
+check(50 <= len(jlg_desc) <= 160 and "한도 계산" in jlg_desc and "HUG" in jlg_desc,
+      f"jeonse-loan-guarantee-restriction: 설명 메타 확인 실패({len(jlg_desc)}자)")
+check(len(re.sub(r"\s", "", jlg_text.split("전세대출과 주거비 준비에 함께 보는 글")[0])) >= 11_000,
+      "jeonse-loan-guarantee-restriction: 본문 글자수(공백 제외) 11,000자 미만")
+check((date(2027, 1, 1).weekday(), date(2026, 12, 31).weekday(), date(2026, 12, 30).weekday()) == (4, 3, 2),
+      "jeonse-loan-guarantee-restriction: 시행일과 기준일 요일 불일치")
+R = lambda x: int(round(x))
+check(min(R(300_000_000 * 0.8), 400_000_000, 200_000_000) == 200_000_000
+      and R(200_000_000 * 0.8) == 160_000_000 and R(200_000_000 * 0.7) == 140_000_000
+      and 160_000_000 - 140_000_000 == 20_000_000
+      and min(R(400_000_000 * 0.8), 400_000_000) == 320_000_000
+      and min(R(500_000_000 * 0.8), 400_000_000) == 400_000_000
+      and R(240_000_000 * 0.8) == 192_000_000 and R(320_000_000 * 0.8) == 256_000_000
+      and R(400_000_000 * 0.8) == 320_000_000
+      and R(240_000_000 * 0.7) == 168_000_000 and R(320_000_000 * 0.7) == 224_000_000
+      and R(400_000_000 * 0.7) == 280_000_000
+      and 192_000_000 - 168_000_000 == 24_000_000 and 256_000_000 - 224_000_000 == 32_000_000
+      and 320_000_000 - 280_000_000 == 40_000_000
+      and R(180_000_000 * 0.8) == 144_000_000 and R(180_000_000 * 0.7) == 126_000_000
+      and 144_000_000 - 126_000_000 == 18_000_000
+      and R(200_000_000 * 0.9) == 180_000_000 and R(200_000_000 * 0.8) == 160_000_000,
+      "jeonse-loan-guarantee-restriction: HUG·HF 보증금별 한도 재계산 불일치")
+check(200_000_000 / 0.8 == 250_000_000 and 180_000_000 / 0.8 == 225_000_000
+      and R(500_000_000 * 0.00107 * 2) == 1_070_000
+      and R(1_070_000 * 0.6) == 642_000
+      and R(200_000_000 * 0.00031 * 2) == 124_000,
+      "jeonse-loan-guarantee-restriction: 보증금 조정·보증료 재계산 불일치")
+print("- 2027년 전세대출 보증 제한(2026-12-30 보강): 새 섹션 5개(해당 여부 체크리스트, 보증금 3억·4억·5억 원 한도와 80%·70% 차이, HUG·HF·SGI 비교와 신혼·다자녀 우대, 반환보증·보증금 조정·다른 대출 대안, 갱신청구권·묵시적 갱신과 보증 심사), FAQ 9문항, 관련 글 6개, 본문 11,000자 이상, 금지 표현 없음, lastModified 2026-12-30 확인")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
