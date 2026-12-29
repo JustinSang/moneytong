@@ -87,7 +87,7 @@ export const POST_DATES = {
   'acquisition-tax-calculator': '2026-08-15',
   'property-tax-calculator': '2026-08-20',
   'loan-calculator': '2026-12-30',
-  '2027-jeonse-loan-guarantee-restriction': '2026-12-24',
+  '2027-jeonse-loan-guarantee-restriction': '2026-12-30',
   '2027-housing-pension-safetrust': '2026-12-30',
   '2027-housing-subscription-conversion': '2026-12-30',
   '2027-july-property-tax': '2026-12-24',
@@ -383,7 +383,7 @@ export const SERIES = {
     ],
     cards: {
       '2027-housing-subscription-conversion': { labels: ['청약통장', '2027.9.30 기한'], check: ['전환 기한 9월 30일', '기존 실적 인정', '전환 후 1개월 3.1%'] },
-      '2027-jeonse-loan-guarantee-restriction': { labels: ['1주택자', '2027.1.1 시행'], check: ['비거주 1주택자 3조건', '보증비율 70%·80%', '2027년 이전 대출 경과조치'] },
+      '2027-jeonse-loan-guarantee-restriction': { labels: ['1주택자', '2027.1.1 시행'], check: ['비거주 1주택자 3조건', '보증비율 70%·80%', '보증금별 한도와 대안'] },
       '2027-housing-pension-safetrust': { labels: ['수도권 1주택', '2027.1.1 신청'], check: ['수도권 담보주택·2년 실거주', '부부 모두 비수도권 이주', '주택연금 먼저 가입'] },
       '2027-july-property-tax': { labels: ['2027년 7월', '주택 재산세'], check: ['6월 1일 기준', '7월 31일 토요일 → 8월 2일', '250만 원 초과 분할납부'] },
       '2027-september-property-tax-second-half': { labels: ['2027년 9월', '재산세 후반기'], check: ['주택 나머지 1/2 + 토지', '9월 16~30일·목요일', '250만 원 초과 분할납부'] },
