@@ -88,7 +88,7 @@ export const POST_DATES = {
   'property-tax-calculator': '2026-08-20',
   'loan-calculator': '2026-12-30',
   '2027-jeonse-loan-guarantee-restriction': '2026-12-24',
-  '2027-housing-pension-safetrust': '2026-12-24',
+  '2027-housing-pension-safetrust': '2026-12-30',
   '2027-housing-subscription-conversion': '2026-12-24',
   '2027-july-property-tax': '2026-12-24',
   '2027-july-vat-final-return': '2026-12-24',
