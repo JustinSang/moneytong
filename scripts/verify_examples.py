@@ -2380,6 +2380,136 @@ check(round(200 * 295.0) == 59000 and round(200 * 307.2) == 61440 and round(200 
       and 65120 - 19536 == 45584 and 65120 - 20000 == 45120
       and abs((393.1 - 295.0) - 98.1) < 1e-9,
       "ev-charging-calculator: 보강 계산 불일치")
+# 대출 계산기 보강(2026-12-30): 3억 원 상환방식 비교, 금리 유형·COFIX·2027년 기준금리 일정, 소득별 DSR·LTV 사례, 중도상환수수료·대환, 금리인하요구권·채무조정
+loan_raw = pages.get("loan-calculator", "")
+loan_art = re.search(r"<article[^>]*>(.*?)</article>", loan_raw, re.S)
+loan_body = loan_art.group(1) if loan_art else ""
+loan_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", loan_body)))
+check("최종 업데이트: 2026-12-30" in loan_text, "loan-calculator: 수정일 2026-12-30 없음")
+check("2026년 12월 30일 기준" in loan_text, "loan-calculator: 2026년 12월 30일 기준 표기 없음")
+LOAN_NEW_HEADINGS = ["대출 3억 원(연 4.0%, 30년) 상환 방식별 월 납입액과 총이자",
+                     "금리 유형 4가지와 2027년 기준금리 일정: 0.25%p 오르면 월 얼마가 늘까",
+                     "DSR 한도와 LTV 계산 사례: 연소득 4,000만 원부터 1억 원까지",
+                     "중도상환수수료와 대출 갈아타기: 3억 원을 2년 만에 갚으면",
+                     "금리인하요구권과 채무조정: 상환 부담이 커졌을 때 확인할 제도"]
+LOAN_HEADINGS = ["내 대출 월 상환액: 바로 계산해 보기",
+                 "대출금 1억 원 (연 4.0%, 30년 만기) 상환방식별 3대 시뮬레이션 비교표",
+                 LOAN_NEW_HEADINGS[0],
+                 "스트레스 DSR, 중도상환수수료: 최신 공식 안내 확인",
+                 "대출 핵심 심사 지표 3총사: LTV, DSR, DTI 정리",
+                 "2027년 상반기 스트레스 DSR: 지역과 대출 종류에 따라 다릅니다",
+                 "고정기간이 길수록 가산 폭이 줄어듭니다",
+                 "DSR로 본 대출한도: 연소득 6,000만원이면",
+                 LOAN_NEW_HEADINGS[2],
+                 "고위험 주담대 자본규제: 2027년 1분기부터 달라집니다",
+                 "금리는 어디서 보나: 기준금리와 주담대 금리 흐름",
+                 LOAN_NEW_HEADINGS[1],
+                 "대출 실행 전 확인 순서",
+                 LOAN_NEW_HEADINGS[3],
+                 LOAN_NEW_HEADINGS[4],
+                 "상환 방식과 규제, 계약 전에 많이 묻는 9가지"]
+loan_pos = [loan_text.find(h) for h in LOAN_HEADINGS]
+check(all(p >= 0 for p in loan_pos) and len(set(loan_pos)) == len(LOAN_HEADINGS),
+      "loan-calculator: 기존 섹션과 새 섹션 16개 제목 확인 실패")
+for token in ["1,432,246원", "215,608,519원", "1,833,333원", "836,111원", "180,500,000원", "360,000,000원",
+              "35,108,519원", "401,087원", "954,831원", "480,500,000원", "515,608,519원", "660,000,000원",
+              "301,000,000원", "1억 7,950만 원",
+              "1,347,134원", "1,389,347원", "1,475,820원", "1,520,056원", "1,610,465원", "1,703,367원",
+              "184,968,263원", "313,212,121원", "43,574원", "14,525원", "87,810원", "29,270원",
+              "COFIX", "3.74%", "3.38%", "3.02%", "3.63%", "2027년 1월 15일", "0.56%p",
+              "3.00%에서 3.25%", "1월 14일", "2월 25일", "4월 9일", "5월 27일", "7월 15일", "8월 26일",
+              "10월 15일", "11월 25일", "3월 25일", "6월 23일", "9월 23일", "12월 23일",
+              "2억 6,315만 원", "2억 4,146만 원", "1억 9,069만 원", "3억 9,472만 원", "3억 6,219만 원",
+              "5억 2,630만 원", "4억 8,291만 원", "3억 8,138만 원", "6억 5,787만 원", "6억 364만 원",
+              "4억 7,673만 원", "966,640원", "11,599,681원", "12,400,319원", "1억 8,713만 원",
+              "1억 4,779만 원", "1억 3,825만 원", "6,897만 원", "2억 4,000만 원", "4억 2,000만 원",
+              "8억 원", "12억 원",
+              "0.55%", "0.75%", "0.11%", "0.18%", "0.367%", "0.183%", "1,100,000원", "550,000원",
+              "36,667원", "1,500,000원", "600,000원", "4.4개월", "11개월", "42만 명", "169만 원",
+              "22.8조 원", "1.44%p", "2026년 3월 18일",
+              "389만 5,000건", "33.7%", "2,236억 원", "254만 4,000건", "31.2%", "1,905억 원",
+              "396만 1,000건", "35.7%", "3,203억 원", "1375", "2027년 12월 31일", "7,000억 원",
+              "3% 수준", "2026년 12월 30일 기준"]:
+    check(token in loan_text, f"loan-calculator: 보강 본문에 '{token}' 없음")
+check("상환 방식과 규제, 계약 전에 많이 묻는 9가지" in loan_text
+      and all(f"Q{i}." in loan_text for i in range(1, 10))
+      and loan_body.count('class="faq-item"') == 9, "loan-calculator: FAQ 9문항 확인 실패")
+for q in ["Q8. 중도상환수수료는 얼마이고, 대출을 갈아타면 수수료를 회수할 수 있나요?",
+          "Q9. 신용대출 금리를 낮추려면 무엇부터 확인해야 하나요?"]:
+    check(q in loan_text, f"loan-calculator: FAQ 문항 '{q}' 없음")
+check(loan_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "loan-calculator: 관련 글 카드가 6개가 아님")
+for link in ["/blog/interest-calculator", "/blog/acquisition-tax-calculator", "/blog/property-tax-calculator",
+             "/blog/2027-jeonse-loan-guarantee-restriction", "/blog/salary-calculator",
+             "/blog/2027-february-bok-rate-deposit-maturity"]:
+    check(f'href="{link}"' in loan_raw, f"loan-calculator: 관련 글 링크 {link} 없음")
+for source in ["fsc.go.kr/no010101/86471", "fsc.go.kr/no010101/85901", "fsc.go.kr/edu/news/79466",
+               "bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11067084",
+               "bok.or.kr/portal/bbs/B0000502/view.do?menuNo=201265&nttId=11066075",
+               "kfb.or.kr/info/cofix.html", "obank.kbstar.com/quics",
+               "ccrs.or.kr/cms/com/index.do?MENU_ID=1930", "ccrs.or.kr/cms/com/index.do?MENU_ID=1650",
+               "yna.co.kr/view/AKR20261215144300002", "yna.co.kr/view/AKR20261223134600002"]:
+    check(source in html.unescape(loan_raw), f"loan-calculator: 공식 출처 {source} 없음")
+# 기존 본문(Q4의 '보장' 등)이 있어 금지어 검사는 새로 쓴 섹션 5개와 Q8~Q9에만 적용한다.
+loan_sorted = sorted((loan_text.find(h), h) for h in LOAN_HEADINGS)
+loan_chunks = []
+for loan_i, (loan_start, loan_h) in enumerate(loan_sorted):
+    if loan_h in LOAN_NEW_HEADINGS:
+        loan_end = loan_sorted[loan_i + 1][0] if loan_i + 1 < len(loan_sorted) else len(loan_text)
+        loan_chunks.append(loan_text[loan_start:loan_end])
+loan_q8 = loan_text.find("Q8. 중도상환수수료는 얼마이고")
+loan_qend = loan_text.find("대출 계획과 함께 세워 볼 계산")
+check(loan_q8 >= 0 and loan_qend > loan_q8, "loan-calculator: FAQ Q8~Q9 구간 확인 실패")
+loan_new_text = " ".join(loan_chunks) + " " + loan_text[loan_q8:loan_qend]
+check(all(word not in loan_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "loan-calculator: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+
+
+def _loan_pmt(principal_won, annual_rate, years):
+    r = annual_rate / 100 / 12
+    n = years * 12
+    return principal_won * r * (1 + r) ** n / ((1 + r) ** n - 1)
+
+
+def _loan_principal(monthly_won, annual_rate, years):
+    r = annual_rate / 100 / 12
+    n = years * 12
+    return monthly_won * (1 - (1 + r) ** -n) / r
+
+
+check(round(_loan_pmt(300_000_000, 4.0, 30)) == 1432246
+      and round(_loan_pmt(300_000_000, 4.0, 30) * 360 - 300_000_000) == 215608519
+      and round(_loan_pmt(300_000_000, 4.0, 30) - _loan_pmt(100_000_000, 4.0, 30)) == 954831
+      and round(1_000_000 + 300_000_000 / 360) == 1833333 and round(300_000_000 / 360 + 300_000_000 / 360 * 0.04 / 12) == 836111
+      and 300_000_000 * 0.04 / 12 * 361 / 2 == 180500000 and 300_000_000 * 0.04 * 30 == 360000000
+      and round(_loan_pmt(300_000_000, 4.0, 30) * 360 - 300_000_000 - 180500000) == 35108519
+      and round(_loan_pmt(300_000_000, 3.5, 30)) == 1347134 and round(_loan_pmt(300_000_000, 3.75, 30)) == 1389347
+      and round(_loan_pmt(300_000_000, 4.25, 30)) == 1475820 and round(_loan_pmt(300_000_000, 4.5, 30)) == 1520056
+      and round(_loan_pmt(300_000_000, 5.0, 30)) == 1610465 and round(_loan_pmt(300_000_000, 5.5, 30)) == 1703367
+      and round(_loan_pmt(300_000_000, 4.25, 30) - _loan_pmt(300_000_000, 4.0, 30)) == 43574
+      and round(_loan_pmt(100_000_000, 4.25, 30) - _loan_pmt(100_000_000, 4.0, 30)) == 14525
+      and round(_loan_pmt(300_000_000, 4.5, 30) - _loan_pmt(300_000_000, 4.0, 30)) == 87810
+      and round(_loan_pmt(100_000_000, 4.5, 30) - _loan_pmt(100_000_000, 4.0, 30)) == 29270,
+      "loan-calculator: 3억 원 상환·금리별 재계산 불일치")
+check(round(_loan_principal(40_000_000 * 0.4 / 12, 4.5, 30)) == 263148212
+      and round(_loan_principal(60_000_000 * 0.4 / 12, 4.5, 30)) == 394722318
+      and round(_loan_principal(80_000_000 * 0.4 / 12, 7.5, 30)) == 381380340
+      and round(_loan_principal(100_000_000 * 0.4 / 12, 5.25, 30)) == 603641975
+      and round(_loan_principal(100_000_000 * 0.4 / 12, 7.5, 30)) == 476725424
+      and round(_loan_pmt(50_000_000, 6.0, 5)) == 966640
+      and round(_loan_pmt(50_000_000, 6.0, 5) * 12) == 11599681
+      and 24_000_000 - round(_loan_pmt(50_000_000, 6.0, 5) * 12) == 12400319
+      and round(_loan_principal((24_000_000 - _loan_pmt(50_000_000, 6.0, 5) * 12) / 12, 5.25, 30)) == 187133828
+      and round(_loan_principal((24_000_000 - _loan_pmt(50_000_000, 6.0, 5) * 12) / 12, 7.5, 30)) == 147788684
+      and round(286035255 - _loan_principal((24_000_000 - _loan_pmt(50_000_000, 6.0, 5) * 12) / 12, 7.5, 30)) == 138246571
+      and round(_loan_principal(16_000_000 / 12, 6.0, 5)) == 68967414
+      and 600_000_000 * 0.4 == 240_000_000 and 600_000_000 * 0.7 == 420_000_000,
+      "loan-calculator: DSR·LTV 재계산 불일치")
+check(300_000_000 * 0.0055 * 2 / 3 == 1100000 and 300_000_000 * 0.0055 * 1 / 3 == 550000
+      and round(50_000_000 * 0.0011 * 2 / 3) == 36667 and 300_000_000 * 0.005 == 1500000
+      and 300_000_000 * 0.002 == 600000 and round(550000 / 1500000 * 12, 1) == 4.4
+      and round(550000 / 600000 * 12, 1) == 11.0,
+      "loan-calculator: 중도상환수수료·대환 재계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -2424,3 +2554,4 @@ print("- DCC 계산기(2026-12-30 보강): 금감원 2025.7.25·2024.8.1 자료�
 print("- 전기요금 계산기(2026-12-30 보강): 겨울 기타 계절 200/400kWh 구간과 1~2월 시나리오(500kWh 126,160원·하계 110,280원 차이 15,880원), 2027년 1분기 연료비조정단가 월 500kWh 2,820원, 동절기 에너지바우처·등유·LPG 14만 7천원, 한전ON·파워플래너·에너지마켓플레이스, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 건강보험 환급금(2026-12-30 보강): 2027년 상한액 미발표 배지, 1월 고시와 8월 산정 구조, 공제 전 1,200만 원에서 700만 원·분위별 초과액 6,100,000/5,880,000/5,270,000/3,740,000/2,540,000/1,640,000원, 체납 50만 원 공제 후 3,240,000원, 공단 예시 559만 원, 지급동의계좌 131만 2,819명(58%), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print(f"- 2026년 귀속 연말정산 변경사항(2026-12-30 보강): 새 섹션 4개(8~11) 일정표·가정 사례 2개·제출 서류·간소화 확인 순서, FAQ 8문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 대출 계산기(2026-12-30 보강): 3억 원 4% 30년 상환방식 비교(원리금균등 1,432,246원·원금균등 총이자 180,500,000원·만기일시 360,000,000원), COFIX 3.74%·기준금리 3.25%·2027년 금통위 8회 일정, 금리별 월 납입액(3.5~5.5%), 소득별 DSR 한도(2억 6,315만~6억 5,787만 원)와 신용대출 합산·LTV 캡, 중도상환수수료(1년 1,100,000원·2년 550,000원)와 대환 회수 4.4개월, 금리인하요구권·채무조정, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
