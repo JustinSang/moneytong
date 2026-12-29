@@ -16,7 +16,7 @@ const STD = [[60000000, 0.001, 0], [150000000, 0.0015, 30000], [300000000, 0.002
 const SPECIAL = [[60000000, 0.0005, 0], [150000000, 0.001, 30000], [300000000, 0.002, 120000], [Infinity, 0.0035, 420000]];
 
 const MODE_NOTE = {
-  A: '가정 A: 1세대 1주택 공정시장가액비율 특례(43~45%)와 세율 특례(0.05%p 인하·누진공제)가 2027년에도 이어지는 경우입니다. 2026년 12월 24일 기준 연장 법안은 국회 본회의 전이며, 2027년 비율은 시행령으로 따로 정해집니다.',
+  A: '가정 A: 1세대 1주택 공정시장가액비율 특례(43~45%)와 세율 특례(0.05%p 인하·누진공제)가 2027년에도 이어지는 경우입니다. 2026년 12월 30일 기준 연장 법안은 국회 본회의 필리버스터로 표결 전이며, 2027년 비율은 시행령으로 따로 정해집니다.',
   B: '가정 B: 특례가 이어지지 않아 일반 공정시장가액비율 60%와 표준세율이 적용되는 경우입니다. 현행 지방세법 제111조의2는 2026년 12월 28일까지 성립한 납세의무에 한정됩니다.',
 };
 
@@ -53,7 +53,7 @@ export default function PropTaxCalculator() {
 
   return (
     <div className="calc-box">
-      <p className="calc-badge">2026년 12월 24일 기준, 1주택 특례 연장안은 본회의 전</p>
+      <p className="calc-badge">2026년 12월 30일 기준, 1주택 특례 연장안은 필리버스터로 표결 전</p>
       <div className="calc-toggle" role="group" aria-label="2027년 재산세 가정 선택">
         <button type="button" className={mode === 'A' ? 'active' : ''} aria-pressed={mode === 'A'} onClick={() => pickMode('A')}>A 특례 연장 가정 (기본)</button>
         <button type="button" className={mode === 'B' ? 'active' : ''} aria-pressed={mode === 'B'} onClick={() => pickMode('B')}>B 특례 종료 가정</button>

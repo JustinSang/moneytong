@@ -1504,16 +1504,16 @@ pt_desc = html.unescape(pt_desc_m.group(1)) if pt_desc_m else ""
 check("2027년 7월 재산세 계산기" in pt_title and "특례 연장" in pt_title and "종료" in pt_title,
       "property-tax-calculator: 제목이 2027년 7월·연장/종료 가정 기준이 아님")
 check("2026년" not in pt_title, "property-tax-calculator: 제목에 2026년이 남아 있음")
-for token in ("가정", "본회의 전", "2026년 12월 24일"):
+for token in ("가정", "필리버스터로 처리되지 않았", "2026년 12월 30일"):
     check(token in pt_desc, f"property-tax-calculator: 설명 메타에 '{token}' 없음")
-check('class="status-badge"' in pt_body and "1주택 특례 연장안 본회의 전" in pt_text,
-      "property-tax-calculator: 글 상단 본회의 전 배지 없음")
-check('class="calc-badge"' in pt_body and "1주택 특례 연장안은 본회의 전" in pt_text,
-      "property-tax-calculator: 계산기 상단 본회의 전 배지 없음")
+check('class="status-badge"' in pt_body and "1주택 특례 연장안 필리버스터로 미처리" in pt_text,
+      "property-tax-calculator: 글 상단 필리버스터 미처리 배지 없음")
+check('class="calc-badge"' in pt_body and "1주택 특례 연장안은 필리버스터로 표결 전" in pt_text,
+      "property-tax-calculator: 계산기 상단 필리버스터 표결 전 배지 없음")
 check('class="active" aria-pressed="true">A 특례 연장 가정 (기본)</button>' in pt_raw,
       "property-tax-calculator: 계산기 기본 모드가 가정 A로 활성화되어 있지 않음")
 check(">B 특례 종료 가정</button>" in pt_raw, "property-tax-calculator: 가정 B 전환 버튼 없음")
-for token in ("2026년 12월 24일 기준, 1주택 특례 연장안 본회의 전", "가정에 따른 추정입니다. 실제 고지는 2027년 7월 지자체 고지서로 확인하세요",
+for token in ("2026년 12월 30일 기준, 1주택 특례 연장안 필리버스터로 미처리", "가정에 따른 추정입니다. 실제 고지는 2027년 7월 지자체 고지서로 확인하세요",
               "2027년 공시가격은 아직 공시 전", "2027년 공정시장가액비율은 시행령으로 따로 정해지므로"):
     check(token in pt_text, f"property-tax-calculator: 본문에 '{token}' 없음")
 check("2026년 주택 재산세 일부" not in pt_text, "property-tax-calculator: 2026년 기준 계산기 문구가 남아 있음")
