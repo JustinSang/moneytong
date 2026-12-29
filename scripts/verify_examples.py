@@ -3077,6 +3077,112 @@ check(round(520_000_000 * 0.0435 / 12) == 1_885_000
       and 187 + 76 == 263 and 263 - 187 == 76,
       "housing-pension-safetrust: 보강 계산 불일치")
 
+# ---------- 2026-12-30 보강: 2027 자동차세 연납 (배기량·차령별 절감액 표, 고지서 변화, 취소·환급 계산, 손익분기, 2027년 제도) ----------
+ctp_raw = pages.get("2027-car-tax-prepayment", "")
+ctp_art = re.search(r"<article[^>]*>(.*?)</article>", ctp_raw, re.S)
+ctp_body = ctp_art.group(1) if ctp_art else ""
+ctp_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", ctp_body, flags=re.S)
+ctp_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", ctp_body_nolog, flags=re.S)
+ctp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ctp_body_notoc)))
+check("최종 업데이트: 2026-12-30" in ctp_text, "car-tax-prepayment: 수정일 2026-12-30 없음")
+CTP_NEW_HEADINGS = ["5. 배기량과 차령별 1월 연납 절감액: 1,000cc부터 3,500cc까지",
+                    "7. 1월에 연납하면 3월, 6월, 12월 고지서는 어떻게 달라지나",
+                    "10. 연납 신청 취소와 환급: 팔거나 폐차한 날까지의 계산",
+                    "12. 연납이 손해로 돌아가는 경우와 이득이 되는 경우",
+                    "13. 2027년 달라지는 자동차세 관련 제도와 연납"]
+CTP_HEADINGS = ["1. 2027년 자동차세 연납, 5%가 아니라 4.58%인 이유",
+                "2. 2027년 신청과 납부 기간은 1월 16일~2월 1일",
+                "3. 어떤 차가 대상인가: 비영업용 승용차 표준세율과 차령 경감",
+                "4. 1,600, 2,000, 2,500cc 1월 연납 절감액: 모두 가정",
+                CTP_NEW_HEADINGS[0],
+                "6. 1월이 가장 유리: 3, 6, 9월 연납과 비교",
+                CTP_NEW_HEADINGS[1],
+                "8. 어디서 신청하나: 위택스, ETAX, 지자체 창구",
+                "9. 중고차를 팔거나 폐차하면, 환급과 소유권 이전",
+                CTP_NEW_HEADINGS[2],
+                "11. 1월에 미리 낼지 판단: 여윳돈과 카드 할부를 비교",
+                CTP_NEW_HEADINGS[3],
+                CTP_NEW_HEADINGS[4]]
+ctp_pos = [ctp_text.find(h) for h in CTP_HEADINGS]
+check(all(p >= 0 for p in ctp_pos) and ctp_pos == sorted(ctp_pos) and len(set(ctp_pos)) == len(CTP_HEADINGS),
+      "car-tax-prepayment: 기존 섹션과 새 섹션 13개 제목 확인 실패")
+for token in ["4,758원 99,242원", "13,323원 277,877원", "23,792원 496,208원", "29,740원 620,260원",
+              "35,688원 744,312원", "20,223원 421,777원", "6,662원 138,938원", "11,896원 248,104원",
+              "17,844원 372,156원", "2,379원 49,621원", "41,636원", "868,364원", "5,948원", "124,052원",
+              "334/365 × 5%", "차령 경감률은 3년차 5%", "12년차 이상은 50%", "3,500cc",
+              "3월, 6월, 9월, 12월", "6월 상반기 세액에 하반기 세액의 5%", "101,400원", "49,400원",
+              "2,158원", "2,050원", "1,079원", "추가 과세되지 않는다", "소재지가 바뀌어도",
+              "승인취소가 불가능", "1주일 안에 계좌로 입금", "2개월 정도", "조기에 환급",
+              "520,000 × 90/365 = 128,219원", "367,989원", "238,345원", "107,276원", "412,153원",
+              "6.86%", "346,667원", "12,405원", "24,810원", "24,267원", "17,333원",
+              "승용차요일제", "최대 약 14%", "장기렌터카", "12월 29일 본회의", "12월 30일 오전",
+              "미확인", "90만 원", "2029년 12월 31일", "858,000원", "38,000원", "행정안전부",
+              "성남시 수정구", "인천광역시 영종구", "세종특별자치시"]:
+    check(token in ctp_text, f"car-tax-prepayment: 보강 본문에 '{token}' 없음")
+check("많이 묻는 9가지" in ctp_text
+      and all(f"Q{i}." in ctp_text for i in range(1, 10))
+      and ctp_body.count('class="faq-item"') == 9, "car-tax-prepayment: FAQ 9문항 확인 실패")
+for q in ["Q6. 1,000cc 경차나 12년차 차량도 1월 연납이 유리한가요?",
+          "Q7. 1월에 연납하면 6월과 12월 고지서는 나오지 않나요?",
+          "Q8. 연납을 신청한 뒤 취소하거나 환급받을 수 있나요?",
+          "Q9. 2027년에 자동차세 제도가 달라지는 게 있나요?"]:
+    check(q in ctp_text, f"car-tax-prepayment: FAQ 문항 '{q}' 없음")
+check(ctp_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "car-tax-prepayment: 관련 글 카드가 6개가 아님")
+for link in ["/blog/car-tax-calculator", "/blog/interest-calculator", "/blog/property-tax-calculator",
+             "/blog/2027-january-tax-calendar", "/blog/2027-registration-license-tax", "/blog/2027-january-changes"]:
+    check(f'href="{link}"' in ctp_raw.split("이 글과 함께 보면")[0],
+          f"car-tax-prepayment: 관련 글 링크 {link} 없음")
+for source in ["joNo=012900", "lsJoLnkSeq=1033362361", "news.seoul.go.kr/gov/archives/200212",
+               "news.seoul.go.kr/gov/archives/200100", "news.seoul.go.kr/gov/archives/574407",
+               "mediahub.seoul.go.kr/archives/2016480", "cIdx=354", "pst_sn=330096",
+               "nttId=B000000145639Sn5uO4j", "nttId=B000000133858Pt5eB7i", "easylaw.go.kr",
+               "A01_660057", "BBSMSTR_000000000008", "AKR20261229134851001", "AKR20261221073300001",
+               "AKR20261208029800030", "hankyung.com/article/2026120900961", "news1.kr/politics/assembly/6401826"]:
+    check(source in html.unescape(ctp_raw), f"car-tax-prepayment: 공식 출처 {source} 없음")
+# 기존 섹션 11과 기존 FAQ Q1~Q5에 '확정' 표현이 있어 금지어 검사는 새로 쓴 섹션 5개와 Q6~Q9에만 적용한다.
+ctp_sorted = sorted((ctp_text.find(h), h) for h in CTP_HEADINGS)
+ctp_chunks = []
+for ctp_i, (ctp_start, ctp_h) in enumerate(ctp_sorted):
+    if ctp_h in CTP_NEW_HEADINGS:
+        ctp_end = ctp_sorted[ctp_i + 1][0] if ctp_i + 1 < len(ctp_sorted) else len(ctp_text)
+        ctp_chunks.append(ctp_text[ctp_start:ctp_end])
+ctp_q6 = ctp_text.find("Q6. 1,000cc 경차나 12년차 차량도 1월 연납이 유리한가요?")
+ctp_qend = ctp_text.find("자동차세 연납과 함께 보면 좋은 글")
+check(ctp_q6 >= 0 and ctp_qend > ctp_q6, "car-tax-prepayment: FAQ Q6~Q9 구간 확인 실패")
+ctp_new_text = " ".join(ctp_chunks) + " " + ctp_text[ctp_q6:ctp_qend]
+check(all(word not in ctp_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "car-tax-prepayment: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("표결 전" in ctp_new_text and "발표 단계" in ctp_new_text,
+      "car-tax-prepayment: 장기렌터카 표결 전 상태나 발표 단계 구분 없음")
+ctp_desc_m = re.search(r'<meta name="description" content="(.*?)"', ctp_raw, re.S)
+ctp_desc = html.unescape(ctp_desc_m.group(1)) if ctp_desc_m else ""
+check(50 <= len(ctp_desc) <= 160 and "차령 1~12년차" in ctp_desc and "환급 계산" in ctp_desc,
+      f"car-tax-prepayment: 설명 메타 확인 실패({len(ctp_desc)}자)")
+check(len(re.sub(r"\s", "", ctp_text.split("자동차세 연납과 함께 보면 좋은 글")[0])) >= 10_500,
+      "car-tax-prepayment: 본문 글자수(공백 제외) 10,500자 미만")
+check(round(104_000 * 334 / 365 * 0.05) == 4_758 and 104_000 - 4_758 == 99_242
+      and round(291_200 * 334 / 365 * 0.05) == 13_323 and 291_200 - 13_323 == 277_877
+      and round(520_000 * 334 / 365 * 0.05) == 23_792 and 520_000 - 23_792 == 496_208
+      and round(650_000 * 334 / 365 * 0.05) == 29_740 and 650_000 - 29_740 == 620_260
+      and round(780_000 * 334 / 365 * 0.05) == 35_688 and 780_000 - 35_688 == 744_312
+      and round(442_000 * 334 / 365 * 0.05) == 20_223 and 442_000 - 20_223 == 421_777
+      and round(145_600 * 334 / 365 * 0.05) == 6_662 and 145_600 - 6_662 == 138_938
+      and round(260_000 * 334 / 365 * 0.05) == 11_896 and 260_000 - 11_896 == 248_104
+      and round(910_000 * 334 / 365 * 0.05) == 41_636 and 910_000 - 41_636 == 868_364
+      and round(130_000 * 334 / 365 * 0.05) == 5_948 and 130_000 - 5_948 == 124_052
+      and 52_000 + (52_000 - round(52_000 * 0.05)) == 101_400 and 101_400 - 99_242 == 2_158
+      and 49_400 + (49_400 - round(49_400 * 0.05)) == 96_330 and 96_330 - 94_280 == 2_050
+      and 26_000 + (26_000 - round(26_000 * 0.05)) == 50_700 and 50_700 - 49_621 == 1_079
+      and round(520_000 * 90 / 365) == 128_219 and 496_208 - 128_219 == 367_989
+      and round(520_000 * 181 / 365) == 257_863 and 496_208 - 257_863 == 238_345
+      and round(520_000 * 273 / 365) == 388_932 and 496_208 - 388_932 == 107_276
+      and round(520_000 * 59 / 365) == 84_055 and 496_208 - 84_055 == 412_153
+      and round(260_000 * 16 / 12) == 346_667
+      and round(23_792 / (260_000 * 16 / 12) * 100, 2) == 6.86
+      and round(496_208 * 0.05 / 2) == 12_405 and round(496_208 * 0.10 / 2) == 24_810
+      and round(260_000 * 16 / 12 * 0.07) == 24_267 and round(260_000 * 16 / 12 * 0.05) == 17_333,
+      "car-tax-prepayment: 보강 계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -3127,3 +3233,4 @@ print("- 연말정산 가이드(2026-12-30 보강): 공제 항목별 한도 총�
 print("- 구직급여(2026-12-30 보강): 퇴사 사유별 수급 자격과 별표 2의 정당한 이직 사유 13가지, 2027년 이직자 수급액 계산 사례 4가지(하한 68,480원·69,457원·상한 가정 70,534원·4시간 하한 34,240원), 이직확인서 10일·다음 달 15일과 7일 대기·4주 실업인정 절차, 부정수급 반환과 5배 이하 추가징수·자진신고 기준, 국민취업지원제도 구직촉진수당 월 65만 원(최대 390만 원)과 취업촉진수당 4가지, 조기재취업수당 3,081,600원·3,472,850원·2,054,400원 재계산 일치, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 5세대 실손 전환(2026-12-30 보강): 1~5세대 비교표(점유율 1세대 17.1%~4세대 17.7%, 5세대 재가입 주기 미확인), 전환 전후 보험료 사례(60대 여성 1세대 월 155,362원·연 1,864,344원, 2세대 105,153원·1,261,836원, 40대 남성 70,000원·840,000원, 4년째 연 1,604,892/1,002,384/744,000원, 선택형 111,499원·92,544원), 선택형 할인특약 3개 옵션(15~20%·2~4%·9~17%), 3년 후 재산정(무사고할인 10%·차등제 300% 할증·2027년 평균 9.2%), 신청 절차(숙려 2영업일·청약철회 6개월·해외 사전 중지·1332)와 11월 전환 14,551건(+16.4%), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 주택연금+전월세 안심신탁(2026-12-30 보강): 수도권(서울·인천·경기) 담보주택과 대상 주택(주택법 제2조제1호·노인복지주택·주거목적 오피스텔, 공시가격 12억 원 이하, 선순위 80% 요건 미적용), HF 공시(2026.3.1) 기준 8억 원 월 합계(70세 435만 2,000원·75세 494만 원·80세 575만 5,000원), 예치금별 월수익(3억 108만 7,500원·5.2억 188만 5,000원·6억 217만 5,000원), 우대형 73만 8,000원·38만 4,000원, 초기보증료 800만 원, 임대 관리와 세금(예치금 240배·민법 제623조·6월 1일 소유자·12억 원 이하 비과세·분리과세 14%·간주임대료), 승계 6개월과 중도 해지 정산, 12월 30일 기준 신청 998건(서울 327·경기·인천 339·비수도권 332, 아파트 907건 90.9%, 4건 협의·5건 제외 989건)·매물 37건·상담 번호 5개 재계산 일치, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 2027년 자동차세 연납(2026-12-30 보강): 배기량 5구간·차령 1~12년차 절감/납부 표(1,000cc 4,758/99,242원~3,000cc 35,688/744,312원, 2,000cc 5년차 20,223/421,777원), 3월·6월·12월 고지서 변화와 1,000cc 6월 일괄 101,400원, 양도·말소 환급(3월 31일 367,989원·6월 30일 238,345원), 손익분기 6.86%, 2027년 제도(장기렌터카 12월 30일 오전 표결 전·전기차 취득세 감면 한도 90만 원), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
