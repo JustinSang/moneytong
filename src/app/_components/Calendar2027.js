@@ -85,10 +85,10 @@ export default function Calendar2027() {
       <div className={`${s.toolbar} ${s.noPrint}`}>
         <PrintButton />
         <Link className={s.btn} href="/checklists/2027-h2">
-          📋 2027 하반기 체크리스트
+          2027 하반기 체크리스트
         </Link>
         <Link className={`${s.btn} ${s.btnGhost}`} href="/subscribe">
-          📡 새 글 받아보기
+          새 글 받아보기
         </Link>
       </div>
 
@@ -182,16 +182,16 @@ export default function Calendar2027() {
       <h2 className={s.h2}>함께 쓰면 좋은 도구</h2>
       <div className={s.related}>
         <Link className={s.btn} href="/calculators">
-          🧮 계산기 11개 모음
+          계산기 11개 모음
         </Link>
         <Link className={s.btn} href="/checklists/2027-h2">
-          📋 2027 하반기 체크리스트
+          2027 하반기 체크리스트
         </Link>
         <Link className={s.btn} href="/series/2027-money-guide">
-          📚 2027 돈 공부 시리즈
+          2027 돈 공부 시리즈
         </Link>
         <Link className={s.btn} href="/widgets">
-          🔗 계산기 위젯 붙이기
+          계산기 위젯 붙이기
         </Link>
       </div>
     </main>

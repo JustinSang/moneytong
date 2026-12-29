@@ -147,22 +147,18 @@ const model = {
         type: 'cards',
         cards: [
           {
-            icon: '💳',
             title: 'DCC 수수료율',
             body: '카드사와 상품별로 다를 수 있습니다. 약관과 공식 안내에서 내 카드의 DCC 수수료율을 확인하세요.',
           },
           {
-            icon: '🌍',
             title: '해외서비스 수수료',
             body: 'DCC와 별도로 부과되는 카드사 수수료입니다. 해외 이용 시 적용 여부와 비율을 확인하세요.',
           },
           {
-            icon: '🏷️',
             title: '국제브랜드 수수료',
             body: 'Visa, Mastercard 등 국제브랜드가 부과하는 수수료입니다. DCC 수수료와 별도입니다.',
           },
           {
-            icon: '🔒',
             title: '차단 메뉴',
             body: '앱, 홈페이지, 콜센터에서 카드별로 신청합니다. 메뉴 이름과 경로는 카드사마다 다릅니다.',
           },
@@ -218,7 +214,6 @@ const model = {
       visual: {
         type: 'callout',
         tone: 'good',
-        icon: '🧮',
         body: '<b>DCC 수수료 계산기</b><br />결제금액, 환율, DCC 수수료율을 입력해 원화 결제 시 추가 부담을 바로 계산해 보세요. <a href="/blog/dcc-calculator">DCC 계산기 열기</a><br />계산 결과는 DCC 수수료만 단순 비교한 가정이며, 카드사별 실제 수수료는 카드사에서 확인하세요.',
       },
       note:

@@ -70,7 +70,6 @@ const model = {
       visual: {
         type: 'callout',
         tone: 'good',
-        icon: 'ℹ️',
         body: '근로소득 산정 예시: 월 200만 원 근로소득만 놓고 보면 (200만 원 − 116만 원) × 70% = <b>58만 8,000원</b>이 근로소득평가액 계산에 반영됩니다. 다른 소득과 재산을 포함한 최종 소득인정액과는 다릅니다. <a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">2026년 고시 제6조</a>',
       },
     },

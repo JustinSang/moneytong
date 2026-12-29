@@ -411,7 +411,7 @@ export function getRelatedPosts(slug, limit = 3) {
     for (const post of sameSeries) {
       const shared = sharedTags(post, currentTags);
       const why = shared.length > 0
-        ? `${series.badge} · ${shared.slice(0, 2).map((tag) => `#${tagLabel(tag)}`).join(' ')}`
+        ? `${series.badge}, ${shared.slice(0, 2).map((tag) => `#${tagLabel(tag)}`).join(' ')}`
         : `${series.badge} 시리즈`;
       push(post, why);
     }

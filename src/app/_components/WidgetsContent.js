@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CALCULATORS } from '../_data/calculators';
 import EmbedCodeBox from './EmbedCodeBox';
+import Icon from './Icon';
 import s from './growth.module.css';
 
 const SITE = 'https://moneytong.com';
@@ -98,7 +99,7 @@ export default function WidgetsContent() {
         {CALCULATORS.map((c) => (
           <section key={c.slug} className={s.card} aria-label={`${c.name} 위젯`}>
             <div className={s.cardTop}>
-              <span className={s.cardIcon} aria-hidden>{c.icon || '🧮'}</span>
+              <span className={s.cardIcon} aria-hidden><Icon name={c.icon || 'calculator'} /></span>
               <h3 className={s.cardTitle}>{c.name}</h3>
               {c.tag && <span className={s.cardTag}>{c.tag}</span>}
             </div>
@@ -129,13 +130,13 @@ export default function WidgetsContent() {
       <h2 className={s.h2}>함께 보면 좋은 페이지</h2>
       <div className={s.related}>
         <Link className={s.btn} href="/calculators">
-          🧮 계산기 모음
+          계산기 모음
         </Link>
         <Link className={s.btn} href="/calendar/2027">
-          🗓️ 2027 세금·금융 달력
+          2027 세금·금융 달력
         </Link>
         <Link className={s.btn} href="/subscribe">
-          📡 새 글 받아보기
+          새 글 받아보기
         </Link>
         <Link className={s.btn} href="/about">
           머니통 소개

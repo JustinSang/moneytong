@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ALL_POSTS } from '../_data/site';
 import { POST_DATES } from '../_data/series';
 import CopyField from './CopyField';
+import Icon from './Icon';
 import s from './growth.module.css';
 
 const SITE = 'https://moneytong.com';
@@ -99,7 +100,7 @@ export default function SubscribeContent() {
       <div className={s.cards}>
         <section className={s.card} aria-label="RSS로 받아보기">
           <div className={s.cardTop}>
-            <span className={s.cardIcon} aria-hidden>📡</span>
+            <span className={s.cardIcon} aria-hidden><Icon name="rss" /></span>
             <h2 className={s.cardTitle}>1. RSS — 지금 바로, 자동으로</h2>
             <span className={s.cardTag}>추천</span>
           </div>
@@ -124,7 +125,7 @@ export default function SubscribeContent() {
 
         <section className={s.card} aria-label="이메일 알림 신청">
           <div className={s.cardTop}>
-            <span className={s.cardIcon} aria-hidden>✉️</span>
+            <span className={s.cardIcon} aria-hidden><Icon name="mail" /></span>
             <h2 className={s.cardTitle}>2. 이메일 알림 — 신청 메일로</h2>
             <span className={s.cardTag}>자동 발송 전</span>
           </div>
@@ -134,7 +135,7 @@ export default function SubscribeContent() {
           </p>
           <div className={s.actions}>
             <a className={`${s.btn} ${s.btnPrimary}`} href={MAILTO}>
-              ✉️ 이메일 알림 신청 메일 보내기
+              이메일 알림 신청 메일 보내기
             </a>
           </div>
           <ol className={s.steps}>
@@ -159,13 +160,13 @@ export default function SubscribeContent() {
           </p>
           <div className={s.actions}>
             <a className={s.btn} href="/downloads/2028-january-paycheck-checklist.pdf" download>
-              📄 2028년 1월 체크리스트 PDF
+              2028년 1월 체크리스트 PDF
             </a>
             <Link className={s.btn} href="/calendar/2027">
-              🗓️ 2027년 세금 달력
+              2027년 세금 달력
             </Link>
             <Link className={s.btn} href="/checklists/2027-h2">
-              📋 2027 하반기 체크리스트
+              2027 하반기 체크리스트
             </Link>
           </div>
         </section>
@@ -201,13 +202,13 @@ export default function SubscribeContent() {
       <h2 className={s.h2}>함께 보면 좋은 페이지</h2>
       <div className={s.related}>
         <Link className={s.btn} href="/calculators">
-          🧮 계산기 11개 모음
+          계산기 11개 모음
         </Link>
         <Link className={s.btn} href="/calendar/2027">
-          🗓️ 2027 세금·금융 달력
+          2027 세금·금융 달력
         </Link>
         <Link className={s.btn} href="/widgets">
-          🔗 계산기 위젯 붙이기
+          계산기 위젯 붙이기
         </Link>
         <Link className={s.btn} href="/about">
           소개
