@@ -3499,6 +3499,110 @@ check(round(104_000 * 334 / 365 * 0.05) == 4_758 and 104_000 - 4_758 == 99_242
       and round(496_208 * 0.05 / 2) == 12_405 and round(496_208 * 0.10 / 2) == 24_810
       and round(260_000 * 16 / 12 * 0.07) == 24_267 and round(260_000 * 16 / 12 * 0.05) == 17_333,
       "car-tax-prepayment: 보강 계산 불일치")
+# ---------- 2026-12-30 보강: 신용카드 분실·도난 신고 (신고 절차와 24시간 번호, 시점별 책임 사례, 카드 종류별 차이, 부정사용 후 처리·재발급 수수료, 2025~2026년 제도 변화) ----------
+ccl_raw = pages.get("credit-card-loss-report-guide", "")
+ccl_art = re.search(r"<article[^>]*>(.*?)</article>", ccl_raw, re.S)
+ccl_body = ccl_art.group(1) if ccl_art else ""
+ccl_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", ccl_body, flags=re.S)
+ccl_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", ccl_body_nolog, flags=re.S)
+ccl_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ccl_body_notoc)))
+check("최종 업데이트: 2026-12-30" in ccl_text, "credit-card-loss-report-guide: 수정일 2026-12-30 없음")
+CCL_NEW_HEADINGS = ["신고 방법과 순서: 앱 잠금에서 경찰 신고까지",
+                    "신고 시점별로 책임은 이렇게 갈립니다: 네 가지 가정",
+                    "카드 종류에 따라 책임 기준이 다릅니다",
+                    "부정사용이 확인된 뒤: 지급정지, 재발급, 수수료",
+                    "2025~2026년 달라진 제도와 자주 겪는 피해 유형"]
+CCL_HEADINGS = ["먼저 결론: 60일은 신고 기한이 아닙니다",
+                "카드사에 신고할 때 남길 것: 접수번호와 시각",
+                CCL_NEW_HEADINGS[0],
+                "‘신고 전 60일’은 이렇게 계산합니다",
+                CCL_NEW_HEADINGS[1],
+                "현행 표준약관상 회원이 부담할 수 있는 경우",
+                "보상처리수수료와 현금서비스: 여기서 갈립니다",
+                CCL_NEW_HEADINGS[2],
+                "모르는 결제가 보이면: 이의제기와 보상 신청",
+                CCL_NEW_HEADINGS[3],
+                CCL_NEW_HEADINGS[4],
+                "신고 뒤 할 일: 순서대로 체크하세요"]
+ccl_pos = {}
+ccl_cursor = 0
+ccl_order_ok = True
+for ccl_h in CCL_HEADINGS:
+    ccl_p = ccl_text.find(ccl_h, ccl_cursor)
+    if ccl_p < 0:
+        ccl_order_ok = False
+        break
+    ccl_pos[ccl_h] = ccl_p
+    ccl_cursor = ccl_p + len(ccl_h)
+check(ccl_order_ok and len(ccl_pos) == len(CCL_HEADINGS),
+      "credit-card-loss-report-guide: 기존 섹션과 새 섹션 12개 제목 확인 실패")
+for token in ["신고 방법과 순서", "앱의 잠금은 그 자리에서 카드 사용을 막아 주지만", "카드이용 SOS",
+              "1588-4515를 24시간 무휴", "카드사 8곳과 은행 15곳", "2026년 12월 18일",
+              "2026년 12월 17일", "비대면으로 이용정지를 풀 수 없고", "사실확인원", "ECRM",
+              "7년 이하의 징역 또는 5천만 원 이하의 벌금", "크레딧포유", "어카운트인포", "pd.fss.or.kr",
+              "1588-8300", "82-2-950-8510", "82-2-2000-8100", "82-2-3420-7000", "82-2-6958-9000",
+              "82-1800-1111", "82-2-3015-9000", "82-2-6300-7300",
+              "네 가지 가정", "분실 직후 30분 내 신고", "최대 180만 원", "최대 120만 원",
+              "120만 원. 카드사 보상 480만 원", "태국에서 카드를 잃어버린 뒤 약 600만 원",
+              "책임부담률을 20%로 보고", "80%인 480만 원", "59.1%", "하나카드 80%부터 삼성카드 45%까지",
+              "2만 210건", "2만 1,249건", "61억 원에서 74억 원", "2022년 개정한 모범규준",
+              "여신전문금융업법 제17조", "가맹점의 고의나 중대한 과실",
+              "체크카드 개인회원 약관 제16조", "7가지로 열거", "카드 1매당 2만 원",
+              "약 70만 원 부정사용이 보상되지 않은 사례", "미국에서 도난당한 트래블카드",
+              "삼성앱카드 서비스 이용약관 제11조", "해외에서 발급받은 카드",
+              "약 20일", "20일 안에 결과를 통지", "금융질서문란자", "2026년 4월 1일부터",
+              "연간 재발급·추가발급 5회", "2021년 9월 30일부터", "2025년 7월 2일부터",
+              "10,000원", "3,000원", "미확인",
+              "2025년 11월 4일", "2026년 5월 12일부터", "자산 500억 원 이상 대부업자",
+              "1,000만 원 이하의 과태료", "카드론", "스미싱", "NFC",
+              "96건에서 2023년 107건, 2024년 134건", "토큰 정기결제"]:
+    check(token in ccl_text, f"credit-card-loss-report-guide: 보강 본문에 '{token}' 없음")
+check("많이 묻는 9가지" in ccl_text
+      and all(f"Q{i}." in ccl_text for i in range(1, 10))
+      and ccl_body.count('class="faq-item"') == 9, "credit-card-loss-report-guide: FAQ 9문항 확인 실패")
+for q in ["Q7. 카드사 앱에서 일시정지하면 분실 신고를 한 것과 같은가요?",
+          "Q8. 2026년 12월 18일부터 달라진 카드 일괄 신고 서비스는 무엇인가요?",
+          "Q9. 트래블카드나 모바일 페이를 잃어버리면 60일 기준이 적용되나요?"]:
+    check(q in ccl_text, f"credit-card-loss-report-guide: FAQ 문항 '{q}' 없음")
+check(ccl_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "credit-card-loss-report-guide: 관련 글 카드가 6개가 아님")
+for link in ["/blog/year-end-tax", "/blog/2026-year-end-tax-changes", "/blog/dcc-calculator",
+             "/blog/2027-lunar-new-year-overseas-payment", "/blog/2027-may-card-point-local-voucher",
+             "/blog/2027-data-portability-right"]:
+    check(f'href="{link}"' in ccl_raw, f"credit-card-loss-report-guide: 관련 글 링크 {link} 없음")
+for source in ["lsJoLnkSeq=1027796149", "terms55/1186794_1135.html", "UHPPCC0404M0.jsp",
+               "eiec.kdi.re.kr/policy/callDownload.do?num=266710", "NISX20251027_0003377604",
+               "guardCreditcardLoss", "AKR20261217168700002", "pgm_id=ind0901", "PGHPPCCMYCardmanageViewSos001",
+               "2012887_40832", "MOBFM164N/1237055_1119.html", "1211550_2207", "MCAM0003?cooperationcode=04120",
+               "AN_NO=8272", "cmssCntnId=774742", "fsc.go.kr/edu/news/85679", "lsiSeq=279543",
+               "pd.fss.or.kr", "payinfo.or.kr/card/qryCardSumr.do", "credit4u.or.kr", "ecrm.police.go.kr"]:
+    check(source in html.unescape(ccl_raw), f"credit-card-loss-report-guide: 공식 출처 {source} 없음")
+# 기존 섹션과 기존 FAQ Q1~Q6에는 '전액 보장' 같은 표현이 있어 금지어 검사는 새로 쓴 섹션 5개와 Q7~Q9에만 적용한다.
+ccl_sorted = sorted((ccl_pos[h], h) for h in ccl_pos)
+ccl_chunks = []
+for ccl_i, (ccl_start, ccl_h) in enumerate(ccl_sorted):
+    if ccl_h in CCL_NEW_HEADINGS:
+        ccl_end = ccl_sorted[ccl_i + 1][0] if ccl_i + 1 < len(ccl_sorted) else len(ccl_text)
+        ccl_chunks.append(ccl_text[ccl_start:ccl_end])
+ccl_q7 = ccl_text.find("Q7. 카드사 앱에서 일시정지하면 분실 신고를 한 것과 같은가요?")
+ccl_qend = ccl_text.find("카드 분실과 도난, 함께 보면 좋은 글")
+check(ccl_q7 >= 0 and ccl_qend > ccl_q7, "credit-card-loss-report-guide: FAQ Q7~Q9 구간 확인 실패")
+ccl_new_text = " ".join(ccl_chunks) + " " + ccl_text[ccl_q7:ccl_qend]
+check(len(ccl_chunks) == 5 and all(word not in ccl_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "credit-card-loss-report-guide: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("가정" in ccl_new_text and "미확인" in ccl_new_text,
+      "credit-card-loss-report-guide: 가정 계산이나 미확인 항목 표시 없음")
+ccl_desc_m = re.search(r'<meta name="description" content="(.*?)"', ccl_raw, re.S)
+ccl_desc = html.unescape(ccl_desc_m.group(1)) if ccl_desc_m else ""
+check(50 <= len(ccl_desc) <= 160 and "시점별 책임 사례" in ccl_desc and "재발급 수수료" in ccl_desc,
+      f"credit-card-loss-report-guide: 설명 메타 확인 실패({len(ccl_desc)}자)")
+check(len(re.sub(r"\s", "", ccl_text.split("카드 분실과 도난, 함께 보면 좋은 글")[0])) >= 11_000,
+      "credit-card-loss-report-guide: 본문 글자수(공백 제외) 11,000자 미만")
+check(round(6_000_000 * 0.2) == 1_200_000 and 6_000_000 - 1_200_000 == 4_800_000
+      and round(sum([80, 68, 62, 59, 57, 56, 46, 45]) / 8, 1) == 59.1
+      and 21_249 - 20_210 == 1_039 and 74 - 61 == 13,
+      "credit-card-loss-report-guide: 보강 계산 불일치")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -3552,3 +3656,4 @@ print("- 5세대 실손 전환(2026-12-30 보강): 1~5세대 비교표(점유율
 print("- 주택연금+전월세 안심신탁(2026-12-30 보강): 수도권(서울·인천·경기) 담보주택과 대상 주택(주택법 제2조제1호·노인복지주택·주거목적 오피스텔, 공시가격 12억 원 이하, 선순위 80% 요건 미적용), HF 공시(2026.3.1) 기준 8억 원 월 합계(70세 435만 2,000원·75세 494만 원·80세 575만 5,000원), 예치금별 월수익(3억 108만 7,500원·5.2억 188만 5,000원·6억 217만 5,000원), 우대형 73만 8,000원·38만 4,000원, 초기보증료 800만 원, 임대 관리와 세금(예치금 240배·민법 제623조·6월 1일 소유자·12억 원 이하 비과세·분리과세 14%·간주임대료), 승계 6개월과 중도 해지 정산, 12월 30일 기준 신청 998건(서울 327·경기·인천 339·비수도권 332, 아파트 907건 90.9%, 4건 협의·5건 제외 989건)·매물 37건·상담 번호 5개 재계산 일치, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 건강보험료율(2026-12-30 보강): 요율 근거(법 제73조, 시행령 제44조, 고시 제2026-280호)와 상·하한(9,431,580/4,715,790/20,160원), 월급 250만~1,000만 원 공제표(500만 원 204,735원·1,000만 원 409,471원), 보수 외 소득 평가율(이자·배당 100%, 근로·연금 50%)과 월 보험료(초과 1,000만 원 59,917/29,958원), 피부양자·임의계속가입·정산·환급 절차, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 자동차세 연납(2026-12-30 보강): 배기량 5구간·차령 1~12년차 절감/납부 표(1,000cc 4,758/99,242원~3,000cc 35,688/744,312원, 2,000cc 5년차 20,223/421,777원), 3월·6월·12월 고지서 변화와 1,000cc 6월 일괄 101,400원, 양도·말소 환급(3월 31일 367,989원·6월 30일 238,345원), 손익분기 6.86%, 2027년 제도(장기렌터카 12월 30일 오전 표결 전·전기차 취득세 감면 한도 90만 원), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 신용카드 분실·도난 신고(2026-12-30 보강): 카드사 8곳 국내·해외 신고 번호와 비씨 24시간·여신금융협회 일괄 신고(2026-12-18 보이스피싱 추가), 신고 시점별 책임 가정 4가지(0원·180만·120만·600만 원 중 120만 원 부담/480만 원 보상)와 카드사 책임분담률 평균 59.1%, 체크카드 약관(부담 사유 7가지·카드 1매당 2만 원)·트래블카드 70만 원 보상 불가·삼성앱카드 제11조, 재발급 수수료 5종과 미확인 표시, 2026-05-12 본인확인 의무, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
