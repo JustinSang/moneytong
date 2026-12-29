@@ -70,7 +70,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
         NTS_VAT_DUE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한(계속사업자)</a>. 실제 대상 여부와 고지세액은 고지서와 홈택스에서 확인하세요.',
     },
@@ -86,11 +86,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_APR2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a>, <a href="' +
         LAW_BASIC_5_URL +
-        '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a>, <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
         NTS_2026_0402_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료</a>. 2027년 예정고지 대상자의 개별 납부기한은 고지서로 확인하세요.',
     },
@@ -111,9 +111,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_VAT_DUE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한(계속사업자)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한(계속사업자)</a>, <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
         NTS_2026_0402_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료</a>. 2027년 7월 확정신고 기한은 2027년 7월 25일이 일요일이어서 7월 26일(월)로 계산한 값이며, 국세청 2027년 7월 세무일정으로 확인이 필요합니다.',
     },
@@ -133,13 +133,13 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제3항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제3항</a>, <a href="' +
         LAW_VAT_49_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a>, <a href="' +
         LAW_VAT_DECREE_90_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a>, <a href="' +
         NTS_VAT_DUE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a>, <a href="' +
         NTS_2026_0402_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료</a>. 2027년 고지서 발부일과 개별 납부기한은 고지서·홈택스로 확인하세요.',
     },
@@ -155,9 +155,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제3항 단서</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제3항 단서</a>, <a href="' +
         NTS_VAT_DUE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a>, <a href="' +
         NTS_2026_0402_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료</a>. 금액은 계산 구조를 보여 주기 위한 가정입니다.',
     },
@@ -179,9 +179,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제4항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제4항</a>, <a href="' +
         LAW_VAT_DECREE_90_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a>, <a href="' +
         NTS_2026_0402_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료</a>. 1/3 미달 기준과 2026년 조기환급 일정은 2026년 국세청 안내 기준이며, 2027년 적용은 국세청 안내를 확인하세요.',
     },
@@ -197,7 +197,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_2026_0402_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료(예정고지 세액 조회·납부 방법)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료(예정고지 세액 조회·납부 방법)</a>, <a href="' +
         NTS_VAT_DUE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a>. 2027년 조회 경로와 운영시간은 달라질 수 있습니다.',
     },
@@ -213,7 +213,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_VAT_DUE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한(간이과세자)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한(간이과세자)</a>, <a href="' +
         LAW_VAT_48_URL +
         '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>. 2027년 7월 25일은 일요일이어서 7월 26일(월)로 순연될 수 있으므로, 국세청 2027년 7월 세무일정으로 확인하세요.',
     },
@@ -237,11 +237,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_APR2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a>, <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
         LAW_VAT_DECREE_90_URL +
-        '" target="_blank" rel="noopener noreferrer">시행령 제90조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">시행령 제90조</a>, <a href="' +
         NTS_2026_0402_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료</a>. 2026년 수치와 세정지원은 2026년 사례이며, 2027년 적용 여부는 국세청 별도 안내로 확인해야 합니다.',
     },
@@ -263,7 +263,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_APR2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a>, <a href="' +
         NTS_VAT_DUE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a>. 3월 지급명세서·법인세 일정은 <a href="/blog/2027-march-tax-calendar">2027년 3월 사장님 세금 달력</a>, 5월 종합소득세 준비는 <a href="/blog/2027-may-comprehensive-income-tax-prep">2027년 5월 종합소득세 미리 준비</a>에서 확인할 수 있습니다.',
     },
@@ -357,17 +357,17 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2027년 4월 세무일정, 부가가치세 신고납부기한 안내, 2026년 4월 2일 보도참고자료, 부가가치세법 제48조, 제49조, 같은 법 시행령 제90조, 국세기본법 제5조를 참고했습니다. 계산 예시는 모두 가정이며, 2027년 개인별 예정고지 대상, 고지세액, 납부기한은 고지서, 홈택스에서 확인해야 합니다. 2026년 세정지원과 가산세는 2026년 사례이고 2027년 적용 여부는 국세청 별도 안내를 확인하세요. 공식 자료: <a href="' +
     NTS_APR2027_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a>, <a href="' +
     NTS_VAT_DUE_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세 신고납부기한</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세 신고납부기한</a>, <a href="' +
     NTS_2026_0402_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 2일 보도참고자료</a>, <a href="' +
     LAW_VAT_48_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
     LAW_VAT_49_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a>, <a href="' +
     LAW_VAT_DECREE_90_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a>, <a href="' +
     LAW_BASIC_5_URL +
     '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a>.',
 };

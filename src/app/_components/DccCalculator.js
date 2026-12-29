@@ -38,7 +38,7 @@ export default function DccCalculator() {
         />
       </label>
       <label>
-        DCC 수수료율 (%) — 공식 범위 3~8%
+        DCC 수수료율 (%): 공식 범위 3~8%
         <input
           type="number"
           min="3"

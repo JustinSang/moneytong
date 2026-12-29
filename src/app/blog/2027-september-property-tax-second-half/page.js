@@ -88,7 +88,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_115_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a>, <a href="' +
         LAW_107_URL +
         '" target="_blank" rel="noopener noreferrer">지방세법 제107조</a>. 20만 원 이하 일괄부과는 모든 지자체에 일괄 적용되는 것이 아니므로 7월 고지서와 지자체 조례를 확인하세요.',
     },
@@ -109,7 +109,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_104_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제104조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제104조</a>, <a href="' +
         LAW_115_URL +
         '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a>. 주택과 부속토지의 구분, 토지의 과세 구분은 개별 고지서와 관할 세정부서에서 확인하세요.',
     },
@@ -151,9 +151,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_115_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a>, <a href="' +
         FRAMEWORK_24_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a>, <a href="' +
         MOIS_2024_09_URL +
         '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 9월 재산세 납부 안내</a>. 2027년 날짜와 요일은 2027년 달력 기준입니다.',
     },
@@ -173,9 +173,9 @@ const model = {
       note:
         '모두 가정입니다. <a href="' +
         LAW_118_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a>, <a href="' +
         ENFORCEMENT_116_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 시행령 제116조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 시행령 제116조</a>, <a href="' +
         GOV24_URL +
         '" target="_blank" rel="noopener noreferrer">정부24 재산세 분할납부 신청 안내</a> 기준입니다. 2027년 9월분 적용 여부와 실제 분할 기한은 2027년 고지서·지자체 안내로 확인하세요.',
     },
@@ -197,15 +197,15 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_111_2_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a>, <a href="' +
         MOIS_2026_PLAN_URL +
-        '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안 보도자료</a>, <a href="' +
         KOREA_2026_PLAN_URL +
-        '" target="_blank" rel="noopener noreferrer">정책브리핑 2026년 지방세제 개편안</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">정책브리핑 2026년 지방세제 개편안</a>, <a href="' +
         YONHAP_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026.12.21.</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026.12.21.</a>, <a href="' +
         MOIS_2024_07_URL +
-        '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 7월 재산세 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 7월 재산세 안내</a>, <a href="' +
         MOIS_2024_09_URL +
         '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 9월 재산세 안내</a>. 2027년 1세대 1주택 특례는 2026년 12월 24일 기준 확정 전입니다.',
     },
@@ -262,11 +262,11 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_115_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a>, <a href="' +
         LAW_118_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a>, <a href="' +
         LAW_111_2_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a>, <a href="' +
         FRAMEWORK_24_URL +
         '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a>.',
     },
@@ -380,25 +380,25 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 지방세법 제104조, 제107조, 제115조, 제118조, 제111조의2, 지방세법 시행령 제116조, 지방세기본법 제24조, 행정안전부 2024년 7월, 9월 재산세 안내, 행정안전부 2026년 지방세제 개편안, 연합뉴스 2026년 12월 21일 보도를 확인해 작성했습니다. 2027년 6월 1일 화요일, 9월 16일, 30일 목요일은 2027년 달력 기준입니다. 2027년 공시가격, 공정시장가액비율, 9월 고지액, 세부담 상한, 지자체 감면, 1세대 1주택 특례 연장 여부, 2027년 9월분 분할납부 실제 기한은 확인이 필요합니다. 계산 예시는 모두 가정입니다. 공식 자료: <a href="' +
     LAW_104_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제104조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제104조</a>, <a href="' +
     LAW_107_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제107조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제107조</a>, <a href="' +
     LAW_115_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a>, <a href="' +
     LAW_118_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a>, <a href="' +
     ENFORCEMENT_116_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 시행령 제116조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 시행령 제116조</a>, <a href="' +
     FRAMEWORK_24_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a>, <a href="' +
     LAW_111_2_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a>, <a href="' +
     MOIS_2024_07_URL +
-    '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 7월 재산세 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 7월 재산세 안내</a>, <a href="' +
     MOIS_2024_09_URL +
-    '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 9월 재산세 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 9월 재산세 안내</a>, <a href="' +
     MOIS_2026_PLAN_URL +
-    '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안</a>, <a href="' +
     GOV24_URL +
     '" target="_blank" rel="noopener noreferrer">정부24 재산세 분할납부 신청</a>.',
 };

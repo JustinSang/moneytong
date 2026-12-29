@@ -71,9 +71,9 @@ const model = {
       note:
         '출처: <a href="' +
         MOHW_2027_BUDGET_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산 확정 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산 확정 보도자료</a>, <a href="' +
         MOHW_2027_PROPOSAL_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a>, <a href="' +
         ASSEMBLY_BILL_URL +
         '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a>. 2026년 12월 24일 오전 국회 의안정보시스템 직접 조회에서 계류의안·본회의부의안건으로 확인했습니다.',
     },
@@ -93,13 +93,13 @@ const model = {
       note:
         '출처: <a href="' +
         ASSEMBLY_BILL_URL +
-        '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a>, <a href="' +
         MOHW_2027_PROPOSAL_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a>, <a href="' +
         MOHW_2026_BASE_AMOUNT_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 기준연금액</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 기준연금액</a>, <a href="' +
         MOHW_2026_SELECTION_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 선정기준액</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 선정기준액</a>, <a href="' +
         BASIC_PENSION_LAW_URL +
         '" target="_blank" rel="noopener noreferrer">기초연금법</a>. 기준연금액·선정기준액은 2026년 기준이며, 2027년 확정 금액으로 읽지 마세요.',
     },
@@ -115,7 +115,7 @@ const model = {
       note:
         '출처: <a href="' +
         ASSEMBLY_BILL_URL +
-        '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a>, <a href="' +
         MOHW_2027_PROPOSAL_URL +
         '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a>. 계산은 단순 비교를 위한 가정입니다.',
     },
@@ -135,9 +135,9 @@ const model = {
       note:
         '출처: <a href="' +
         ASSEMBLY_BILL_URL +
-        '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a>, <a href="' +
         MOHW_2027_PROPOSAL_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a>, <a href="' +
         MOHW_2027_REFORM_PDF_URL +
         '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 기초연금 개편안 PDF</a>. 4월·7월 시행일은 정부 계획으로, 법률·시행 안내를 확인해야 합니다.',
     },
@@ -171,9 +171,9 @@ const model = {
       note:
         '출처: <a href="' +
         BASIC_PENSION_SITE_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 기초연금 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 기초연금 안내</a>, <a href="' +
         BASIC_PENSION_LAW_URL +
-        '" target="_blank" rel="noopener noreferrer">기초연금법</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기초연금법</a>, <a href="' +
         ASSEMBLY_BILL_URL +
         '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템</a>. 2026년 선정기준액·기준연금액을 2027년 값으로 대체해 해석하지 마세요.',
     },
@@ -264,17 +264,17 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 보건복지부 2027년 예산안 및 확정예산 보도자료, 기초연금법, 국회 의안정보시스템을 참고했습니다. 의안번호 2224166의 상태는 2026년 12월 24일 오전 국회 의안정보시스템 직접 조회 기준 본회의 계류입니다. 38만 원은 정부안 수치이고, 1~3월 소급은 예산 반영이며 지급 월과 방법은 미확인입니다. 계산 예시는 모두 가정이고 개인별 실제 예상액 확정이 아닙니다. 공식 자료: <a href="' +
     MOHW_2027_PROPOSAL_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산안</a>, <a href="' +
     MOHW_2027_REFORM_PDF_URL +
-    '" target="_blank" rel="noopener noreferrer">2027년 기초연금 개편안 PDF(4월·7월 계획)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2027년 기초연금 개편안 PDF(4월·7월 계획)</a>, <a href="' +
     MOHW_2026_BASE_AMOUNT_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 기준연금액</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 기준연금액</a>, <a href="' +
     MOHW_2026_SELECTION_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 선정기준액</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 선정기준액</a>, <a href="' +
     MOHW_2027_BUDGET_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산 확정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 예산 확정</a>, <a href="' +
     ASSEMBLY_BILL_URL +
-    '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국회 의안정보시스템 의안번호 2224166 공식 상세</a>, <a href="' +
     BASIC_PENSION_LAW_URL +
     '" target="_blank" rel="noopener noreferrer">기초연금법</a>.',
 };

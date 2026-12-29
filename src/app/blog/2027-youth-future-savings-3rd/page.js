@@ -76,15 +76,15 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_RESULT2 +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 보도참고(청년미래적금 2차 가입기간 운영 결과)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 보도참고(청년미래적금 2차 가입기간 운영 결과)</a>, <a href="' +
         FSC_BUDGET +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 2027회계연도 예산 확정 보도참고</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 2027회계연도 예산 확정 보도참고</a>, <a href="' +
         FSC_CARD +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 23일 카드뉴스</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 23일 카드뉴스</a>, <a href="' +
         LAW_URL +
-        '" target="_blank" rel="noopener noreferrer">국가법령정보센터 조세특례제한법(법률 제22152호)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국가법령정보센터 조세특례제한법(법률 제22152호)</a>, <a href="' +
         AMEND_URL +
-        '" target="_blank" rel="noopener noreferrer">개정문</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">개정문</a>, <a href="' +
         DECREE_URL +
         '" target="_blank" rel="noopener noreferrer">조세특례제한법 시행령</a>.',
     },
@@ -107,11 +107,11 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_RESULT2 +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 보도참고</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 보도참고</a>, <a href="' +
         FSC_BUDGET +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2027년 예산 보도참고</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2027년 예산 보도참고</a>, <a href="' +
         FSC_CARD +
-        '" target="_blank" rel="noopener noreferrer">2026년 12월 23일 카드뉴스</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">2026년 12월 23일 카드뉴스</a>, <a href="' +
         FSC_PROC2 +
         '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 30일 2차 가입 절차 안내</a>. 25%는 정부기여금 지급률이며 지방자치단체 추가 기여금이 아닙니다. 세부 요건은 시행령 개정 후 확인하세요.',
     },
@@ -155,9 +155,9 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_PROC2 +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 30일 2차 가입 절차 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 30일 2차 가입 절차 안내</a>, <a href="' +
         FSC_CARD +
-        '" target="_blank" rel="noopener noreferrer">2026년 12월 23일 카드뉴스</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">2026년 12월 23일 카드뉴스</a>, <a href="' +
         KINFA_URL +
         '" target="_blank" rel="noopener noreferrer">서민금융진흥원 청년미래적금 상품 안내</a>.',
     },
@@ -180,11 +180,11 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_ROUND1 +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 6월 15일 가입절차·심사일정 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 6월 15일 가입절차·심사일정 안내</a>, <a href="' +
         FSC_RESULT1 +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 8월 11일 1차 가입기간 운영 결과</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 8월 11일 1차 가입기간 운영 결과</a>, <a href="' +
         FSC_ROUND2 +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 16일 2차 모집 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 16일 2차 모집 안내</a>, <a href="' +
         FSC_RESULT2 +
         '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 2차 가입기간 운영 결과</a>.',
     },
@@ -205,9 +205,9 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_ROUND2 +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 16일 2차 모집 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 16일 2차 모집 안내</a>, <a href="' +
         FSC_PROC2 +
-        '" target="_blank" rel="noopener noreferrer">2026년 9월 30일 2차 가입 절차 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">2026년 9월 30일 2차 가입 절차 안내</a>, <a href="' +
         FSC_ROUND1 +
         '" target="_blank" rel="noopener noreferrer">2026년 6월 15일 1차 안내</a>.',
     },
@@ -229,9 +229,9 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_ROUND2 +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 16일 2차 모집 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 9월 16일 2차 모집 안내</a>, <a href="' +
         FSC_PROC2 +
-        '" target="_blank" rel="noopener noreferrer">2026년 9월 30일 2차 가입 절차 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">2026년 9월 30일 2차 가입 절차 안내</a>, <a href="' +
         FSC_RESULT2 +
         '" target="_blank" rel="noopener noreferrer">2026년 12월 3일 2차 운영 결과</a>. 2027년 중복가입·갈아타기 기준은 3차 모집 공고 전까지 확정된 내용이 아닙니다.',
     },
@@ -333,23 +333,23 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 금융위원회 보도자료, 보도참고, 카드뉴스(2026년 6월 15일, 8월 11일, 9월 16일, 9월 30일, 12월 3일, 12월 23일), 서민금융진흥원 청년미래적금 상품 안내, 국가법령정보센터 조세특례제한법(법률 제22152호) 개정문을 참고했습니다. 계산 예시는 모두 가정이며, 3차 모집 공고와 시행령 개정이 나오면 내용이 달라질 수 있습니다. 공식 자료: <a href="' +
     FSC_RESULT2 +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 보도참고</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 12월 3일 보도참고</a>, <a href="' +
     FSC_BUDGET +
-    '" target="_blank" rel="noopener noreferrer">2027년 예산 보도참고</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2027년 예산 보도참고</a>, <a href="' +
     FSC_CARD +
-    '" target="_blank" rel="noopener noreferrer">12월 23일 카드뉴스</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">12월 23일 카드뉴스</a>, <a href="' +
     FSC_RESULT1 +
-    '" target="_blank" rel="noopener noreferrer">1차 운영 결과</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">1차 운영 결과</a>, <a href="' +
     FSC_ROUND2 +
-    '" target="_blank" rel="noopener noreferrer">2차 모집 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2차 모집 안내</a>, <a href="' +
     FSC_PROC2 +
-    '" target="_blank" rel="noopener noreferrer">2차 가입 절차 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2차 가입 절차 안내</a>, <a href="' +
     FSC_ROUND1 +
-    '" target="_blank" rel="noopener noreferrer">1차 가입절차 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">1차 가입절차 안내</a>, <a href="' +
     KINFA_URL +
-    '" target="_blank" rel="noopener noreferrer">서민금융진흥원 상품 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">서민금융진흥원 상품 안내</a>, <a href="' +
     LAW_URL +
-    '" target="_blank" rel="noopener noreferrer">조세특례제한법(법률 제22152호)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">조세특례제한법(법률 제22152호)</a>, <a href="' +
     DECREE_URL +
     '" target="_blank" rel="noopener noreferrer">조세특례제한법 시행령</a>.',
 };

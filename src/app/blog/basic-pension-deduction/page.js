@@ -60,7 +60,7 @@ const model = {
         rows: [
           ['단독가구', '2,470,000원'],
           ['부부가구', '3,952,000원'],
-          ['공식 기준', '<a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">보건복지부 2026년 고시</a> · <a href="' + BOKJIRO_URL + '" target="_blank" rel="noreferrer">복지로 기초연금 안내</a>'],
+          ['공식 기준', '<a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">보건복지부 2026년 고시</a>, <a href="' + BOKJIRO_URL + '" target="_blank" rel="noreferrer">복지로 기초연금 안내</a>'],
         ],
       },
     },
@@ -83,7 +83,7 @@ const model = {
           ['기본재산액', '대도시·특례시 1억 3,500만 원 / 중소도시 8,500만 원 / 농어촌 7,250만 원'],
           ['금융재산', '2,000만 원까지 재산 산정에서 제외'],
           ['재산환산', '일반재산·금융재산·법령상 인정 부채 등을 함께 정해진 산식으로 계산'],
-          ['공식 근거', '<a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">고시 제8·9조</a> · <a href="' + BOKJIRO_URL + '" target="_blank" rel="noreferrer">복지로 계산 안내</a>'],
+          ['공식 근거', '<a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">고시 제8·9조</a>, <a href="' + BOKJIRO_URL + '" target="_blank" rel="noreferrer">복지로 계산 안내</a>'],
         ],
       },
       note: '※ 모든 대출이나 임대보증금이 자동으로 전액 공제되는 것은 아닙니다. 부채 범위, 증빙과 임대보증금 산정 규칙은 법령과 담당 기관에서 확인하세요.',
@@ -93,7 +93,7 @@ const model = {
       prose: '2026년 고시상 차량가액 4,000만 원 이상 자동차는 재산의 소득환산액 산정에서 별도 기준이 적용될 수 있습니다. 다만 차령 10년 이상, 생업용 등 고시가 정한 예외가 있으므로 배기량만으로 판단하지 말고 차량가액과 예외 요건을 확인해야 합니다. 또 국민연금 급여액 등에 따른 기초연금 산정은 별도의 법정 규칙을 적용하며, 기준연금액의 150%라는 수치만으로 개인의 감액액을 계산할 수 없습니다.',
       visual: {
         type: 'callout',
-        body: '관련 근거: <a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">2026년 고시 제11조</a> · <a href="' + LINKED_PENSION_URL + '" target="_blank" rel="noreferrer">기초연금법 시행령 제10조</a> · <a href="' + INCOME_REDUCTION_URL + '" target="_blank" rel="noreferrer">시행령 제11조</a>',
+        body: '관련 근거: <a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">2026년 고시 제11조</a>, <a href="' + LINKED_PENSION_URL + '" target="_blank" rel="noreferrer">기초연금법 시행령 제10조</a>, <a href="' + INCOME_REDUCTION_URL + '" target="_blank" rel="noreferrer">시행령 제11조</a>',
       },
     },
     {
@@ -140,7 +140,7 @@ const model = {
     body: '가구원, 소득 종류, 보유 재산과 인정 부채의 범위에 따라 계산 결과가 달라집니다. 최종 수급 여부와 금액은 공식 심사로 확인해야 합니다.',
   },
   byline:
-    '이 글은 머니통이 2026년 12월 23일 기준의 보건복지부 고시와 복지로 안내와 관련 법령을 바탕으로 정리했습니다. 실제 수급 여부와 지급액을 보장하지 않습니다. 공식 자료:' + NOTICE_URL + ' · ' + BOKJIRO_URL + ' · ' + LAW_DEBT_URL,
+    '이 글은 머니통이 2026년 12월 23일 기준의 보건복지부 고시와 복지로 안내와 관련 법령을 바탕으로 정리했습니다. 실제 수급 여부와 지급액을 보장하지 않습니다. 공식 자료:' + NOTICE_URL + ', ' + BOKJIRO_URL + ', ' + LAW_DEBT_URL,
 };
 
 export default function BasicPensionDeductionPage() {

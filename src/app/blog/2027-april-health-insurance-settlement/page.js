@@ -95,9 +95,9 @@ const model = {
       note:
         '출처: <a href="' +
         NHIS_SETTLEMENT_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 직장가입자 보험료 정산 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 직장가입자 보험료 정산 안내</a>, <a href="' +
         MOHW_2026_09_08_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 보도자료(2026.9.8.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 보도자료(2026.9.8.)</a>, <a href="' +
         NHI_DECREE_URL +
         '" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령 제34조·제35조·제39조</a>. 2027년 3월 31일은 수요일입니다.',
     },
@@ -118,7 +118,7 @@ const model = {
       note:
         '출처: <a href="' +
         YNA_2026_04_25_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스(2026.4.25.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스(2026.4.25.)</a>, <a href="' +
         MT_2026_04_22_URL +
         '" target="_blank" rel="noopener noreferrer">머니투데이(2026.4.22.)</a>. 위 수치는 2025년 귀속분을 2026년 4월에 정산한 2026년 사례이며, 2027년 예상치가 아닙니다. 비중은 1,671만 명을 기준으로 반올림했습니다.',
     },
@@ -158,9 +158,9 @@ const model = {
       note:
         '출처: <a href="' +
         NHIS_2026_09_30_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 보도자료(2026.9.30.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 보도자료(2026.9.30.)</a>, <a href="' +
         MOHW_2026_09_08_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 보도자료(2026.9.8.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 보도자료(2026.9.8.)</a>, <a href="' +
         NHI_DECREE_URL +
         '" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령 제39조</a>. 2026년 10월 1일부터 적용되며, 2026년 귀속 정산(2027년 4월 부과분)에도 적용됩니다.',
     },
@@ -205,7 +205,7 @@ const model = {
       note:
         '출처: <a href="' +
         NHIS_SETTLEMENT_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 직장가입자 보험료 정산 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 직장가입자 보험료 정산 안내</a>, <a href="' +
         NHIS_2026_09_30_URL +
         '" target="_blank" rel="noopener noreferrer">국민건강보험공단 보도자료(2026.9.30.)</a>. 2027년 4월 정확한 고지일·급여 반영일은 확인이 필요합니다.',
     },
@@ -238,12 +238,12 @@ const model = {
     rows: [
       ['1. 2026년 월 보수월액(가정)', '2025년 보수 기준으로 우선 부과', '3,000,000원'],
       ['2. 2026년 보수총액(가정)', '3,000,000 × 12 + 상여 6,000,000', '42,000,000원'],
-      ['3. 2026년 평균 보수월액(가정)', '42,000,000 ÷ 12', '3,500,000원'],
+      ['3. 2026년 평균 보수월액(가정)', '42,000,000원을 12개월로 나누면 3,500,000원', '3,500,000원'],
       ['4. 이미 낸 근로자 건강보험료(가정)', '3,000,000 × 3.595%', '107,850원'],
       ['5. 다시 계산한 근로자 건강보험료(가정)', '3,500,000 × 3.595%', '125,825원'],
       ['6. 월 차이(가정)', '125,825 − 107,850', '17,975원'],
       ['7. 12개월 정산액(가정)', '17,975 × 12', '215,700원'],
-      ['8. 12회 분할 시 월 금액(가정)', '215,700 ÷ 12', '17,975원'],
+      ['8. 12회 분할 시 월 금액(가정)', '215,700원을 12회로 나누면 17,975원', '17,975원'],
     ],
     total: ['2027년 4월 추가 납부 가정액', '215,700원'],
     note:
@@ -315,17 +315,17 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국민건강보험공단의 2027년 보험료 안내와 직장가입자 보험료 정산 안내, 보건복지부 2026년 9월 8일 보도자료, 국민건강보험공단 2026년 9월 30일 분할납부 안내, 국민건강보험법 시행령 제34조, 제35조, 제39조를 확인해 작성했습니다. 2026년 4월 정산 분포는 연합뉴스와 머니투데이 보도를 교차 확인했으며 2026년 사례로 표시했습니다. 2027년 4월 정산 대상, 평균, 정확한 일정, 분할 하한액, 장기요양보험료 반영 방식은 확인이 필요합니다. 계산 예시는 모두 가정입니다. 공식 자료: <a href="' +
     NHIS_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">국민건강보험공단 2027년 보험료 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국민건강보험공단 2027년 보험료 안내</a>, <a href="' +
     NHIS_SETTLEMENT_URL +
-    '" target="_blank" rel="noopener noreferrer">직장가입자 보험료 정산 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">직장가입자 보험료 정산 안내</a>, <a href="' +
     MOHW_2026_09_08_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 보도자료(2026.9.8.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 보도자료(2026.9.8.)</a>, <a href="' +
     NHIS_2026_09_30_URL +
-    '" target="_blank" rel="noopener noreferrer">국민건강보험공단 보도자료(2026.9.30.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국민건강보험공단 보도자료(2026.9.30.)</a>, <a href="' +
     NHI_DECREE_URL +
-    '" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령</a>, <a href="' +
     YNA_2026_04_25_URL +
-    '" target="_blank" rel="noopener noreferrer">연합뉴스(2026.4.25.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">연합뉴스(2026.4.25.)</a>, <a href="' +
     MT_2026_04_22_URL +
     '" target="_blank" rel="noopener noreferrer">머니투데이(2026.4.22.)</a>.',
 };

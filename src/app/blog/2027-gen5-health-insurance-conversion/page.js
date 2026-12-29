@@ -69,7 +69,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_PRESS_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.19.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.19.)</a>, <a href="' +
         FSC_PDF_URL +
         '" target="_blank" rel="noopener noreferrer">보도자료 PDF</a>. 5월 22일 이후 5세대 전환 자체 가능 여부는 2026년 12월 24일 기준 확인되지 않아 보험사 확인이 필요합니다.',
     },
@@ -169,7 +169,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_PRESS_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.19.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.19.)</a>, <a href="' +
         FSC_PDF_URL +
         '" target="_blank" rel="noopener noreferrer">보도자료 PDF</a>. 기존 특약 해지의 범위와 보험사별 접수 마감 방식은 2026년 12월 24일 기준 확인되지 않아 보험사 확인이 필요합니다.',
     },
@@ -274,9 +274,9 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 금융위원회 2026년 11월 19일 보도자료와 첨부 PDF를 확인해 작성했습니다. 전환 할인은 2026년 11월 23일 시작해 2027년 5월 22일 마감하며, 2026년 12월 24일 기준 신청 기간이 진행 중입니다. 보험사별 시행일이 다를 수 있습니다. 3년 후 5세대 보험료 100%, 기존 특약 해지 시 할인 종료 가능성, 보험사별 접수 마감 방식과 5월 22일 이후 전환 가능 여부는 본문에 표시한 대로 확인이 필요합니다. 공식 자료: <a href="' +
     FSC_PRESS_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.19.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.19.)</a>, <a href="' +
     FSC_PDF_URL +
-    '" target="_blank" rel="noopener noreferrer">보도자료 PDF</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보도자료 PDF</a>, <a href="' +
     INSURANCE_FIND_URL +
     '" target="_blank" rel="noopener noreferrer">내보험찾아줌</a>.',
 };

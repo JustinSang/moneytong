@@ -38,7 +38,7 @@ const roundEstimate = (amount) => Math.round(amount / 1000) * 1000;
 const RATES = {
   '2027': {
     label: '2027년 1월분',
-    rateText: '국민연금 5.0% · 건강보험 3.595% · 장기요양 13.90% · 고용보험 1.0%',
+    rateText: '국민연금 5.0%, 건강보험 3.595%, 장기요양 13.90%, 고용보험 1.0%',
     pensionLabel: '국민연금 (2027년 5.0%·상한 659만 원 기준)',
     healthLabel: '건강보험 (3.595%, 7.19% 동결)',
     careLabel: '장기요양보험 (건강보험료의 13.90%)',
@@ -46,7 +46,7 @@ const RATES = {
   },
   '2026': {
     label: '2026년',
-    rateText: '국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14% · 고용보험 0.9%',
+    rateText: '국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9%',
     pensionLabel: '국민연금 (2026년 4.75%·상한 구간 월평균)',
     healthLabel: '건강보험 (3.595%)',
     careLabel: '장기요양보험 (건강보험료의 13.14%)',
@@ -130,7 +130,7 @@ export default function SalaryCalculator() {
         <button type="button" className={year === '2027' ? 'active' : ''} aria-pressed={year === '2027'} onClick={() => pickYear('2027')}>2027년 1월분 (기본)</button>
         <button type="button" className={year === '2026' ? 'active' : ''} aria-pressed={year === '2026'} onClick={() => pickYear('2026')}>2026년</button>
       </div>
-      <p className="calc-toggle-note">적용 요율 — {active.label}: {active.rateText}</p>
+      <p className="calc-toggle-note">적용 요율({active.label}): {active.rateText}</p>
       <label>
         연봉 (세전, 만원)
         <input type="number" value={man} onChange={(e) => setMan(e.target.value)} placeholder="예: 4000 (= 4,000만원)" />
@@ -149,7 +149,7 @@ export default function SalaryCalculator() {
         {out && out.msg}
         {out && out.net != null && (
           <div className="calc-breakdown">
-            <span className="calc-rate">적용 요율 <b>{applied.label}</b> — {applied.rateText}</span>
+            <span className="calc-rate">적용 요율 <b>{applied.label}</b>: {applied.rateText}</span>
             <span>월 세전 급여 (연봉의 월평균) <b>약 {out.monthlyPay.toLocaleString()}원</b></span>
             <span>{applied.pensionLabel} <b>−약 {out.pension.toLocaleString()}원</b></span>
             <span>{applied.healthLabel} <b>−약 {out.health.toLocaleString()}원</b></span>

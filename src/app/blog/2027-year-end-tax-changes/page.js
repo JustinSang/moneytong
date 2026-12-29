@@ -88,11 +88,11 @@ const model = {
       note:
         '출처: <a href="' +
         MOFE_DETAIL_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본(2026-08-03)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본(2026-08-03)</a>, <a href="' +
         MOFE_DEC3_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 12월 3일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 12월 3일 보도참고자료</a>, <a href="' +
         LAW_INCOME_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a>, <a href="' +
         NTS_DEC16_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>. 2026년 귀속 칸은 현행 소득세법·조세특례제한법과 국세청 안내 기준입니다.',
     },
@@ -115,11 +115,11 @@ const model = {
       note:
         '출처: <a href="' +
         MOFE_DEC3_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 12월 3일 보도참고자료(국회 본회의 의결)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 12월 3일 보도참고자료(국회 본회의 의결)</a>, <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 나보포커스 제187호(2026-12-08)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 나보포커스 제187호(2026-12-08)</a>, <a href="' +
         LAW_INCOME_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a>, <a href="' +
         NTS_DEC16_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>. 2027년 귀속 일정은 2026년 12월 24일 기준 미공지입니다.',
     },
@@ -141,7 +141,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DEC16_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
         NTS_GUIDE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a>. 표의 모든 날짜는 2026년 귀속 기준이며, 2027년 귀속 일정이 아닙니다.',
     },
@@ -163,11 +163,11 @@ const model = {
       note:
         '출처: <a href="' +
         MOFE_DETAIL_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a>, <a href="' +
         MOFE_NOV30_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 11월 30일 기재위 수정안 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 11월 30일 기재위 수정안 보도자료</a>, <a href="' +
         MOFE_DEC3_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 12월 3일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 12월 3일 보도참고자료</a>, <a href="' +
         NABO_URL +
         '" target="_blank" rel="noopener noreferrer">국회예산정책처 나보포커스 제187호</a>. 2027년 1월 1일 이후 지급하는 월세분부터 적용되며, 2026년에 지급한 월세는 1,000만 원 한도입니다. 최대 세액공제는 소득세 기준이고, 지방소득세(소득세의 10%)를 더하면 165만·187만·231만·261.8만 원입니다.',
     },
@@ -189,9 +189,9 @@ const model = {
       note:
         '출처: <a href="' +
         MOFE_DETAIL_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a>, <a href="' +
         LAW_INCOME_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a>, <a href="' +
         NTS_GUIDE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a>. 소득금액은 이자·배당·사업·근로·연금·기타소득금액을 합산한 금액이며, 근로소득만 있는 경우 총급여 기준을 적용합니다.',
     },
@@ -213,11 +213,11 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_INCOME_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a>, <a href="' +
         MOFE_DETAIL_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a>, <a href="' +
         MOFE_QNA_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 문답자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 문답자료</a>, <a href="' +
         NTS_PENSION_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a>. 법률은 2027년 1월 1일 이후 퇴직연금계좌 납입분부터 적용하며, 청년 범위는 대통령령에 위임돼 있습니다. 15~34세는 정부 개편안 설명 기준입니다.',
     },
@@ -233,13 +233,13 @@ const model = {
       note:
         '출처: <a href="' +
         MOFE_DETAIL_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a>, <a href="' +
         LAW_SPECIAL_URL +
-        '" target="_blank" rel="noopener noreferrer">조세특례제한법 개정문(법률 제22152호)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">조세특례제한법 개정문(법률 제22152호)</a>, <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 나보포커스 제187호</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 나보포커스 제187호</a>, <a href="' +
         GENERAL_ISA_URL +
-        '" target="_blank" rel="noopener noreferrer">조세특례제한법 제91조의18(일반 ISA)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">조세특례제한법 제91조의18(일반 ISA)</a>, <a href="' +
         MOFE_SEP_URL +
         '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 9월 1일 세제개편안 정부안</a>. 상품 출시일과 시행령 세부 요건은 2026년 12월 24일 기준 확인 전입니다.',
     },
@@ -312,10 +312,10 @@ const model = {
     intro:
       '총급여 6,000만 원인 무주택 청년이 2026년에는 월세를 연 1,000만 원, 2027년에는 연 1,400만 원 냈고, IRP에는 300만 원을 납입했다고 가정한 예시입니다. 2026년 귀속은 월세 15%, IRP 12%, 2027년 귀속은 월세 청년 17%, IRP 청년 15%를 적용했습니다. 청년 범위는 시행령 확인 전이므로 2027년 IRP는 정부안 기준 15~34세가 적용된다고 가정했습니다.',
     rows: [
-      ['월세 · 2026년 귀속 · 1,000만 원', '1,000만 원 × 15% = 150만 원', '150만 원'],
-      ['월세 · 2027년 귀속 · 1,400만 원', '1,400만 원 × 17% = 238만 원', '238만 원'],
-      ['IRP 300만 원 · 2026년 납입분', '300만 원 × 12% = 36만 원', '36만 원'],
-      ['IRP 300만 원 · 2027년 납입분', '300만 원 × 15% = 45만 원', '45만 원'],
+      ['2026년 귀속 월세 1,000만 원', '1,000만 원 × 15% = 150만 원', '150만 원'],
+      ['2027년 귀속 월세 1,400만 원', '1,400만 원 × 17% = 238만 원', '238만 원'],
+      ['2026년 납입분 IRP 300만 원', '300만 원 × 12% = 36만 원', '36만 원'],
+      ['2027년 납입분 IRP 300만 원', '300만 원 × 15% = 45만 원', '45만 원'],
     ],
     total: ['2027년 귀속 가정 합계(월세 238만 원 + IRP 45만 원)', '283만 원'],
     note:
@@ -431,19 +431,19 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 기획재정부 2026년 세제개편안 상세본과 문답자료, 2026년 11월 30일 국회 기획재정위원회 수정안 보도자료, 2026년 12월 3일 국회 본회의 통과 보도참고자료, 국회예산정책처 나보포커스 제187호(2026-12-08), 국세청 2026년 12월 16일 보도참고자료와 연말정산 종합 안내, 국가법령정보센터 소득세법 일부개정법률(법률 제22151호), 조세특례제한법 일부개정법률(법률 제22152호) 개정문, 조세특례제한법 제91조의18을 확인해 작성했습니다. 계산 예시는 모두 가정이며, 청년 IRP의 청년 범위와 생산적금융 ISA 상품 출시일, 2027년 귀속 연말정산 일정은 후속 시행령과 국세청 공지로 확인해야 합니다. 공식 자료: <a href="' +
     MOFE_DETAIL_URL +
-    '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a>, <a href="' +
     MOFE_NOV30_URL +
-    '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 11월 30일 기재위 수정안 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 11월 30일 기재위 수정안 보도자료</a>, <a href="' +
     MOFE_DEC3_URL +
-    '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 12월 3일 국회 본회의 통과 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 12월 3일 국회 본회의 통과 보도참고자료</a>, <a href="' +
     NABO_URL +
-    '" target="_blank" rel="noopener noreferrer">국회예산정책처 나보포커스 제187호</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국회예산정책처 나보포커스 제187호</a>, <a href="' +
     NTS_DEC16_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
     NTS_GUIDE_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a>, <a href="' +
     LAW_INCOME_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a>, <a href="' +
     LAW_SPECIAL_URL +
     '" target="_blank" rel="noopener noreferrer">조세특례제한법 개정문(법률 제22152호)</a>.',
 };

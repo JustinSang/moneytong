@@ -71,9 +71,9 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_1113_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.13.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.13.)</a>, <a href="' +
         FSC_1130_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a>, <a href="' +
         MOIS_1210_URL +
         '" target="_blank" rel="noopener noreferrer">행정안전부 안내(2026.12.10.)</a>. 2027년 5월은 개통 목표이며 정확한 날짜는 아직 확인되지 않았습니다.',
     },
@@ -89,9 +89,9 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_1113_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.13.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.13.)</a>, <a href="' +
         FSC_1130_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a>, <a href="' +
         FSC_CASHPOINT_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 카드포인트 현금화 안내</a>. 새 서비스의 대상 포인트 범위와 기존 현금화와의 중복 신청 가능 여부는 확인이 필요합니다.',
     },
@@ -110,7 +110,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_1130_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a>, <a href="' +
         MOIS_1210_URL +
         '" target="_blank" rel="noopener noreferrer">행정안전부 안내(2026.12.10.)</a>. 금융위원회는 실제 서비스 개통 시 이미지와 절차가 다를 수 있다고 안내했습니다.',
     },
@@ -152,7 +152,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_1130_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a>, <a href="' +
         MOIS_1210_URL +
         '" target="_blank" rel="noopener noreferrer">행정안전부 안내(2026.12.10.)</a>. 인센티브율·한도·대상 지역은 지방정부가 정하므로 지역마다 다를 수 있습니다.',
     },
@@ -176,7 +176,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_CASHPOINT_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 카드포인트 현금화 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 카드포인트 현금화 안내</a>, <a href="' +
         FSC_1130_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a>. 새 서비스의 환산 기준·대상 포인트·수수료·세금 처리는 2026년 12월 24일 기준 확인되지 않았습니다.',
     },
@@ -308,11 +308,11 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 금융위원회 2026년 11월 13일 보도자료, 11월 30일 업무협약 보도자료, 행정안전부 2026년 12월 10일 안내, 금융위원회 카드포인트 현금화 안내를 확인해 작성했습니다. 2027년 5월은 개통 목표이며 정확한 개시일, 참여사 명단, 지역별 한도, 인센티브율, 대상 포인트는 확인이 필요합니다. 계산 예시는 모두 가정입니다. 공식 자료: <a href="' +
     FSC_1113_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.13.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.13.)</a>, <a href="' +
     FSC_1130_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.11.30.)</a>, <a href="' +
     MOIS_1210_URL +
-    '" target="_blank" rel="noopener noreferrer">행정안전부 안내(2026.12.10.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">행정안전부 안내(2026.12.10.)</a>, <a href="' +
     FSC_CASHPOINT_URL +
     '" target="_blank" rel="noopener noreferrer">금융위원회 카드포인트 현금화 안내</a>.',
 };

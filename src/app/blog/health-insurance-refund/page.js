@@ -139,7 +139,7 @@ const model = {
     body: '이 페이지는 예상액과 확률을 계산하지 않습니다. <a href="' + sources.nhisCap + '" target="_blank" rel="noopener noreferrer">공단 공식 제도 안내</a>를 확인하고 본인의 지급 여부는 공단의 환급금 조회에서 확인하십시오.',
   },
   byline:
-    '이 글은 국민건강보험공단과 보건복지부 및 관련 법령의 일반 안내를 요약했습니다. 개인 작성자와 검토자 정보는 이 페이지에서 확인할 수 없습니다. 기준: 2026년 12월 23일 확인. <a href="' + sources.nhisCap + '" target="_blank" rel="noopener noreferrer">공단 상한액 안내</a> · <a href="' + sources.mohwStats + '" target="_blank" rel="noopener noreferrer">보건복지부 2025 진료분 통계</a> · <a href="' + sources.statute + '" target="_blank" rel="noopener noreferrer">국민건강보험법 제91조</a>.',
+    '이 글은 국민건강보험공단과 보건복지부 및 관련 법령의 일반 안내를 요약했습니다. 개인 작성자와 검토자 정보는 이 페이지에서 확인할 수 없습니다. 기준: 2026년 12월 23일 확인. <a href="' + sources.nhisCap + '" target="_blank" rel="noopener noreferrer">공단 상한액 안내</a>, <a href="' + sources.mohwStats + '" target="_blank" rel="noopener noreferrer">보건복지부 2025 진료분 통계</a>, <a href="' + sources.statute + '" target="_blank" rel="noopener noreferrer">국민건강보험법 제91조</a>.',
 };
 
 export default function HealthInsuranceRefundPage() {

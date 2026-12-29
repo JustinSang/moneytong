@@ -79,9 +79,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_PREVIEW_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 뉴스레터 제1184호(2026-10-26)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 뉴스레터 제1184호(2026-10-26)</a>, <a href="' +
         NTS_PENSION_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a>, <a href="' +
         FSC_ISA_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 ISA 보도참고자료(2021-07-26)</a>. 2027년 귀속 일정과 2027년 세법 기준은 2026년 12월 24일 기준 확인 전입니다.',
     },
@@ -103,11 +103,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_PREVIEW_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 뉴스레터 제1184호(2026-10-26)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 뉴스레터 제1184호(2026-10-26)</a>, <a href="' +
         NTS_DEC16_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 보도참고자료(2026-12-16)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 보도참고자료(2026-12-16)</a>, <a href="' +
         NTS_NOV_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a>, <a href="' +
         NTS_DEC_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 12월 세무일정</a>. 2027년 칸은 2026년 12월 24일 기준 미공지이며, 2026년 사례가 그대로 반복된다는 뜻이 아닙니다.',
     },
@@ -130,7 +130,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_PREVIEW_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 뉴스레터 제1184호(2026-10-26)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 뉴스레터 제1184호(2026-10-26)</a>, <a href="' +
         NTS_DEC16_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 보도참고자료(2026-12-16)</a>. 표의 모든 날짜는 2026년 귀속 기준이며, 2027년 귀속 일정은 2026년 12월 24일 기준 미공지입니다.',
     },
@@ -152,7 +152,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_PENSION_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a>, <a href="' +
         LAW_PENSION_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3</a>. 2026년 기준 값은 국세청 안내와 현행 소득세법에서 확인한 값이며, 2027년 귀속은 2027년 세법·시행령 확인이 필요합니다.',
     },
@@ -180,7 +180,7 @@ const model = {
         type: 'table',
         head: ['가입 연도(가정)', '의무가입기간 3년을 채우는 해', '확인할 점'],
         rows: [
-          ['2024년', '2027년', '2027년 만기 가능 — 계좌별 약관 확인'],
+          ['2024년', '2027년', '2027년 만기 가능, 계좌별 약관 확인'],
           ['2025년', '2028년', '2027년 만기 아님'],
           ['2026년', '2029년', '2027년 만기 아님'],
           ['2027년', '2030년', '가입 시점에 따라 달라짐'],
@@ -189,9 +189,9 @@ const model = {
       note:
         '가입 연도는 계산 예시로 든 가정이며, 실제 만기는 계좌별 가입일, 약관, 연장 여부에 따라 다릅니다. 출처: <a href="' +
         FSC_ISA_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 ISA 보도참고자료(2021-07-26)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 ISA 보도참고자료(2021-07-26)</a>, <a href="' +
         GENERAL_ISA_URL +
-        '" target="_blank" rel="noopener noreferrer">조세특례제한법 제91조의18</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">조세특례제한법 제91조의18</a>, <a href="' +
         MOFE_SEP_URL +
         '" target="_blank" rel="noopener noreferrer">재정경제부 2026년 9월 1일 세제개편안 정부안</a>.',
     },
@@ -208,7 +208,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_PENSION_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3</a>, <a href="' +
         NTS_PENSION_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a>. 2027년 1월 1일 시행 개정 내용은 소득세법 일부개정법률(법률 제22151호) 기준이며, 시행령 세부 기준은 공포 후 확인해야 합니다.',
     },
@@ -364,19 +364,19 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 뉴스레터 제1184호(2026-10-26), 국세청 2026년 12월 16일 보도참고자료, 국세청 연금계좌 세액공제 안내, 국가법령정보센터 소득세법 제59조의3, 금융위원회 2021년 7월 26일 ISA 보도참고자료, 재정경제부 2026년 9월 1일 세제개편안 정부안, 국세청 2027년 11월, 12월 세무일정을 확인해 작성했습니다. 계산 예시는 모두 2026년 기준 가정이며, 2027년 귀속 한도, 공제율과 2027년 12월 31일 금융회사 영업시간, 이체 마감은 2027년 세법, 금융회사 안내로 확인해야 합니다. 공식 자료: <a href="' +
     NTS_PREVIEW_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 뉴스레터 제1184호</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 뉴스레터 제1184호</a>, <a href="' +
     NTS_DEC16_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
     NTS_PENSION_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a>, <a href="' +
     LAW_PENSION_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3</a>, <a href="' +
     FSC_ISA_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 ISA 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 ISA 보도참고자료</a>, <a href="' +
     MOFE_SEP_URL +
-    '" target="_blank" rel="noopener noreferrer">재정경제부 2026년 9월 1일 세제개편안 정부안</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">재정경제부 2026년 9월 1일 세제개편안 정부안</a>, <a href="' +
     NTS_NOV_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a>, <a href="' +
     NTS_DEC_URL +
     '" target="_blank" rel="noopener noreferrer">국세청 2027년 12월 세무일정</a>.',
 };

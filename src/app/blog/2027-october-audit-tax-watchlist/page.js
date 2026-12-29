@@ -74,9 +74,9 @@ const model = {
       note:
         '출처: <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>, <a href="' +
         YNA_AUDIT_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 8월 25일 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 8월 25일 보도</a>, <a href="' +
         YNA_VIRTUAL_ASSET_URL +
         '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 10월 22일 보도</a>. 국정감사 일정과 본회의 의결 내용은 2026년 사례이며, 2027년 일정은 2026년 12월 24일 기준 공고되지 않았습니다.',
     },
@@ -102,9 +102,9 @@ const model = {
       note:
         '출처: <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>, <a href="' +
         NABO_PDF_URL +
-        '" target="_blank" rel="noopener noreferrer">NABO Focus 제187호 PDF</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">NABO Focus 제187호 PDF</a>, <a href="' +
         YNA_AUDIT_URL +
         '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 8월 25일 보도</a>. 표의 모든 날짜는 2026년 실제 일정이고 2027년 일정이 아닙니다.',
     },
@@ -118,7 +118,7 @@ const model = {
         rows: [
           ['2027년 국정감사 일정', '공고 확인되지 않음'],
           ['2027년 정부 세법개정안', '발표·국회 제출 확인되지 않음'],
-          ['2028년을 위한 추가 세법 개정', '미확정 — 2027년 세법개정안·국회 심의·2027년 12월 본회의를 거쳐야 함'],
+          ['2028년을 위한 추가 세법 개정', '미확정. 2027년 세법개정안·국회 심의·2027년 12월 본회의를 거쳐야 함'],
           ['2026년 개정세법의 2028년 단계 시행분', '2026년 12월 2일 본회의 의결로 확정(공포·시행 상태는 법률 확인 필요)'],
           ['2026년 지방세제 개편안', '2026년 12월 21일 행안위 통과, 12월 24일 기준 본회의·공포 전'],
           ['2027년 지방세제 개편안', '확인되지 않음'],
@@ -127,9 +127,9 @@ const model = {
       note:
         '출처: <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>, <a href="' +
         YNA_LOCAL_TAX_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 21일 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 21일 보도</a>, <a href="' +
         KBS_PENDING_URL +
         '" target="_blank" rel="noopener noreferrer">KBS 2026년 12월 24일 보도</a>. 2028년을 위한 추가 세법 개정은 2026년 12월 24일 기준 확정되지 않았습니다.',
     },
@@ -152,9 +152,9 @@ const model = {
       note:
         '출처: <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>, <a href="' +
         MOIS_LOCAL_TAX_URL +
-        '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안</a>, <a href="' +
         YNA_LOCAL_TAX_URL +
         '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 21일 보도</a>. 표는 2028년 변경 예상이 아니라 2027년에 지켜볼 검토 후보입니다.',
     },
@@ -176,9 +176,9 @@ const model = {
       note:
         '출처: <a href="' +
         MOIS_LOCAL_TAX_URL +
-        '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안(2026-08-28)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안(2026-08-28)</a>, <a href="' +
         YNA_LOCAL_TAX_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 21일 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 21일 보도</a>, <a href="' +
         KBS_PENDING_URL +
         '" target="_blank" rel="noopener noreferrer">KBS 2026년 12월 24일 보도</a>. 2026년 12월 24일 기준 본회의·공포 전이므로 최종 내용은 의결·공포 후 확인해야 합니다.',
     },
@@ -195,9 +195,9 @@ const model = {
       note:
         '출처: <a href="' +
         YNA_AUDIT_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 8월 25일 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 8월 25일 보도</a>, <a href="' +
         YNA_VIRTUAL_ASSET_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 10월 22일 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 10월 22일 보도</a>, <a href="' +
         NABO_URL +
         '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>. 2026년 국정감사 논의 사례이며 2027년 쟁점으로 단정하지 않습니다.',
     },
@@ -220,7 +220,7 @@ const model = {
       note:
         '출처: <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>, <a href="' +
         NABO_PDF_URL +
         '" target="_blank" rel="noopener noreferrer">NABO Focus 제187호 PDF</a>. 정부안은 확정안이 아니며, 국회 심의 단계마다 내용이 달라질 수 있습니다.',
     },
@@ -375,17 +375,17 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국회예산정책처 NABO Focus 제187호(2026-12-08), 연합뉴스 2026-08-25, 2026-10-22, 2026-12-21 보도, 행정안전부 2026년 지방세제 개편안(2026-08-28), KBS 2026-12-24 보도를 확인해 작성했습니다. 2026년 9월 3일 제출부터 12월 2일 본회의 의결까지 90일은 2026년 실제 날짜로 계산한 값입니다. 2027년 국정감사 일정, 2027년 정부 세법개정안, 2027년 지방세제 개편안, 2028년 세법 개정 내용은 2026년 12월 24일 기준 확인되지 않았습니다. 2026년 지방세제 개편안은 12월 24일 기준 본회의와 공포 전입니다. 공식 자료: <a href="' +
     NABO_URL +
-    '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>, <a href="' +
     NABO_PDF_URL +
-    '" target="_blank" rel="noopener noreferrer">NABO Focus 제187호 PDF</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">NABO Focus 제187호 PDF</a>, <a href="' +
     YNA_AUDIT_URL +
-    '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 8월 25일 보도</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 8월 25일 보도</a>, <a href="' +
     YNA_VIRTUAL_ASSET_URL +
-    '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 10월 22일 보도</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 10월 22일 보도</a>, <a href="' +
     YNA_LOCAL_TAX_URL +
-    '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 21일 보도</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 21일 보도</a>, <a href="' +
     MOIS_LOCAL_TAX_URL +
-    '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안</a>, <a href="' +
     KBS_PENDING_URL +
     '" target="_blank" rel="noopener noreferrer">KBS 2026년 12월 24일 보도</a>.',
 };

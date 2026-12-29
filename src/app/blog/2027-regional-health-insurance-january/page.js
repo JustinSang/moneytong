@@ -84,11 +84,11 @@ const model = {
       note:
         '출처: <a href="' +
         MOHW_HEALTH_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 건강보험료율 결정(2026-09-08)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 건강보험료율 결정(2026-09-08)</a>, <a href="' +
         MOHW_LTC_DECISION_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 장기요양보험료율 의결(2026-10-30)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 장기요양보험료율 의결(2026-10-30)</a>, <a href="' +
         MOHW_LTC_CONFIRM_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 시행령 개정안 국무회의 의결(2026-12-22)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 시행령 개정안 국무회의 의결(2026-12-22)</a>, <a href="' +
         NHIS_2027_URL +
         '" target="_blank" rel="noopener noreferrer">국민건강보험공단 2027년 보험료 안내</a>. 요율이 동결됐다는 것은 산정 기준이 그대로라는 뜻이며, 개인별 보험료가 그대로라는 뜻은 아닙니다.',
     },
@@ -108,7 +108,7 @@ const model = {
       note:
         '출처: <a href="' +
         YNA_RECALC_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 11월 26일 지역보험료 재산정 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 11월 26일 지역보험료 재산정 보도</a>, <a href="' +
         NHIS_DEP_REQ_URL +
         '" target="_blank" rel="noopener noreferrer">국민건강보험공단 소득·재산 자료 반영 기준(시행령 제41조·정관 제43조의4)</a>. 2027년 11월 재산정은 2026년 11월과 같은 구조를 전제로 한 예정 사항이며, 고지 시점과 금액은 공단 안내를 확인하세요.',
     },
@@ -120,7 +120,7 @@ const model = {
         type: 'table',
         head: ['보험료 항목', '계산 방법', '2027년 적용'],
         rows: [
-          ['<strong>소득분 건강보험료</strong>', '소득월액(연간소득 ÷ 12) × 7.19%', '요율 동결'],
+          ['<strong>소득분 건강보험료</strong>', '소득월액(연간소득을 12로 나눈 값) × 7.19%', '요율 동결'],
           ['<strong>재산분 건강보험료</strong>', '재산보험료부과점수 × 211.5원. 재산세 과표에서 기본공제 1억 원, 주택부채공제 최대 5천만 원 차감', '점수당 금액 동결'],
           ['<strong>자동차분</strong>', '2024년 2월분부터 부과하지 않음', '해당 없음'],
           ['<strong>장기요양보험료</strong>', '건강보험료 × 13.90%', '인상(2026년 13.14%)'],
@@ -129,9 +129,9 @@ const model = {
       note:
         '출처: <a href="' +
         NHIS_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 2027년 보험료 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 2027년 보험료 안내</a>, <a href="' +
         MOHW_CAR_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 지역가입자 재산·자동차 보험료 개선방안(2024-01-05)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 지역가입자 재산·자동차 보험료 개선방안(2024-01-05)</a>, <a href="' +
         YNA_CAR_URL +
         '" target="_blank" rel="noopener noreferrer">연합뉴스 2024년 2월 6일 자동차보험료 부과 폐지 보도</a>. 재산점수 산정은 재산 종류·과표·주택부채 등에 따라 달라지므로 공단 모의계산으로 확인하세요.',
     },
@@ -168,7 +168,7 @@ const model = {
       note:
         '출처: <a href="' +
         NHIS_DEP_REQ_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 피부양자 소득·재산요건 안내(2026-12-24 확인)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 피부양자 소득·재산요건 안내(2026-12-24 확인)</a>, <a href="' +
         MOHW_HEALTH_2027_URL +
         '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 건강보험료율 결정 보도자료</a>. 연말·연초 공단 안내와 시행령 개정 여부를 다시 확인하세요.',
     },
@@ -189,9 +189,9 @@ const model = {
       note:
         '출처: <a href="' +
         NHIS_DEP_ACQ_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 피부양자 취득안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 피부양자 취득안내</a>, <a href="' +
         NHIS_QUAL_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 자격 취득·상실 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 자격 취득·상실 안내</a>, <a href="' +
         NHIS_QNA_URL +
         '" target="_blank" rel="noopener noreferrer">국민건강보험공단 민원 Q&amp;A(피부양자 취득·상실 신고)</a>. 실제 보험료 부과 월은 공단 처리 결과와 고지서로 확인하세요.',
     },
@@ -214,9 +214,9 @@ const model = {
       note:
         '출처: <a href="' +
         NHIS_CONT_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 임의계속가입 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 임의계속가입 안내</a>, <a href="' +
         NHIS_VIDEO_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 건강Law 자격관리편(2026-12-15)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 건강Law 자격관리편(2026-12-15)</a>, <a href="' +
         LAW_110_URL +
         '" target="_blank" rel="noopener noreferrer">국민건강보험법 제110조(실업자에 대한 특례)</a>. 가정 계산이며 실제 보험료는 공단 고지서로 확인하세요.',
     },
@@ -237,7 +237,7 @@ const model = {
       note:
         '출처: <a href="' +
         NHIS_SETTLE_URL +
-        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 소득 조정·정산 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민건강보험공단 소득 조정·정산 안내</a>, <a href="' +
         YNA_RECALC_URL +
         '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 11월 26일 지역보험료 재산정 보도(조정 신청 안내)</a>. 조정·정산 요건과 적용 기간은 공단 상담으로 확인하세요.',
     },
@@ -354,21 +354,21 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 보건복지부 보도자료와 국민건강보험공단의 2027년 보험료 안내, 피부양자와 임의계속가입 안내, 관련 법령을 참고했습니다. 계산 예시는 모두 가정이며, 실제 보험료와 자격은 소득, 재산, 세대 구성, 경감과 공단 심사에 따라 달라집니다. 공식 자료: <a href="' +
     MOHW_HEALTH_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 건강보험료율 결정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 건강보험료율 결정</a>, <a href="' +
     MOHW_LTC_DECISION_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 장기요양보험료율 의결</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 장기요양보험료율 의결</a>, <a href="' +
     MOHW_LTC_CONFIRM_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 시행령 개정안 의결</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 시행령 개정안 의결</a>, <a href="' +
     MOHW_CAR_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 지역가입자 재산·자동차 보험료 개선방안</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 지역가입자 재산·자동차 보험료 개선방안</a>, <a href="' +
     NHIS_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">국민건강보험공단 2027년 보험료 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국민건강보험공단 2027년 보험료 안내</a>, <a href="' +
     NHIS_DEP_REQ_URL +
-    '" target="_blank" rel="noopener noreferrer">피부양자 소득·재산요건</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">피부양자 소득·재산요건</a>, <a href="' +
     NHIS_DEP_ACQ_URL +
-    '" target="_blank" rel="noopener noreferrer">피부양자 취득안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">피부양자 취득안내</a>, <a href="' +
     NHIS_CONT_URL +
-    '" target="_blank" rel="noopener noreferrer">임의계속가입 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">임의계속가입 안내</a>, <a href="' +
     LAW_110_URL +
     '" target="_blank" rel="noopener noreferrer">국민건강보험법 제110조</a>.',
 };

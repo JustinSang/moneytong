@@ -80,7 +80,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DEC16_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
         NTS_GUIDE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a>. 2027년 칸의 날짜는 모두 2026년 12월 24일 기준 미발표이며, 2028년 3월 10일은 2026년 귀속 일정을 옮겨 본 예상일입니다.',
     },
@@ -102,7 +102,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DEC16_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
         NTS_SCHED_2028_01_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>(기한 특례 안내문). 요일은 2028년 달력 기준으로 계산했고, 개통일과 제출 기한은 2026년 12월 24일 기준 확정되지 않았습니다.',
     },
@@ -148,7 +148,7 @@ const model = {
       note:
         '표의 2028년 날짜는 모두 추정입니다. <a href="' +
         NTS_SCHED_2028_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_03_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 3월 세무일정</a>과 2028년 1월 국세청 보도참고자료로 확인해야 합니다.',
     },
@@ -167,9 +167,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2027_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_03_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 3월 세무일정</a>. 세무일정 페이지의 기한은 신고·납부 기한이며, 기한일이 공휴일·토요일이면 국세기본법 제5조에 따라 다음 날이 기한이 된다고 페이지에 안내돼 있습니다. 간소화 서비스 개통일과 일괄제공 일정은 두 페이지에 아직 없습니다.',
     },
@@ -203,7 +203,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DEC16_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
         NTS_GUIDE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a>. 46종은 2026년 귀속 기준이며 2027년 귀속 자료 종류는 확인이 필요합니다.',
     },
@@ -241,7 +241,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_INCOME_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a>, <a href="' +
         NTS_DEC16_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>. 청년 퇴직연금의 청년 범위는 후속 시행령 확인이 필요합니다.',
     },
@@ -402,13 +402,13 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2026년 12월 16일 보도참고자료, 국세청 연말정산 종합 안내, 국세청 2027년 1월, 2028년 1월, 2028년 3월 세무일정을 확인해 작성했습니다. 2026년 귀속 일정과 2027년 귀속 상태를 구분했고, 2028년 1월 14일(금), 17일(월)과 2028년 3월 10일(금)은 추정, 예상일입니다. 2027년 귀속 개통일, 일괄제공 일정, 공제자료 종류는 2028년 1월 국세청 공지로 확인해야 합니다. 공식 자료: <a href="' +
     NTS_DEC16_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
     NTS_GUIDE_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a>, <a href="' +
     NTS_SCHED_2027_01_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a>, <a href="' +
     NTS_SCHED_2028_01_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
     NTS_SCHED_2028_03_URL +
     '" target="_blank" rel="noopener noreferrer">국세청 2028년 3월 세무일정</a>.',
 };

@@ -74,7 +74,7 @@ const model = {
       note:
         '출처: <a href="' +
         BOK_SCHEDULE_URL +
-        '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금융통화위원회 정기회의 개최 및 의사록 공개 예정일정(2026.10.29.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금융통화위원회 정기회의 개최 및 의사록 공개 예정일정(2026.10.29.)</a>, <a href="' +
         BOK_DECISION_URL +
         '" target="_blank" rel="noopener noreferrer">한국은행 통화정책방향(2026.11.26.)</a>. 2027년 금융안정회의는 3월 25일, 6월 23일, 9월 23일, 12월 23일입니다. 2월 25일 결과는 회의 후 한국은행 보도자료에서 확인하세요.',
     },
@@ -95,7 +95,7 @@ const model = {
       note:
         '출처: <a href="' +
         BOK_DECISION_URL +
-        '" target="_blank" rel="noopener noreferrer">한국은행 통화정책방향(2026.11.26.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">한국은행 통화정책방향(2026.11.26.)</a>, <a href="' +
         FSS_FINLIFE_URL +
         '" target="_blank" rel="noopener noreferrer">금융감독원 금융상품 한눈에 정기예금 금리 비교</a>. 기준금리와 예금 금리는 서로 다른 금리이며, 예금 금리는 은행별 상품·기간·우대조건에 따라 달라집니다.',
     },
@@ -137,7 +137,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_LIMIT_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 예금보호한도 1억 원 상향 보도자료(2025.7.22.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 예금보호한도 1억 원 상향 보도자료(2025.7.22.)</a>, <a href="' +
         FSC_START_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 시행 첫날 안내(2025.9.1.)</a>. 예금자보호의 기본 구조와 이자 계산은 <a href="/blog/interest-calculator">예금 이자 계산기 글</a>에서도 확인할 수 있습니다. 이 글은 만기·금리·갈아타기 점검에 초점을 맞춥니다.',
     },
@@ -306,13 +306,13 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 한국은행 2027년 금통위 일정, 2026년 11월 26일 통화정책방향, 금융위원회 예금보호한도 1억 원 보도자료, 금융감독원 금융상품 한눈에를 확인해 작성했습니다. 기준금리 3.25%는 2026년 11월 26일 기준이며 2027년 2월 25일 결과는 미정입니다. 예금 금리와 보호 한도 예시는 가정이며, 실제 조건은 금융회사와 상품 약관에서 확인하세요. 공식 자료: <a href="' +
     BOK_SCHEDULE_URL +
-    '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금통위 일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금통위 일정</a>, <a href="' +
     BOK_DECISION_URL +
-    '" target="_blank" rel="noopener noreferrer">통화정책방향(2026.11.26.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">통화정책방향(2026.11.26.)</a>, <a href="' +
     FSC_LIMIT_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 예금보호한도 1억 원 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 예금보호한도 1억 원 안내</a>, <a href="' +
     FSC_START_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 시행 첫날 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 시행 첫날 안내</a>, <a href="' +
     FSS_FINLIFE_URL +
     '" target="_blank" rel="noopener noreferrer">금융감독원 금융상품 한눈에</a>.',
 };

@@ -16,8 +16,8 @@ const STD = [[60000000, 0.001, 0], [150000000, 0.0015, 30000], [300000000, 0.002
 const SPECIAL = [[60000000, 0.0005, 0], [150000000, 0.001, 30000], [300000000, 0.002, 120000], [Infinity, 0.0035, 420000]];
 
 const MODE_NOTE = {
-  A: '가정 A — 1세대 1주택 공정시장가액비율 특례(43~45%)와 세율 특례(0.05%p 인하·누진공제)가 2027년에도 이어지는 경우입니다. 2026년 12월 24일 기준 연장 법안은 국회 본회의 전이며, 2027년 비율은 시행령으로 따로 정해집니다.',
-  B: '가정 B — 특례가 이어지지 않아 일반 공정시장가액비율 60%와 표준세율이 적용되는 경우입니다. 현행 지방세법 제111조의2는 2026년 12월 28일까지 성립한 납세의무에 한정됩니다.',
+  A: '가정 A: 1세대 1주택 공정시장가액비율 특례(43~45%)와 세율 특례(0.05%p 인하·누진공제)가 2027년에도 이어지는 경우입니다. 2026년 12월 24일 기준 연장 법안은 국회 본회의 전이며, 2027년 비율은 시행령으로 따로 정해집니다.',
+  B: '가정 B: 특례가 이어지지 않아 일반 공정시장가액비율 60%와 표준세율이 적용되는 경우입니다. 현행 지방세법 제111조의2는 2026년 12월 28일까지 성립한 납세의무에 한정됩니다.',
 };
 
 export default function PropTaxCalculator() {
@@ -91,7 +91,7 @@ export default function PropTaxCalculator() {
         )}
       </div>
       <p className="calc-note">
-        ※ 가정에 따른 추정입니다. 실제 고지는 2027년 7월 지자체 고지서로 확인하세요. 2027년 공시가격은 아직 공시 전이므로 알고 있는 가격이나 가정값을 입력하고, 2027년 공정시장가액비율은 시행령으로 따로 정해지므로 결과와 달라질 수 있습니다. 세부담상한·감면·지역자원시설세·지자체별 요건은 반영하지 않습니다. <a href="/blog/2027-july-property-tax">2027년 7월 재산세 일정·납기</a> · <a href="/blog/2027-september-property-tax-second-half">9월 후반기 납기</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032971273" target="_blank" rel="noopener noreferrer">2026 비율 규정</a> · <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033362253" target="_blank" rel="noopener noreferrer">세율 특례 규정</a> · <a href="https://www.wetax.go.kr" target="_blank" rel="noopener noreferrer">위택스</a>
+        ※ 가정에 따른 추정입니다. 실제 고지는 2027년 7월 지자체 고지서로 확인하세요. 2027년 공시가격은 아직 공시 전이므로 알고 있는 가격이나 가정값을 입력하고, 2027년 공정시장가액비율은 시행령으로 따로 정해지므로 결과와 달라질 수 있습니다. 세부담상한·감면·지역자원시설세·지자체별 요건은 반영하지 않습니다. <a href="/blog/2027-july-property-tax">2027년 7월 재산세 일정·납기</a>, <a href="/blog/2027-september-property-tax-second-half">9월 후반기 납기</a>, <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032971273" target="_blank" rel="noopener noreferrer">2026 비율 규정</a>, <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033362253" target="_blank" rel="noopener noreferrer">세율 특례 규정</a>, <a href="https://www.wetax.go.kr" target="_blank" rel="noopener noreferrer">위택스</a>
       </p>
     </div>
   );

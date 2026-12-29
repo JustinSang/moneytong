@@ -76,9 +76,9 @@ const model = {
       note:
         '출처: <a href="' +
         FSS_DCC_URL +
-        '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 보도자료(2021.6.17.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 보도자료(2021.6.17.)</a>, <a href="' +
         KB_DCC_URL +
-        '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a>, <a href="' +
         SHINHAN_DCC_URL +
         '" target="_blank" rel="noopener noreferrer">신한카드 해외원화결제(DCC) 차단 안내</a>. 3~8%는 공식 안내 범위이며 특정 카드사의 2027년 수수료율로 단정하지 않습니다.',
     },
@@ -228,9 +228,9 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 금융감독원과 여신금융협회 2021년 6월 17일 DCC 보도자료, KB국민카드, 신한카드 공식 DCC 안내를 확인해 작성했습니다. 3~8%는 공식 안내 범위이고 카드사별 실제 수수료는 카드사에서 확인하세요. 2027년 카드사별 실제 DCC 수수료율, 차단 메뉴, 해외서비스 수수료는 다를 수 있습니다. 계산 예시와 계산기 결과는 DCC 수수료만 단순 계산한 가정입니다. 공식 자료: <a href="' +
     FSS_DCC_URL +
-    '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 DCC 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 DCC 보도자료</a>, <a href="' +
     KB_DCC_URL +
-    '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a>, <a href="' +
     SHINHAN_DCC_URL +
     '" target="_blank" rel="noopener noreferrer">신한카드 DCC 차단 안내</a>.',
 };

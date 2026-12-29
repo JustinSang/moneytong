@@ -79,9 +79,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_VAT_DUE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한(계속사업자)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한(계속사업자)</a>, <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
         LAW_VAT_DECREE_90_URL +
         '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a>. 2027년 1기 공급가액·납부세액은 개인별 실적에 따라 다르며, 실제 대상과 고지세액은 고지서·홈택스로 확인하세요.',
     },
@@ -98,11 +98,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_2027_10_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 10월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 10월 세무일정</a>, <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
         LAW_BASIC_5_URL +
-        '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a>, <a href="' +
         NTS_2026_1005_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a>. 2027년 10월 25일 월요일, 2027년 9월 30일 목요일은 2027년 달력 기준입니다.',
     },
@@ -123,9 +123,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_2027_10_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 10월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 10월 세무일정</a>, <a href="' +
         NTS_2026_1005_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a>, <a href="' +
         NTS_VAT_DUE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a>. 2027년 법인별 예정고지 대상·고지세액·미리채움 적용은 고지서·홈택스와 2027년 국세청 안내를 확인하세요.',
     },
@@ -142,11 +142,11 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제3항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제3항</a>, <a href="' +
         LAW_VAT_DECREE_90_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a>, <a href="' +
         NTS_VAT_DUE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a>, <a href="' +
         NTS_2026_1005_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a>. 2026년 대상 수는 2026년 사례이고 2027년 예상치가 아닙니다. 계산 예시는 가정입니다.',
     },
@@ -166,9 +166,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제3항 단서</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제3항 단서</a>, <a href="' +
         NTS_VAT_DUE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a>, <a href="' +
         NTS_2026_1005_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a>. 금액은 계산 구조를 보여 주기 위한 가정입니다.',
     },
@@ -190,9 +190,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_48_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제4항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조 제4항</a>, <a href="' +
         LAW_VAT_DECREE_90_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조 제6항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조 제6항</a>, <a href="' +
         NTS_2026_1005_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a>. 2027년 예정신고 선택 절차·신청 마감은 국세청 안내를 확인하세요.',
     },
@@ -212,7 +212,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_49_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a>, <a href="' +
         LAW_VAT_48_URL +
         '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>. 2028년 1월 25일 화요일은 2028년 달력과 법령 기준으로 계산한 날짜이며, 2028년 국세청 세무일정으로 확인이 필요합니다.',
     },
@@ -232,11 +232,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_2027_10_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 10월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 10월 세무일정</a>, <a href="' +
         NTS_2026_1005_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a>, <a href="' +
         NTS_2025_1013_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2025년 10월 13일 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2025년 10월 13일 안내</a>, <a href="' +
         LAW_VAT_DECREE_90_URL +
         '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조 제5항</a>. 2025년·2026년 날짜는 과거 사례이고 2027년 예정고지 납부기한은 고지서로 확인하세요.',
     },
@@ -375,21 +375,21 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2027년 10월 세무일정, 국세청 부가가치세 신고납부기한 안내, 국세청 2026년 10월 5일, 2025년 10월 13일 안내, 부가가치세법 제48조, 제49조, 부가가치세법 시행령 제90조, 국세기본법 제5조를 확인해 작성했습니다. 2027년 10월 25일 월요일, 2027년 9월 30일 목요일, 2028년 1월 25일 화요일은 달력 기준입니다. 2027년 예정고지서 발송일, 납부기한, 대상 수, 총 고지세액, 2027년 50만 원 미만, 간이과세자에서 일반과세자로의 전환 적용, 예정신고 선택 절차와 마감, 2027년 기한 연장과 세정지원, 2028년 국세청 세무일정은 확인이 필요합니다. 계산 예시는 모두 가정입니다. 공식 자료: <a href="' +
     NTS_2027_10_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 10월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 10월 세무일정</a>, <a href="' +
     NTS_VAT_DUE_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한</a>, <a href="' +
     NTS_2026_1005_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 10월 5일 보도자료</a>, <a href="' +
     NTS_2025_1013_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2025년 10월 13일 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2025년 10월 13일 안내</a>, <a href="' +
     LAW_VAT_48_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
     LAW_VAT_49_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a>, <a href="' +
     LAW_VAT_DECREE_90_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 시행령 제90조</a>, <a href="' +
     LAW_BASIC_5_URL +
-    '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a>, <a href="' +
     HOMETAX_URL +
     '" target="_blank" rel="noopener noreferrer">홈택스</a>.',
 };

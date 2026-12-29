@@ -91,7 +91,7 @@ const model = {
       prose: '일반 기준 본인부담률은 재가급여 15%, 시설급여 20%입니다. 법정 요건에 따라 본인부담금 감경이나 면제가 적용될 수 있으며, 대상자 유형에 따라 달라집니다. 비급여 항목과 급여 한도를 초과한 비용 등은 별도 부담이 생길 수 있으므로 본인부담률 하나만으로 총비용을 예상하지 마세요.',
       visual: {
         type: 'callout',
-        body: '<a href="' + NHIS_COPAY_URL + '" target="_blank" rel="noreferrer">국민건강보험공단 본인부담 안내</a> · <a href="' + NHIS_URL + '" target="_blank" rel="noreferrer">노인장기요양보험 공식 사이트</a>',
+        body: '<a href="' + NHIS_COPAY_URL + '" target="_blank" rel="noreferrer">국민건강보험공단 본인부담 안내</a>, <a href="' + NHIS_URL + '" target="_blank" rel="noreferrer">노인장기요양보험 공식 사이트</a>',
       },
       note: '※ “공단이 85%를 부담한다”는 말은 일반적인 급여 본인부담률을 설명하는 표현일 뿐, 국가 예산의 직접 보조나 모든 비용의 보전을 뜻하지 않습니다.',
     },
@@ -154,7 +154,7 @@ const model = {
     body: '등급, 이용할 서비스와 감경 자격에 따라 실제 비용은 다릅니다. 위 예시처럼 월 한도액의 15%를 본인부담으로 잡고, 감경 대상이면 공단 또는 장기요양기관에서 실제 부담액을 확인하십시오.',
   },
   byline:
-    '이 글은 머니통이 2026년 12월 23일 기준 보건복지부와 국민건강보험공단 공개 자료 및 관련 법령을 바탕으로 정리했습니다. 실제 등급, 이용 한도, 본인부담은 개인별 판정과 이용 내역에 따라 달라집니다. 공식 자료:' + MOHW_PDF_URL + ' · ' + NHIS_URL + ' · ' + NHIS_COPAY_URL + ' · ' + LAW_URL,
+    '이 글은 머니통이 2026년 12월 23일 기준 보건복지부와 국민건강보험공단 공개 자료 및 관련 법령을 바탕으로 정리했습니다. 실제 등급, 이용 한도, 본인부담은 개인별 판정과 이용 내역에 따라 달라집니다. 공식 자료:' + MOHW_PDF_URL + ', ' + NHIS_URL + ', ' + NHIS_COPAY_URL + ', ' + LAW_URL,
 };
 
 export default function LongTermCareInsurancePage() {

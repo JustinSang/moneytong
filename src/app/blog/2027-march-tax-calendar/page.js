@@ -105,7 +105,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_MAR_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>, <a href="' +
         NTS_FEB_2027_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>. 2027년 3월 2일·10일·25일·31일은 각각 화·수·목·수요일입니다. 결산월이 다른 법인의 법인세, 금융·보험 법인 교육세, 글로벌최저한세처럼 특정 법인에만 해당하는 항목은 이 표에서 뺐고 국세청 세무일정 원문에서 확인할 수 있습니다. 1월 일정은 <a href="/blog/2027-january-tax-calendar">2027년 1월 세금·신고 달력</a>에 정리해 두었습니다.',
     },
@@ -128,9 +128,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_MAR_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>, <a href="' +
         NTS_PAYSTMT_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 지급명세서 제출 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 지급명세서 제출 안내</a>, <a href="' +
         NTS_CRYPTO_OPERATOR_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 가상자산사업자 거래자료 제출 안내</a>. 지급명세서·간이지급명세서 기한은 2026년 12월 24일 국세청 안내 기준이며, 국세청이 기한을 연장하면 그 내용이 우선합니다.',
     },
@@ -146,15 +146,15 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_MAR_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>, <a href="' +
         NTS_CRYPTO_OPERATOR_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 가상자산사업자 거래자료 제출 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 가상자산사업자 거래자료 제출 안내</a>, <a href="' +
         LAW_INCOME_22151_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호, 2026.12.22 공포)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호, 2026.12.22 공포)</a>, <a href="' +
         YNA_CRYPTO_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 2일 본회의 통과 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 2일 본회의 통과 보도</a>, <a href="' +
         ETAXNEWS_CRYPTO_URL +
-        '" target="_blank" rel="noopener noreferrer">이택스뉴스 2026년 12월 3일 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">이택스뉴스 2026년 12월 3일 보도</a>, <a href="' +
         LAWL_CRYPTO_URL +
         '" target="_blank" rel="noopener noreferrer">로엘법무법인 2026년 12월 22일 개정 해설</a>. 세부 시행 내용은 기획재정부·국세청 후속 안내로 확인하세요.',
     },
@@ -177,9 +177,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_MAR_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>, <a href="' +
         NTS_PAYSTMT_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 지급명세서 제출 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 지급명세서 제출 안내</a>, <a href="' +
         NTS_SCHEDULE_PR_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고(2027년 연말정산 일정)</a>. 2027년 조기 지급일은 2026년 12월 24일 기준 미정입니다.',
     },
@@ -201,15 +201,15 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_CIT_RATE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 법인세 세율(2026년 이후)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 법인세 세율(2026년 이후)</a>, <a href="' +
         LAW_CIT_55_URL +
-        '" target="_blank" rel="noopener noreferrer">법인세법 제55조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">법인세법 제55조</a>, <a href="' +
         NTS_APR_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 4월 세무일정</a>, <a href="' +
         LAW_LOCAL_103_20_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제103조의20(법인지방소득세 세율)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제103조의20(법인지방소득세 세율)</a>, <a href="' +
         LAW_LOCAL_TAX_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제103조의23(신고기한)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제103조의23(신고기한)</a>, <a href="' +
         MOIS_LOCAL_CIT_URL +
         '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 4월 법인지방소득세 신고 안내</a>. 세율은 2026년 1월 1일 이후 개시 사업연도부터 적용되며, 지자체 조례에 따라 법인지방소득세율이 달라질 수 있습니다.',
     },
@@ -231,13 +231,13 @@ const model = {
       note:
         '출처: <a href="' +
         PENSION_ACT_88_URL +
-        '" target="_blank" rel="noopener noreferrer">국민연금법 제88조 및 부칙</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민연금법 제88조 및 부칙</a>, <a href="' +
         MOHW_LTC_CONFIRM_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 장기요양보험료율 시행령 의결 자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 장기요양보험료율 시행령 의결 자료</a>, <a href="' +
         MOHW_HEALTH_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 건강보험료율 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 건강보험료율 안내</a>, <a href="' +
         MOEL_MINWAGE_URL +
-        '" target="_blank" rel="noopener noreferrer">고용노동부 2027년 최저임금 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">고용노동부 2027년 최저임금 안내</a>, <a href="' +
         KOREA_22_URL +
         '" target="_blank" rel="noopener noreferrer">2026년 세제개편 요약(프리랜서 원천징수 2%)</a>. 항목별 자세한 계산은 <a href="/blog/2027-january-paystub">2027년 1월 월급명세서</a>, <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a>, <a href="/blog/2027-minimum-wage">2027년 최저임금</a> 글에 정리해 두었습니다.',
     },
@@ -260,7 +260,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_PENALTY_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 가산세 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 가산세 안내</a>, <a href="' +
         NTS_PAYSTMT_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 지급명세서 제출 안내(가산세·한도)</a>. 가산세는 신고·납부 상황과 위반 정도에 따라 달라지므로 실제 부과액은 홈택스와 세무 상담으로 확인하세요.',
     },
@@ -386,21 +386,21 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2027년 1~4월 세무일정, 지급명세서, 가산세, 법인세 세율 안내, 가상자산사업자 거래자료 제출 안내, 국세청 2026년 12월 16일 연말정산 보도참고, 법인세법과 지방세법, 소득세법 개정(법률 제22151호)과 관련 보도를 참고했습니다. 계산 예시는 모두 가정이며, 실제 세액은 과세표준, 공제, 감면, 지자체 조례에 따라 달라집니다. 공식 자료: <a href="' +
     NTS_MAR_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>, <a href="' +
     NTS_APR_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">4월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">4월 세무일정</a>, <a href="' +
     NTS_PAYSTMT_URL +
-    '" target="_blank" rel="noopener noreferrer">지급명세서 제출 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지급명세서 제출 안내</a>, <a href="' +
     NTS_PENALTY_URL +
-    '" target="_blank" rel="noopener noreferrer">가산세 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">가산세 안내</a>, <a href="' +
     NTS_CIT_RATE_URL +
-    '" target="_blank" rel="noopener noreferrer">법인세 세율</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">법인세 세율</a>, <a href="' +
     NTS_CRYPTO_OPERATOR_URL +
-    '" target="_blank" rel="noopener noreferrer">가상자산사업자 거래자료 제출 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">가상자산사업자 거래자료 제출 안내</a>, <a href="' +
     LAW_CIT_55_URL +
-    '" target="_blank" rel="noopener noreferrer">법인세법 제55조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">법인세법 제55조</a>, <a href="' +
     LAW_LOCAL_103_20_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제103조의20</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제103조의20</a>, <a href="' +
     LAW_INCOME_22151_URL +
     '" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호)</a>.',
 };

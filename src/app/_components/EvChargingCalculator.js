@@ -101,7 +101,7 @@ export default function EvChargingCalculator() {
         {out && out.msg}
         {out && out.chargingCost != null && (
           <div className="calc-breakdown">
-            <span>필요 전력량 (주행거리 ÷ 전비)<b>{out.monthlyKwh.toLocaleString()}kWh</b></span>
+            <span>필요 전력량 (주행거리를 전비로 나눈 값)<b>{out.monthlyKwh.toLocaleString()}kWh</b></span>
             <span>충전 단가 가정 ({out.rate.toLocaleString()}원/kWh)<b>{out.chargingCost.toLocaleString()}원/월</b></span>
             <span>비교용 가솔린 비용 가정 ({out.petrol.toLocaleString()}원/L · {out.petrolEfficiency}km/L)<b>{out.gasolineCost.toLocaleString()}원/월</b></span>
             <span className="calc-total">가솔린 시나리오와의 차이<b>{Math.abs(out.monthlyDifference).toLocaleString()}원/월 {out.monthlyDifference >= 0 ? '차이만큼 낮음' : '차이만큼 높음'}</b></span>
@@ -110,7 +110,7 @@ export default function EvChargingCalculator() {
         )}
       </div>
       <p className="calc-note">
-        ※ 단순 시나리오입니다: 월 주행거리 ÷ 차량 전비 × 입력한 kWh 단가로 계산하며 충전손실, 실제 계량량, 사업자·비회원·로밍 요금, 구독료와 할인은 반영하지 않습니다. 공공 단가는 정부 운영·협약 충전기에서 기후부 회원카드로 결제하는 적용범위의 예시입니다. 아파트·민간 충전은 실제 표시 단가를 직접 입력하세요. 휘발유 가격과 연비도 사용자가 입력한 비교 가정이며, 현재 평균가격이나 유지비 절감 보장이 아닙니다. 요금 적용조건은 <a href="https://www.mcee.go.kr/m/mob/board/read.do?boardId=1874650&boardMasterId=939&menuId=156" target="_blank" rel="noopener noreferrer">기후에너지환경부 안내</a>와 현장 사업자 가격표에서 확인하세요.
+        ※ 단순 시나리오입니다: 월 주행거리를 차량 전비로 나눈 뒤 입력한 kWh 단가를 곱해 계산하며 충전손실, 실제 계량량, 사업자·비회원·로밍 요금, 구독료와 할인은 반영하지 않습니다. 공공 단가는 정부 운영·협약 충전기에서 기후부 회원카드로 결제하는 적용범위의 예시입니다. 아파트·민간 충전은 실제 표시 단가를 직접 입력하세요. 휘발유 가격과 연비도 사용자가 입력한 비교 가정이며, 현재 평균가격이나 유지비 절감 보장이 아닙니다. 요금 적용조건은 <a href="https://www.mcee.go.kr/m/mob/board/read.do?boardId=1874650&boardMasterId=939&menuId=156" target="_blank" rel="noopener noreferrer">기후에너지환경부 안내</a>와 현장 사업자 가격표에서 확인하세요.
       </p>
     </div>
   );

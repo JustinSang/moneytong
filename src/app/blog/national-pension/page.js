@@ -83,7 +83,7 @@ const model = {
       prose: '예상수령액은 가입 이력과 소득 자료, 전체 평균소득과 개인별 기준소득월액, 가입 크레딧 및 연금 산식 등에 따라 달라집니다. 가입기간이나 보험료 한두 항목만으로 개인 예상액을 계산하기 어렵습니다. 국민연금공단 홈페이지의 예상연금 조회 서비스 또는 ‘내 곁에 국민연금’ 앱에서 본인 인증 후 확인하세요. 기준소득월액이 매년 7월에 바뀌는 방식과 2027년 7월 상한과 하한 고시 전 상태는 <a href="/blog/2027-july-national-pension-standard-income">2027년 7월 국민연금 기준소득월액 글</a>에서 확인할 수 있습니다.',
       visual: {
         type: 'callout',
-        body: '<a href="' + NPS_HOME + '" target="_blank" rel="noreferrer">국민연금공단 홈페이지·예상연금 조회</a> · <a href="' + NPS_CALC_URL + '" target="_blank" rel="noreferrer">공단 급여액 산정 안내</a>',
+        body: '<a href="' + NPS_HOME + '" target="_blank" rel="noreferrer">국민연금공단 홈페이지·예상연금 조회</a>, <a href="' + NPS_CALC_URL + '" target="_blank" rel="noreferrer">공단 급여액 산정 안내</a>',
       },
       note: '※ 예상액은 조회 시점의 자료와 가정을 반영한 값이며 실제 지급액은 향후 가입과 소득 및 제도 변경에 따라 달라질 수 있습니다.',
     },
@@ -150,7 +150,7 @@ const model = {
     body: '연금 선택은 개인별 가입기간, 소득, 생활 상황에 따라 결과가 다릅니다. 국민연금공단 조회 서비스와 상담을 활용하세요.',
   },
   byline:
-    '이 글은 2026년 12월 23일 기준 국민연금공단 공개 자료와 관련 법령을 바탕으로 정리했습니다. 실제 예상액과 감액 여부는 개인 자료와 적용 규정에 따라 달라집니다. 공식 자료:' + NPS_OLD_AGE_URL + ' · ' + NPS_EARLY_LATE_URL + ' · ' + NPS_CALC_URL + ' · ' + LAW_URL,
+    '이 글은 2026년 12월 23일 기준 국민연금공단 공개 자료와 관련 법령을 바탕으로 정리했습니다. 실제 예상액과 감액 여부는 개인 자료와 적용 규정에 따라 달라집니다. 공식 자료:' + NPS_OLD_AGE_URL + ', ' + NPS_EARLY_LATE_URL + ', ' + NPS_CALC_URL + ', ' + LAW_URL,
 };
 
 export default function NationalPensionPage() {

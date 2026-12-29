@@ -79,9 +79,9 @@ const model = {
       note:
         '출처: <a href="' +
         CREDIT_FINANCE_LAW_16_URL +
-        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조</a>, <a href="' +
         CREDIT_FINANCE_DECREE_URL +
-        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 시행령 제6조의9</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 시행령 제6조의9</a>, <a href="' +
         SHINHAN_TERMS_URL +
         '" target="_blank" rel="noopener noreferrer">신용카드 개인회원 표준약관(2026년 5월 12일 시행)</a>. 약관은 카드사별로 게시본이 다를 수 있어 이용 카드사 약관을 함께 확인하세요.',
     },
@@ -101,7 +101,7 @@ const model = {
       note:
         '출처: <a href="' +
         CREDIT_FINANCE_LAW_16_URL +
-        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조 제1항·제4항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조 제1항·제4항</a>, <a href="' +
         FSC_CARD_QA_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 [카드사용] 관련 문답</a>. 이용정지·재발급 방법은 카드사별 안내를 따릅니다.',
     },
@@ -117,7 +117,7 @@ const model = {
       note:
         '출처: <a href="' +
         CREDIT_FINANCE_DECREE_URL +
-        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 시행령 제6조의9</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 시행령 제6조의9</a>, <a href="' +
         SHINHAN_TERMS_URL +
         '" target="_blank" rel="noopener noreferrer">현행 신용카드 개인회원 표준약관 제40조</a>. 날짜 계산은 가정 예시이며, 실제 포함 여부는 거래 시각과 카드사 조사로 확인해야 합니다.',
     },
@@ -140,13 +140,13 @@ const model = {
       note:
         '출처: <a href="' +
         SHINHAN_TERMS_URL +
-        '" target="_blank" rel="noopener noreferrer">신한카드 신용카드 개인회원 표준약관(2026년 5월 12일 시행)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">신한카드 신용카드 개인회원 표준약관(2026년 5월 12일 시행)</a>, <a href="' +
         SAMSUNG_TERMS_URL +
-        '" target="_blank" rel="noopener noreferrer">삼성카드 개인회원 약관</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">삼성카드 개인회원 약관</a>, <a href="' +
         BC_TERMS_URL +
-        '" target="_blank" rel="noopener noreferrer">비씨카드 개인회원 약관</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">비씨카드 개인회원 약관</a>, <a href="' +
         FSC_CARD_QA_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2012년 문답</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2012년 문답</a>, <a href="' +
         FSC_CARD_BLOG_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 2022년 공식 블로그</a>. 과거 안내의 예외 목록을 현행 조항처럼 인용하지 마세요.',
     },
@@ -162,9 +162,9 @@ const model = {
       note:
         '출처: <a href="' +
         SHINHAN_TERMS_URL +
-        '" target="_blank" rel="noopener noreferrer">신한카드 현행 표준약관 제40조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">신한카드 현행 표준약관 제40조</a>, <a href="' +
         SAMSUNG_TERMS_URL +
-        '" target="_blank" rel="noopener noreferrer">삼성카드 현행 개인회원 약관 제40조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">삼성카드 현행 개인회원 약관 제40조</a>, <a href="' +
         BC_TERMS_URL +
         '" target="_blank" rel="noopener noreferrer">비씨카드 현행 개인회원 약관 제40조</a>. 수수료 부과 여부와 금액은 청구 전 카드사에 확인하세요.',
     },
@@ -186,9 +186,9 @@ const model = {
       note:
         '출처: <a href="' +
         CREDIT_FINANCE_LAW_16_URL +
-        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조 제10항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조 제10항</a>, <a href="' +
         SHINHAN_TERMS_URL +
-        '" target="_blank" rel="noopener noreferrer">현행 표준약관 제39조·제40조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">현행 표준약관 제39조·제40조</a>, <a href="' +
         FSC_COMPLAINT_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 민원신청 안내</a>. 이의제기 기한과 분쟁조정 절차는 카드사 안내와 개별 약관으로 다시 확인하세요.',
     },
@@ -215,11 +215,11 @@ const model = {
       note:
         '출처: <a href="' +
         CREDIT_FINANCE_LAW_16_URL +
-        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조</a>, <a href="' +
         SHINHAN_TERMS_URL +
-        '" target="_blank" rel="noopener noreferrer">현행 표준약관 제39조·제40조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">현행 표준약관 제39조·제40조</a>, <a href="' +
         FSC_COMPLAINT_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 민원신청</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 민원신청</a>, <a href="' +
         FSS_COMPLAINT_URL +
         '" target="_blank" rel="noopener noreferrer">금융감독원 금융민원 신청</a>.',
     },
@@ -233,7 +233,7 @@ const model = {
       ['1. 신고 접수일(가정)', '2026년 12월 24일', '2026-12-24'],
       ['2. 60일 전 날짜(가정)', '2026-12-24 − 60일', '2026-10-25'],
       ['3. 2026-10-24 결제(가정)', '60일 전보다 하루 앞', '기간 밖'],
-      ['4. 2026-10-25 결제(가정)', '60일 전 당일', '기간 경계 — 포함 여부·책임은 카드사 확인'],
+      ['4. 2026-10-25 결제(가정)', '60일 전 당일', '기간 경계. 포함 여부·책임은 카드사 확인'],
       ['5. 2026-11-10 결제(가정)', '60일 전 이후', '예외가 없으면 보상 신청 검토 대상'],
       ['6. 2026-12-24 신고 접수 후 결제(가정)', '법 제16조 제1항', '카드사가 책임지는 원칙'],
     ],
@@ -301,19 +301,19 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 여신전문금융업법 제16조, 제70조, 같은 법 시행령 제6조의9, 금융위원회 카드사용 문답, 공식 블로그, 민원신청 안내, 그리고 2026년 5월 12일 시행 신용카드 개인회원 표준약관 제39조, 제40조를 확인해 작성했습니다. 약관 조항은 신한카드, 삼성카드, 비씨카드가 게시한 현행 개인회원 약관을 대조했습니다. 보상 여부와 회원 부담은 거래별 사실관계와 카드사 조사에 따라 달라지며, 이 글은 일반적인 절차 안내입니다. 공식 자료: <a href="' +
     CREDIT_FINANCE_LAW_16_URL +
-    '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">여신전문금융업법 제16조</a>, <a href="' +
     CREDIT_FINANCE_DECREE_URL +
-    '" target="_blank" rel="noopener noreferrer">시행령 제6조의9</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">시행령 제6조의9</a>, <a href="' +
     FSC_CARD_QA_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 [카드사용] 문답</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 [카드사용] 문답</a>, <a href="' +
     FSC_CARD_BLOG_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 공식 블로그</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 공식 블로그</a>, <a href="' +
     SHINHAN_TERMS_URL +
-    '" target="_blank" rel="noopener noreferrer">신용카드 개인회원 표준약관(2026년 5월 12일 시행)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">신용카드 개인회원 표준약관(2026년 5월 12일 시행)</a>, <a href="' +
     SAMSUNG_TERMS_URL +
-    '" target="_blank" rel="noopener noreferrer">삼성카드 개인회원 약관</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">삼성카드 개인회원 약관</a>, <a href="' +
     BC_TERMS_URL +
-    '" target="_blank" rel="noopener noreferrer">비씨카드 개인회원 약관</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">비씨카드 개인회원 약관</a>, <a href="' +
     FSC_COMPLAINT_URL +
     '" target="_blank" rel="noopener noreferrer">금융위원회 민원신청 안내</a>.',
 };

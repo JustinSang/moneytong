@@ -87,7 +87,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_107_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제107조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제107조</a>, <a href="' +
         MOIS_2024_URL +
         '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 7월 재산세 부과 설명자료</a>. 6월 1일 이후 매매·상속·증여의 개별 정산 기준은 계약과 사실관계에 따라 달라질 수 있습니다.',
     },
@@ -109,9 +109,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_115_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a>, <a href="' +
         FRAMEWORK_24_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a>, <a href="' +
         SEOCHO_URL +
         '" target="_blank" rel="noopener noreferrer">서초구 지방세 납부기한 연장 안내</a>. 2027년 날짜와 요일은 2027년 달력 기준입니다.',
     },
@@ -131,9 +131,9 @@ const model = {
       note:
         '모두 가정입니다. <a href="' +
         LAW_118_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a>, <a href="' +
         ENFORCEMENT_116_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 시행령 제116조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 시행령 제116조</a>, <a href="' +
         GOV24_URL +
         '" target="_blank" rel="noopener noreferrer">정부24 재산세 분할납부 신청 안내</a> 기준입니다. 2027년 적용 여부와 실제 분할 기한은 2027년 고지서·지자체 안내로 확인하세요.',
     },
@@ -173,13 +173,13 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_111_2_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a>, <a href="' +
         MOIS_2026_PLAN_URL +
-        '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안 보도자료</a>, <a href="' +
         KOREA_2026_PLAN_URL +
-        '" target="_blank" rel="noopener noreferrer">정책브리핑 2026년 지방세제 개편안</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">정책브리핑 2026년 지방세제 개편안</a>, <a href="' +
         YONHAP_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026.12.21.</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026.12.21.</a>, <a href="' +
         ILGAN_URL +
         '" target="_blank" rel="noopener noreferrer">일간경기 2026.12.23.</a>. 2027년 1세대 1주택 특례는 2026년 12월 24일 기준 확정 전입니다.',
     },
@@ -236,11 +236,11 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_115_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a>, <a href="' +
         LAW_118_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a>, <a href="' +
         LAW_111_2_URL +
-        '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a>, <a href="' +
         FRAMEWORK_24_URL +
         '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a>.',
     },
@@ -357,21 +357,21 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 지방세법 제107조, 제115조, 제118조, 제111조의2, 지방세법 시행령 제116조, 지방세기본법 제24조, 행정안전부 2024년 7월 재산세 부과 설명자료, 행정안전부 2026년 지방세제 개편안, 연합뉴스 2026년 12월 21일 보도, 일간경기 2026년 12월 23일 보도를 확인해 작성했습니다. 2027년 7월 31일 토요일이 8월 2일 월요일로 연장, 9월 30일 목요일 순연 없음, 6월 1일 화요일은 2027년 달력 기준입니다. 2027년 공시가격, 공정시장가액비율, 7월 고지액, 세부담 상한, 지자체 감면, 1세대 1주택 특례 연장 여부, 2027년 7월분 분할납부 실제 기한은 확인이 필요합니다. 계산 예시는 모두 가정입니다. 공식 자료: <a href="' +
     LAW_107_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제107조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제107조</a>, <a href="' +
     LAW_115_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제115조</a>, <a href="' +
     LAW_118_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제118조</a>, <a href="' +
     ENFORCEMENT_116_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 시행령 제116조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 시행령 제116조</a>, <a href="' +
     FRAMEWORK_24_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세기본법 제24조</a>, <a href="' +
     LAW_111_2_URL +
-    '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">지방세법 제111조의2</a>, <a href="' +
     MOIS_2024_URL +
-    '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 7월 재산세 부과 설명자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">행정안전부 2024년 7월 재산세 부과 설명자료</a>, <a href="' +
     MOIS_2026_PLAN_URL +
-    '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">행정안전부 2026년 지방세제 개편안</a>, <a href="' +
     GOV24_URL +
     '" target="_blank" rel="noopener noreferrer">정부24 재산세 분할납부 신청</a>.',
 };

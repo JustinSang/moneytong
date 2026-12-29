@@ -71,7 +71,7 @@ const model = {
           ['<strong>연 4.5%</strong>', '450,000원', '69,300원', '<strong>380,700원</strong>'],
         ],
       },
-      note: '※ 15.4%는 소득세 14%와 지방소득세 1.4%를 합한 일반과세의 단순 계산 가정입니다. 비과세종합저축은 65세 이상이라는 이유만으로 가입되는 것이 아니며 법정 대상, 한도, 제한을 별도로 확인해야 합니다. ISA 비과세도 이 계산기의 일반과세와 다른 제도이므로, 2027년 1월 1일 시행되는 생산적금융 ISA의 조건은 <a href="/blog/2027-productive-finance-isa">생산적금융 ISA 가입 전 6가지</a>에서 확인하세요. 이자소득 비과세가 적용되는 청년 자산형성 상품은 <a href="/blog/2027-youth-future-savings-3rd">2027년 청년미래적금 3차 모집과 기여금 15%, 25%</a>에서 확인할 수 있습니다. <a href="' + INTEREST_TAX_URL + '" target="_blank" rel="noopener noreferrer">소득세법 제129조</a> · <a href="' + LOCAL_TAX_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제103조의13</a> · <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">조세특례제한법 제88조의2</a>',
+      note: '※ 15.4%는 소득세 14%와 지방소득세 1.4%를 합한 일반과세의 단순 계산 가정입니다. 비과세종합저축은 65세 이상이라는 이유만으로 가입되는 것이 아니며 법정 대상, 한도, 제한을 별도로 확인해야 합니다. ISA 비과세도 이 계산기의 일반과세와 다른 제도이므로, 2027년 1월 1일 시행되는 생산적금융 ISA의 조건은 <a href="/blog/2027-productive-finance-isa">생산적금융 ISA 가입 전 6가지</a>에서 확인하세요. 이자소득 비과세가 적용되는 청년 자산형성 상품은 <a href="/blog/2027-youth-future-savings-3rd">2027년 청년미래적금 3차 모집과 기여금 15%, 25%</a>에서 확인할 수 있습니다. <a href="' + INTEREST_TAX_URL + '" target="_blank" rel="noopener noreferrer">소득세법 제129조</a>, <a href="' + LOCAL_TAX_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제103조의13</a>, <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">조세특례제한법 제88조의2</a>',
     },
     {
       h2: '예금 보호, 세제, 건강보험 판정은 각각 별도 확인',
@@ -79,7 +79,7 @@ const model = {
       visual: {
         type: 'callout',
         tone: 'warn',
-        body: '<b>예금자보호</b><br />• 2025년 9월 1일부터 보호한도는 금융회사별 1억원이며, 보호 대상 원금과 이자를 합산합니다. 모든 금융상품이 보호되는 것은 아닙니다. <a href="' + DEPOSIT_PROTECTION_URL + '" target="_blank" rel="noopener noreferrer">금융위원회 안내</a><br /><br /><b>세금과 건강보험</b><br />• 금융소득종합과세와 건강보험 피부양자 자격은 서로 다른 제도입니다. 피부양자는 소득 합계·재산 및 관계 등 현행 요건을 함께 심사하므로 특정 이자액만으로 즉시 자격 상실이나 보험료를 단정할 수 없습니다. <a href="' + HEALTH_DEPENDENT_URL + '" target="_blank" rel="noopener noreferrer">건강보험 시행규칙 별표 1의2</a>를 확인하세요.<br /><br /><b>비과세·상호금융 예탁금</b><br />• 비과세종합저축은 연령만으로 가입 자격이 생기지 않으며 법정 대상·한도·최근 금융소득종합과세 이력 제한 등이 적용됩니다. 상호금융 예탁금도 가입연도와 대상에 따라 달라져, 일반적으로 2026 신규 가입분 5%, 2027년 이후 신규 가입분 9% 과세 규정이 있습니다. 계산기에는 이 제도를 반영하지 않습니다. <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">비과세종합저축 법령</a> · <a href="' + COOP_DEPOSIT_URL + '" target="_blank" rel="noopener noreferrer">조합등예탁금 법령</a> · <a href="' + COOP_LIMIT_URL + '" target="_blank" rel="noopener noreferrer">가입 제한</a>',
+        body: '<b>예금자보호</b><br />• 2025년 9월 1일부터 보호한도는 금융회사별 1억원이며, 보호 대상 원금과 이자를 합산합니다. 모든 금융상품이 보호되는 것은 아닙니다. <a href="' + DEPOSIT_PROTECTION_URL + '" target="_blank" rel="noopener noreferrer">금융위원회 안내</a><br /><br /><b>세금과 건강보험</b><br />• 금융소득종합과세와 건강보험 피부양자 자격은 서로 다른 제도입니다. 피부양자는 소득 합계·재산 및 관계 등 현행 요건을 함께 심사하므로 특정 이자액만으로 즉시 자격 상실이나 보험료를 단정할 수 없습니다. <a href="' + HEALTH_DEPENDENT_URL + '" target="_blank" rel="noopener noreferrer">건강보험 시행규칙 별표 1의2</a>를 확인하세요.<br /><br /><b>비과세·상호금융 예탁금</b><br />• 비과세종합저축은 연령만으로 가입 자격이 생기지 않으며 법정 대상·한도·최근 금융소득종합과세 이력 제한 등이 적용됩니다. 상호금융 예탁금도 가입연도와 대상에 따라 달라져, 일반적으로 2026 신규 가입분 5%, 2027년 이후 신규 가입분 9% 과세 규정이 있습니다. 계산기에는 이 제도를 반영하지 않습니다. <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">비과세종합저축 법령</a>, <a href="' + COOP_DEPOSIT_URL + '" target="_blank" rel="noopener noreferrer">조합등예탁금 법령</a>, <a href="' + COOP_LIMIT_URL + '" target="_blank" rel="noopener noreferrer">가입 제한</a>',
       },
     },
     {

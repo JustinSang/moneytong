@@ -69,7 +69,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_PRESS_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.8.13.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.8.13.)</a>, <a href="' +
         FSC_POLICY_PDF_URL +
         '" target="_blank" rel="noopener noreferrer">「부동산 시장 안정을 위한 금융 종합대책」 정책 원문</a>. 시행일은 2027년 1월 1일로 발표됐으며, 2026년 12월 24일 기준 시행 전입니다. 실제 적용은 보증기관 내규와 금융회사 안내를 확인하세요.',
     },
@@ -89,7 +89,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_POLICY_PDF_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 「부동산 시장 안정을 위한 금융 종합대책」</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 「부동산 시장 안정을 위한 금융 종합대책」</a>, <a href="' +
         FSC_GUIDANCE_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 행정지도 「주택담보대출에 대한 리스크 관리 기준」(2026.8.28. 게시)</a>. 세 조건을 모두 충족해야 제한 대상이며, 개별 주택 수·실거주 이력 판정은 보증기관 확인이 필요합니다.',
     },
@@ -129,7 +129,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_POLICY_PDF_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 「부동산 시장 안정을 위한 금융 종합대책」</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 「부동산 시장 안정을 위한 금융 종합대책」</a>, <a href="' +
         FSC_GUIDANCE_URL +
         '" target="_blank" rel="noopener noreferrer">금융위원회 행정지도(2026.8.28. 게시)</a>. 예외 인정 여부와 필요 서류는 금융회사·보증기관 심사에 따라 달라질 수 있습니다.',
     },
@@ -275,9 +275,9 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 금융위원회 2026년 8월 13일 보도자료, 「부동산 시장 안정을 위한 금융 종합대책」 정책 원문, 2026년 8월 28일 행정지도를 확인해 작성했습니다. 2027년 1월 1일 시행 예정이며, 2026년 12월 24일 기준 시행 전입니다. 2027년 이전 체결 대출의 2027년 이후 만기연장과 개별 경과조치는 미확인입니다. 보증금액 예시는 가정이며 실제 조건은 금융회사와 보증기관에서 확인하세요. 공식 자료: <a href="' +
     FSC_PRESS_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.8.13.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 보도자료(2026.8.13.)</a>, <a href="' +
     FSC_POLICY_PDF_URL +
-    '" target="_blank" rel="noopener noreferrer">부동산 시장 안정을 위한 금융 종합대책</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부동산 시장 안정을 위한 금융 종합대책</a>, <a href="' +
     FSC_GUIDANCE_URL +
     '" target="_blank" rel="noopener noreferrer">주택담보대출에 대한 리스크 관리 기준 행정지도</a>.',
 };
