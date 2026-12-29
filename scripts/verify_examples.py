@@ -6,7 +6,7 @@
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
@@ -310,6 +310,10 @@ EXPECT = {
     "2027-seollal-holiday-pay": [
         "10,700원", "85,600원", "42,800원", "214,000원", "299,600원", "256,800원",
         "128,400원", "2,236,300원", "250%", "150%",
+    ],
+    "2027-march1-holiday-pay": [
+        "10,700원", "85,600원", "214,000원", "235,400원", "53,500원", "133,750원",
+        "128,400원", "2,236,300원", "250%", "150%", "200%",
     ],
     "2027-seollal-bank-atm": [
         "2월 6일", "2월 9일", "4일", "2월 10일", "250원", "500원", "0원", "2회", "20회",
@@ -925,7 +929,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -1882,6 +1886,36 @@ check("개인정보보호위원회" in dp_text and "미확인" in dp_text and "�
       "data-portability-right: 출처·미확인 안내 없음")
 check('href="/blog/2027-data-portability-right"' in pages.get("credit-card-loss-report-guide", ""),
       "credit-card-loss-report-guide: 전송요구권 새 글 링크 없음")
+# 2027년 3·1절 연휴 알바 수당 빌드 HTML 확인.
+m1_raw = pages.get("2027-march1-holiday-pay", "")
+m1_text = html.unescape(re.sub(r"<[^>]+>", " ", m1_raw))
+m1_text = re.sub(r"\s+", " ", m1_text)
+check("2027년 3·1절 연휴 알바 수당: 월요일이라 대체공휴일 없음, 유급휴일은 3월 1일 하루" in m1_raw
+      and "3월 1일(월)" in m1_text and "2월 27일(토)" in m1_text,
+      "march1-holiday-pay: 제목·3·1절 연휴 날짜 문구 없음")
+for token in ["2월 28일(일)", "3월 2일(화)", "대체공휴일", "국경일", "5인 이상", "5인 미만", "15시간", "소정근로일",
+              "85,600원", "53,500원", "214,000원", "235,400원", "128,400원", "133,750원", "250%", "150%",
+              "유급휴일수당", "주휴일", "노동절", "미확인", "1350", "근로기준법", "관공서의 공휴일에 관한 규정",
+              "우주항공청", "10,700원"]:
+    check(token in m1_text, f"march1-holiday-pay: 본문에 '{token}' 없음")
+check("2027년 3·1절 연휴 알바 수당, 많이 묻는 7가지" in m1_text
+      and all(f"Q{i}." in m1_text for i in range(1, 8)),
+      "march1-holiday-pay: FAQ 7문항 확인 실패")
+check(m1_raw.count('class="rel-card"') >= 6, "march1-holiday-pay: 관련 글 카드 6개 미만")
+check("2027년 3·1절 연휴 알바 수당, 함께 확인할 글" in m1_text and "2026-12-30" in m1_raw,
+      "march1-holiday-pay: 관련 글 제목·수정일 없음")
+check("/images/2027-march1-holiday-pay-hero.webp" in m1_raw
+      and "/images/og-2027-march1-holiday-pay.png" in m1_raw,
+      "march1-holiday-pay: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-seollal-holiday-pay", "/blog/2027-minimum-wage", "/blog/2027-january-paystub",
+             "/blog/2027-january-changes", "/blog/2027-employment-insurance-80man", "/blog/salary-calculator"]:
+    check(f'href="{link}"' in m1_raw, f"march1-holiday-pay: 내부링크 {link} 없음")
+check("고용노동부" in m1_text and "임시공휴일" in m1_text and "미확인" in m1_text,
+      "march1-holiday-pay: 출처·미확인 안내 없음")
+check('href="/blog/2027-march1-holiday-pay"' in pages.get("2027-january-changes", ""),
+      "2027-january-changes: 3·1절 연휴 알바 수당 새 글 링크 없음")
+check("머니통 2027 가이드 78편" in pages.get("2027-january-changes", ""),
+      "2027-january-changes: 가이드 78편 문구 없음")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
