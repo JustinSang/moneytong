@@ -2211,6 +2211,108 @@ check(4_800_000 * 17 // 100 == 816_000 and 816_000 * 2 == 1_632_000
       and 36_000_000 - 4_000_000 == 32_000_000 and 2_400_000 * 15 // 100 == 360_000
       and 130_909 + 600_000 + 360_000 + 250_000 == 1_340_909 and 55 - 25 == 30,
       f"{GUIDE_SLUG}: 보강 계산 불일치")
+# 전기차 충전 요금 계산기 보강(2026-12-30): 월 1,000km 계산 예시, 회원·비회원 차이, 집 충전 증분, 연간 유지비, 할인, 요금 확인 절차
+ev_raw = pages.get("ev-charging-calculator", "")
+ev_art = re.search(r"<article[^>]*>(.*?)</article>", ev_raw, re.S)
+ev_body = ev_art.group(1) if ev_art else ""
+ev_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ev_body)))
+check("최종 업데이트: 2026-12-30" in ev_text, "ev-charging-calculator: 수정일 2026-12-30 없음")
+check('class="status-badge"' in ev_raw and "2026년 12월 30일 기준" in ev_text,
+      "ev-charging-calculator: 2027년 변경 발표 미확인 배지 없음")
+EV_NEW_HEADINGS = ["월 1,000km 기준 충전비 계산 예시: 완속, 급속, 초급속과 집 충전",
+                   "전기차 연간 유지비 비교: 충전비와 자동차세를 가솔린과 나란히",
+                   "전기차 충전요금 할인: 기후부 회원카드와 카드사 할인",
+                   "충전소별 요금 확인 방법: 충전 전 단가와 충전 후 영수증"]
+EV_HEADINGS = ["2026년 공공 충전요금 5단계 개편 완벽 정리",
+               "내 전기차 충전 요금은 얼마? 바로 계산해 보기",
+               EV_NEW_HEADINGS[0],
+               "급속 충전 구독은 상품과 충전소 조건을 먼저 확인하세요",
+               "내연기관(가솔린) 대비 유지비는 얼마나 아낄까?",
+               EV_NEW_HEADINGS[1],
+               "충전 요금을 확인할 때 살펴볼 3가지",
+               EV_NEW_HEADINGS[2],
+               EV_NEW_HEADINGS[3],
+               "2026년 4월 16일 한전 충전전력요금 개편",
+               "2026년 가을 한시 할인은 10월 31일 종료, 2027년은 미확인",
+               "출력 경계 30kW, 50kW, 100kW, 200kW에서 단가가 뛴다",
+               "공공 충전요금은 세 겹 구조입니다",
+               "충전 요금은 어디서 확인하나",
+               "흔히 헷갈리는 3가지"]
+ev_pos = [ev_text.find(h) for h in EV_HEADINGS]
+check(all(p >= 0 for p in ev_pos) and len(set(ev_pos)) == len(EV_HEADINGS),
+      "ev-charging-calculator: 기존 섹션과 새 섹션 15개 제목 확인 실패")
+for heading in EV_NEW_HEADINGS:
+    check(heading in ev_text, f"ev-charging-calculator: 새 섹션 제목 '{heading}' 없음")
+for token in ["59,000원", "61,440원", "65,120원", "69,680원", "78,620원",
+              "708,000원", "737,280원", "781,440원", "836,160원", "943,440원",
+              "19,620원", "235,440원", "13,500원", "162,000원",
+              "118,000원", "69,400원", "89,600원", "51,800원", "94,000원",
+              "23,670원", "46,970원", "234.85원", "563,640원", "73,620원", "368.1원", "883,440원",
+              "217,800원", "144,360원", "102,000원", "175,440원",
+              "1,523,077원", "130,000원", "520,000원", "911,440원", "693,640원", "2,043,077원",
+              "1,131,637원", "1,349,437원", "741,637원", "959,437원", "390,000원",
+              "140만 원", "2026년 12월 31일", "2027년 12월 31일", "제66조", "제127조",
+              "19,536원", "32,560원", "45,584원", "45,120원",
+              "1661-9408", "1661-0970", "106개사", "230~490원", "98.1원",
+              "2026년 12월 30일 기준", "2027년 공공 충전요금 변경 발표는 확인되지 않았습니다"]:
+    check(token in ev_text, f"ev-charging-calculator: 보강 본문에 '{token}' 없음")
+check("전기차 충전 요금, 많이 묻는 9가지" in ev_text and all(f"Q{i}." in ev_text for i in range(1, 10))
+      and ev_body.count('class="faq-item"') == 9, "ev-charging-calculator: FAQ 9문항 확인 실패")
+for q in ["Q7. 월 1,000km를 주행하면 충전비가 얼마인가요?",
+          "Q8. 충전요금 할인 카드는 어떻게 신청하나요?",
+          "Q9. 2027년에도 한시 할인이 이어지나요?"]:
+    check(q in ev_text, f"ev-charging-calculator: FAQ 문항 '{q}' 없음")
+check(ev_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "ev-charging-calculator: 관련 글 카드가 6개가 아님")
+for link in ["/blog/car-tax-calculator", "/blog/electricity-bill", "/blog/contract-power-calculator",
+             "/blog/2027-car-tax-prepayment", "/blog/2027-january-changes", "/blog/2027-january-tax-calendar"]:
+    check(f'href="{link}"' in ev_raw, f"ev-charging-calculator: 관련 글 링크 {link} 없음")
+for source in ["ev.or.kr/nportal/evcarInfo/initEvcarChargePriceV2.do",
+               "ev.or.kr/nportal/evcarInfo/selectEvcarStationPriceExcel.do",
+               "ev.or.kr/nportal/mngInqire/initMemberCardApplicationAction2.do",
+               "ev.or.kr/nportal/partcptn/initChargeCrgDscntUnaplcnReportAction.do",
+               "shinhancard.com/pconts/html/card/apply/credit/1188380_2207.html",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp",
+               "law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1000891065",
+               "mcee.go.kr/m/mob/board/read.do?boardId=1874650"]:
+    check(source in html.unescape(ev_raw), f"ev-charging-calculator: 공식 출처 {source} 없음")
+# 기존 제목('완벽 정리')과 기존 문구('확정')가 있어 금지어 검사는 새로 쓴 섹션과 Q7~Q9에만 적용한다.
+ev_sorted = sorted((ev_text.find(h), h) for h in EV_HEADINGS)
+ev_chunks = []
+for ev_i, (ev_start, ev_h) in enumerate(ev_sorted):
+    if ev_h in EV_NEW_HEADINGS:
+        ev_end = ev_sorted[ev_i + 1][0] if ev_i + 1 < len(ev_sorted) else len(ev_text)
+        ev_chunks.append(ev_text[ev_start:ev_end])
+ev_q7 = ev_text.find("Q7. 월 1,000km를 주행하면 충전비가 얼마인가요?")
+ev_qend = ev_text.find("전기차 유지비를 함께 계산하기")
+check(ev_q7 >= 0 and ev_qend > ev_q7, "ev-charging-calculator: FAQ Q7~Q9 구간 확인 실패")
+ev_new_text = " ".join(ev_chunks) + " " + ev_text[ev_q7:ev_qend]
+check(all(word not in ev_new_text for word in ("확정", "무조건", "완벽")),
+      "ev-charging-calculator: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽') 있음")
+check(electricity(150, False)["total"] == 23670 and electricity(350, False)["total"] == 70640
+      and electricity(550, False)["total"] == 144260
+      and electricity(350, False)["total"] - electricity(150, False)["total"] == 46970,
+      "ev-charging-calculator: 주택용 충전 증분 재계산 불일치")
+check(round(200 * 295.0) == 59000 and round(200 * 307.2) == 61440 and round(200 * 325.6) == 65120
+      and round(200 * 348.4) == 69680 and round(200 * 393.1) == 78620
+      and 78620 - 59000 == 19620 and 19620 * 12 == 235440
+      and 78620 - 65120 == 13500 and 13500 * 12 == 162000
+      and 200 * 590 == 118000 and 200 * 347 == 69400 and 200 * 448 == 89600
+      and 200 * 470 == 94000 and 200 * 259 == 51800
+      and 89600 - 69400 == 20200 and 94000 - 51800 == 42200
+      and 70640 - 23670 == 46970 and 144260 - 70640 == 73620
+      and 46970 * 12 == 563640 and 73620 * 12 == 883440
+      and 46970 / 200 == 234.85 and round(73620 / 200, 1) == 368.1
+      and 781440 - 563640 == 217800 and 708000 - 563640 == 144360
+      and 883440 - 781440 == 102000 and 883440 - 708000 == 175440
+      and round(12000 / 13 * 1650) == 1523077
+      and 781440 + 130000 == 911440 and 563640 + 130000 == 693640 and 1523077 + 520000 == 2043077
+      and 2043077 - 911440 == 1131637 and 2043077 - 693640 == 1349437
+      and 1523077 - 781440 == 741637 and 1523077 - 563640 == 959437 and 520000 - 130000 == 390000
+      and round(65120 * 0.3) == 19536 and round(65120 * 0.5) == 32560
+      and 65120 - 19536 == 45584 and 65120 - 20000 == 45120
+      and abs((393.1 - 295.0) - 98.1) < 1e-9,
+      "ev-charging-calculator: 보강 계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -2219,6 +2321,7 @@ if errors:
 
 print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개 + 토큰증권 1개)")
 print("- 건강보험 피부양자(2026-12-30 보강): 2027년 기준 미발표 배지, 소득 합산 가정 5가지(1,500만·2,000만 원), 공시가격별 과표(4억 1억 7,600만~20억 9억, 60% 비교), 임의계속가입 50% 경감 예시(89,875~143,800원), 90일 신고와 소급 상실, 자료 반영 시기, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 전기차 충전 요금 계산기(2026-12-30 보강): 월 1,000km 200kWh 기준 5단계 충전비(59,000~78,620원), 회원·비회원 차이, 집 충전 증분(46,970원·73,620원), 연간 유지비(911,440원 vs 2,043,077원), 회원카드·카드사 할인, 충전 전후 요금 확인 절차, 새 섹션 4개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 400,424원, 비과세 0원 404,892원→420,613원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
 print(f"- 연봉 실수령액 계산기: 2027년 1월분 기본·2026년 모드 토글, 2027년 7월 기준소득월액 고시 전 안내, OG 2027 이미지, 임베드 페이지 토글 확인")
