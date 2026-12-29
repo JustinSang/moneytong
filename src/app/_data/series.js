@@ -57,7 +57,7 @@ export const POST_DATES = {
   'interest-calculator': '2026-09-02',
   'dcc-calculator': '2026-12-30',
   'electricity-bill': '2026-12-30',
-  'contract-power-calculator': '2026-09-03',
+  'contract-power-calculator': '2026-12-30',
   'ev-charging-calculator': '2026-09-05',
   'year-end-tax': '2026-09-02',
   '2026-year-end-tax-changes': '2026-12-30',

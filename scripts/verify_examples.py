@@ -2064,6 +2064,73 @@ check(electricity(500, False)["total"] == 126160 and electricity(400, False)["to
       and electricity(200, False)["total"] == 31220 and electricity(500, True)["total"] == 110280
       and electricity(300, True)["total"] == 46320 and electricity(300, False)["total"] == 57760,
       "electricity-bill: 겨울·여름 시나리오 재계산 불일치")
+# 상가 계약전력 글 보강(2026-12-30): 업종별 환산율 산정 사례, 초과사용부가금 계산 예시, 증설·감설 절차, 고지서 확인, 2027년 1분기 연료비조정단가
+cp_raw = pages.get("contract-power-calculator", "")
+cp_art = re.search(r"<article[^>]*>(.*?)</article>", cp_raw, re.S)
+cp_body = cp_art.group(1) if cp_art else ""
+cp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cp_body)))
+check("최종 업데이트: 2026-12-30" in cp_text, "contract-power-calculator: 수정일 2026-12-30 없음")
+check("2026년 12월 30일 기준, 한전 기본공급약관·시행세칙·전기요금표 확인" in cp_text
+      and 'class="status-badge"' in cp_raw, "contract-power-calculator: 기준일 배지 없음")
+for heading in ["계약전력 산정 사례: 카페, 미용실, 편의점 설비를 가정한 계산",
+                "초과사용부가금 계산 예시: 계약전력 10kW, 월 5,000kWh",
+                "계약전력 증설·감설 신청 절차와 적용 시기",
+                "전기요금 고지서에서 계약전력·요금적용전력·최대수요전력 확인하기",
+                "2027년 1분기 연료비조정단가와 기본요금 변동 여부"]:
+    check(heading in cp_text, f"contract-power-calculator: 새 섹션 제목 '{heading}' 없음")
+for token in ["9.797kW", "7.112kW", "10.10kW", "0.798kW", "0.399kW", "0.532kW",
+              "133%", "125%", "115%", "100%", "118%",
+              "66,500원", "99,750원", "133,000원", "166,250원",
+              "79,425원", "105,900원", "132,375원",
+              "109,800원", "146,400원", "183,000원",
+              "133.0원", "105.9원", "146.4원", "119.0원", "91.9원", "132.4원",
+              "5,000kWh", "4,500kWh", "7,200kWh", "300%", "250%", "200%", "150%",
+              "73,920원", "6,160원/kW", "61,600원/월", "30,800원/월",
+              "요금적용전력", "일반용(갑)Ⅰ", "일반용(갑)Ⅱ", "계약전력 3kW",
+              "한전ON", "고객센터 123", "사용전검사", "한국전기안전공사", "전기안전관리자",
+              "2027년 1분기 연료비조정단가", "kWh당 5원", "kWh당 +5.0원", "확인되지 않음",
+              "시설부담금", "재사용수수료"]:
+    check(token in cp_text, f"contract-power-calculator: 본문에 '{token}' 없음")
+check("현장에서 자주 나오는 9가지 질문" in cp_text and all(f"Q{i}." in cp_text for i in range(1, 10))
+      and cp_body.count('class="faq-item"') == 9, "contract-power-calculator: FAQ 9문항 확인 실패")
+check(cp_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "contract-power-calculator: 관련 글 카드가 6개가 아님")
+for link in ["/blog/electricity-bill", "/blog/ev-charging-calculator", "/blog/2027-january-changes",
+             "/blog/2027-january-paystub", "/blog/2027-april-health-insurance-settlement",
+             "/blog/2027-january-tax-calendar"]:
+    check(f'href="{link}"' in cp_raw, f"contract-power-calculator: 관련 글 링크 {link} 없음")
+for source in ["cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00102.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00103.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00107.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00108.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00109.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00202.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/H/D/CYHDHP002.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00401.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00102.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/E/D/CYEDHP00102.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/F/A/CYFAPP0010101.jsp",
+               "home.kepco.co.kr/kepco/EB/A/htmlView/EBAAHP002_08.do",
+               "home.kepco.co.kr/kepco/EB/A/htmlView/EBAAHP002_07.do",
+               "www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2872",
+               "www.yna.co.kr/view/AKR20261221016151003",
+               "online.kepco.co.kr",
+               "safety.kesco.or.kr/cyber/cr/ubi/moveUseBfeInspctStep01.do",
+               "www.law.go.kr/법령/전기안전관리법"]:
+    check(source in html.unescape(cp_raw), f"contract-power-calculator: 공식 출처 {source} 없음")
+check(all(word not in cp_text for word in ("확정", "무조건", "완벽")),
+      "contract-power-calculator: 과장·단정 표현('확정'·'무조건'·'완벽') 남음")
+cafe_kw = round(3.6 + 2.0 + 0.6 * 1.33 + 0.3 * 1.33 + 2.2 * 1.25 + 0.2 * 1.25, 3)
+beauty_kw = round(1.5 + 2.6 + 1.6 * 1.25 + 0.4 * 1.33 + 0.384 * 1.25, 3)
+store_kw = round(3.2 * 1.25 + 2.8 * 1.25 + 1.8 + 0.64 * 1.25, 2)
+check(cafe_kw == 9.797 and round(cafe_kw) == 10 and beauty_kw == 7.112 and round(beauty_kw) == 7
+      and store_kw == 10.1 and round(store_kw) == 10
+      and 450 * 10 == 4500 and 720 * 10 == 7200 and 5000 - 4500 == 500 and 5000 / 10 == 500
+      and 500 * 133.0 == 66500 and 66500 * 1.5 == 99750 and 66500 * 2 == 133000 and 66500 * 2.5 == 166250
+      and 500 * 105.9 == 52950 and 52950 * 1.5 == 79425 and 52950 * 2 == 105900 and 52950 * 2.5 == 132375
+      and 500 * 146.4 == 73200 and 73200 * 1.5 == 109800 and 73200 * 2 == 146400 and 73200 * 2.5 == 183000
+      and 6160 * 12 == 73920 and 6160 * 10 == 61600 and 6160 * 5 == 30800,
+      "contract-power-calculator: 보강 계산 불일치")
 # 건강보험 환급금 글 보강(2026-12-30): 2027년 상한액 미발표, 결정 구조, 공제 전후 계산, 조회와 신청, 2027년 변경 확인
 hir_raw = pages.get("health-insurance-refund", "")
 hir_art = re.search(r"<article[^>]*>(.*?)</article>", hir_raw, re.S)
@@ -2218,6 +2285,7 @@ if errors:
     sys.exit(1)
 
 print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개 + 토큰증권 1개)")
+print("- 상가 계약전력(2026-12-30 보강): 업종별 환산율 산정 사례(카페 9.797kW→10kW, 미용실 7.112kW→7kW, 편의점 10.1kW→10kW), 계약전력 10kW·월 5,000kWh 초과사용부가금(겨울 99,750/133,000/166,250원), 증설·감설 절차와 사용전검사, 고지서 확인 위치, 2027년 1분기 연료비조정단가 kWh당 5원 유지와 기본요금 미확인, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 건강보험 피부양자(2026-12-30 보강): 2027년 기준 미발표 배지, 소득 합산 가정 5가지(1,500만·2,000만 원), 공시가격별 과표(4억 1억 7,600만~20억 9억, 60% 비교), 임의계속가입 50% 경감 예시(89,875~143,800원), 90일 신고와 소급 상실, 자료 반영 시기, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 400,424원, 비과세 0원 404,892원→420,613원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
