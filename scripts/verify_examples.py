@@ -2872,6 +2872,139 @@ check(68480 * 120 == 8217600 and 68480 * 150 == 10272000 and 68480 * 180 == 1232
       and round(10700 * 8 * 0.8) == 68480 and round(10320 * 8 * 0.8) == 66048
       and round(68480 * 1.03) == 70534,
       "unemployment-benefits: 소정급여일수 총액·조기재취업수당·구직촉진수당 재계산 불일치")
+# ---------- 2026-12-30 보강: 금리 유형별 세후 이자·이자소득세 구조·중도해지와 만기 후 이자·2027년 일정·상품 비교 ----------
+ic_raw = pages.get("interest-calculator", "")
+ic_art = re.search(r"<article[^>]*>(.*?)</article>", ic_raw, re.S)
+ic_body = ic_art.group(1) if ic_art else ""
+ic_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", ic_body, flags=re.S)
+ic_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", ic_body_nolog, flags=re.S)
+ic_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ic_body_nolog)))
+ic_ntext = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ic_body_notoc)))
+check("최종 업데이트: 2026-12-30" in ic_text, "interest-calculator: 수정일 2026-12-30 없음")
+IC_NEW_HEADINGS = ["금리 유형별 세후 이자: 1,000만 원, 3,000만 원, 5,000만 원",
+                   "이자소득세 구조: 15.4% 원천징수, 비과세와 세금우대, ISA와 연금저축",
+                   "중도해지 이자와 만기 후 이자: 약정이율과 실제 적용 이율",
+                   "2027년 예금 일정: 이자 지급 시기, 금융소득 신고, 예금자보호",
+                   "예금, 적금, 파킹통장, CMA, MMF 비교와 갈아타기 기준"]
+IC_HEADINGS = ["내 예금 세후 수령액: 바로 계산해 보기",
+               "원금 1,000만 원, 12개월 단리 기준 일반과세 예시",
+               "예금 보호, 세제, 건강보험 판정은 각각 별도 확인",
+               "단리와 복리의 장기 수익률 격차 분석",
+               "한국은행 기준금리 3.25%, 예금 금리는 어디서 보나",
+               "금융소득 2,000만 원, 넘으면 원금은 얼마인가",
+               "고배당기업 배당, 2,000만 원 넘어도 14% 분리과세 선택",
+               "비과세종합저축: 5,000만 원, 2028년 12월 31일까지",
+               "3년, 5년으로 늘리면 단리와 월복리 차이"] + IC_NEW_HEADINGS + [
+               "가입 전 확인 경로: 금리, 보호, 세금, 건강보험",
+               "예금 이자와 세금, 가입 전에 묻는 9가지"]
+ic_pos = [ic_ntext.find(h) for h in IC_HEADINGS]
+check(all(p >= 0 for p in ic_pos) and len(set(ic_pos)) == len(IC_HEADINGS),
+      "interest-calculator: 기존 섹션과 새 섹션 16개 제목 확인 실패")
+for token in ["1.2082%", "59,583원", "50,407원", "245,693원", "197,260원", "30,378원", "166,882원", "217,289원",
+              "5.89%", "7,192원", "6,084원", "12,169원", "6,085원", "29,167원", "24,675원",
+              "355,670원", "1,067,009원", "1,778,348원", "902,690원", "1,504,482원", "919,753원", "1,587,826원",
+              "1,615,376원", "245,000원", "24,500원", "269,500원", "2,491,500원", "1,358,500원", "2,101,550원",
+              "3,850,000원", "9% 분리과세", "세금우대종합저축", "서민형과 농어민형 400만 원", "파킹통장",
+              "RP", "MMF", "보호 대상 아님", "원금 손실 가능", "예금거래기본약관", "1개월 이상 3개월 미만",
+              "11개월 이상", "최저 0.15%", "2027년 1월 1일", "2027년 2월 25일", "2027년 5월 1일부터 31일까지",
+              "2028년 12월 31일", "2025년 9월 1일", "2026년 12월 30일 기준", "미확인", "이자 지급 시기"]:
+    check(token in ic_ntext, f"interest-calculator: 보강 본문에 '{token}' 없음")
+check("예금 이자와 세금, 가입 전에 묻는 9가지" in ic_ntext
+      and all(f"Q{i}." in ic_ntext for i in range(1, 10))
+      and ic_body.count('class="faq-item"') == 9, "interest-calculator: FAQ 9문항 확인 실패")
+for q in ["Q7. 정기예금을 중도에 해지하면 이자가 얼마나 줄어드나요?",
+          "Q8. 월 이자지급식이 만기일시지급식보다 유리한가요?",
+          "Q9. 예금자보호 1억 원에는 이자도 포함되나요?"]:
+    check(q in ic_ntext, f"interest-calculator: FAQ 문항 '{q}' 없음")
+ic_rel = ic_raw.split("이자와 함께 비교할 금융 계산")
+check(len(ic_rel) > 1 and ic_rel[1].split("</section>")[0].count('class="rel-card"') == 6,
+      "interest-calculator: 관련 글 카드가 6개가 아님")
+for link in ["/blog/health-insurance-dependent", "/blog/loan-calculator", "/blog/2027-february-bok-rate-deposit-maturity",
+             "/blog/2027-productive-finance-isa", "/blog/2027-youth-future-savings-3rd", "/blog/2027-youth-irp-16-5"]:
+    check(f'href="{link}"' in ic_raw, f"interest-calculator: 관련 글 링크 {link} 없음")
+for source in ["cntntsId=7912", "ProtSystFaq/selectScrn.do", "selectProtSystProtTrgtPrdctSumr.do",
+               "lawFullScreenContent.do?seq=285", "lsJoLnkSeq=1024359131", "cntntsId=7875", "cntntsId=7888",
+               "joNo=008900", "nttSn=11202", "withyou=PODEP0049", "taxYear=2027&taxMonth=05", "B0000502/view.do",
+               "lsJoLnkSeq=1000758054", "lsJoLnkSeq=1026637371"]:
+    check(source in html.unescape(ic_raw), f"interest-calculator: 공식 출처 {source} 없음")
+# 기존 섹션에 '보장' 표현이 있어 금지어 검사는 새로 쓴 섹션 5개와 Q7~Q9에만 적용한다.
+ic_sorted = sorted((ic_ntext.find(h), h) for h in IC_HEADINGS)
+ic_chunks = []
+for ic_i, (ic_start, ic_h) in enumerate(ic_sorted):
+    if ic_h in IC_NEW_HEADINGS:
+        ic_end = ic_sorted[ic_i + 1][0] if ic_i + 1 < len(ic_sorted) else len(ic_ntext)
+        ic_chunks.append(ic_ntext[ic_start:ic_end])
+ic_q7 = ic_ntext.find("Q7. 정기예금을 중도에 해지하면 이자가 얼마나 줄어드나요?")
+ic_qend = ic_ntext.find("이자와 함께 비교할 금융 계산")
+check(ic_q7 >= 0 and ic_qend > ic_q7, "interest-calculator: FAQ Q7~Q9 구간 확인 실패")
+ic_new_text = " ".join(ic_chunks) + " " + ic_ntext[ic_q7:ic_qend]
+check(all(word not in ic_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "interest-calculator: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check(len(ic_chunks) == 5, "interest-calculator: 새 섹션 본문 5개 구간 확인 실패")
+ic_desc_m = re.search(r'<meta name="description" content="(.*?)"', ic_raw, re.S)
+ic_desc = html.unescape(ic_desc_m.group(1)) if ic_desc_m else ""
+check("세후" in ic_desc and "예금자보호" in ic_desc and len(ic_desc) <= 160,
+      "interest-calculator: 설명 메타 확인 실패")
+def _ic_round(x):
+    return int(round(x))
+check(_ic_round(10_000_000 * 0.035) == 350000 and _ic_round(350000 * 0.154) == 53900
+      and 350000 - 53900 == 296100
+      and _ic_round(30_000_000 * 0.035) == 1050000 and _ic_round(1050000 * 0.154) == 161700
+      and 1050000 - 161700 == 888300
+      and _ic_round(50_000_000 * 0.035) == 1750000 and _ic_round(1750000 * 0.154) == 269500
+      and 1750000 - 269500 == 1480500
+      and _ic_round(1_750_000 * 0.14) == 245000 and _ic_round(1_750_000 * 0.014) == 24500
+      and 245000 + 24500 == 269500,
+      "interest-calculator: 단리 세후 이자와 세금 분해 재계산 불일치")
+check(_ic_round(10_000_000 * ((1 + 0.035 / 12) ** 12 - 1)) == 355670
+      and _ic_round(355670 * 0.154) == 54773 and 355670 - 54773 == 300897
+      and _ic_round(30_000_000 * ((1 + 0.035 / 12) ** 12 - 1)) == 1067009
+      and _ic_round(1067009 * 0.154) == 164319 and 1067009 - 164319 == 902690
+      and _ic_round(50_000_000 * ((1 + 0.035 / 12) ** 12 - 1)) == 1778348
+      and _ic_round(1778348 * 0.154) == 273866 and 1778348 - 273866 == 1504482,
+      "interest-calculator: 월복리 원금별 재계산 불일치")
+check(_ic_round(10_000_000 * (1.035 ** 3 - 1)) == 1087179 and _ic_round(1087179 * 0.154) == 167426
+      and 1087179 - 167426 == 919753
+      and _ic_round(10_000_000 * ((1 + 0.035 / 12) ** 36 - 1)) == 1105409
+      and _ic_round(1105409 * 0.154) == 170233 and 1105409 - 170233 == 935176
+      and _ic_round(10_000_000 * (1.035 ** 5 - 1)) == 1876863 and _ic_round(1876863 * 0.154) == 289037
+      and 1876863 - 289037 == 1587826
+      and _ic_round(10_000_000 * ((1 + 0.035 / 12) ** 60 - 1)) == 1909428
+      and _ic_round(1909428 * 0.154) == 294052 and 1909428 - 294052 == 1615376,
+      "interest-calculator: 연복리와 월복리 3년·5년 재계산 불일치")
+check(_ic_round(350000 / 12) == 29167 and _ic_round(29167 * 0.154) == 4492
+      and 29167 - 4492 == 24675 and 24675 * 12 == 296100 and 300897 - 296100 == 4797,
+      "interest-calculator: 월 이자지급식 재계산 불일치")
+check(_ic_round((25_000_000 - 1_500_000) * 0.15 - 1_260_000) == 2265000
+      and _ic_round(2265000 * 0.1) == 226500 and 2265000 + 226500 == 2491500
+      and 25_000_000 * 0.154 == 3850000 and 3850000 - 2491500 == 1358500
+      and _ic_round(14_750_000 + (60_000_000 - 45_000_000) * 0.02) == 15050000
+      and 60_000_000 - 15050000 == 44950000
+      and 44950000 + 25_000_000 - 1_500_000 == 68450000
+      and _ic_round(68450000 * 0.24 - 5760000) == 10668000
+      and _ic_round(10668000 * 1.1) == 11734800
+      and 44950000 - 1_500_000 == 43450000
+      and _ic_round(43450000 * 0.15 - 1260000) == 5257500
+      and _ic_round(5257500 * 1.1) == 5783250
+      and 11734800 - 5783250 == 5951550 and 5951550 - 3850000 == 2101550,
+      "interest-calculator: 금융소득 2,500만 원 종합과세 사례 재계산 불일치")
+check(abs(0.035 * 0.7 * 180 / 365 * 100 - 1.2082) < 0.0001
+      and _ic_round(10_000_000 * (0.035 * 0.7 * 180 / 365) * 180 / 365) == 59583
+      and _ic_round(59583 * 0.154) == 9176 and 59583 - 9176 == 50407
+      and 296100 - 50407 == 245693
+      and _ic_round(10_000_000 * 0.04 * 180 / 365) == 197260 and _ic_round(197260 * 0.154) == 30378
+      and 197260 - 30378 == 166882 and 50407 + 166882 == 217289
+      and abs((296100 - 50407) / 0.846 / 10_000_000 * 365 / 180 * 100 - 5.89) < 0.005
+      and _ic_round(10_000_000 * 0.0175 * 15 / 365) == 7192 and _ic_round(7192 * 0.154) == 1108
+      and 7192 - 1108 == 6084
+      and _ic_round(10_000_000 * 0.035 * 15 / 365) == 14384 and _ic_round(14384 * 0.154) == 2215
+      and 14384 - 2215 == 12169 and 12169 - 6084 == 6085,
+      "interest-calculator: 중도해지와 만기 후 이자 재계산 불일치")
+check(date(2027, 5, 1).weekday() == 5 and date(2027, 5, 31).weekday() == 0
+      and date(2027, 2, 25).weekday() == 3 and date(2027, 1, 1).weekday() == 4
+      and date(2028, 12, 31).weekday() == 6 and date(2026, 12, 30).weekday() == 2,
+      "interest-calculator: 2027년 일정 요일 확인 실패")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -2919,4 +3052,5 @@ print(f"- 2026년 귀속 연말정산 변경사항(2026-12-30 보강): 새 섹�
 print("- 대출 계산기(2026-12-30 보강): 3억 원 4% 30년 상환방식 비교(원리금균등 1,432,246원·원금균등 총이자 180,500,000원·만기일시 360,000,000원), COFIX 3.74%·기준금리 3.25%·2027년 금통위 8회 일정, 금리별 월 납입액(3.5~5.5%), 소득별 DSR 한도(2억 6,315만~6억 5,787만 원)와 신용대출 합산·LTV 캡, 중도상환수수료(1년 1,100,000원·2년 550,000원)와 대환 회수 4.4개월, 금리인하요구권·채무조정, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 자동차세 계산기(2026-12-30 보강): 배기량별 지방교육세 포함 세액(1,000cc 104,000원~3,300cc 858,000원), 2,000cc 차령 1~12년차 표(520,000원→260,000원), 지방교육세 30% 구조와 조례 가산·감면 가정(572,000원·221,000원), 신규·이전·말소 일할 사례(131,068원·85,277원·359,014원), 2027년 장기렌터카 개정안(본회의 표결 전), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 연말정산 가이드(2026-12-30 보강): 공제 항목별 한도 총정리 표, 한계세율별 소득공제 10만 원 절감액(6,600~38,500원)과 세액공제 10만 원(110,000원), 총급여 5,500만 원·8,000만 원 세액공제 사례(합계 3,387,500원·3,978,000원), 의료비 700만 원 한도 1,050,000원, 기부금 1,200만 원 2,100,000원, 연금저축·IRP·ISA 비교와 12월 31일 납입, 부양가족 인적공제 함정과 제출 서류·홈택스 경로, 새 섹션 5개·FAQ 9문항·관련 글 8개·lastModified 2026-12-30 확인")
+print("- 예금 이자 계산기(2026-12-30 보강): 금리 유형별 세후 이자(1,000만·3,000만·5,000만 원 단리 296,100/888,300/1,480,500원, 월복리 300,897/902,690/1,504,482원, 연복리 3년 919,753원·5년 1,587,826원, 월 이자지급식 월 29,167원·세후 24,675원), 이자소득세 구조(세전 1,750,000원→소득세 245,000원+지방소득세 24,500원, 금융소득 2,500만 원 종합과세 환급 1,358,500원·급여 6,000만 원 합산 추가부담 2,101,550원), 중도해지(1.2082%·세전 59,583원·세후 50,407원·차이 245,693원, 갈아타기 손익분기 5.89%)와 만기 후 이자(7,192원·6,084원), 2027년 일정(1월 1일·2월 25일·5월 1~31일·2028년 12월 31일·2025년 9월 1일), 예금·적금·파킹통장·CMA·MMF·ISA 비교, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 구직급여(2026-12-30 보강): 퇴사 사유별 수급 자격과 별표 2의 정당한 이직 사유 13가지, 2027년 이직자 수급액 계산 사례 4가지(하한 68,480원·69,457원·상한 가정 70,534원·4시간 하한 34,240원), 이직확인서 10일·다음 달 15일과 7일 대기·4주 실업인정 절차, 부정수급 반환과 5배 이하 추가징수·자진신고 기준, 국민취업지원제도 구직촉진수당 월 65만 원(최대 390만 원)과 취업촉진수당 4가지, 조기재취업수당 3,081,600원·3,472,850원·2,054,400원 재계산 일치, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
