@@ -2110,6 +2110,54 @@ check(12_000_000 - 3_000_000 - 1_000_000 - 1_000_000 == 7_000_000
       and 3_740_000 - 500_000 == 3_240_000 and 7_700_000 - 2_110_000 == 5_590_000
       and abs(1_312_819 / 2_261_271 - 0.58) < 0.001,
       "health-insurance-refund: 보강 계산 불일치")
+# 건강보험 피부양자 글 보강(2026-12-30): 소득 항목별 합산 사례, 공시가격별 재산 과표, 임의계속가입 보험료 구조, 90일 신고와 소급 상실, 자료 반영 시기와 2027년 기준 확인 범위
+hd_raw = pages.get("health-insurance-dependent", "")
+hd_art = re.search(r"<article[^>]*>(.*?)</article>", hd_raw, re.S)
+hd_body = hd_art.group(1) if hd_art else ""
+hd_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", hd_body)))
+check("최종 업데이트: 2026-12-30" in hd_text, "health-insurance-dependent: 수정일 2026-12-30 없음")
+check("2027년 피부양자 소득·재산 기준 변경은 2026년 12월 30일 기준 발표되지 않음" in hd_text
+      and 'class="status-badge"' in hd_raw, "health-insurance-dependent: 2027년 기준 미발표 배지 없음")
+for heading in ["소득 항목별 합산과 가정 사례 다섯 가지",
+                "공시가격에서 재산 과표를 계산하는 순서",
+                "취득과 상실 시점, 90일 신고와 소급 적용",
+                "임의계속가입 보험료 산정 구조와 유지 조건",
+                "소득과 재산 자료가 반영되는 시기, 2027년 기준 확인 범위"]:
+    check(heading in hd_text, f"health-insurance-dependent: 새 섹션 제목 '{heading}' 없음")
+for token in ["2,000만 원", "5억 4,000만 원", "1억 7,600만 원", "2억 6,400만 원", "3억 6,000만 원",
+              "4억 8,000만 원", "6억 7,500만 원", "7억 2,000만 원", "12억 원", "89,875원", "107,850원",
+              "125,825원", "143,800원", "90일", "36개월", "1577-1000", "건강보험25시", "주택임대소득",
+              "7.19%", "211.5원", "43%", "44%", "45%", "60%", "발표되지 않았", "공적연금", "사적연금",
+              "6월 1일", "전전년도", "90일 이내", "취득한 날로 소급"]:
+    check(token in hd_text, f"health-insurance-dependent: 본문에 '{token}' 없음")
+check("많이 묻는 9가지" in hd_text and all(f"Q{i}." in hd_text for i in range(1, 10))
+      and hd_body.count('class="faq-item"') == 9, "health-insurance-dependent: FAQ 9문항 확인 실패")
+check(hd_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "health-insurance-dependent: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-regional-health-insurance-january", "/blog/2027-health-insurance-rate",
+             "/blog/2027-april-health-insurance-settlement", "/blog/health-insurance-refund",
+             "/blog/2027-january-changes", "/blog/2027-health-outpatient-300"]:
+    check(f'href="{link}"' in hd_raw, f"health-insurance-dependent: 관련 글 링크 {link} 없음")
+for source in ["wbhapa01000m01.do?mode=view&articleNo=10946887", "wbhada07500m01.do", "seqMovie=68",
+               "lawLinkContentView.do?SEQ=27&LINKCODE=c011000000", "LINKCODE=c007700000&SEQ=28",
+               "lawFullContent.do?SEQ=29&SEQ_HISTORY=44438", "list_no=1491824", "flSeq=169566181",
+               "FILE_00144419Q6G1PuD", "B3%B4%ED%97%98%EB%A3%8C%20%EA%B2%BD%EA%B0%90%EA%B3%A0%EC%8B%9C"]:
+    check(source in html.unescape(hd_raw), f"health-insurance-dependent: 공식 출처 {source} 없음")
+check(all(word not in hd_text for word in ("확정", "무조건", "완벽")),
+      "health-insurance-dependent: 과장·단정 표현('확정'·'무조건'·'완벽') 남음")
+check(400_000_000 * 0.44 == 176_000_000 and 600_000_000 * 0.44 == 264_000_000
+      and 800_000_000 * 0.45 == 360_000_000 and 1_200_000_000 * 0.45 == 540_000_000
+      and 1_500_000_000 * 0.45 == 675_000_000 and 2_000_000_000 * 0.45 == 900_000_000
+      and 400_000_000 * 0.6 == 240_000_000 and 800_000_000 * 0.6 == 480_000_000
+      and 1_200_000_000 * 0.6 == 720_000_000 and 1_500_000_000 * 0.6 == 900_000_000
+      and 2_000_000_000 * 0.6 == 1_200_000_000
+      and round(2_500_000 * 0.0719) == 179_750 and round(3_000_000 * 0.0719) == 215_700
+      and round(3_500_000 * 0.0719) == 251_650 and round(4_000_000 * 0.0719) == 287_600
+      and 179_750 / 2 == 89_875 and 215_700 / 2 == 107_850 and 251_650 / 2 == 125_825
+      and 287_600 / 2 == 143_800
+      and 12_000_000 + 3_000_000 == 15_000_000 and 15_000_000 + 5_000_000 == 20_000_000
+      and 12_000_000 + 3_000_000 + 5_000_000 == 20_000_000,
+      "health-insurance-dependent: 보강 계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -2117,6 +2165,7 @@ if errors:
     sys.exit(1)
 
 print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개 + 토큰증권 1개)")
+print("- 건강보험 피부양자(2026-12-30 보강): 2027년 기준 미발표 배지, 소득 합산 가정 5가지(1,500만·2,000만 원), 공시가격별 과표(4억 1억 7,600만~20억 9억, 60% 비교), 임의계속가입 50% 경감 예시(89,875~143,800원), 90일 신고와 소급 상실, 자료 반영 시기, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 400,424원, 비과세 0원 404,892원→420,613원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
 print(f"- 연봉 실수령액 계산기: 2027년 1월분 기본·2026년 모드 토글, 2027년 7월 기준소득월액 고시 전 안내, OG 2027 이미지, 임베드 페이지 토글 확인")
