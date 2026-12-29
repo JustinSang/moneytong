@@ -52,13 +52,13 @@ export default function BlogIndexPage() {
       </p>
       <div className={s.related} style={{ marginBottom: '24px' }}>
         <Link className={s.btn} href="/calendar/2027">
-          🗓️ 2027년 세금·금융 달력
+          2027년 세금·금융 달력
         </Link>
         <Link className={s.btn} href="/subscribe">
-          📡 새 글 받아보기
+          새 글 받아보기
         </Link>
         <Link className={s.btn} href="/widgets">
-          🔗 계산기 위젯 붙이기
+          계산기 위젯 붙이기
         </Link>
       </div>
       {CATEGORIES.map((cat) => (

@@ -41,7 +41,6 @@ export default function SiteNav() {
             계산기
           </Link>
           <Link href="/subscribe" className="mt-nav-top" onClick={closeAll}>
-            <span className="mt-nav-emoji">📡</span>
             구독
           </Link>
 

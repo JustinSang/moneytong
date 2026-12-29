@@ -114,7 +114,6 @@ const model = {
       visual: {
         type: 'callout',
         tone: 'good',
-        icon: 'ℹ️',
         body: '조사 시에는 평소 기능상태와 필요한 도움을 구체적으로 설명하고, 공단이 요청하는 자료가 있다면 안내에 따라 제출하세요. 특정 행동이나 자료 준비가 등급을 보장하지는 않습니다. <a href="' + NHIS_URL + '" target="_blank" rel="noreferrer">국민건강보험공단 인정절차 안내</a>',
       },
     },

@@ -21,7 +21,7 @@ export default function CopyField({ value, label = '주소 복사', className = 
 
   return (
     <button type="button" onClick={handleCopy} aria-live="polite" data-copy-value={value} className={className}>
-      {copied ? '✅ 복사됨' : `📋 ${label}`}
+      {copied ? '복사됨' : label}
     </button>
   );
 }

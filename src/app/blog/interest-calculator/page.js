@@ -79,7 +79,6 @@ const model = {
       visual: {
         type: 'callout',
         tone: 'warn',
-        icon: '⚠️',
         body: '<b>예금자보호</b><br />• 2025년 9월 1일부터 보호한도는 금융회사별 1억원이며, 보호 대상 원금과 이자를 합산합니다. 모든 금융상품이 보호되는 것은 아닙니다. <a href="' + DEPOSIT_PROTECTION_URL + '" target="_blank" rel="noopener noreferrer">금융위원회 안내</a><br /><br /><b>세금과 건강보험</b><br />• 금융소득종합과세와 건강보험 피부양자 자격은 서로 다른 제도입니다. 피부양자는 소득 합계·재산 및 관계 등 현행 요건을 함께 심사하므로 특정 이자액만으로 즉시 자격 상실이나 보험료를 단정할 수 없습니다. <a href="' + HEALTH_DEPENDENT_URL + '" target="_blank" rel="noopener noreferrer">건강보험 시행규칙 별표 1의2</a>를 확인하세요.<br /><br /><b>비과세·상호금융 예탁금</b><br />• 비과세종합저축은 연령만으로 가입 자격이 생기지 않으며 법정 대상·한도·최근 금융소득종합과세 이력 제한 등이 적용됩니다. 상호금융 예탁금도 가입연도와 대상에 따라 달라져, 일반적으로 2026 신규 가입분 5%, 2027년 이후 신규 가입분 9% 과세 규정이 있습니다. 계산기에는 이 제도를 반영하지 않습니다. <a href="' + TAX_EXEMPT_URL + '" target="_blank" rel="noopener noreferrer">비과세종합저축 법령</a> · <a href="' + COOP_DEPOSIT_URL + '" target="_blank" rel="noopener noreferrer">조합등예탁금 법령</a> · <a href="' + COOP_LIMIT_URL + '" target="_blank" rel="noopener noreferrer">가입 제한</a>',
       },
     },
@@ -90,7 +89,7 @@ const model = {
         type: 'cards',
         cards: [
           { icon: '⏳', title: '단리', body: '단리는 입력한 원금에 대해 기간 비례로 세전 이자를 산정합니다. 상품별 계산 기준과는 차이가 있을 수 있습니다.' },
-          { icon: '🚀', title: '월복리', body: '월복리는 매월 이자가 재투자되는 것으로 가정한 수학적 추정이며, 실제 예금의 이자 지급 주기나 재투자 조건을 보장하지 않습니다.' },
+          { title: '월복리', body: '월복리는 매월 이자가 재투자되는 것으로 가정한 수학적 추정이며, 실제 예금의 이자 지급 주기나 재투자 조건을 보장하지 않습니다.' },
         ],
       },
     },
