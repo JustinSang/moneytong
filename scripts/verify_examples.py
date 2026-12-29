@@ -2319,6 +2319,7 @@ for token in ["59,000원", "61,440원", "65,120원", "69,680원", "78,620원",
               "1,523,077원", "130,000원", "520,000원", "911,440원", "693,640원", "2,043,077원",
               "1,131,637원", "1,349,437원", "741,637원", "959,437원", "390,000원",
               "140만 원", "2026년 12월 31일", "2027년 12월 31일", "제66조", "제127조",
+              "2027년 90만 원", "2028년과 2029년 70만 원", "2029년 12월 31일", "의안 2224184", "376만 원",
               "19,536원", "32,560원", "45,584원", "45,120원",
               "1661-9408", "1661-0970", "106개사", "230~490원", "98.1원",
               "2026년 12월 30일 기준", "2027년 공공 충전요금 변경 발표는 확인되지 않았습니다"]:
@@ -2341,7 +2342,8 @@ for source in ["ev.or.kr/nportal/evcarInfo/initEvcarChargePriceV2.do",
                "shinhancard.com/pconts/html/card/apply/credit/1188380_2207.html",
                "cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp",
                "law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1000891065",
-               "mcee.go.kr/m/mob/board/read.do?boardId=1874650"]:
+               "mcee.go.kr/m/mob/board/read.do?boardId=1874650",
+               "likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_F0035E23BF18473F9449394C391EAD"]:
     check(source in html.unescape(ev_raw), f"ev-charging-calculator: 공식 출처 {source} 없음")
 # 기존 제목('완벽 정리')과 기존 문구('확정')가 있어 금지어 검사는 새로 쓴 섹션과 Q7~Q9에만 적용한다.
 ev_sorted = sorted((ev_text.find(h), h) for h in EV_HEADINGS)
