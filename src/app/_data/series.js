@@ -37,7 +37,7 @@ export const POST_DATES = {
   '2027-health-insurance-rate': '2026-12-24',
   '2027-january-paystub': '2026-12-24',
   'work-incentive': '2026-12-24',
-  'unemployment-benefits': '2026-08-05',
+  'unemployment-benefits': '2026-12-30',
   'car-tax-calculator': '2026-08-22',
   '2027-car-tax-prepayment': '2026-12-24',
   '2027-january-tax-calendar': '2026-12-24',

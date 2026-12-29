@@ -2562,6 +2562,102 @@ check(300_000_000 * 0.0055 * 2 / 3 == 1100000 and 300_000_000 * 0.0055 * 1 / 3 =
       and 300_000_000 * 0.002 == 600000 and round(550000 / 1500000 * 12, 1) == 4.4
       and round(550000 / 600000 * 12, 1) == 11.0,
       "loan-calculator: 중도상환수수료·대환 재계산 불일치")
+# ---------- 2026-12-30 보강: 구직급여 퇴사 사유·수급액 계산 사례·신청 절차·부정수급·취업촉진수당 ----------
+check("최종 업데이트: 2026-12-30" in unemp_text, "unemployment-benefits: 수정일 2026-12-30 없음")
+UNEMP_NEW_HEADINGS = ["퇴사 사유별 수급 자격: 권고사직, 계약만료, 자발적 퇴사 예외",
+                      "실제 수급액 계산 사례 4가지: 월급 250만 원부터 500만 원까지",
+                      "신청 절차와 일정: 이직확인서, 7일 대기, 4주 실업인정",
+                      "부정수급: 반환명령, 추가징수, 자진신고 기준",
+                      "구직급여 이후: 국민취업지원제도와 취업촉진수당 4가지"]
+UNEMP_HEADINGS = ["2027년과 2026년, 상한과 하한을 먼저 비교합니다",
+                  "상한 103% 연동은 확정, 주 6일 지급은 제안 단계입니다",
+                  "일반 근로자 수급요건 확인",
+                  "고용보험 가입기준 변경: 2027년 1월 1일부터 월 보수 80만 원",
+                  "소정근로시간별 1일 하한액: 2026년과 2027년",
+                  "예상액 계산기: 2026년 이직자(8시간) 기준 참고용",
+                  "소정급여일수와 수급기간은 서로 다릅니다",
+                  "고용24에서 신청 절차 확인",
+                  "소득과 취업 사실은 정확히 신고"] + UNEMP_NEW_HEADINGS + [
+                  "평균임금 10만 원과 12만 원, 2026년과 2027년 하한과 상한이 적용되는 방식",
+                  "구직급여, 퇴사 후 많이 묻는 9가지"]
+# 목차(nav)에 같은 제목이 한 번 더 나오므로 목차를 뺀 본문 텍스트에서 제목 위치를 찾는다.
+unemp_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", unemp_body_nolog, flags=re.S)
+unemp_ntext = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", unemp_body_notoc)))
+unemp_pos = [unemp_ntext.find(h) for h in UNEMP_HEADINGS]
+check(all(p >= 0 for p in unemp_pos) and len(set(unemp_pos)) == len(UNEMP_HEADINGS),
+      "unemployment-benefits: 기존 섹션과 새 섹션 16개 제목 확인 실패")
+for token in ["권고사직", "계약기간 만료", "정년 도래", "별표 2", "제3호의2", "왕복 3시간 이상", "30일 이상 간호",
+              "평균임금 70% 미만", "81,522원", "115,761원", "163,043원", "26,087원", "48,913원", "69,457원",
+              "97,826원", "15,652원", "34,240원", "12,326,400원", "12,502,260원", "12,696,120원", "6,163,200원",
+              "8,217,600원", "8,334,840원", "8,464,080원", "4,108,800원", "369,720원", "2,054원", "130,435원",
+              "78,261원", "이직확인서", "10일 이내", "다음 달 15일", "대기기간", "8일분", "4주 단위", "5일 이내",
+              "2주 뒤", "2개월 이내", "온라인 취업특강", "제62조", "5배 이하", "자진신고", "2026년 11월 8일",
+              "2026년 11월 9일", "20~30%", "500만 원", "5,000만 원", "국민취업지원제도", "구직촉진수당", "65만 원",
+              "390만 원", "월 60만 원", "조기재취업수당", "직업능력개발수당", "10,320원", "광역구직활동비",
+              "이주비", "574만 원", "3,081,600원", "3,472,850원", "2,054,400원", "2026년 12월 30일 기준",
+              "2027년 12월 31일", "보도자료(2026-12-17)"]:
+    check(token in unemp_text, f"unemployment-benefits: 보강 본문에 '{token}' 없음")
+check("구직급여, 퇴사 후 많이 묻는 9가지" in unemp_text
+      and all(f"Q{i}." in unemp_text for i in range(1, 10))
+      and unemp_body.count('class="faq-item"') == 9, "unemployment-benefits: FAQ 9문항 확인 실패")
+for q in ["Q5. 실업급여는 언제 들어오나요?",
+          "Q6. 아르바이트나 단기 일을 하면 실업급여를 받을 수 없나요?",
+          "Q7. 실업급여를 받는 중에 다시 취업했다가 퇴사하면 어떻게 되나요?",
+          "Q8. 조기재취업수당은 얼마나 받을 수 있나요?",
+          "Q9. 자발적으로 퇴사해도 실업급여를 받는 경우가 있나요?"]:
+    check(q in unemp_text, f"unemployment-benefits: FAQ 문항 '{q}' 없음")
+check(unemp_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "unemployment-benefits: 관련 글 카드가 6개가 아님")
+for link in ["/blog/severance-pay-calculator", "/blog/salary-calculator", "/blog/2027-january-paystub",
+             "/blog/work-incentive", "/blog/2027-minimum-wage", "/blog/2027-employment-insurance-80man"]:
+    check(f'href="{link}"' in unemp_raw, f"unemployment-benefits: 관련 글 링크 {link} 없음")
+for source in ["law.go.kr/LSW/flDownload.do?flSeq=169479477", "korea.kr/news/policyNewsView.do?newsId=148876631",
+               "1350.moel.go.kr/home/hp/data/faqView.do?faq_idx=1000001190",
+               "1350.moel.go.kr/home/hp/data/faqView.do?faq_idx=1000001150",
+               "1350.moel.go.kr/home/hp/data/faqView.do?faq_idx=1000001203",
+               "1350.moel.go.kr/rtmview.do?id=1000267221", "1350.moel.go.kr/rtmview.do?id=1000312369",
+               "moel.go.kr/news/enews/report/enewsView.do?news_seq=20213",
+               "moel.go.kr/news/enews/report/enewsView.do?news_seq=20433",
+               "law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99"]:
+    check(source in html.unescape(unemp_raw), f"unemployment-benefits: 공식 출처 {source} 없음")
+# 기존 제목('상한 103% 연동은 확정')과 기존 본문이 있어 금지어 검사는 새로 쓴 섹션 5개와 Q5~Q9에만 적용한다.
+unemp_sorted = sorted((unemp_ntext.find(h), h) for h in UNEMP_HEADINGS)
+unemp_chunks = []
+for unemp_i, (unemp_start, unemp_h) in enumerate(unemp_sorted):
+    if unemp_h in UNEMP_NEW_HEADINGS:
+        unemp_end = unemp_sorted[unemp_i + 1][0] if unemp_i + 1 < len(unemp_sorted) else len(unemp_ntext)
+        unemp_chunks.append(unemp_ntext[unemp_start:unemp_end])
+unemp_q5 = unemp_ntext.find("Q5. 실업급여는 언제 들어오나요?")
+unemp_qend = unemp_ntext.find("퇴사 후 함께 확인할 제도")
+check(unemp_q5 >= 0 and unemp_qend > unemp_q5, "unemployment-benefits: FAQ Q5~Q9 구간 확인 실패")
+unemp_new_text = " ".join(unemp_chunks) + " " + unemp_ntext[unemp_q5:unemp_qend]
+check(all(word not in unemp_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "unemployment-benefits: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+
+
+def _unemp_day(three_month_total, days=92, low=68480, high=70534, rate=0.6):
+    return round(min(max(three_month_total / days * rate, low), high))
+
+
+check(_unemp_day(7_500_000) == 68480 and _unemp_day(10_650_000) == 69457
+      and _unemp_day(15_000_000) == 70534 and _unemp_day(2_400_000, low=34240) == 34240
+      and _unemp_day(12_000_000, low=66048, high=68100) == 68100
+      and round(7_500_000 / 92) == 81522 and round(10_650_000 / 92) == 115761
+      and round(15_000_000 / 92) == 163043 and round(2_400_000 / 92) == 26087
+      and round(7_500_000 / 92 * 0.6) == 48913 and round(10_650_000 / 92 * 0.6) == 69457
+      and round(15_000_000 / 92 * 0.6) == 97826 and round(2_400_000 / 92 * 0.6) == 15652
+      and round(12_000_000 / 92) == 130435 and round(12_000_000 / 92 * 0.6) == 78261,
+      "unemployment-benefits: 수급액 계산 사례 재계산 불일치")
+check(68480 * 120 == 8217600 and 68480 * 150 == 10272000 and 68480 * 180 == 12326400
+      and 69457 * 120 == 8334840 and 69457 * 150 == 10418550 and 69457 * 180 == 12502260
+      and 70534 * 120 == 8464080 and 70534 * 150 == 10580100 and 70534 * 180 == 12696120
+      and 34240 * 120 == 4108800 and 34240 * 150 == 5136000 and 34240 * 180 == 6163200
+      and 70534 - 68480 == 2054 and (70534 - 68480) * 180 == 369720
+      and round(68480 * 90 / 2) == 3081600 and round(69457 * 100 / 2) == 3472850
+      and round(68480 * 60 / 2) == 2054400 and 650000 * 6 == 3900000
+      and round(10700 * 8 * 0.8) == 68480 and round(10320 * 8 * 0.8) == 66048
+      and round(68480 * 1.03) == 70534,
+      "unemployment-benefits: 소정급여일수 총액·조기재취업수당·구직촉진수당 재계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -2607,3 +2703,4 @@ print("- 전기요금 계산기(2026-12-30 보강): 겨울 기타 계절 200/400
 print("- 건강보험 환급금(2026-12-30 보강): 2027년 상한액 미발표 배지, 1월 고시와 8월 산정 구조, 공제 전 1,200만 원에서 700만 원·분위별 초과액 6,100,000/5,880,000/5,270,000/3,740,000/2,540,000/1,640,000원, 체납 50만 원 공제 후 3,240,000원, 공단 예시 559만 원, 지급동의계좌 131만 2,819명(58%), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print(f"- 2026년 귀속 연말정산 변경사항(2026-12-30 보강): 새 섹션 4개(8~11) 일정표·가정 사례 2개·제출 서류·간소화 확인 순서, FAQ 8문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 대출 계산기(2026-12-30 보강): 3억 원 4% 30년 상환방식 비교(원리금균등 1,432,246원·원금균등 총이자 180,500,000원·만기일시 360,000,000원), COFIX 3.74%·기준금리 3.25%·2027년 금통위 8회 일정, 금리별 월 납입액(3.5~5.5%), 소득별 DSR 한도(2억 6,315만~6억 5,787만 원)와 신용대출 합산·LTV 캡, 중도상환수수료(1년 1,100,000원·2년 550,000원)와 대환 회수 4.4개월, 금리인하요구권·채무조정, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 구직급여(2026-12-30 보강): 퇴사 사유별 수급 자격과 별표 2의 정당한 이직 사유 13가지, 2027년 이직자 수급액 계산 사례 4가지(하한 68,480원·69,457원·상한 가정 70,534원·4시간 하한 34,240원), 이직확인서 10일·다음 달 15일과 7일 대기·4주 실업인정 절차, 부정수급 반환과 5배 이하 추가징수·자진신고 기준, 국민취업지원제도 구직촉진수당 월 65만 원(최대 390만 원)과 취업촉진수당 4가지, 조기재취업수당 3,081,600원·3,472,850원·2,054,400원 재계산 일치, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
