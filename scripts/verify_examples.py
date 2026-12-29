@@ -2016,6 +2016,54 @@ check(10700 * 9 // 10 == 9630 and 9630 * 209 == 2012670
       and 10700 * 24 == 256800 and 10700 * 48 // 10 == 51360
       and 256800 + 51360 == 308160 and 10700 * 8 * 80 // 100 == 68480,
       "2027-minimum-wage: 신규 계산 불일치")
+# 전기요금 계산기 글 보강(2026-12-30): 겨울 기타 계절 구간·2027년 1분기 연료비조정단가·동절기 지원 확인
+elec_raw = pages.get("electricity-bill", "")
+elec_art = re.search(r"<article[^>]*>(.*?)</article>", elec_raw, re.S)
+elec_body = elec_art.group(1) if elec_art else ""
+elec_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", elec_body)))
+check("최종 업데이트: 2026-12-30" in elec_text, "electricity-bill: 수정일 2026-12-30 없음")
+for heading in ["겨울철 난방 전기요금: 기타 계절 200/400kWh 구간과 1~2월 사용량 시나리오",
+                "한전 2026년 12월 공지: 2027년 1분기 연료비조정단가 kWh당 5원",
+                "2027년 1분기 연료비조정단가, 월 500kWh 고지서에는 얼마",
+                "동절기 난방비 지원: 에너지바우처와 한전 복지할인",
+                "겨울 난방비 절약과 계절별 전기요금 추이 확인 방법"]:
+    check(heading in elec_text, f"electricity-bill: 새 섹션 제목 '{heading}' 없음")
+for token in ["31,220원", "57,760원", "83,530원", "126,160원", "162,370원", "198,580원",
+              "234,790원", "110,280원", "46,320원", "15,880원", "11,440원", "6,780원",
+              "2,500원", "2,820원", "1,690원", "3,380원", "5,640원", "7,890원",
+              "1,500원", "3,500원", "3,940원", "14만 7천원", "에너지바우처",
+              "2026-06-15", "2026-12-31", "2027-05-31", "한전ON", "파워플래너",
+              "에너지마켓플레이스", "에너지캐시백", "20℃", "2~3℃"]:
+    check(token in elec_text, f"electricity-bill: 본문에 '{token}' 없음")
+check("여름과 겨울에 많이 묻는 9가지" in elec_text
+      and all(f"Q{i}." in elec_text for i in range(1, 10))
+      and elec_body.count('class="faq-item"') == 9, "electricity-bill: FAQ 9문항 확인 실패")
+check(elec_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6,
+      "electricity-bill: 관련 글 카드가 6개가 아님")
+for link in ["/blog/contract-power-calculator", "/blog/ev-charging-calculator",
+             "/blog/2027-january-changes", "/blog/2027-january-paystub",
+             "/blog/2027-april-health-insurance-settlement", "/blog/2027-january-tax-calendar"]:
+    check(f'href="{link}"' in elec_raw, f"electricity-bill: 관련 글 링크 {link} 없음")
+for source in ["cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp",
+               "home.kepco.co.kr/kepco/EB/A/htmlView/EBAAHP002_05.do",
+               "www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2872",
+               "home.kepco.co.kr/kepco/EB/A/htmlView/EBAAHP002_07.do",
+               "home.kepco.co.kr/kepco/EB/A/htmlView/EBAAHP002_06.do",
+               "www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+               "www.mcee.go.kr/home/web/board/read.do",
+               "www.yna.co.kr/view/AKR20261221016151003",
+               "online.kepco.co.kr", "pp.kepco.co.kr", "en-ter.co.kr/ec/main/main.do",
+               "min24.energy.or.kr/consult/info/view4.do",
+               "min24.energy.or.kr/consult/info/view1_3.do",
+               "www.energy.or.kr/front/conts/105001004002000.do",
+               "www.energy.or.kr/front/board/View3.do?boardMngNo=3&boardNo=10025043"]:
+    check(source in html.unescape(elec_raw), f"electricity-bill: 공식 출처 {source} 없음")
+check(all(word not in elec_text for word in ("확정", "무조건", "완벽")),
+      "electricity-bill: 과장·단정 표현('확정'·'무조건'·'완벽') 남음")
+check(electricity(500, False)["total"] == 126160 and electricity(400, False)["total"] == 83530
+      and electricity(200, False)["total"] == 31220 and electricity(500, True)["total"] == 110280
+      and electricity(300, True)["total"] == 46320 and electricity(300, False)["total"] == 57760,
+      "electricity-bill: 겨울·여름 시나리오 재계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -2054,3 +2102,4 @@ print("- 2027년 설 연휴 은행과 ATM: 2월 6~9일 영업점 휴무·2월 10
 print("- 2027년 1학기 국가장학금: 1차 신청 1월 7일(목) 18시·서류·동의 1월 14일(목) 18시·가~마 5구간 개편(1~3 가, 4~6 나, 7~8 다, 9 라, 10 마)·Ⅰ유형 가 600만 원/나 440만 원/다 360만 원/라 100만 원·다자녀 610/505/465/135만 원·경곗값 4,850,920원·9,008,851원·13,859,770원·20,789,655원·계산 예시 1,760만 원/2,020만 원/400만 원 재계산 일치·2차 일정과 Ⅱ유형 배분 미확인 표기·기존 글 3편 내부링크 확인")
 print("- 2027년 개인정보 전송요구권 민간 전 분야: 2027년 2월 20일 시행·평균매출액 1,800억 원 초과와 100만 명 이상(민감정보 5만 명)·본인전송요구 먼저·제3자전송 보건의료, 통신, 에너지 3개 분야·지체 없이 전송과 3년 보관·거절 사유 11가지·118과 1833-6972·교육과 고용 시행 여부 미확인 표기·가정 6곳 판정 확인")
 print("- DCC 계산기(2026-12-30 보강): 금감원 2025.7.25·2024.8.1 자료와 IBK·BC·하나·KB국민카드 안내, IBK 가정 예시 1,081,920원·현지통화 1,010,000원·차이 71,920원(약 7.1%), 2021년 통계, 새 섹션 5개·FAQ 8문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 전기요금 계산기(2026-12-30 보강): 겨울 기타 계절 200/400kWh 구간과 1~2월 시나리오(500kWh 126,160원·하계 110,280원 차이 15,880원), 2027년 1분기 연료비조정단가 월 500kWh 2,820원, 동절기 에너지바우처·등유·LPG 14만 7천원, 한전ON·파워플래너·에너지마켓플레이스, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
