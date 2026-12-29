@@ -20,6 +20,7 @@ export const CATEGORIES = [
       { slug: "2027-january-paystub", series: "2027-money-guide", tags: ["salary", "health-insurance", "pension"], title: "2027년 1월 월급명세서: 국민연금 10%, 장기요양 0.9994%, 얼마 더 빠지나", desc: "국민연금 10%(근로자 5%)와 장기요양 0.9994%가 1월 급여에서 얼마를 더 빼는지, 월급 300만, 400만, 500만 원 가정으로 비교합니다." },
       { slug: "work-incentive", series: "2027-money-guide", tags: ["welfare", "tax"], title: "2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터", desc: "2026년 귀속은 165/285/330만 원, 2027년 귀속 임금근로자는 2027년 9월 신청분부터. 소득과 재산 요건과 신청 일정 안내." },
       { slug: "unemployment-benefits", series: "2027-money-guide", tags: ["salary", "welfare"], title: "2027 구직급여(실업급여): 하한 68,480원, 상한 103% 연동, 금액, 수급요건, 신청 방법", desc: "2027년 1월 1일 이후 이직자 하한 68,480원과 하한의 103%로 연동되는 상한(약 70,534원, 2027년 고시로 확정), 2026년 이직자 종전 기준, 고용24 신청 안내." },
+      { slug: "2027-employment-insurance-80man", series: "2027-money-guide", tags: ["salary", "welfare"], title: "2027년 고용보험 가입기준 개편: 월 60시간에서 월 보수 80만 원으로", desc: "2027년 1월 1일부터 고용보험 가입기준이 월 60시간 이상에서 월 보수 80만 원 이상으로 바뀝니다. 한 사업장 80만 원 이상은 시간과 관계없이 가입하고, 여러 곳 합산 80만 원 이상은 본인이 신청합니다. 실업급여 보험료율 2.0%, 기존 가입자 전환은 미공고입니다." },
     ],
   },
   {
