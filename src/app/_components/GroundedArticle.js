@@ -297,7 +297,7 @@ function CalculatorLayout({ m, readMin }) {
       {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
 
       {m.heroImage && (
-        <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" loading="lazy" />
+        <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" fetchPriority="high" decoding="async" />
       )}
 
       {/* 설명 섹션 */}
@@ -323,7 +323,7 @@ function GuideLayout({ m, readMin }) {
       {m.statusBadge && <p className="status-badge">{stripEmoji(m.statusBadge)}</p>}
 
       {m.heroImage && (
-        <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" />
+        <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" fetchPriority="high" decoding="async" />
       )}
 
       {m.hero && (
@@ -368,7 +368,7 @@ function ComparisonLayout({ m, readMin }) {
       {m.summary && <Visual visual={{ type: 'summary', ...m.summary }} />}
 
       {m.heroImage && (
-        <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" />
+        <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" fetchPriority="high" decoding="async" />
       )}
 
       {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
