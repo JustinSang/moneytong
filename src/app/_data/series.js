@@ -89,7 +89,7 @@ export const POST_DATES = {
   'loan-calculator': '2026-12-30',
   '2027-jeonse-loan-guarantee-restriction': '2026-12-24',
   '2027-housing-pension-safetrust': '2026-12-30',
-  '2027-housing-subscription-conversion': '2026-12-24',
+  '2027-housing-subscription-conversion': '2026-12-30',
   '2027-july-property-tax': '2026-12-24',
   '2027-july-vat-final-return': '2026-12-24',
   '2027-june-fomc-exchange-rate': '2026-12-24',
@@ -340,7 +340,7 @@ export const SERIES = {
     heroSub: '주택·대출·청약·재산세를 순서대로 확인하세요.',
     description:
       '2027년 1월 1일 전세대출 보증 제한과 주택연금+안심신탁, 7월·9월 재산세, 9월 30일 청약통장 전환까지. 주택·대출·청약·재산세 글을 한 곳에서 확인하세요.',
-    updated: '2026-12-24',
+    updated: '2026-12-30',
     highlights: [
       { date: '2027년 1월 1일', label: '전세대출 보증 제한 시행', href: '/blog/2027-jeonse-loan-guarantee-restriction' },
       { date: '2027년 1월 1일', label: '주택연금+안심신탁 신청', href: '/blog/2027-housing-pension-safetrust' },
@@ -382,7 +382,7 @@ export const SERIES = {
       },
     ],
     cards: {
-      '2027-housing-subscription-conversion': { labels: ['청약통장', '2027.9.30 기한'], check: ['전환 기한 9월 30일', '기존 실적 인정', '전환 즉시 3.1%'] },
+      '2027-housing-subscription-conversion': { labels: ['청약통장', '2027.9.30 기한'], check: ['전환 기한 9월 30일', '기존 실적 인정', '전환 후 1개월 3.1%'] },
       '2027-jeonse-loan-guarantee-restriction': { labels: ['1주택자', '2027.1.1 시행'], check: ['비거주 1주택자 3조건', '보증비율 70%·80%', '2027년 이전 대출 경과조치'] },
       '2027-housing-pension-safetrust': { labels: ['수도권 1주택', '2027.1.1 신청'], check: ['수도권 담보주택·2년 실거주', '부부 모두 비수도권 이주', '주택연금 먼저 가입'] },
       '2027-july-property-tax': { labels: ['2027년 7월', '주택 재산세'], check: ['6월 1일 기준', '7월 31일 토요일 → 8월 2일', '250만 원 초과 분할납부'] },

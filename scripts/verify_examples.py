@@ -3499,6 +3499,112 @@ check(round(104_000 * 334 / 365 * 0.05) == 4_758 and 104_000 - 4_758 == 99_242
       and round(496_208 * 0.05 / 2) == 12_405 and round(496_208 * 0.10 / 2) == 24_810
       and round(260_000 * 16 / 12 * 0.07) == 24_267 and round(260_000 * 16 / 12 * 0.05) == 17_333,
       "car-tax-prepayment: 보강 계산 불일치")
+# 2027 청약통장 전환 보강(2026-12-30): 고시 제2026-668호, 유형별 금리·소득공제·예금자보호, 실적 인정 사례 3개, 이자 이득, 신청 절차
+hsub_raw = pages.get("2027-housing-subscription-conversion", "")
+hsub_art = re.search(r"<article[^>]*>(.*?)</article>", hsub_raw, re.S)
+hsub_body = hsub_art.group(1) if hsub_art else ""
+hsub_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", hsub_body)))
+hsub_desc_m = re.search(r'<meta name="description" content="(.*?)"', hsub_raw, re.S)
+hsub_desc = html.unescape(hsub_desc_m.group(1)) if hsub_desc_m else ""
+check("최종 업데이트: 2026-12-30" in hsub_text, "housing2027: 수정일 2026-12-30 없음")
+check('class="status-badge"' in hsub_raw and "2026년 12월 30일 기준" in hsub_text,
+      "housing2027: 기준일 배지 없음")
+HSUB_NEW_HEADINGS = [
+    "9. 2026년 11월 30일 고시 개정: 전환 계좌는 1개월만 지나면 3.1%",
+    "10. 청약예금, 부금, 저축별 유불리: 금리와 소득공제, 예금자보호가 갈립니다",
+    "11. 가입기간과 납입 실적 계산: 2015년 가입 100만 원, 2012년 청약예금, 2018년 청약부금",
+    "12. 이자 이득 계산: 2.1%에서 3.1%로 오르면 1년에 얼마인가",
+    "13. 2027년 1월부터 9월 30일까지: 준비할 것과 신청 절차",
+]
+HSUB_HEADINGS = [
+    "1. 2027년 9월 30일, 꼭 바꿔야 하나: 전환은 선택입니다",
+    "2. 청약예금, 부금, 저축, 종합저축으로 바뀌면 무엇이 달라지나",
+    "3. 전환하면 좋은 점 3가지: 청약 기회, 기존 실적, 금리",
+    "4. 기존 실적은 어디까지 인정되나: 새로 생긴 유형은 전환 후부터",
+    "5. 전환 즉시 3.1%: 금리 구조와 적용 조건",
+    "6. 어디서 신청하나: 기존 가입은행, 청약예금과 부금은 9개 수탁은행 중 선택",
+    "7. 9월 30일 이후와 명의변경: 아직 확인되지 않은 것, 소득공제는 확인",
+    "8. 2027년 9월 30일 전 체크리스트: 신청 전에 확인할 8가지",
+    HSUB_NEW_HEADINGS[0], HSUB_NEW_HEADINGS[1], HSUB_NEW_HEADINGS[2], HSUB_NEW_HEADINGS[3], HSUB_NEW_HEADINGS[4],
+    "가정: 전환 계좌가 3.1%일 때 연 이자: 1,000만, 3,000만, 5,000만 원",
+    "2027년 청약통장 전환, 많이 묻는 9가지",
+    "청약통장과 함께 보는 글",
+]
+hsub_pos = [hsub_text.find(h) for h in HSUB_HEADINGS]
+check(all(p >= 0 for p in hsub_pos) and len(set(hsub_pos)) == len(HSUB_HEADINGS),
+      "housing2027: 기존 섹션 8개와 새 섹션 5개, 계산 예시·FAQ·관련 글 제목 확인 실패")
+for heading in HSUB_NEW_HEADINGS:
+    check(heading in hsub_text, f"housing2027: 새 섹션 제목 '{heading}' 없음")
+for token in ["제2026-668호", "2026년 11월 30일", "1개월", "3.1%", "2.1%", "2.85%", "2.3%", "2.8%",
+              "300만 원", "600만 원", "1,000만 원", "1,500만 원", "25만 원", "20영업일",
+              "2027년 1월 1일", "법률 제22152호", "120만 원", "274일", "2028년 1월 15일",
+              "2028년 9월 15일", "2029년 7월 15일", "2028년 2월 10일", "2027년 12월 10일",
+              "2028년 3월 10일", "2028년 11월 10일", "2029년 9월 10일", "38,750원",
+              "11년 10개월", "14년 9개월", "9년 2개월", "제27조", "제28조", "별표2",
+              "신혼부부", "생애최초", "미확인", "2027년 청약통장 전환, 많이 묻는 9가지"]:
+    check(token in hsub_text, f"housing2027: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in hsub_text for i in range(1, 10)) and hsub_body.count('class="faq-item"') == 9,
+      "housing2027: FAQ 9문항 확인 실패")
+for q in ["Q6. 3.1%는 전환 후 언제부터 적용되나요? 1개월 안에 해지하면?",
+          "Q7. 청약예금, 청약부금, 청약저축 중 어느 통장이 유리한가요?",
+          "Q8. 2015년에 가입해 100만 원을 넣은 통장도 1순위가 되나요?",
+          "Q9. 신혼부부, 생애최초 특별공급에도 전환이 도움이 되나요?"]:
+    check(q in hsub_text, f"housing2027: FAQ 문항 '{q}' 없음")
+hsub_rel_block = hsub_raw.split("청약통장과 함께 보는 글")[1].split("2027년 9월 30일 전, 내 통장의 기존 실적과 금리 조건을 확인하세요")[0]
+check(hsub_rel_block.count('class="rel-card"') == 6, "housing2027: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-july-property-tax", "/blog/2027-february-bok-rate-deposit-maturity",
+             "/blog/2027-january-paystub", "/blog/2027-may-comprehensive-income-tax-prep",
+             "/blog/2027-housing-pension-safetrust", "/blog/2027-jeonse-loan-guarantee-restriction"]:
+    check(f'href="{link}"' in hsub_rel_block, f"housing2027: 관련 글 링크 {link} 없음")
+hsub_sources = html.unescape(hsub_raw)
+for source in ["molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092454",
+               "molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95090220",
+               "law.go.kr/admRulInfoR.do?admRulSeq=2100000288618",
+               "law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000279932",
+               "law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000282432",
+               "lsId=008243&joNo=001000000", "lsId=008243&joNo=002700000",
+               "lsId=008243&joNo=002800000", "flSeq=129951975",
+               "22152", "20270101", "blog.hanabank.com/entry/housing-subscription-savings-conversion",
+               "cntntsId=239022", "applyhome.co.kr", "nhuf.molit.go.kr"]:
+    check(source in hsub_sources, f"housing2027: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있을 수 있어 금지어 검사는 새 섹션 9~13과 새 FAQ Q6~Q9에만 적용한다.
+hsub_p1 = hsub_text.find(HSUB_NEW_HEADINGS[0])
+hsub_p2 = hsub_text.find(HSUB_NEW_HEADINGS[0], hsub_p1 + 1)
+hsub_we = hsub_text.find("가정: 전환 계좌가 3.1%일 때 연 이자")
+check(hsub_p1 >= 0 and hsub_p2 > hsub_p1 and hsub_we > hsub_p2, "housing2027: 새 섹션 9~13 구간 확인 실패")
+hsub_q7 = hsub_text.find("Q6. 3.1%는 전환 후 언제부터 적용되나요?")
+hsub_qend = hsub_text.find("청약통장과 함께 보는 글")
+check(hsub_q7 > 0 and hsub_qend > hsub_q7, "housing2027: FAQ Q6~Q9 구간 확인 실패")
+hsub_new_text = hsub_text[hsub_p2:hsub_we] + " " + hsub_text[hsub_q7:hsub_qend]
+check(all(word not in hsub_new_text for word in ("확정", "무조건", "완벽")),
+      "housing2027: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽') 있음")
+check(len(hsub_desc) <= 160 and "1개월" in hsub_desc and "소득공제" in hsub_desc,
+      f"housing2027: 설명 메타 확인 실패({len(hsub_desc)}자)")
+check(abs(10_000_000 * (0.031 - 0.021) - 100_000) < 1
+      and abs(15_000_000 * (0.031 - 0.021) - 150_000) < 1
+      and abs(6_000_000 * (0.031 - 0.0285) - 15_000) < 1
+      and abs(12_000_000 * (0.031 - 0.0285) - 30_000) < 1
+      and round(15_000_000 * 0.031 / 12) == 38_750,
+      "housing2027: 금리 차이와 1개월 이자 재계산 불일치")
+check(3_000_000 == 500_000 * 6 and 6_000_000 == 500_000 * 12
+      and 10_000_000 == 500_000 * 20 and 15_000_000 == 500_000 * 30
+      and 5_000_000 == 500_000 * 10 and 3_000_000 == 250_000 * 12,
+      "housing2027: 예치금 납입 개월 재계산 불일치")
+def hsub_add_months(d, months):
+    y = d.year + (d.month - 1 + months) // 12
+    m = (d.month - 1 + months) % 12 + 1
+    return date(y, m, d.day)
+check(hsub_add_months(date(2027, 1, 15), 12) == date(2028, 1, 15)
+      and hsub_add_months(date(2027, 1, 15), 20) == date(2028, 9, 15)
+      and hsub_add_months(date(2027, 1, 15), 30) == date(2029, 7, 15)
+      and hsub_add_months(date(2027, 2, 10), 10) == date(2027, 12, 10)
+      and hsub_add_months(date(2027, 2, 10), 12) == date(2028, 2, 10)
+      and hsub_add_months(date(2027, 3, 10), 12) == date(2028, 3, 10)
+      and hsub_add_months(date(2027, 3, 10), 20) == date(2028, 11, 10)
+      and hsub_add_months(date(2027, 3, 10), 30) == date(2029, 9, 10)
+      and (date(2027, 9, 30) - date(2026, 12, 30)).days == 274
+      and date(2027, 1, 1).weekday() == 4 and date(2027, 9, 30).weekday() == 3,
+      "housing2027: 전환 후 1순위 도달일과 274일 계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -3552,3 +3658,4 @@ print("- 5세대 실손 전환(2026-12-30 보강): 1~5세대 비교표(점유율
 print("- 주택연금+전월세 안심신탁(2026-12-30 보강): 수도권(서울·인천·경기) 담보주택과 대상 주택(주택법 제2조제1호·노인복지주택·주거목적 오피스텔, 공시가격 12억 원 이하, 선순위 80% 요건 미적용), HF 공시(2026.3.1) 기준 8억 원 월 합계(70세 435만 2,000원·75세 494만 원·80세 575만 5,000원), 예치금별 월수익(3억 108만 7,500원·5.2억 188만 5,000원·6억 217만 5,000원), 우대형 73만 8,000원·38만 4,000원, 초기보증료 800만 원, 임대 관리와 세금(예치금 240배·민법 제623조·6월 1일 소유자·12억 원 이하 비과세·분리과세 14%·간주임대료), 승계 6개월과 중도 해지 정산, 12월 30일 기준 신청 998건(서울 327·경기·인천 339·비수도권 332, 아파트 907건 90.9%, 4건 협의·5건 제외 989건)·매물 37건·상담 번호 5개 재계산 일치, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 건강보험료율(2026-12-30 보강): 요율 근거(법 제73조, 시행령 제44조, 고시 제2026-280호)와 상·하한(9,431,580/4,715,790/20,160원), 월급 250만~1,000만 원 공제표(500만 원 204,735원·1,000만 원 409,471원), 보수 외 소득 평가율(이자·배당 100%, 근로·연금 50%)과 월 보험료(초과 1,000만 원 59,917/29,958원), 피부양자·임의계속가입·정산·환급 절차, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 자동차세 연납(2026-12-30 보강): 배기량 5구간·차령 1~12년차 절감/납부 표(1,000cc 4,758/99,242원~3,000cc 35,688/744,312원, 2,000cc 5년차 20,223/421,777원), 3월·6월·12월 고지서 변화와 1,000cc 6월 일괄 101,400원, 양도·말소 환급(3월 31일 367,989원·6월 30일 238,345원), 손익분기 6.86%, 2027년 제도(장기렌터카 12월 30일 오전 표결 전·전기차 취득세 감면 한도 90만 원), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 2027년 청약통장 전환(2026-12-30 보강): 고시 제2026-668호(전환 계좌 1개월 초과 3.1%), 유형별 금리(2.1/2.85/3.1%)·소득공제(법률 제22152호, 연 300만 원 40%·최대 120만 원)·예금자보호, 실적 인정 사례 3개(2015년 100만 원·2012년 1,000만 원·2018년 1,200만 원)와 1순위 도달일, 이자 이득(10만/15만/1.5만/3만 원, 1개월 38,750원), 신청 절차(20영업일·하나원큐 평일 8~22시), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
