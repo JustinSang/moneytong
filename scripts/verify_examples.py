@@ -1523,7 +1523,7 @@ check(wi_income["단독"][1] - wi_income["단독"][0] == 400 and wi_income["홑�
       and wi_income["맞벌이"][1] - wi_income["맞벌이"][0] == 800,
       "work-incentive: 소득요건 인상폭(400/500/800만 원) 계산 불일치")
 
-# 화면 FAQ와 FAQPage 구조화 데이터가 같은 4문항인지 확인
+# 화면 FAQ와 FAQPage 구조화 데이터가 같은 9문항인지 확인
 wi_faq_visible = re.findall(r"<p><strong>Q(\d)\.\s*(.*?)</strong>", wi_body_nolog, re.S)
 wi_ld = []
 for raw_ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', wi_raw, re.S):
@@ -1535,13 +1535,13 @@ wi_faq_schema = next((d for d in wi_ld if isinstance(d, dict) and d.get("@type")
 check(wi_faq_schema is not None, "work-incentive: FAQPage 구조화 데이터 없음")
 if wi_faq_schema:
     wi_qs = wi_faq_schema.get("mainEntity", [])
-    check(len(wi_qs) == 4, f"work-incentive: FAQPage 문항 수가 4가 아님({len(wi_qs)})")
-    check(len(wi_faq_visible) == 4, f"work-incentive: 화면 FAQ 문항 수가 4가 아님({len(wi_faq_visible)})")
+    check(len(wi_qs) == 9, f"work-incentive: FAQPage 문항 수가 9가 아님({len(wi_qs)})")
+    check(len(wi_faq_visible) == 9, f"work-incentive: 화면 FAQ 문항 수가 9가 아님({len(wi_faq_visible)})")
     check([q.get("name", "") for q in wi_qs] == [html.unescape(t).strip() for _, t in wi_faq_visible],
           "work-incentive: FAQPage 질문이 화면 FAQ 질문과 다름")
     wi_answers = [html.unescape(re.sub(r"\s+", " ", a)).strip() for a in re.findall(r"A\d\.\s*(.*?)</p>", wi_body_nolog, re.S)]
     wi_schema_answers = [q.get("acceptedAnswer", {}).get("text", "") for q in wi_qs]
-    check(len(wi_answers) == 4 and wi_answers == wi_schema_answers,
+    check(len(wi_answers) == 9 and wi_answers == wi_schema_answers,
           "work-incentive: FAQPage 답변이 화면 FAQ 답변과 다름")
     check("2027년 9월 신청분부터 금액이 오르나요?" in wi_text, "work-incentive: 화면 FAQ에 2027년 9월 신청분 문항 없음")
 check(wi_raw.count('type="application/ld+json"') == 3, "work-incentive: 구조화 데이터 스크립트가 Article·Breadcrumb·FAQ 3개가 아님")
@@ -3315,6 +3315,84 @@ check(9_431_580 - 9_183_480 == 248_100 and round(248_100 / 9_183_480 * 100, 2) =
       and round(0.9994 / 7.19 * 100, 2) == 13.90 and round(0.9448 / 7.19 * 100, 2) == 13.14
       and round((0.9994 / 0.9448 - 1) * 100, 2) == 5.78,
       "health2027: 상·하한 인상률과 장기요양 비율 재계산 불일치")
+
+# ---------- 2026-12-30 근로장려금 보강: 산정 사례·재산 경계·일정·자녀장려금·환수·FAQ 9 ----------
+WI_NEW_HEADINGS = [
+    "총급여액별 근로장려금, 2026년 귀속은 이렇게 계산합니다",
+    "2027년 귀속은 얼마나 오르나, 새 산정식과 7개 사례",
+    "재산 1억 7천만 원과 2억 4천만 원, 경계선 사례와 평가 방식",
+    "2026년 귀속과 2027년 9월 신청분, 신청 일정과 반기 신청 차이",
+    "자녀장려금과 함께 받을 때, 신청 방법과 지급 계좌, 환수",
+]
+wi_h2s = [html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
+          for h in re.findall(r"<h2[^>]*>(.*?)</h2>", wi_body_nolog, re.S)]
+for heading in WI_NEW_HEADINGS:
+    check(heading in wi_h2s, f"work-incentive: 새 섹션 제목 '{heading}' 없음")
+for q in (
+    "총급여가 1,500만 원이면 근로장려금은 얼마인가요?",
+    "2027년 9월 신청분은 언제 신청하고 언제 받나요?",
+    "재산이 1억 8천만 원이면 얼마나 감액되나요?",
+    "자녀장려금과 근로장려금을 함께 받을 수 있나요?",
+    "장려금을 잘못 받으면 어떻게 되나요?",
+):
+    check(q in wi_text, f"work-incentive: 새 FAQ 질문 '{q}' 없음")
+for token in (
+    "123만 7,500원", "88만 8,462원", "116만 4,706원", "21만 1,765원",
+    "161만 7,391원", "13만 4,783원", "232만 9,412원", "74만 1,176원",
+    "44만 4,231원", "58만 2,353원", "42만 2,019원", "1억 6,999만 원",
+    "2억 3,999만 원", "간주전세금", "부채를 차감하지 않으므로",
+    "2027년 3월 1~15일", "2027년 5월 1~31일", "2027년 11월 30일",
+    "2027년 6월 30일", "2027년 9월 30일", "2026년 12월 17일",
+    "2028년 6월", "35%", "2027년 9월 신청분", "2028년 5월",
+    "자녀장려금", "18세 미만", "자녀 1인당 최대 100만 원",
+    "1544-9944", "1566-3636", "본인 명의", "우체국", "30%",
+    "10개 과세기간", "22/100,000", "2년", "5년", "공지 전",
+    "확인하지 못해", "미확인", "발표 전", "2026년 12월 30일 기준",
+):
+    check(token in wi_text, f"work-incentive: 보강 본문에 '{token}' 없음")
+wi_raw_unesc = wi_raw.replace("&amp;", "&")
+for url in (
+    "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2452&cntntsId=7782",
+    "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1350768",
+    "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&mi=2201&nttSn=1352836",
+    "https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=d34a9e193ae530bc8a7c671c12033b18",
+    "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1349295&mi=2466",
+    "https://www.mofe.go.kr/", "https://law.go.kr/",
+):
+    check(url in wi_raw_unesc, f"work-incentive: 새 출처 URL '{url}' 없음")
+check(wi_rel and wi_rel.group(1).count('class="rel-card"') == 6,
+      "work-incentive: 관련 글 카드가 6개가 아님")
+check('href="/blog/unemployment-benefits"' in wi_raw,
+      "work-incentive: 관련 글에 구직급여 링크 없음")
+check("<b>2026-12-30</b>" in wi_raw, "work-incentive: 변경 이력에 2026-12-30 항목 없음")
+check("최종 업데이트: 2026-12-30" in wi_text, "work-incentive: 화면 최종 업데이트가 2026-12-30이 아님")
+wi_article_schema = next((d for d in wi_ld if isinstance(d, dict) and d.get("@type") == "Article"), None)
+check(wi_article_schema is not None and wi_article_schema.get("dateModified") == "2026-12-30T00:00:00.000Z",
+      "work-incentive: Article dateModified가 2026-12-30이 아님")
+wi_new_start = wi_text.find(WI_NEW_HEADINGS[0])
+wi_new_end = wi_text.find("근로장려금, 신청 전에 많이 묻는 9가지")
+wi_faq_start = wi_text.find("Q5. 총급여가 1,500만 원이면")
+wi_faq_end = wi_text.find("근로장려금과 함께 확인할 제도")
+wi_new_prose = wi_text[wi_new_start:wi_new_end] + wi_text[wi_faq_start:wi_faq_end]
+for bad in ("확정", "무조건", "완벽", "보장"):
+    check(bad not in wi_new_prose, f"work-incentive: 새 섹션·새 FAQ에 금지 표현 '{bad}' 있음")
+
+def wi_round(x):
+    return int(x + 0.5)
+
+check(wi_round(1_650_000 - (15_000_000 - 9_000_000) * 1_650_000 / 13_000_000) == 888462
+      and wi_round(1_800_000 - (15_000_000 - 9_000_000) * 1_800_000 / 17_000_000) == 1164706
+      and wi_round(1_800_000 - (24_000_000 - 9_000_000) * 1_800_000 / 17_000_000) == 211765
+      and wi_round(3_100_000 - (25_000_000 - 14_000_000) * 3_100_000 / 23_000_000) == 1617391
+      and wi_round(3_100_000 - (36_000_000 - 14_000_000) * 3_100_000 / 23_000_000) == 134783
+      and wi_round(3_600_000 - (30_000_000 - 18_000_000) * 3_600_000 / 34_000_000) == 2329412
+      and wi_round(3_600_000 - (45_000_000 - 18_000_000) * 3_600_000 / 34_000_000) == 741176
+      and wi_round(3_300_000 - (18_000_000 - 17_000_000) * 3_300_000 / 27_000_000) == 3177778,
+      "work-incentive: 2026·2027년 귀속 산정 사례 재계산 불일치")
+check(wi_round(888462 * 0.5) == 444231 and wi_round(1164706 * 0.5) == 582353
+      and wi_round(444231 * 0.95) == 422019,
+      "work-incentive: 재산 50%·기한 후 95% 감액 사례 재계산 불일치")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -3329,7 +3407,7 @@ print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 400,424원, 비과세 0원 404,892원→420,613원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
 print(f"- 연봉 실수령액 계산기: 2027년 1월분 기본·2026년 모드 토글, 2027년 7월 기준소득월액 고시 전 안내, OG 2027 이미지, 임베드 페이지 토글 확인")
 print(f"- 구직급여: 2027년 하한 68,480원·상한 하한의 103% 연동(계산값 70,534원, 2027년 고시로 확정) 첫 비교표, 시간별 하한 8,560·34,240원, 주 6일 지급은 제안 단계·법령 개정 전 표시, 가입기준 월 보수 80만 원 별도 항목, 2026년 이직자 종전 기준, 내부링크 확인")
-print(f"- 근로장려금: 2026년 귀속(2,200/3,200/4,400만·165/285/330만)과 2027년 귀속(2,600/3,700/5,200만·180/310/360만) 표 재계산, 임금근로자 2027년 9월 신청분·소상공인 2028년 5월 정기신청분 구분, 화면 FAQ 4개=FAQPage 4문항, 내부링크 확인")
+print(f"- 근로장려금: 2026년 귀속(2,200/3,200/4,400만·165/285/330만)과 2027년 귀속(2,600/3,700/5,200만·180/310/360만) 표 재계산, 임금근로자 2027년 9월 신청분·소상공인 2028년 5월 정기신청분 구분, 화면 FAQ 9개=FAQPage 9문항, 내부링크 확인")
 print(f"- 메타 제목·설명·FAQ 제목·관련글 제목 중복 없음, FAQ/관련글 제목 {len(EXPECT)}종")
 print(f"- 내부링크 대상 페이지 모두 존재, 유입 0 페이지 없음(최소 {min(inbound.values())}건)")
 print(f"- 모든 페이지 Article·BreadcrumbList JSON-LD 파싱 성공, canonical 존재")
