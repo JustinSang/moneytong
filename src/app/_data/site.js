@@ -13,7 +13,7 @@ export const CATEGORIES = [
       { slug: "2027-april-basic-pension-reform", series: "2027-money-guide", tags: ["pension", "welfare"], title: "2027년 4월 기초연금 개편: 38만 원 확정일까, 4월부터 달라지는 것", desc: "2027년 4월 기초연금 개편의 확정 여부와 38만 원 수치, 시행 시점을 구분해 확인합니다." },
       { slug: "national-pension", series: "2027-money-guide", tags: ["pension"], title: "국민연금 예상수령액, 몇 살부터 얼마 받을까?", desc: "출생연도별 수령 나이, 예상액 조회, 조기와 연기연금 비교." },
       { slug: "basic-pension-deduction", series: "2027-money-guide", tags: ["pension", "welfare"], title: "기초연금 감액 피하는 소득인정액 계산법 및 공제 총정리", desc: "기본재산공제, 금융재산 공제, 국민연금 연계감액 방어 실무 팁." },
-      { slug: "long-term-care-insurance", series: "2027-money-guide", tags: ["health-insurance", "welfare"], title: "2026 노인장기요양보험 등급별 혜택 및 월 본인부담금", desc: "1~5등급 및 인지지원등급 판정 기준, 재가급여와 시설급여 지원액 총정리." },
+      { slug: "long-term-care-insurance", series: "2027-money-guide", tags: ["health-insurance", "welfare"], title: "2027 노인장기요양보험 등급별 재가급여 월 한도액과 본인부담", desc: "2027년 1등급 2,891,400원부터 인지지원등급 700,200원까지 재가급여 월 한도액과 15% 본인부담 참고액, 등급 판정 기준과 신청 절차를 정리했습니다." },
       { slug: "health-insurance-dependent", series: "2027-money-guide", tags: ["health-insurance"], title: "건강보험 피부양자 자격 조건 안내", desc: "소득과 재산 요건과 자격 변동 시 확인할 사항." },
       { slug: "health-insurance-refund", series: "2027-money-guide", tags: ["health-insurance"], title: "국민건강보험 본인부담상한제 환급금 조회, 신청법", desc: "본인부담상한제의 상한액과 환급금 조회 방법." },
       { slug: "2027-health-insurance-rate", series: "2027-money-guide", tags: ["health-insurance", "salary"], title: "2027년 건강보험료율 7.19% 동결: 장기요양 0.9994%, 월급별 공제", desc: "건강보험료율 동결과 장기요양보험료율 인상, 직장과 지역가입자 계산 예시를 공식 자료로 확인합니다." },
