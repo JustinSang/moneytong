@@ -60,7 +60,7 @@ export const POST_DATES = {
   'contract-power-calculator': '2026-09-03',
   'ev-charging-calculator': '2026-09-05',
   'year-end-tax': '2026-09-02',
-  '2026-year-end-tax-changes': '2026-12-24',
+  '2026-year-end-tax-changes': '2026-12-30',
   '2027-minimum-wage': '2026-12-30',
   'credit-card-loss-report-guide': '2026-12-24',
   '2027-lunar-new-year-overseas-payment': '2026-12-24',
