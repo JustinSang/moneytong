@@ -151,7 +151,7 @@ export default function SubscribeContent() {
 
         <section className={s.card} aria-label="즐겨찾기와 인쇄물">
           <div className={s.cardTop}>
-            <span className={s.cardIcon} aria-hidden>⭐</span>
+            <span className={s.cardIcon} aria-hidden><Icon name="star" /></span>
             <h2 className={s.cardTitle}>3. 즐겨찾기·인쇄물: 계정 필요 없음</h2>
           </div>
           <p className={s.p}>
