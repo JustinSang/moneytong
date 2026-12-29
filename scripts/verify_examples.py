@@ -911,7 +911,7 @@ check((date(2027, 1, 1).weekday(), date(2027, 1, 16).weekday(), date(2027, 1, 31
 check((date(2026, 12, 21).weekday(), date(2026, 12, 30).weekday()) == (0, 2),
       "부천시 2027년 안내 게시일(2026-12-21 월)·확인일(2026-12-30 수) 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -919,8 +919,8 @@ for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
     raw = open(path, encoding="utf-8").read()
     pages[slug] = raw
 
-check(len(pages) == len(EXPECT) + 1,
-      f"블로그 글 페이지 수가 {len(EXPECT) + 1}개가 아님: {len(pages)}")
+check(len(pages) == len(EXPECT) + 2,
+      f"블로그 글 페이지 수가 {len(EXPECT) + 2}개가 아님: {len(pages)}")
 for new_slug in NEW_SLUGS:
     check(new_slug in pages, f"{new_slug}: 빌드 페이지 없음")
 
@@ -1787,13 +1787,36 @@ check('href="/blog/2027-national-scholarship-1st"' in sl_raw,
 for other_slug in ["2027-youth-future-savings-3rd", "2027-median-income-livelihood"]:
     check('href="/blog/2027-national-scholarship-1st"' in pages.get(other_slug, ""),
           f"{other_slug}: 국가장학금 새 글 링크 없음")
+# 2027년 토큰증권 제도 글: 시행일, 1단계 범위와 미확인 표시, FAQ·관련 글·이미지 확인
+ts_raw = pages.get("2027-token-securities", "")
+ts_text = html.unescape(re.sub(r"<[^>]+>", " ", ts_raw))
+for token in ["2027년 2월 4일", "전자증권법", "자본시장법", "기관투자자", "사모", "비상장주식",
+              "신탁", "공모 조각투자증권", "1억 원", "40억 원", "3,000만 원", "미확인",
+              "온투업", "크라우드펀딩", "원금손실", "예금자보호", "금융위원회", "금융감독원",
+              "분산원장", "투자계약증권"]:
+    check(token in ts_text, f"token-securities: 본문에 '{token}' 없음")
+check("많이 묻는 7가지" in ts_text and all(f"Q{i}." in ts_text for i in range(1, 8)),
+      "token-securities: FAQ 7문항 확인 실패")
+check(ts_raw.count('class="rel-card"') >= 6, "token-securities: 관련 글 카드 6개 미만")
+check("함께 확인할 글" in ts_text and "2026-12-30" in ts_raw,
+      "token-securities: 관련 글 제목·수정일 없음")
+check('class="worked-example"' in ts_raw and 'class="post-changelog"' in ts_raw
+      and 'class="rel-card-why"' in ts_raw,
+      "token-securities: 계산 예시·수정 기록·관련 글 이유 없음")
+check("/images/2027-token-securities-hero.webp" in ts_raw
+      and "/images/og-2027-token-securities.png" in ts_raw,
+      "token-securities: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-productive-finance-isa", "/blog/2027-spring-dividend",
+             "/blog/2027-november-year-end-tax-isa", "/blog/interest-calculator",
+             "/blog/2027-february-bok-rate-deposit-maturity", "/blog/2027-june-fomc-exchange-rate"]:
+    check(f'href="{link}"' in ts_raw, f"token-securities: 내부링크 {link} 없음")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
 
-print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개)")
+print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개 + 토큰증권 1개)")
 print(f"- 계산 예시 숫자 재계산 일치: {len(EXPECT)}개 글, {sum(len(v) for v in EXPECT.values())}개 금액")
 print(f"- 계산기 공식 교차 확인: 전기요금 450/451kWh, 대출 1억·4%·30년, 연봉 5,000만 원 4대보험(2026년 385,457원·2027년 1월분 400,424원, 비과세 0원 404,892원→420,613원), 예금 단리, DCC 500달러·1,400원, ISA 연간 한도, 청년미래적금 기여금, 연말정산 환급·분납, 종합소득세 과세표준·추가납부, 퇴직소득세 이연, 부가가치세 예정고지, 기초연금 부부감액, 재산세 분할납부 가정")
 print(f"- 연봉 실수령액 계산기: 2027년 1월분 기본·2026년 모드 토글, 2027년 7월 기준소득월액 고시 전 안내, OG 2027 이미지, 임베드 페이지 토글 확인")
