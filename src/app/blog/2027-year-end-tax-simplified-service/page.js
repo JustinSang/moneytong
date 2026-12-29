@@ -410,7 +410,7 @@ const model = {
     NTS_SCHED_2028_01_URL +
     '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
     NTS_SCHED_2028_03_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2028년 3월 세무일정</a>.',
+    '" target="_blank" rel="noopener noreferrer">국세청 2028년 3월 세무일정</a>. 간소화 자료에서 의료비를 확인하는 방법과 제외 항목은 <a href="/blog/2027-medical-expense-credit">2027년 연말정산 의료비 세액공제</a>에 정리했습니다.',
 };
 
 export default function YearEndTaxSimplifiedService2027Page() {

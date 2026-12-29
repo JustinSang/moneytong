@@ -445,7 +445,7 @@ const model = {
     LAW_INCOME_URL +
     '" target="_blank" rel="noopener noreferrer">소득세법 개정문(법률 제22151호)</a>, <a href="' +
     LAW_SPECIAL_URL +
-    '" target="_blank" rel="noopener noreferrer">조세특례제한법 개정문(법률 제22152호)</a>.',
+    '" target="_blank" rel="noopener noreferrer">조세특례제한법 개정문(법률 제22152호)</a>. 의료비 세액공제의 3% 문턱과 700만 원 한도는 <a href="/blog/2027-medical-expense-credit">2027년 연말정산 의료비 세액공제</a>에 정리했습니다.',
 };
 
 export default function YearEndTaxChanges2027Page() {
