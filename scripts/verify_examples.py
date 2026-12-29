@@ -1944,6 +1944,44 @@ check('href="/blog/2027-march1-holiday-pay"' in pages.get("2027-january-changes"
       "2027-january-changes: 3·1절 연휴 알바 수당 새 글 링크 없음")
 check("머니통 2027 가이드 78편" in pages.get("2027-january-changes", ""),
       "2027-january-changes: 가이드 78편 문구 없음")
+# DCC 계산기 글 보강(2026-12-30): 금감원 2025.7.25·2024.8.1 자료, 카드사 안내, IBK 가정 예시 확인
+dcc_raw = pages.get("dcc-calculator", "")
+dcc_art = re.search(r"<article[^>]*>(.*?)</article>", dcc_raw, re.S)
+dcc_body = dcc_art.group(1) if dcc_art else ""
+dcc_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", dcc_body)))
+check("2026-12-30" in dcc_raw and "최종 업데이트: 2026-12-30" in dcc_text,
+      "dcc-calculator: lastModified 2026-12-30 표기 없음")
+check("해외결제 DCC, 2026.12.30 기준" in dcc_raw,
+      "dcc-calculator: 히어로 기준일 2026.12.30 없음")
+for token in ["2025.7.25", "3~8%", "차단서비스", "현지통화", "1,081,920원", "71,920원",
+              "Q8.", "1,140원", "3.6%", "1,100원", "1,010,000원", "50,500원", "1,060,500원",
+              "1,071.21달러", "9,610만 명", "120만 명", "21.9%", "37.6%", "41.8%",
+              "31.6억 원", "27.9억 원", "131만 8천 원", "22만 7천 원", "5.8배",
+              "여신전문금융업법 제16조 제2항", "시행령 제6조의9 제1항", "어카운트인포",
+              "해외사용안심설정", "출입국정보 활용", "BC카드", "하나카드", "SC제일은행",
+              "한국씨티은행", "은행 자체 가정 예시", "2021년 발표 당시", "확인 필요",
+              "105만 원", "2021년 7월 1일", "2022년 1월 1일"]:
+    check(token in dcc_text, f"dcc-calculator: 본문에 '{token}' 없음")
+for heading in ["DCC 환율은 어떻게 정해지나: 실제 환율에 수수료를 얹습니다",
+                "해외 직구·숙박 예약 사이트에서 DCC가 자동 선택되는 경우",
+                "DCC 차단서비스 신청·해제 방법과 카드사별 주의점",
+                "영수증에 원화가 찍혔다면: 취소·재결제와 환불",
+                "출국 전 함께 챙기면 좋은 카드 설정"]:
+    check(heading in dcc_text, f"dcc-calculator: 새 섹션 제목 '{heading}' 없음")
+check("많이 묻는 8가지" in dcc_text and all(f"Q{i}." in dcc_text for i in range(1, 9)),
+      "dcc-calculator: FAQ 8문항 확인 실패")
+check(dcc_raw.split("이 글과 함께 보면")[0].count('class="rel-card"') == 6, "dcc-calculator: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-lunar-new-year-overseas-payment", "/blog/2027-february-bok-rate-deposit-maturity",
+             "/blog/credit-card-loss-report-guide", "/blog/2027-june-fomc-exchange-rate",
+             "/blog/2027-january-changes", "/blog/salary-calculator"]:
+    check(f'href="{link}"' in dcc_raw, f"dcc-calculator: 관련 글 링크 {link} 없음")
+for source in ["kif.re.kr/kif4/publication/viewer?cno=351495", "eiec.kdi.re.kr/policy/callDownload.do",
+               "imbank.co.kr/cms/fnm/card/sda_15", "m.bccard.com/lms/dcc_preblock_service.html",
+               "hanacard.co.kr/OCY65600100N.web", "mkbpay.kbcard.com/SVC/DVIEW/HSDMCXPRISVC0254",
+               "shinhancard.com/pconts/download/person/20210618570457.pdf"]:
+    check(source in html.unescape(dcc_raw), f"dcc-calculator: 공식 출처 {source} 없음")
+check("확정" not in dcc_text and "무조건" not in dcc_text and "완벽" not in dcc_text,
+      "dcc-calculator: 과장·단정 표현('확정'·'무조건'·'완벽') 남음")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -1981,3 +2019,4 @@ print("- 2027년 설 연휴 알바 수당: 2월 6~9일 4일 공휴일·5인 이�
 print("- 2027년 설 연휴 은행과 ATM: 2월 6~9일 영업점 휴무·2월 10일 첫 영업일·공휴일 ATM 수수료·인증수단별 이체 한도·토스·카카오페이 1회 200만 원/1일 1,000만 원·계산 예시 수수료 250원과 이체 2회 재계산 일치·미확인 표기 확인")
 print("- 2027년 1학기 국가장학금: 1차 신청 1월 7일(목) 18시·서류·동의 1월 14일(목) 18시·가~마 5구간 개편(1~3 가, 4~6 나, 7~8 다, 9 라, 10 마)·Ⅰ유형 가 600만 원/나 440만 원/다 360만 원/라 100만 원·다자녀 610/505/465/135만 원·경곗값 4,850,920원·9,008,851원·13,859,770원·20,789,655원·계산 예시 1,760만 원/2,020만 원/400만 원 재계산 일치·2차 일정과 Ⅱ유형 배분 미확인 표기·기존 글 3편 내부링크 확인")
 print("- 2027년 개인정보 전송요구권 민간 전 분야: 2027년 2월 20일 시행·평균매출액 1,800억 원 초과와 100만 명 이상(민감정보 5만 명)·본인전송요구 먼저·제3자전송 보건의료, 통신, 에너지 3개 분야·지체 없이 전송과 3년 보관·거절 사유 11가지·118과 1833-6972·교육과 고용 시행 여부 미확인 표기·가정 6곳 판정 확인")
+print("- DCC 계산기(2026-12-30 보강): 금감원 2025.7.25·2024.8.1 자료와 IBK·BC·하나·KB국민카드 안내, IBK 가정 예시 1,081,920원·현지통화 1,010,000원·차이 71,920원(약 7.1%), 2021년 통계, 새 섹션 5개·FAQ 8문항·관련 글 6개·lastModified 2026-12-30 확인")

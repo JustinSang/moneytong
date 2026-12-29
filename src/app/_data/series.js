@@ -55,7 +55,7 @@ export const POST_DATES = {
   'salary-calculator': '2026-08-25',
   'severance-pay-calculator': '2026-09-01',
   'interest-calculator': '2026-09-02',
-  'dcc-calculator': '2026-12-24',
+  'dcc-calculator': '2026-12-30',
   'electricity-bill': '2026-08-10',
   'contract-power-calculator': '2026-09-03',
   'ev-charging-calculator': '2026-09-05',
