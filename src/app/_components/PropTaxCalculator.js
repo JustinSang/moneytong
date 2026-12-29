@@ -53,7 +53,7 @@ export default function PropTaxCalculator() {
 
   return (
     <div className="calc-box">
-      <p className="calc-badge">2026년 12월 24일 기준 · 1주택 특례 연장안은 본회의 전</p>
+      <p className="calc-badge">2026년 12월 24일 기준, 1주택 특례 연장안은 본회의 전</p>
       <div className="calc-toggle" role="group" aria-label="2027년 재산세 가정 선택">
         <button type="button" className={mode === 'A' ? 'active' : ''} aria-pressed={mode === 'A'} onClick={() => pickMode('A')}>A 특례 연장 가정 (기본)</button>
         <button type="button" className={mode === 'B' ? 'active' : ''} aria-pressed={mode === 'B'} onClick={() => pickMode('B')}>B 특례 종료 가정</button>
@@ -80,7 +80,7 @@ export default function PropTaxCalculator() {
         {out && out.total != null && (
           <div className="calc-breakdown">
             <span className="calc-rate">
-              {out.mode === 'A' ? '가정 A (특례 연장)' : '가정 B (특례 종료)'} · {out.useRateSpecial ? '1주택 특례세율' : '일반 표준세율'} · 공정시장가액비율 {Math.round(out.ratio * 100)}%
+              {out.mode === 'A' ? '가정 A (특례 연장)' : '가정 B (특례 종료)'}, {out.useRateSpecial ? '1주택 특례세율' : '일반 표준세율'}, 공정시장가액비율 {Math.round(out.ratio * 100)}%
             </span>
             <span>과세표준 (공정시장가액비율 {Math.round(out.ratio * 100)}%) <b>{out.base.toLocaleString()}원</b></span>
             <span>재산세 본세 <b>{out.main.toLocaleString()}원</b></span>

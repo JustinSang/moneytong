@@ -1,10 +1,10 @@
 export const metadata = {
-  title: { absolute: '편집 원칙 — 공식 출처·검증·정정 안내 | 머니통' },
+  title: { absolute: '편집 원칙: 공식 출처·검증·정정 안내 | 머니통' },
   description:
     '머니통이 공식 출처 확인, 사실·추정 구분, 계산 예시 검증, AI 보조와 발행 검증, 정정 절차, 광고 표시를 운영하는 기준을 안내합니다.',
   alternates: { canonical: '/editorial-policy' },
   openGraph: {
-    title: '편집 원칙 — 공식 출처·검증·정정 안내',
+    title: '편집 원칙: 공식 출처·검증·정정 안내',
     description:
       '공식 출처 확인부터 계산 예시 검산, 정정 기록, 광고·제휴 표시까지 머니통의 편집 기준을 안내합니다.',
     url: 'https://moneytong.com/editorial-policy',

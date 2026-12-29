@@ -40,7 +40,7 @@ export default function WidgetsContent() {
     '@type': 'CollectionPage',
     '@id': `${SITE}/widgets#webpage`,
     url: `${SITE}/widgets`,
-    name: '머니통 무료 계산기 위젯 — 블로그·카페에 붙이기',
+    name: '머니통 무료 계산기 위젯: 블로그·카페에 붙이기',
     description:
       '연봉 실수령액·퇴직금·대출·이자·취득세·재산세·자동차세·전기요금·전력계약·전기차 충전·해외결제 수수료 계산기를 iframe 코드로 붙여 쓰는 방법.',
     inLanguage: 'ko-KR',
@@ -79,7 +79,7 @@ export default function WidgetsContent() {
         HTML에 iframe 코드 한 줄을 붙여 넣으면 머니통 계산기 {CALCULATORS.length}개가 그대로 표시됩니다. 회원가입도
         비용도 필요 없고, 방문자가 입력한 값은 브라우저에서만 계산됩니다.
       </p>
-      <p className={s.meta}>계산기 {CALCULATORS.length}개 · 기준일 {UPDATED} · 무료</p>
+      <p className={s.meta}>계산기 {CALCULATORS.length}개, 기준일 {UPDATED}, 무료</p>
 
       <div className={s.note}>
         <strong>이렇게 붙이면 됩니다</strong>

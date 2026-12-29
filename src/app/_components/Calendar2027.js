@@ -79,7 +79,7 @@ export default function Calendar2027() {
         연결되어 있고, 공식 일정으로 확정된 것과 기관 예고·국회 논의 단계인 것을 나눠 표시했습니다.
       </p>
       <p className={s.meta}>
-        {c.months.length}개월 · {total}개 일정 · 기준일 {c.updated} · 총 {articles.length}개 글 연결
+        {c.months.length}개월, {total}개 일정, 기준일 {c.updated}, 총 {articles.length}개 글 연결
       </p>
 
       <div className={`${s.toolbar} ${s.noPrint}`}>
@@ -108,7 +108,7 @@ export default function Calendar2027() {
       </ul>
 
       <div className={s.note}>
-        <strong>확정·예정·추진 표시</strong> — <span className={`${s.badge} ${s.badgeOk}`}>확정</span> 법령·공식
+        <strong>확정·예정·추진 표시</strong>: <span className={`${s.badge} ${s.badgeOk}`}>확정</span> 법령·공식
         일정, <span className={`${s.badge} ${s.badgePlan}`}>예정</span> 기관이 예고한 일정,{' '}
         <span className={`${s.badge} ${s.badgePush}`}>추진</span> 정부안·법안 단계로 국회 본회의 전입니다. 실제
         신고·납부는 홈택스·위택스 등 공식 창구 안내를 확인하세요.

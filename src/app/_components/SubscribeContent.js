@@ -64,7 +64,7 @@ export default function SubscribeContent() {
     '@type': 'WebPage',
     '@id': `${SITE}/subscribe#webpage`,
     url: `${SITE}/subscribe`,
-    name: '머니통 새 글 받아보는 방법 — RSS·이메일 알림·즐겨찾기',
+    name: '머니통 새 글 받아보는 방법: RSS·이메일 알림·즐겨찾기',
     description:
       '머니통 새 글을 받아보는 세 가지 방법. RSS 주소, 이메일 알림 신청 메일, 즐겨찾기와 인쇄용 체크리스트를 안내합니다.',
     inLanguage: 'ko-KR',
@@ -95,13 +95,13 @@ export default function SubscribeContent() {
         방법을 안내합니다. 이메일 알림은 자동 발송 시스템이 준비되기 전까지 신청 메일을 받아 운영자가 직접
         보내드립니다.
       </p>
-      <p className={s.meta}>최종 수정일 {UPDATED} · 운영 유니블솔루션 · 문의 {EMAIL}</p>
+      <p className={s.meta}>최종 수정일 {UPDATED}, 운영 유니블솔루션, 문의 {EMAIL}</p>
 
       <div className={s.cards}>
         <section className={s.card} aria-label="RSS로 받아보기">
           <div className={s.cardTop}>
             <span className={s.cardIcon} aria-hidden><Icon name="rss" /></span>
-            <h2 className={s.cardTitle}>1. RSS — 지금 바로, 자동으로</h2>
+            <h2 className={s.cardTitle}>1. RSS: 지금 바로, 자동으로</h2>
             <span className={s.cardTag}>추천</span>
           </div>
           <p className={s.p}>
@@ -126,7 +126,7 @@ export default function SubscribeContent() {
         <section className={s.card} aria-label="이메일 알림 신청">
           <div className={s.cardTop}>
             <span className={s.cardIcon} aria-hidden><Icon name="mail" /></span>
-            <h2 className={s.cardTitle}>2. 이메일 알림 — 신청 메일로</h2>
+            <h2 className={s.cardTitle}>2. 이메일 알림: 신청 메일로</h2>
             <span className={s.cardTag}>자동 발송 전</span>
           </div>
           <p className={s.p}>
@@ -152,7 +152,7 @@ export default function SubscribeContent() {
         <section className={s.card} aria-label="즐겨찾기와 인쇄물">
           <div className={s.cardTop}>
             <span className={s.cardIcon} aria-hidden>⭐</span>
-            <h2 className={s.cardTitle}>3. 즐겨찾기·인쇄물 — 계정 필요 없음</h2>
+            <h2 className={s.cardTitle}>3. 즐겨찾기·인쇄물: 계정 필요 없음</h2>
           </div>
           <p className={s.p}>
             자주 찾는 페이지는 브라우저 즐겨찾기에 넣어 두면 빠릅니다. 키보드에서 <strong>Ctrl + D</strong>(Mac은{' '}

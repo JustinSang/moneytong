@@ -41,7 +41,7 @@ export default function ThemeToggle() {
       className="mt-theme-toggle"
       onClick={cycle}
       aria-label={`화면 테마: ${LABEL[mode]} (클릭하면 전환)`}
-      title={`화면 테마: ${LABEL[mode]} · 클릭하면 전환`}
+      title={`화면 테마: ${LABEL[mode]} (클릭하면 전환)`}
     >
       <Icon name={ICON[mode]} className="mt-theme-ic" />
       <span className="mt-theme-txt">{LABEL[mode]}</span>

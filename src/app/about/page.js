@@ -1,10 +1,10 @@
 export const metadata = {
-  title: { absolute: '머니통 소개 — 일상 속 돈 정보와 생활금융 계산기 | 머니통' },
+  title: { absolute: '머니통 소개: 일상 속 돈 정보와 생활금융 계산기 | 머니통' },
   description:
     '머니통이 다루는 세금·4대보험·연금·주택금융·생활금융 정보와 계산기, 운영 주체 유니블솔루션, 공식 출처 우선 원칙을 안내합니다.',
   alternates: { canonical: '/about' },
   openGraph: {
-    title: '머니통 소개 — 일상 속 돈 정보와 생활금융 계산기',
+    title: '머니통 소개: 일상 속 돈 정보와 생활금융 계산기',
     description:
       '정부지원금·환급금·보험·세금·연금·주택금융 정보와 생활금융 계산기를 제공하는 머니통의 운영 주체 유니블솔루션과 운영 원칙을 안내합니다.',
     url: 'https://moneytong.com/about',

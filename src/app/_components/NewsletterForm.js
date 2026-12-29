@@ -27,9 +27,9 @@ export default function NewsletterForm() {
       <small className="v2-bookmark-note">Ctrl+D (Mac은 Cmd+D)로 등록하고 필요할 때마다 확인하세요</small>
       <p className="v2-update-note" style={{ marginTop: '10px' }}>
         <a href="/subscribe" style={{ textDecoration: 'underline' }}>새 글 받아보는 방법 보기</a>
-        {' · '}
+        {', '}
         <a href="/calendar/2027" style={{ textDecoration: 'underline' }}>2027 세금 달력</a>
-        {' · '}
+        {', '}
         <a href="/widgets" style={{ textDecoration: 'underline' }}>계산기 위젯 붙이기</a>
       </p>
     </div>

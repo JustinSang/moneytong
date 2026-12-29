@@ -42,7 +42,7 @@ export default function CarTaxCalculator() {
         {out && out.msg}
         {out && out.annual != null && (
           <div className="calc-breakdown">
-            <span>자동차세 (cc당 {out.perCc}원{out.reduceRate > 0 ? ` · 차령경감 ${Math.round(out.reduceRate * 100)}%` : ''}) <b>{out.carTax.toLocaleString()}원</b></span>
+            <span>자동차세 (cc당 {out.perCc}원{out.reduceRate > 0 ? `, 차령경감 ${Math.round(out.reduceRate * 100)}%` : ''}) <b>{out.carTax.toLocaleString()}원</b></span>
             <span>지방교육세 (30%) <b>{out.eduTax.toLocaleString()}원</b></span>
             <span className="calc-total">연간 합계 <b>{out.annual.toLocaleString()}원</b></span>
             <span>1월 연납 시 (연간 실효 약 4.58% 공제 추정) <b>{out.prepay.toLocaleString()}원</b></span>
