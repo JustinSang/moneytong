@@ -356,6 +356,13 @@ export const CALENDAR_2027 = {
           status: '확정',
           href: '/blog/2027-october-vat-preliminary-notice',
         },
+        {
+          dt: '2027-10-26',
+          date: '10월 26일 ~ 27일',
+          title: '미국 FOMC 통화정책 전략 논의 회의: 정책 결정 성명 없음',
+          status: '확정',
+          href: '/blog/2027-june-fomc-exchange-rate',
+        },
       ],
     },
     {
@@ -376,6 +383,13 @@ export const CALENDAR_2027 = {
           title: '개인 소득세 중간예납(2027년 1~6월분)',
           status: '확정',
           href: '/blog/2027-august-sincerity-installment-corporate-interim',
+        },
+        {
+          dt: '2027-11-16',
+          date: '11월 16일 ~ 17일',
+          title: '미국 FOMC 회의: 성명은 한국시간 11월 18일 오전 4시(2027년 마지막 회의)',
+          status: '확정',
+          href: '/blog/2027-june-fomc-exchange-rate',
         },
       ],
     },
