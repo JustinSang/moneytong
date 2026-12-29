@@ -71,6 +71,7 @@ export const POST_DATES = {
   '2027-employment-insurance-80man': '2026-12-30',
   '2027-wage-separate-payment': '2026-12-30',
   '2027-health-outpatient-300': '2026-12-30',
+  '2027-january-changes': '2026-12-31',
   'acquisition-tax-calculator': '2026-08-15',
   'property-tax-calculator': '2026-08-20',
   'loan-calculator': '2026-09-02',
@@ -105,8 +106,9 @@ export const SERIES = {
     heroSub: '세금·급여·건강보험·연금을 달력 순서로 연결했습니다.',
     description:
       '2027년 1월 연말정산·자동차세 연납부터 4월 건강보험 정산, 5월 종합소득세·카드포인트 전환까지. 세금·급여·건강보험·연금·생활금융 글을 한 곳에서 확인하세요.',
-    updated: '2026-12-24',
+    updated: '2026-12-31',
     highlights: [
+      { date: '2027년 1월 1일', label: '2027년 1월부터 달라지는 것 한눈에', href: '/blog/2027-january-changes' },
       { date: '1월 15일', label: '연말정산 간소화 개통 예정', href: '/blog/2027-january-tax-calendar' },
       { date: '1월 16일~2월 1일', label: '자동차세 연납 신청', href: '/blog/2027-car-tax-prepayment' },
       { date: '4월 26일', label: '1기 부가가치세 예정신고', href: '/blog/2027-april-vat-prepayment' },
@@ -128,6 +130,7 @@ export const SERIES = {
         title: '세금·신고',
         description: '연말정산, 부가세, 종합소득세, 자동차세 일정을 날짜순으로 확인합니다.',
         slugs: [
+          '2027-january-changes',
           '2027-january-tax-calendar',
           '2026-year-end-tax-changes',
           'year-end-tax',
@@ -232,6 +235,7 @@ export const SERIES = {
       '2027-employment-insurance-80man': { labels: ['2027 고용보험 가입기준', '월 60시간에서 80만 원으로'], check: ['한 사업장 80만 원 이상 가입', '여러 곳 합산 본인 신청', '실업급여 보험료율 2.0%'] },
       '2027-wage-separate-payment': { labels: ['2027 임금구분지급제', '민간 건설·조선업 확대'], check: ['도급인 임금비용 구분 매월 지급', '수급인 임금 외 용도 사용 금지', '민간 50억 원·조선 500억 원 기준'] },
       '2027-health-outpatient-300': { labels: ['2027 외래진료 300회', '본인부담 90%'], check: ['301회째부터 요양급여비용 90%', '예외 대상 연도 말까지', '지역 가산분 본인부담 면제'] },
+      '2027-january-changes': { labels: ['2027년 1월 1일', '달라지는 것 한눈에'], check: ['국민연금 10%·고용보험 2.0%·최저임금 10,700원', '외래진료 300회 본인부담 90%', '1~2월 세금·신고 일정'] },
       'car-tax-calculator': { labels: ['자동차세 계산'], check: ['배기량', '차령 경감', '연납 할인'] },
       '2027-car-tax-prepayment': { labels: ['2027.1~2', '자동차세 연납'], check: ['1월 16일~2월 1일', '실효 4.58%', '위택스 신청·환급'] },
       '2027-january-tax-calendar': { labels: ['2027년 1월', '세금 달력'], check: ['1월 15일 연말정산', '1월 25일 부가세', '2월 1일 간이지급명세서'] },
