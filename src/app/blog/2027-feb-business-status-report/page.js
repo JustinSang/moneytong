@@ -72,9 +72,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_FEB_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
         NTS_STATUS_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a>, <a href="' +
         LAW_BASIC_5_URL +
         '" target="_blank" rel="noopener noreferrer">국세기본법 제5조(기한의 특례)</a>. 2027년 2월 10일은 수요일이며, 2026년 12월 24일 기준 기한 연장 공지는 없습니다.',
     },
@@ -111,9 +111,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_PR_2026_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1월 19일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1월 19일 보도참고자료</a>, <a href="' +
         NTS_STATUS_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a>, <a href="' +
         NTS_FEB_2027_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>. 167만 명은 2025년 귀속(2026년 신고) 수치이며, 2026년 귀속 대상 규모는 2027년 국세청 안내로 확인해야 합니다.',
     },
@@ -129,13 +129,13 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_RENT_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 주택 보증금에 대한 간주임대료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 주택 보증금에 대한 간주임대료</a>, <a href="' +
         LAW_INCOME_25_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제25조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제25조</a>, <a href="' +
         LAW_INCOME_DECREE_53_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제53조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제53조</a>, <a href="' +
         LAW_INCOME_22151_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호, 2026.12.22 공포)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호, 2026.12.22 공포)</a>, <a href="' +
         SEJUNG_22151_URL +
         '" target="_blank" rel="noopener noreferrer">세정일보 2026년 12월 2일 본회의 통과 보도</a>. 2주택 기준은 2026년 1월 1일 이후 개시 과세기간부터 적용되며, 2026년 귀속 세부 안내는 국세청 게시 전입니다.',
     },
@@ -170,9 +170,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_RENT_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 주택 보증금에 대한 간주임대료(2025년 귀속)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 주택 보증금에 대한 간주임대료(2025년 귀속)</a>, <a href="' +
         LAW_INCOME_25_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제25조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제25조</a>, <a href="' +
         LAW_INCOME_22151_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호)</a>. 2026년 귀속 이자율과 2주택 계산 예시는 국세청 후속 안내로 확인하세요.',
     },
@@ -196,7 +196,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_RENT_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 주택 보증금에 대한 간주임대료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 주택 보증금에 대한 간주임대료</a>, <a href="' +
         LAW_INCOME_DECREE_53_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제53조 제3항·제4항·제6항</a>. 표의 금액은 모두 가정이며, 2026년 귀속 이자율은 국세청 고시로 확인한 뒤 계산해야 합니다.',
     },
@@ -230,7 +230,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_PR_2026_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1월 19일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1월 19일 보도참고자료</a>, <a href="' +
         NTS_STATUS_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a>. 2027년 신고 서류와 제출 방식은 2027년 1월 국세청 안내로 한 번 더 확인하세요.',
     },
@@ -280,7 +280,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_STATUS_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a>, <a href="' +
         NTS_PR_2026_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 1월 19일 보도참고자료</a>. 가산세는 신고·납부 상황에 따라 달라지므로 실제 부과액은 홈택스와 세무 상담으로 확인하세요.',
     },
@@ -421,17 +421,17 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2027년 2월 세무일정, 2026년 1월 19일 보도참고자료, 국세청 사업장현황신고 개요와 주택 보증금 간주임대료 안내, 소득세법 제25조, 제78조, 제81조의3, 제81조의10, 제81조의12와 시행령 제53조, 2026년 12월 22일 공포된 소득세법 개정(법률 제22151호)을 참고했습니다. 계산 예시는 모두 가정이며, 실제 세액과 간주임대료는 이자율, 보증금, 주택 수에 따라 달라집니다. 공식 자료: <a href="' +
     NTS_FEB_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
     NTS_PR_2026_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 1월 19일 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 1월 19일 보도참고자료</a>, <a href="' +
     NTS_STATUS_URL +
-    '" target="_blank" rel="noopener noreferrer">사업장현황신고 개요</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">사업장현황신고 개요</a>, <a href="' +
     NTS_RENT_URL +
-    '" target="_blank" rel="noopener noreferrer">주택 보증금에 대한 간주임대료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">주택 보증금에 대한 간주임대료</a>, <a href="' +
     LAW_INCOME_25_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제25조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제25조</a>, <a href="' +
     LAW_INCOME_DECREE_53_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제53조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제53조</a>, <a href="' +
     LAW_INCOME_22151_URL +
     '" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호)</a>.',
 };

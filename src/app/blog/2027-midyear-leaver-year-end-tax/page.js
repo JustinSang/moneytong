@@ -81,9 +81,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_CALC_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 연말정산 세액계산방법</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 연말정산 세액계산방법</a>, <a href="' +
         NTS_BLOG_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 블로그 2023년 8월 24일 “중도 퇴사자라도 연말정산 걱정 마세요!”</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 블로그 2023년 8월 24일 “중도 퇴사자라도 연말정산 걱정 마세요!”</a>, <a href="' +
         NTS_LEAFLET_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 근로자를 위한 연말정산 안내</a>. 내 상황이 신고 대상인지 최종 확정은 홈택스 조회와 세무 상담으로 확인하세요.',
     },
@@ -99,13 +99,13 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_CALC_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 연말정산 세액계산방법</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 연말정산 세액계산방법</a>, <a href="' +
         NTS_BOOK_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내(원천징수의무자용)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내(원천징수의무자용)</a>, <a href="' +
         NTS_BLOG_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 블로그 중도 퇴사자 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 블로그 중도 퇴사자 안내</a>, <a href="' +
         LAW_137_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제137조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제137조</a>, <a href="' +
         LAW_143_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 제143조</a>. 6월 20일·7월 5일 예시는 국세청 블로그에 실린 예입니다.',
     },
@@ -127,11 +127,11 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_138_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제138조(재취직자의 근로소득세액 연말정산)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제138조(재취직자의 근로소득세액 연말정산)</a>, <a href="' +
         LAW_137_2_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제137조의2(2인 이상으로부터 받는 근로소득의 연말정산)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제137조의2(2인 이상으로부터 받는 근로소득의 연말정산)</a>, <a href="' +
         NTS_LEAFLET_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 근로자를 위한 연말정산 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 근로자를 위한 연말정산 안내</a>, <a href="' +
         NTS_BOOK_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내</a>. 전 직장 영수증 제출 절차와 마감일은 회사마다 다르므로 최종 근무지 안내를 확인하세요.',
     },
@@ -155,9 +155,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_INCOME_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고·납부 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고·납부 안내</a>, <a href="' +
         NTS_ALLFILL_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 모두채움 신고 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 모두채움 신고 안내</a>, <a href="' +
         NTS_BOOK_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내</a>. 개별 상황의 신고 대상 여부는 홈택스 조회와 세무 상담으로 확인하세요.',
     },
@@ -177,11 +177,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_MARCH_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>, <a href="' +
         NTS_MAY_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 5월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 5월 세무일정</a>, <a href="' +
         NTS_YEAREND_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 귀속 연말정산 종합 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 귀속 연말정산 종합 안내</a>, <a href="' +
         NTS_BOOK_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내</a>. 1월 15일 개통과 1월 중 보도참고자료는 국세청 예고 일정이며, 2026년 12월 24일 기준 확정 공지 전입니다.',
     },
@@ -202,9 +202,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_YEAREND_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 귀속 연말정산 종합 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 귀속 연말정산 종합 안내</a>, <a href="' +
         NTS_BOOK_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내</a>, <a href="' +
         HOMETAX_URL +
         '" target="_blank" rel="noopener noreferrer">홈택스 원천징수영수증(지급명세서) 확인 화면</a>. 홈택스 메뉴 이름은 개편에 따라 달라질 수 있으며, 전 직장의 지급명세서 제출 시점은 회사마다 다릅니다.',
     },
@@ -226,7 +226,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_LEAFLET_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 근로자를 위한 연말정산 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 근로자를 위한 연말정산 안내</a>, <a href="' +
         NTS_BLOG_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 블로그 중도 퇴사자 안내</a>. 회사별 제출 마감과 제출 방식은 인사팀 안내를 확인하세요.',
     },
@@ -242,9 +242,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_BOOK_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 연말정산 신고안내</a>, <a href="' +
         NTS_INCOME_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고·납부 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고·납부 안내</a>, <a href="' +
         LAW_138_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 제138조</a>. 가산세율과 부과 여부는 신고·납부 상황에 따라 달라지므로 실제 부과액은 홈택스와 세무 상담으로 확인하세요.',
     },
@@ -265,9 +265,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DAILY_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 일용근로소득지급명세서 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 일용근로소득지급명세서 안내</a>, <a href="' +
         NTS_ALLFILL_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 모두채움 신고 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 모두채움 신고 안내</a>, <a href="' +
         NTS_BLOG_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 블로그 중도 퇴사자 안내</a>. 일용근로 해당 여부는 고용 기간과 급여 형태에 따라 달라지므로 회사·세무 상담으로 확인하세요.',
     },
@@ -381,21 +381,21 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 연말정산 세액계산방법, 2026년 귀속 연말정산 종합 안내, 근로자를 위한 연말정산 안내, 2026년 연말정산 신고안내(원천징수의무자용), 국세청 블로그 “중도 퇴사자라도 연말정산 걱정 마세요!”, 종합소득세 신고와 납부 안내, 모두채움 신고 안내, 2027년 3월, 5월 세무일정, 일용근로소득지급명세서 안내와 소득세법 제137조, 제137조의2, 제138조, 제143조, 제47조, 제55조를 참고했습니다. 계산 예시는 모두 가정이며, 실제 세액은 공제, 세액공제와 그해 세율에 따라 달라집니다. 공식 자료: <a href="' +
     NTS_CALC_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 연말정산 세액계산방법</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 연말정산 세액계산방법</a>, <a href="' +
     NTS_YEAREND_URL +
-    '" target="_blank" rel="noopener noreferrer">2026년 귀속 연말정산 종합 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2026년 귀속 연말정산 종합 안내</a>, <a href="' +
     NTS_LEAFLET_URL +
-    '" target="_blank" rel="noopener noreferrer">근로자를 위한 연말정산 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">근로자를 위한 연말정산 안내</a>, <a href="' +
     NTS_BOOK_URL +
-    '" target="_blank" rel="noopener noreferrer">2026년 연말정산 신고안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2026년 연말정산 신고안내</a>, <a href="' +
     NTS_BLOG_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 블로그 중도 퇴사자 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 블로그 중도 퇴사자 안내</a>, <a href="' +
     LAW_138_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제138조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제138조</a>, <a href="' +
     LAW_137_2_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제137조의2</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제137조의2</a>, <a href="' +
     LAW_47_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제47조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제47조</a>, <a href="' +
     LAW_55_URL +
     '" target="_blank" rel="noopener noreferrer">소득세법 제55조</a>.',
 };

@@ -61,7 +61,7 @@ export default function WorkIncentivePage() {
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: '2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터',
+    headline: '2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터',
     datePublished: '2026-07-29T00:00:00.000Z',
     dateModified: '2026-12-24T00:00:00.000Z',
     author: { '@type': 'Organization', name: '머니통' },
@@ -75,7 +75,7 @@ export default function WorkIncentivePage() {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: '홈', item: 'https://moneytong.com' },
       { '@type': 'ListItem', position: 2, name: '블로그', item: 'https://moneytong.com/blog' },
-      { '@type': 'ListItem', position: 3, name: '2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터' },
+      { '@type': 'ListItem', position: 3, name: '2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터' },
     ],
   };
 
@@ -96,7 +96,7 @@ export default function WorkIncentivePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <article className="post">
-        <h1>2027 근로장려금 — 최대 180/310/360만 원, 9월 신청분부터</h1>
+        <h1>2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터</h1>
         <p className="post-meta">2026-07-29 · 머니통</p>
 
         <div className="hero-card">
@@ -120,7 +120,7 @@ export default function WorkIncentivePage() {
           <p className="verdict">→ 총소득은 자격 판단 기준이고, 실제 지급액 산정에는 총급여액 등 별도 기준이 적용됩니다. 애매한 경우 <a href={sources.qualifications} target="_blank" rel="noopener noreferrer">국세청 신청자격 안내</a>를 확인하세요.</p>
         </div>
 
-        <h2>가구 유형별 소득 상한과 최대 지급액 — 2026년 귀속과 2027년 귀속</h2>
+        <h2>가구 유형별 소득 상한과 최대 지급액: 2026년 귀속과 2027년 귀속</h2>
         <p>2026년 세법개정으로 2027년 1월 1일 이후 개시하는 과세기간(2027년 귀속)부터 소득요건과 최대지급액이 올라갑니다. 2027년 5월 정기신청은 2026년 귀속분이므로 기존 금액이 적용되고, 2027년 귀속 임금근로자는 2027년 9월 신청분부터 개정 금액이 적용됩니다.</p>
         <table className="post-table">
           <thead><tr><th>구분</th><th>2026년 귀속 (2027년 5월 정기신청)</th><th>2027년 귀속 (임금근로자 2027년 9월 신청분부터)</th></tr></thead>
@@ -140,9 +140,9 @@ export default function WorkIncentivePage() {
         <div className="callout">
           <span className="ic">i</span>
           <div>
-            <strong>임금근로자 — 2027년 9월 신청분부터</strong><br />
+            <strong>임금근로자: 2027년 9월 신청분부터</strong><br />
             2027년 귀속분부터 개정된 소득요건(단독 2,600만·홑벌이 3,700만·맞벌이 5,200만 원)과 최대지급액(단독 180만·홑벌이 310만·맞벌이 360만 원)이 적용됩니다. 여기서 “2027년 9월”은 신청분 기준이지 지급일이 아닙니다. 실제 신청 기간과 지급일은 국세청 공지로 확인해야 합니다.<br /><br />
-            <strong>소상공인 — 2028년 5월 정기신청분부터</strong><br />
+            <strong>소상공인: 2028년 5월 정기신청분부터</strong><br />
             소상공인은 2028년 5월 정기신청분부터 개정 금액이 적용됩니다. 2027년 5월 정기신청은 2026년 귀속분이므로 임금근로자와 소상공인 모두 기존 금액(165/285/330만 원)이 적용됩니다.
           </div>
         </div>
@@ -152,16 +152,16 @@ export default function WorkIncentivePage() {
         <p>재산 요건은 신청자와 가구원의 재산을 합산해 판단합니다. 재산은 전년도 6월 1일 기준으로 평가하고 부채를 차감하지 않습니다. 재산 합계가 1억 7천만 원 이상 2억 4천만 원 미만이면 산정 장려금의 50%가 지급되며, 2억 4천만 원 이상이면 지급 대상에서 제외됩니다.</p>
         <p>국적, 다른 거주자의 부양자녀 해당 여부, 전문직 사업 등 신청 제외 요건이 있을 수 있습니다. 가구원 범위와 자산별 평가방식도 국세청 규정에 따르므로 <a href={sources.qualifications} target="_blank" rel="noopener noreferrer">국세청 자격·재산 안내</a>에서 확인하십시오. 이 글에서 확인한 재산 기준은 2026년 기준 국세청 안내이며, 2027년 귀속에 재산 요건 변경이 있는지도 국세청 안내로 확인해야 합니다.</p>
 
-        <h2>2027년 신청 일정 — 지난 기간과 예정된 일정</h2>
+        <h2>2027년 신청 일정: 지난 기간과 예정된 일정</h2>
         <p>2026년 12월 24일 기준, 2025년 귀속 정기분과 2026년 상반기분 신청 기간은 끝났습니다. 2026년 상반기분 신청은 9월 1~15일이었고, 국세청 공지는 지급 예정일을 12월 17일로 안내했습니다. 실제 지급 여부나 개인별 처리 결과는 홈택스에서 확인해야 합니다.</p>
         <ul className="timeline">
-          <li><b>2025년 귀속 정기 신청</b> — 2026년 5월 1일~6월 1일, 신청기간 종료</li>
-          <li><b>2025년 귀속 기한 후 신청</b> — 2026년 12월 1일 마감, 신청기간 종료</li>
-          <li><b>2026년 상반기 소득분 반기 신청</b> — 2026년 9월 1~15일, 신청기간 종료 · 국세청 공지상 지급 예정일 12월 17일</li>
-          <li><b>2026년 하반기 소득분 반기 신청</b> — 2027년 3월 1~15일 일정으로 안내됨 · 지급 예정은 2027년 6월 말</li>
-          <li><b>2026년 귀속 정기 신청</b> — 2027년 5월 · 기존 금액(165/285/330만 원) 적용 · 구체적 신청 기간은 국세청 공지 전</li>
-          <li><b>2027년 9월 신청분(임금근로자)</b> — 2027년 귀속 개정 금액 적용 · 실제 신청 기간·지급일은 국세청 공지 전</li>
-          <li><b>소상공인 2028년 5월 정기신청분</b> — 2027년 귀속 개정 금액 적용</li>
+          <li><b>2025년 귀속 정기 신청</b>: 2026년 5월 1일~6월 1일, 신청기간 종료</li>
+          <li><b>2025년 귀속 기한 후 신청</b>: 2026년 12월 1일 마감, 신청기간 종료</li>
+          <li><b>2026년 상반기 소득분 반기 신청</b>: 2026년 9월 1~15일, 신청기간 종료. 국세청 공지상 지급 예정일 12월 17일</li>
+          <li><b>2026년 하반기 소득분 반기 신청</b>: 2027년 3월 1~15일 일정으로 안내됨. 지급 예정은 2027년 6월 말</li>
+          <li><b>2026년 귀속 정기 신청</b>: 2027년 5월, 기존 금액(165/285/330만 원) 적용. 구체적 신청 기간은 국세청 공지 전</li>
+          <li><b>2027년 9월 신청분(임금근로자)</b>: 2027년 귀속 개정 금액 적용. 실제 신청 기간·지급일은 국세청 공지 전</li>
+          <li><b>소상공인 2028년 5월 정기신청분</b>: 2027년 귀속 개정 금액 적용</li>
         </ul>
         <p className="note-inline">기한 후 신청은 정기분의 법정 신청기간을 놓친 경우 가능 기간에 신청하면 산정액의 <strong>95%(5% 감액)</strong>를 지급하는 방식입니다. 2025년 귀속분의 기한 후 신청은 2026년 12월 1일 마감됐습니다. 차기 신청기간·지급일 변경 여부는 <a href={sources.notice} target="_blank" rel="noopener noreferrer">국세청 공지</a>에서 재확인하십시오.</p>
 
@@ -197,10 +197,10 @@ export default function WorkIncentivePage() {
         <section>
           <h2>근로장려금과 함께 확인할 제도</h2>
           <div className="rel-cards">
-            <a className="rel-card" href="/blog/year-end-tax"><strong className="rel-card-title">연말정산 — 13월의 월급 원리와 주요 공제</strong><span className="rel-card-why">연말정산 환급과 근로장려금은 같은 국세청 제도이지만 신청과 계산 방식이 다릅니다.</span></a>
-            <a className="rel-card" href="/blog/salary-calculator"><strong className="rel-card-title">2027 연봉 실수령액 계산기 — 4대보험·세금</strong><span className="rel-card-why">총소득 기준을 판단할 때 월급에서 실제로 빠지는 금액을 함께 확인할 수 있습니다.</span></a>
-            <a className="rel-card" href="/blog/basic-pension-deduction"><strong className="rel-card-title">기초연금 소득인정액 — 근로소득·재산 공제</strong><span className="rel-card-why">근로소득을 공제하는 방식이 제도마다 어떻게 다른지 비교해 볼 수 있습니다.</span></a>
-            <a className="rel-card" href="/blog/2027-january-paystub"><strong className="rel-card-title">2027년 1월 월급명세서 — 국민연금 10%·장기요양 0.9994%, 얼마 더 빠지나</strong><span className="rel-card-why">근로소득이 있는 직장인의 2027년 1월 급여에서 국민연금·건강보험료가 얼마나 더 빠지는지 확인할 수 있습니다.</span></a>
+            <a className="rel-card" href="/blog/year-end-tax"><strong className="rel-card-title">연말정산: 13월의 월급 원리와 주요 공제</strong><span className="rel-card-why">연말정산 환급과 근로장려금은 같은 국세청 제도이지만 신청과 계산 방식이 다릅니다.</span></a>
+            <a className="rel-card" href="/blog/salary-calculator"><strong className="rel-card-title">2027 연봉 실수령액 계산기: 4대보험·세금</strong><span className="rel-card-why">총소득 기준을 판단할 때 월급에서 실제로 빠지는 금액을 함께 확인할 수 있습니다.</span></a>
+            <a className="rel-card" href="/blog/basic-pension-deduction"><strong className="rel-card-title">기초연금 소득인정액: 근로소득·재산 공제</strong><span className="rel-card-why">근로소득을 공제하는 방식이 제도마다 어떻게 다른지 비교해 볼 수 있습니다.</span></a>
+            <a className="rel-card" href="/blog/2027-january-paystub"><strong className="rel-card-title">2027년 1월 월급명세서: 국민연금 10%·장기요양 0.9994%, 얼마 더 빠지나</strong><span className="rel-card-why">근로소득이 있는 직장인의 2027년 1월 급여에서 국민연금·건강보험료가 얼마나 더 빠지는지 확인할 수 있습니다.</span></a>
           </div>
         </section>
 
@@ -212,17 +212,17 @@ export default function WorkIncentivePage() {
         <details className="post-changelog">
           <summary>이 글을 고친 기록</summary>
           <ul>
-            <li><b>2026-12-23</b> — 2025년 귀속 기한 후 신청 마감과 2026년 상반기분 지급 예정일을 국세청 공지 기준으로 다시 확인했습니다.</li>
-            <li><b>2026-12-24</b> — 산정액 100만 원 가정으로 재산·기한 감액을 계산하는 예시, 관련 글, 구조화 데이터를 보강했습니다.</li>
-            <li><b>2026-12-24</b> — 청년 자산형성 상품을 정리한 2027년 청년미래적금 3차 모집 글로 가는 문맥 링크를 추가했습니다.</li>
-            <li><b>2026-12-24</b> — 2026년 세법개정에 따른 2027년 귀속 소득요건(2,600/3,700/5,200만 원)과 최대지급액(180/310/360만 원) 비교표를 추가하고, 임금근로자(2027년 9월 신청분)·소상공인(2028년 5월 정기신청분) 적용 시점을 구분했습니다. 제목을 2027 기준으로 갱신했습니다.</li>
-            <li><b>2026-12-24</b> — 화면에 없던 FAQPage 마크업을 화면 FAQ 4개(2027년 9월 신청분 문답 포함)와 같은 문답으로 맞췄습니다. Google FAQ 리치 결과는 2026년에 종료되었습니다.</li>
+            <li><b>2026-12-23</b>: 2025년 귀속 기한 후 신청 마감과 2026년 상반기분 지급 예정일을 국세청 공지 기준으로 다시 확인했습니다.</li>
+            <li><b>2026-12-24</b>: 산정액 100만 원 가정으로 재산·기한 감액을 계산하는 예시, 관련 글, 구조화 데이터를 보강했습니다.</li>
+            <li><b>2026-12-24</b>: 청년 자산형성 상품을 정리한 2027년 청년미래적금 3차 모집 글로 가는 문맥 링크를 추가했습니다.</li>
+            <li><b>2026-12-24</b>: 2026년 세법개정에 따른 2027년 귀속 소득요건(2,600/3,700/5,200만 원)과 최대지급액(180/310/360만 원) 비교표를 추가하고, 임금근로자(2027년 9월 신청분)·소상공인(2028년 5월 정기신청분) 적용 시점을 구분했습니다. 제목을 2027 기준으로 갱신했습니다.</li>
+            <li><b>2026-12-24</b>: 화면에 없던 FAQPage 마크업을 화면 FAQ 4개(2027년 9월 신청분 문답 포함)와 같은 문답으로 맞췄습니다. Google FAQ 리치 결과는 2026년에 종료되었습니다.</li>
           </ul>
         </details>
 
         <div className="eeat-byline">
           <strong>자료 범위</strong>
-          <p>이 페이지는 국세청 공개자료, 기획재정부 2026년 세법개정 자료와 법령을 요약한 일반 정보입니다. 개인 작성자·세무 검토자 정보는 확인할 수 없습니다. 일정·지급액·자격은 귀속연도와 개인 자료에 따라 달라질 수 있으며, 2027년 9월 신청분의 실제 신청 기간·지급일은 국세청 공지 전입니다. <a href={sources.notice} target="_blank" rel="noopener noreferrer">국세청 일정 공지</a> · <a href={sources.qualifications} target="_blank" rel="noopener noreferrer">신청자격</a> · <a href={sources.review} target="_blank" rel="noopener noreferrer">심사·지급</a> · <a href={sources.reform} target="_blank" rel="noopener noreferrer">기재부 2026년 세법개정 보도자료</a> · <a href={sources.detail} target="_blank" rel="noopener noreferrer">세법개정안 상세자료</a> · <a href={sources.nts2027} target="_blank" rel="noopener noreferrer">국세청 2027년 9월 신청분 안내</a>.</p>
+          <p>이 페이지는 국세청 공개자료, 기획재정부 2026년 세법개정 자료와 법령을 요약한 일반 정보입니다. 개인 작성자·세무 검토자 정보는 확인할 수 없습니다. 일정·지급액·자격은 귀속연도와 개인 자료에 따라 달라질 수 있으며, 2027년 9월 신청분의 실제 신청 기간·지급일은 국세청 공지 전입니다. <a href={sources.notice} target="_blank" rel="noopener noreferrer">국세청 일정 공지</a>, <a href={sources.qualifications} target="_blank" rel="noopener noreferrer">신청자격</a>, <a href={sources.review} target="_blank" rel="noopener noreferrer">심사·지급</a>, <a href={sources.reform} target="_blank" rel="noopener noreferrer">기재부 2026년 세법개정 보도자료</a>, <a href={sources.detail} target="_blank" rel="noopener noreferrer">세법개정안 상세자료</a>, <a href={sources.nts2027} target="_blank" rel="noopener noreferrer">국세청 2027년 9월 신청분 안내</a>.</p>
         </div>
 
         <SeriesRelated slug="work-incentive" />

@@ -79,13 +79,13 @@ const model = {
       note:
         '금융위원회의 2026년 12월 3일 2027년 예산 보도자료에는 “2027년 하반기 예정”이라는 표현이 있지만, 이는 우리아이자립펀드에 관한 내용입니다. 생산적금융 ISA 출시 일정의 근거로 인용할 수 없습니다. 출처: <a href="' +
         LAW_URL +
-        '" target="_blank" rel="noopener noreferrer">국가법령정보센터 조세특례제한법(법률 제22152호)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국가법령정보센터 조세특례제한법(법률 제22152호)</a>, <a href="' +
         AMEND_URL +
-        '" target="_blank" rel="noopener noreferrer">개정문·부칙</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">개정문·부칙</a>, <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>, <a href="' +
         FSC_BUDGET_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2027년 예산 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2027년 예산 보도자료</a>, <a href="' +
         DONGA_URL +
         '" target="_blank" rel="noopener noreferrer">동아일보 2026년 9월 28일 보도</a>.',
     },
@@ -321,21 +321,21 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국가법령정보센터의 조세특례제한법(법률 제22152호)과 개정문과 부칙, 국회예산정책처 2026년 개정세법 심의 결과, 재정경제부 2026년 8월 3일 세제개편안과 9월 1일 정부안 확정 보도자료, 금융위원회 2027년 예산 보도자료, 동아일보 2026년 9월 28일 보도를 참고했습니다. 계산 예시는 모두 가정이며, 시행령과 금융위원회 공식 일정이 나오면 내용이 달라질 수 있습니다. 공식 자료: <a href="' +
     LAW_URL +
-    '" target="_blank" rel="noopener noreferrer">조세특례제한법(법률 제22152호)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">조세특례제한법(법률 제22152호)</a>, <a href="' +
     AMEND_URL +
-    '" target="_blank" rel="noopener noreferrer">개정문·부칙</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">개정문·부칙</a>, <a href="' +
     GENERAL_ISA_URL +
-    '" target="_blank" rel="noopener noreferrer">조세특례제한법 제91조의18</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">조세특례제한법 제91조의18</a>, <a href="' +
     MOFE_AUG_URL +
-    '" target="_blank" rel="noopener noreferrer">2026년 세제개편안 상세본</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2026년 세제개편안 상세본</a>, <a href="' +
     MOFE_SEP_URL +
-    '" target="_blank" rel="noopener noreferrer">2026년 9월 1일 정부안 확정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2026년 9월 1일 정부안 확정</a>, <a href="' +
     NABO_PDF_URL +
-    '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국회예산정책처 NABO Focus 제187호</a>, <a href="' +
     DECREE_URL +
-    '" target="_blank" rel="noopener noreferrer">조세특례제한법 시행령</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">조세특례제한법 시행령</a>, <a href="' +
     FSC_BUDGET_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 2027년 예산 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 2027년 예산 보도자료</a>, <a href="' +
     DONGA_URL +
     '" target="_blank" rel="noopener noreferrer">동아일보 2026년 9월 28일 보도</a>.',
 };

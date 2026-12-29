@@ -77,7 +77,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2027_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_02_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>. 두 페이지 모두 기한일이 공휴일·토요일·근로자의 날이면 다음 날이 기한이 된다는 국세기본법 제5조 안내문을 달고 있습니다.',
     },
@@ -92,17 +92,17 @@ const model = {
           ['중간예납 납부', '2026년 11월 30일', '2027년 11월 30일(화)'],
           ['중간예납 대상 기간', '2026년 1~6월분', '2027년 1~6월분'],
           ['분납 고지서 발송', '2027년 1월 초', '2028년 1월 초(예상)'],
-          ['분납 납부기한', '2027년 2월 1일(월)', '2028년 2월 1일(화) — 2028년 페이지 미등재'],
+          ['분납 납부기한', '2027년 2월 1일(월)', '2028년 2월 1일(화), 2028년 페이지 미등재'],
         ],
       },
       note:
         '출처: <a href="' +
         NTS_INTERIM_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 중간예납 안내(중간예납세액의 계산 및 납부방법)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 중간예납 안내(중간예납세액의 계산 및 납부방법)</a>, <a href="' +
         NTS_SCHED_2027_11_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a>, <a href="' +
         NTS_SCHED_2027_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_02_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>. 국세청 중간예납 안내의 분납 납부기한은 2026년 중간예납 기준(2027년 2월 1일)으로 적혀 있으며, 2028년 날짜는 같은 구조를 옮긴 예상입니다.',
     },
@@ -146,7 +146,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2027_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
         NTS_STATUS_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a>. 2028년 2월 10일 항목은 2026년 12월 24일 기준 2028년 페이지에 아직 없습니다.',
     },
@@ -171,7 +171,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_STATUS_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a>, <a href="' +
         NTS_SCHED_2027_02_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>. 2026년 귀속 간주임대료 이자율은 고시 전이었고, 2027년 귀속 적용 여부는 2028년 국세청 안내로 확인해야 합니다.',
     },
@@ -187,7 +187,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2027_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_02_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>.',
     },
@@ -209,9 +209,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2028_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2027_02_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>. 2028년 3월 세무일정 페이지도 2026년 12월 24일 기준 비어 있습니다.',
     },
@@ -398,19 +398,19 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2027년 2월, 2028년 2월, 2027년 11월, 2028년 1월, 2028년 3월 세무일정, 국세청 중간예납 안내, 국세청 사업장현황신고 개요를 확인해 작성했습니다. 2027년 2월 일정은 2027년 귀속 기준이고, 2028년 2월 1일, 10일, 25일 항목은 2027년 패턴으로 예상한 날짜입니다. 2028년 2월 29일이 2028년 1월 지급분 5건의 최종 기한인지는 단정하지 않았습니다. 공식 자료: <a href="' +
     NTS_SCHED_2027_02_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
     NTS_SCHED_2028_02_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>, <a href="' +
     NTS_SCHED_2027_11_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a>, <a href="' +
     NTS_SCHED_2028_01_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
     NTS_SCHED_2028_03_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2028년 3월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2028년 3월 세무일정</a>, <a href="' +
     NTS_INTERIM_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 중간예납 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 중간예납 안내</a>, <a href="' +
     NTS_STATUS_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 사업장현황신고 개요</a>, <a href="' +
     LAW_BASIC_5_URL +
     '" target="_blank" rel="noopener noreferrer">국세기본법 제5조(기한의 특례)</a>.',
 };

@@ -70,7 +70,7 @@ const model = {
         rows: [
           ['1월 10일(월)', '2027년 12월분 취업 후 학자금 상환(ICL) 원천공제 신고·납부', '등재'],
           ['1월 11일(화)', '2027년 1월 페이지에는 원천세·ICL·인지세(2026년 12월분)', '항목 없음(패턴상 예상)'],
-          ['1월 15일(토)', '2026년 귀속 간소화 서비스 개통일(2027년 1월 15일) — 2027년 귀속은 미발표', '세무일정에 없음'],
+          ['1월 15일(토)', '2026년 귀속 간소화 서비스 개통일(2027년 1월 15일). 2027년 귀속은 미발표', '세무일정에 없음'],
           ['1월 25일(화)', '2027년 2기 부가가치세 확정신고·납부(2027년 7~12월분), 미국 FOMC 첫날', '부가세 등재'],
           ['1월 31일(월)', '2027년 12월 지급분 간이지급명세서(사업·기타·근로소득)·일용근로소득지급명세서·용역제공자 과세자료 5건', '5건 등재'],
         ],
@@ -78,9 +78,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2028_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2027_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a>, <a href="' +
         FED_FOMC_URL +
         '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a>. 두 국세청 페이지 모두 기한일이 공휴일·토요일·근로자의 날이면 다음 날이 기한이 된다는 국세기본법 제5조 안내문을 달고 있습니다.',
     },
@@ -92,14 +92,14 @@ const model = {
         type: 'table',
         head: ['연도', 'ICL 원천공제 기한', '귀속'],
         rows: [
-          ['2027년', '1월 11일(월) — 1월 10일(일)에서 순연', '2026년 12월분'],
-          ['2028년', '1월 10일(월) — 2028년 1월 페이지 등재', '2027년 12월분'],
+          ['2027년', '1월 11일(월). 1월 10일(일)에서 순연', '2026년 12월분'],
+          ['2028년', '1월 10일(월). 2028년 1월 페이지 등재', '2027년 12월분'],
         ],
       },
       note:
         '출처: <a href="' +
         NTS_SCHED_2028_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2027_01_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a>. 요일은 2027년·2028년 달력 기준으로 계산했습니다.',
     },
@@ -115,7 +115,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2027_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_01_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>. 1월 11일은 2027년 페이지의 날짜를 옮긴 예상이며 확정이 아닙니다.',
     },
@@ -129,14 +129,14 @@ const model = {
         rows: [
           ['2027년 1월 15일', '금요일', '2026년 귀속 간소화 개통 예정(국세청 2026년 12월 16일 안내)'],
           ['2028년 1월 14일', '금요일', '2027년 귀속 개통 추정일(확정 아님)'],
-          ['2028년 1월 15일', '토요일', '2026년 귀속 개통일과 같은 날짜 — 개통 여부 미발표'],
+          ['2028년 1월 15일', '토요일', '2026년 귀속 개통일과 같은 날짜. 개통 여부 미발표'],
           ['2028년 1월 17일', '월요일', '토요일 다음 영업일(추정일, 확정 아님)'],
         ],
       },
       note:
         '출처: <a href="' +
         NTS_DEC16_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
         NTS_SCHED_2028_01_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>. 2027년 귀속 개통일은 2026년 12월 24일 기준 미발표이며, 1월 14일·17일은 추정일입니다.',
     },
@@ -149,16 +149,16 @@ const model = {
         head: ['2028년 1월 25일(화)', '내용', '대상'],
         rows: [
           ['부가가치세 확정신고·납부', '2027년 2기, 2027년 7~12월분', '일반과세자·간이과세자 등 신고 대상 사업자'],
-          ['미국 FOMC 회의 1일차', '2028년 1월 25~26일(잠정)', '미국 연방준비제도 회의 — 국내 세금 신고와는 별개'],
+          ['미국 FOMC 회의 1일차', '2028년 1월 25~26일(잠정)', '미국 연방준비제도 회의. 국내 세금 신고와는 별개'],
           ['2027년 1월 페이지에 있던 항목', '주세(2026년 10~12월분), 개별소비세(석유류·담배 제외), 개별소비세 과세유흥장소(2026년 12월분)', '2028년 1월 페이지에는 아직 없음(해당 사업자 한정)'],
         ],
       },
       note:
         '출처: <a href="' +
         NTS_SCHED_2028_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2027_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a>, <a href="' +
         FED_FOMC_URL +
         '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a>(2026년 12월 9일 갱신, 2028년 1월 25~26일 회의는 잠정). 부가가치세 신고 대상과 과세 기간은 <a href="' +
         NTS_VAT_URL +
@@ -182,9 +182,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2028_01_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
         NTS_SCHED_2027_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
         NTS_SCHED_2028_02_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>. 2027년 1월 31일은 일요일이어서 2026년 12월 지급분은 2027년 2월 1일 페이지에 올라와 있었습니다.',
     },
@@ -216,9 +216,9 @@ const model = {
         rows: [
           ['1월 1일', '금요일', '토요일(365일 뒤)'],
           ['1월 10일', '일요일 → 1월 11일로 순연', '월요일'],
-          ['1월 11일', '월요일 — 원천세·ICL·인지세', '화요일 — 2028년 페이지에 아직 없음'],
-          ['1월 25일', '월요일 — 부가세·주세·개별소비세', '화요일 — 부가세 확정신고'],
-          ['1월 31일', '일요일 → 2월 1일로 순연', '월요일 — 지급명세서 5건'],
+          ['1월 11일', '월요일(원천세·ICL·인지세)', '화요일(2028년 페이지에 아직 없음)'],
+          ['1월 25일', '월요일(부가세·주세·개별소비세)', '화요일(부가세 확정신고)'],
+          ['1월 31일', '일요일 → 2월 1일로 순연', '월요일(지급명세서 5건)'],
         ],
       },
       note:
@@ -390,19 +390,19 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2028년 1월, 2027년 1월, 2027년 2월, 2028년 2월 세무일정, 국세청 2026년 12월 16일 보도참고자료, 국세청 부가가치세 안내, Fed FOMC 일정 페이지를 확인해 작성했습니다. 2028년 1월 11일 원천세, ICL, 인지세는 2028년 페이지에 아직 없어 2027년 패턴으로 예상한 날짜이고, 2028년 1월 15일 간소화 개통일은 발표되지 않았습니다. 2028년 1월 31일이 2027년 12월 지급분 5건의 최종 기한인지는 단정하지 않았습니다. 공식 자료: <a href="' +
     NTS_SCHED_2028_01_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2028년 1월 세무일정</a>, <a href="' +
     NTS_SCHED_2027_01_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a>, <a href="' +
     NTS_SCHED_2027_02_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
     NTS_SCHED_2028_02_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>, <a href="' +
     NTS_DEC16_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
     NTS_VAT_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a>, <a href="' +
     FED_FOMC_URL +
-    '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a>, <a href="' +
     LAW_BASIC_5_URL +
     '" target="_blank" rel="noopener noreferrer">국세기본법 제5조(기한의 특례)</a>.',
 };

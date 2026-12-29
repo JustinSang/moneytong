@@ -86,7 +86,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_AUG_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a>, <a href="' +
         NTS_NOV_2027_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a>. 날짜는 국세청 세무일정에 등록된 기준이며, 개인별 납부 대상·금액은 고지서와 홈택스 조회로 확인해야 합니다.',
     },
@@ -107,9 +107,9 @@ const model = {
       note:
         '모두 가정입니다. 실제 분납 가능액은 납부할 세액과 신고서에 적은 분납 금액에 따라 달라집니다. 소득세법 제77조는 납부할 세액이 1,000만 원을 초과하면 납부기한이 지난 후 2개월 이내에 일부를 분납할 수 있다고 정하고, 같은 법 시행령 제140조는 2,000만 원 이하는 1,000만 원 초과분, 2,000만 원을 넘으면 50% 이하로 범위를 정합니다. 출처: <a href="' +
         LAW_INCOME_77_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제77조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제77조</a>, <a href="' +
         LAW_INCOME_DECREE_140_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제140조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제140조</a>, <a href="' +
         NTS_AUG_2027_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a>. 2027년 8월 2일 분납 대상·금액은 5월 신고 당시 고지서와 홈택스 조회로 확인하세요.',
     },
@@ -131,11 +131,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_COMPREHENSIVE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고·납부 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고·납부 안내</a>, <a href="' +
         NTS_AUG_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a>, <a href="' +
         LAW_INCOME_77_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제77조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제77조</a>, <a href="' +
         LAW_INCOME_DECREE_140_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제140조</a>. 2027년 8월 국세청이 성실신고 대상자에게 보내는 분납 고지 방식과 개별 납부기한은 2026년 12월 24일 기준 확인되지 않았으므로 고지서로 확인해야 합니다.',
     },
@@ -159,9 +159,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_CORP_2026_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 8월 4일 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 8월 4일 보도자료</a>, <a href="' +
         LAW_CORP_63_URL +
-        '" target="_blank" rel="noopener noreferrer">법인세법 제63조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">법인세법 제63조</a>, <a href="' +
         LAW_CORP_63_2_URL +
         '" target="_blank" rel="noopener noreferrer">법인세법 제63조의2</a>. 2026년 보도자료의 대상 법인 수·면제 기준은 2026년 안내이며, 2027년 대상 법인 수와 총 납부세액은 2026년 12월 24일 기준 확인되지 않았습니다.',
     },
@@ -183,7 +183,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_CORP_2026_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 8월 4일 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 8월 4일 보도자료</a>, <a href="' +
         LAW_CORP_63_2_URL +
         '" target="_blank" rel="noopener noreferrer">법인세법 제63조의2</a>. 2026년 안내 기준이며, 2027년에도 같은 선택 구조가 적용되는지와 공시대상기업집단 범위는 2027년 국세청 안내로 확인하세요. 상반기 실적이 나쁘다는 이유만으로 자동으로 세액이 줄어드는 것은 아니고, 가결산을 선택해야 합니다.',
     },
@@ -204,7 +204,7 @@ const model = {
       note:
         '모두 가정입니다. 실제 중간예납세액과 분납 가능액은 법인의 직전 사업연도 산출세액과 상반기 실적에 따라 달라집니다. 출처: <a href="' +
         NTS_CORP_2026_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 8월 4일 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 8월 4일 보도자료</a>, <a href="' +
         LAW_CORP_64_URL +
         '" target="_blank" rel="noopener noreferrer">법인세법 제64조</a>. 2026년 사례의 일반기업 9월 30일·중소기업 11월 2일은 2026년 기준이며, 2027년 분납 기한은 2026년 12월 24일 기준 미확인입니다.',
     },
@@ -225,9 +225,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_AUG_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a>, <a href="' +
         NTS_NOV_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a>, <a href="' +
         LAW_INCOME_65_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 제65조</a>. 개인 소득세 중간예납의 실제 고지 대상·세액은 2027년 11월 고지서와 홈택스에서 확인해야 합니다.',
     },
@@ -291,7 +291,7 @@ const model = {
     note:
       '모두 가정입니다. 실제 납부할 세액은 2026년 귀속 종합소득세 신고 내용에 따라 달라지고, 분납은 1,000만 원을 초과하는 경우에 선택할 수 있습니다. 8월 31일 낼 금액은 6월 신고서의 분납 금액과 고지 내용으로 확인하세요. 출처: <a href="' +
       LAW_INCOME_77_URL +
-      '" target="_blank" rel="noopener noreferrer">소득세법 제77조</a> · <a href="' +
+      '" target="_blank" rel="noopener noreferrer">소득세법 제77조</a>, <a href="' +
       LAW_INCOME_DECREE_140_URL +
       '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제140조</a>.',
   },
@@ -374,23 +374,23 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2027년 8월, 11월 세무일정, 국세청 종합소득세 신고와 납부 안내, 국세청 2026년 8월 4일 법인세 중간예납 보도자료, 소득세법 제65조, 제77조, 시행령 제140조, 법인세법 제63조, 제63조의2, 제64조를 확인해 작성했습니다. 2026년 54만 5,000개 법인은 2026년 수치이며, 2027년 대상 법인 수와 총 납부세액, 2027년 법인세 중간예납 분납 기한, 2027년 8월 성실신고 분납 고지 방식과 개별 기한은 2026년 12월 24일 기준 확인되지 않았습니다. 계산 예시는 모두 가정입니다. 공식 자료: <a href="' +
     NTS_AUG_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 8월 세무일정</a>, <a href="' +
     NTS_NOV_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 11월 세무일정</a>, <a href="' +
     NTS_COMPREHENSIVE_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고·납부 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고·납부 안내</a>, <a href="' +
     NTS_CORP_2026_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 8월 4일 법인세 중간예납 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 8월 4일 법인세 중간예납 보도자료</a>, <a href="' +
     LAW_INCOME_65_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제65조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제65조</a>, <a href="' +
     LAW_INCOME_77_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제77조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제77조</a>, <a href="' +
     LAW_INCOME_DECREE_140_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제140조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제140조</a>, <a href="' +
     LAW_CORP_63_URL +
-    '" target="_blank" rel="noopener noreferrer">법인세법 제63조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">법인세법 제63조</a>, <a href="' +
     LAW_CORP_63_2_URL +
-    '" target="_blank" rel="noopener noreferrer">법인세법 제63조의2</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">법인세법 제63조의2</a>, <a href="' +
     LAW_CORP_64_URL +
     '" target="_blank" rel="noopener noreferrer">법인세법 제64조</a>.',
 };

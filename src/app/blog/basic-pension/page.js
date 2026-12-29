@@ -65,7 +65,7 @@ const model = {
           ['<strong style="white-space:nowrap">소급</strong>', '—', '1~3월 물가상승분 소급 지급 방안 논의'],
         ],
       },
-      note: '※ 2027년 기준연금액과 선정기준액은 2026년 12월 24일 기준 고시 전입니다(기준연금액 고시는 매년 12월 31일까지). 고시가 나오면 이 표와 계산 예시를 다시 업데이트합니다. 개편안 상태: <a href="' + ASSEMBLY_BILL_URL + '" target="_blank" rel="noreferrer">국회 의안정보시스템 의안번호 2224166</a> · <a href="/blog/2027-april-basic-pension-reform">2027년 4월 기초연금 개편</a> 글에서 구간별 법안 문구와 소급 예산을 자세히 다룹니다.',
+      note: '※ 2027년 기준연금액과 선정기준액은 2026년 12월 24일 기준 고시 전입니다(기준연금액 고시는 매년 12월 31일까지). 고시가 나오면 이 표와 계산 예시를 다시 업데이트합니다. 개편안 상태: <a href="' + ASSEMBLY_BILL_URL + '" target="_blank" rel="noreferrer">국회 의안정보시스템 의안번호 2224166</a>, <a href="/blog/2027-april-basic-pension-reform">2027년 4월 기초연금 개편</a> 글에서 구간별 법안 문구와 소급 예산을 자세히 다룹니다.',
     },
     {
       h2: '2026년 기준연금액은 얼마인가요?',
@@ -73,7 +73,7 @@ const model = {
       visual: {
         type: 'callout',
         tone: 'good',
-        body: '2026년 기초연금 기준연금액은 <b>월 34만 9,700원</b>입니다. 2027년 기준연금액은 고시 전이며, 개편안이 통과되면 소득 구간에 따라 금액이 달라집니다. 개인별 실제 지급액은 법정 산정 기준 및 감액 적용 여부에 따라 달라집니다. <a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">2026년 고시 제3조</a> · <a href="' + BOKJIRO_URL + '" target="_blank" rel="noreferrer">복지로 지급·감액 안내</a>',
+        body: '2026년 기초연금 기준연금액은 <b>월 34만 9,700원</b>입니다. 2027년 기준연금액은 고시 전이며, 개편안이 통과되면 소득 구간에 따라 금액이 달라집니다. 개인별 실제 지급액은 법정 산정 기준 및 감액 적용 여부에 따라 달라집니다. <a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">2026년 고시 제3조</a>, <a href="' + BOKJIRO_URL + '" target="_blank" rel="noreferrer">복지로 지급·감액 안내</a>',
       },
     },
     {
@@ -84,7 +84,7 @@ const model = {
         tone: 'info',
         body: '<b>개편안의 3구간 (2026년 12월 24일 기준 본회의 전)</b><br />• 소득 하위 30% 이하: 최대 월 38만 원(정부안)<br />• 30% 초과~45% 이하: 약 월 35만 9,000원(물가변동률 반영 조정)<br />• 45% 초과~70% 이하: 월 35만 원(현행 349,700원)<br />• 부부감액 10% 완화는 하위 45% 이하에만 적용하는 내용<br /><br />세 금액 모두 법 통과와 고시를 거쳐야 확정됩니다.',
       },
-      note: '※ 35만 9,000원은 30% 초과~45% 이하 구간에 물가변동률을 반영해 조정되는 기준연금액을 정부안과 보도 기준으로 소개한 수치입니다. 최종 금액은 법 통과 후 고시로 확인해야 합니다. <a href="' + ASSEMBLY_BILL_URL + '" target="_blank" rel="noreferrer">의안번호 2224166</a> · <a href="/blog/2027-april-basic-pension-reform">2027년 4월 기초연금 개편</a>',
+      note: '※ 35만 9,000원은 30% 초과~45% 이하 구간에 물가변동률을 반영해 조정되는 기준연금액을 정부안과 보도 기준으로 소개한 수치입니다. 최종 금액은 법 통과 후 고시로 확인해야 합니다. <a href="' + ASSEMBLY_BILL_URL + '" target="_blank" rel="noreferrer">의안번호 2224166</a>, <a href="/blog/2027-april-basic-pension-reform">2027년 4월 기초연금 개편</a>',
     },
     {
       h2: '누가 받을 수 있나요? 대상 요건과 선정기준액',
@@ -95,7 +95,7 @@ const model = {
         rows: [
           ['단독가구', '2,470,000원 이하'],
           ['부부가구', '3,952,000원 이하'],
-          ['공식 기준', '<a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">2026년 고시</a> · <a href="' + TARGET_URL + '" target="_blank" rel="noreferrer">대상자 안내와 예외</a>'],
+          ['공식 기준', '<a href="' + NOTICE_URL + '" target="_blank" rel="noreferrer">2026년 고시</a>, <a href="' + TARGET_URL + '" target="_blank" rel="noreferrer">대상자 안내와 예외</a>'],
         ],
       },
       note: '※ 부부 중 한 분만 신청하더라도 부부가구 선정기준액을 적용합니다. 2027년 선정기준액은 고시 전입니다.',
@@ -126,7 +126,7 @@ const model = {
       prose: '국민연금은 가입 이력에 따라 지급되는 사회보험 급여이고, 기초연금은 연령, 거주, 소득인정액 등 법정 요건으로 대상 여부와 지급액을 판단하는 별도 제도입니다. 국민연금 수급만으로 기초연금 대상에서 자동 제외되는 것은 아니며, 국민연금 급여액 등이 기초연금액 계산에 반영될 수 있습니다.',
       visual: {
         type: 'callout',
-        body: '공식 기준: <a href="' + TARGET_URL + '" target="_blank" rel="noreferrer">보건복지부 기초연금 대상자 안내</a> · <a href="' + BOKJIRO_URL + '" target="_blank" rel="noreferrer">복지로 서비스 안내</a>',
+        body: '공식 기준: <a href="' + TARGET_URL + '" target="_blank" rel="noreferrer">보건복지부 기초연금 대상자 안내</a>, <a href="' + BOKJIRO_URL + '" target="_blank" rel="noreferrer">복지로 서비스 안내</a>',
       },
     },
     {
@@ -182,7 +182,7 @@ const model = {
     body: '소득 종류와 재산 구성에 따라 결과가 크게 달라지므로, 위 기준으로 대략적인 범위를 잡은 뒤 복지로 모의계산과 주민센터와 국민연금공단 상담으로 본인 수급 여부를 확인하십시오. 2027년 4월 개편안은 2026년 12월 24일 기준 본회의 전이므로, 시행 전까지는 2026년 기준이 그대로 적용됩니다. <a href="/blog/basic-pension-deduction">소득인정액 계산의 공제 단계</a>를 먼저 읽으면 결과를 이해하기 쉽습니다.',
   },
   byline:
-    '이 글은 2026년 12월 24일 기준의 보건복지부 고시와 복지로와 기초연금 공식 안내, 국회 의안정보시스템을 바탕으로 정리했습니다. 2027년 4월 개편안은 같은 날 기준 국회 본회의 전이며, 2027년 기준연금액과 선정기준액은 고시 전입니다. 개인별 자격과 지급액은 심사 결과에 따라 달라질 수 있습니다. 공식 자료:' + NOTICE_URL + ' · ' + TARGET_URL + ' · ' + INCOME_URL + ' · ' + BOKJIRO_URL + ' · ' + ASSEMBLY_BILL_URL,
+    '이 글은 2026년 12월 24일 기준의 보건복지부 고시와 복지로와 기초연금 공식 안내, 국회 의안정보시스템을 바탕으로 정리했습니다. 2027년 4월 개편안은 같은 날 기준 국회 본회의 전이며, 2027년 기준연금액과 선정기준액은 고시 전입니다. 개인별 자격과 지급액은 심사 결과에 따라 달라질 수 있습니다. 공식 자료:' + NOTICE_URL + ', ' + TARGET_URL + ', ' + INCOME_URL + ', ' + BOKJIRO_URL + ', ' + ASSEMBLY_BILL_URL,
 };
 
 export default function BasicPensionPage() {

@@ -71,18 +71,18 @@ const model = {
         head: ['유형', '2027년 7월에 신고할 과세기간', '7월에 할 일'],
         rows: [
           ['개인 일반과세자', '2027년 1월 1일~6월 30일', '1~6월 확정신고·납부. 4월 예정고지 납부액은 기납부세액으로 차감'],
-          ['법인 — 4월 예정고지 대상', '2027년 1월 1일~6월 30일', '1~6월 확정신고·납부. 4월 예정고지 납부액 차감'],
-          ['법인 — 4월 예정신고 대상', '2027년 4월 1일~6월 30일', '4~6월 확정신고·납부. 1~3월 예정신고 납부액은 이미 정산'],
-          ['간이과세자 — 일반', '2027년 1월 1일~12월 31일', '7월 확정신고 대상 아님. 2028년 1월 25일까지 연간 신고'],
-          ['간이과세자 — 7월 1일 일반 전환 등', '2027년 1월 1일~6월 30일', '7월 26일까지 1~6월 신고·납부. 2027년 전환 대상·적용 방식은 국세청 안내 확인'],
-          ['간이과세자 — 1~6월 세금계산서 발급', '2027년 1월 1일~6월 30일', '7월 26일까지 1~6월 신고·납부. 예정부과는 취소'],
+          ['법인(4월 예정고지 대상)', '2027년 1월 1일~6월 30일', '1~6월 확정신고·납부. 4월 예정고지 납부액 차감'],
+          ['법인(4월 예정신고 대상)', '2027년 4월 1일~6월 30일', '4~6월 확정신고·납부. 1~3월 예정신고 납부액은 이미 정산'],
+          ['간이과세자(일반)', '2027년 1월 1일~12월 31일', '7월 확정신고 대상 아님. 2028년 1월 25일까지 연간 신고'],
+          ['간이과세자(7월 1일 일반 전환 등)', '2027년 1월 1일~6월 30일', '7월 26일까지 1~6월 신고·납부. 2027년 전환 대상·적용 방식은 국세청 안내 확인'],
+          ['간이과세자(1~6월 세금계산서 발급)', '2027년 1월 1일~6월 30일', '7월 26일까지 1~6월 신고·납부. 예정부과는 취소'],
           ['면세사업자', '부가가치세 신고 없음', '2027년 2월 10일 사업장현황신고 대상 여부 확인'],
         ],
       },
       note:
         '출처: <a href="' +
         NTS_VAT_GUIDE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a>, <a href="' +
         NTS_2026_Q1_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a>. 2027년 7월 1일 유형 전환 대상과 간이과세자 세금계산서 발급 기준은 2027년 국세청 안내를 확인해야 합니다. 1월·3월 일정은 <a href="/blog/2027-january-tax-calendar">2027년 1월 세금·신고 달력</a>, <a href="/blog/2027-march-tax-calendar">2027년 3월 사장님 세금 달력</a>에서 확인할 수 있습니다.',
     },
@@ -103,11 +103,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_2027_07_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 7월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 7월 세무일정</a>, <a href="' +
         NTS_2026_Q1_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a>, <a href="' +
         LAW_VAT_49_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a>, <a href="' +
         LAW_BASIC_5_URL +
         '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a>. 2027년 7월 25일 일요일, 7월 26일 월요일은 2027년 달력 기준입니다.',
     },
@@ -124,7 +124,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_VAT_GUIDE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a>, <a href="' +
         LAW_VAT_48_URL +
         '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>. 2027년 개인별 예정고지 대상·고지세액은 고지서와 홈택스에서 확인하세요.',
     },
@@ -143,7 +143,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_2026_Q1_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a>, <a href="' +
         NTS_VAT_GUIDE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a>. 2027년 법인별 예정고지 대상·고지세액과 신고 기간은 고지서·홈택스에서 확인하세요.',
     },
@@ -164,11 +164,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_VAT_GUIDE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a>, <a href="' +
         NTS_2026_Q1_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a>, <a href="' +
         LAW_VAT_66_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제66조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제66조</a>, <a href="' +
         LAW_VAT_67_URL +
         '" target="_blank" rel="noopener noreferrer">부가가치세법 제67조</a>. 2027년 유형 전환 대상·세금계산서 발급 기준·예정부과 대상은 2027년 국세청 안내를 확인하세요.',
     },
@@ -187,7 +187,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_49_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a>, <a href="' +
         LAW_VAT_48_URL +
         '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>. 위 금액은 계산 구조를 보여 주기 위한 가정이며, 실제 세액은 매출·매입·공제·감면에 따라 달라집니다.',
     },
@@ -208,7 +208,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_VAT_59_URL +
-        '" target="_blank" rel="noopener noreferrer">부가가치세법 제59조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">부가가치세법 제59조</a>, <a href="' +
         NTS_2026_Q1_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a>. 2027년 8월 25일 수요일, 8월 10일 화요일은 2027년 달력 기준 법정 기한입니다. 2027년 실제 지급일·세정지원·기한 연장은 국세청 별도 안내를 확인하세요.',
     },
@@ -229,7 +229,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_PENALTY_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 가산세 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 가산세 안내</a>, <a href="' +
         NTS_2027_07_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 7월 세무일정</a>. 2026년 신고 시즌에 소개된 내용은 2027년 국세청 안내·법령 개정 여부를 별도로 확인해야 합니다.',
     },
@@ -267,9 +267,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_2027_07_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 7월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 7월 세무일정</a>, <a href="' +
         NTS_VAT_GUIDE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a>, <a href="' +
         HOMETAX_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 홈택스</a>. 2027년 홈택스 신고 가능 시간·점검 일정은 국세청 안내를 확인하세요.',
     },
@@ -364,23 +364,23 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2027년 7월 세무일정, 국세청 2026년 1기 부가가치세 신고 안내 보도자료, 국세청 부가가치세 신고납부기한 안내, 국세청 가산세 안내, 부가가치세법 제48조, 제49조, 제59조, 제66조, 제67조, 국세기본법 제5조를 확인해 작성했습니다. 2027년 7월 25일 일요일, 7월 26일 월요일, 8월 25일 수요일, 8월 10일 화요일은 2027년 달력 기준입니다. 2027년 신고 대상자 수, 실제 환급 지급일, 조기 환급 운영, 납부기한 연장과 세정지원, 2027년 7월 1일 유형 전환 대상과 신고 유형, 간이과세자 세금계산서 발급 기준, 2026년 신고 시즌에 소개된 제도 변경의 2027년 적용 여부는 확인이 필요합니다. 계산 예시는 모두 가정입니다. 공식 자료: <a href="' +
     NTS_2027_07_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 7월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 7월 세무일정</a>, <a href="' +
     NTS_2026_Q1_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 1기 부가가치세 신고 안내 보도자료</a>, <a href="' +
     NTS_VAT_GUIDE_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 부가가치세 신고납부기한 안내</a>, <a href="' +
     NTS_PENALTY_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 가산세 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 가산세 안내</a>, <a href="' +
     LAW_VAT_48_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제48조</a>, <a href="' +
     LAW_VAT_49_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제49조</a>, <a href="' +
     LAW_VAT_59_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제59조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제59조</a>, <a href="' +
     LAW_VAT_66_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제66조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제66조</a>, <a href="' +
     LAW_VAT_67_URL +
-    '" target="_blank" rel="noopener noreferrer">부가가치세법 제67조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">부가가치세법 제67조</a>, <a href="' +
     LAW_BASIC_5_URL +
     '" target="_blank" rel="noopener noreferrer">국세기본법 제5조</a>.',
 };

@@ -81,11 +81,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_MAY_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 5월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 5월 세무일정</a>, <a href="' +
         NTS_OVERVIEW_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 개요</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 개요</a>, <a href="' +
         NTS_DEADLINE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고납부기한</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고납부기한</a>, <a href="' +
         LAW_70_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 제70조</a>. 요일은 2027년 달력 기준입니다.',
     },
@@ -108,9 +108,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_OVERVIEW_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 개요</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 개요</a>, <a href="' +
         NTS_ALLFILL_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 모두채움 신고 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 모두채움 신고 안내</a>, <a href="' +
         NTS_RENT_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 주택임대소득 안내</a>. 개별 소득의 신고 대상 여부는 소득 금액과 다른 소득 유무에 따라 달라지므로 홈택스 조회와 세무 상담으로 확인하세요.',
     },
@@ -134,11 +134,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_JAN_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 1월 세무일정</a>, <a href="' +
         NTS_FEB_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
         NTS_MAR_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>, <a href="' +
         NTS_MAY_2027_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 5월 세무일정</a>. 2026년 12월 24일 확인 기준이며, 국세청이 이후 일정을 변경하거나 기한을 연장하면 그 내용이 우선합니다.',
     },
@@ -160,11 +160,11 @@ const model = {
       note:
         '출처: <a href="' +
         MOFE_PLAN_URL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a>, <a href="' +
         KOREA_22_URL +
-        '" target="_blank" rel="noopener noreferrer">정책브리핑 2026년 세제개편 요약(2026-08-14)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">정책브리핑 2026년 세제개편 요약(2026-08-14)</a>, <a href="' +
         LAW_129_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제129조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제129조</a>, <a href="' +
         NTS_RATE_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 기본세율</a>. 원천징수율 인하는 2026년 12월 22일 공포된 소득세법(법률 제22151호) 개정 사항이며, 세부 적용은 국세청 안내를 확인하세요.',
     },
@@ -187,9 +187,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_OVERVIEW_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 개요(장부 비치·기장, 간편장부 기준)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 개요(장부 비치·기장, 간편장부 기준)</a>, <a href="' +
         NTS_DEADLINE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고납부기한(제출서류)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고납부기한(제출서류)</a>, <a href="' +
         NTS_MAR_2027_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>. 실제 필요 서류는 신고 유형(복식·간편·추계)과 공제 항목에 따라 달라집니다.',
     },
@@ -205,11 +205,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DEADLINE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고납부기한</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고납부기한</a>, <a href="' +
         NTS_ALLFILL_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 모두채움 신고 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 모두채움 신고 안내</a>, <a href="' +
         YNA_RESERVE_URL +
-        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 15일 모두채움 예약신고 보도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">연합뉴스 2026년 12월 15일 모두채움 예약신고 보도</a>, <a href="' +
         TAXTIMES_RESERVE_URL +
         '" target="_blank" rel="noopener noreferrer">한국세정신문 2026년 12월 15일 보도</a>. 예약신고의 대상·기간·방법은 2026년 12월 24일 기준 미정이며, 국세청 후속 안내를 확인하세요.',
     },
@@ -231,11 +231,11 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_77_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제77조(분납)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제77조(분납)</a>, <a href="' +
         LAW_140_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제140조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제140조</a>, <a href="' +
         NTS_HONEST_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 성실신고확인제도</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 성실신고확인제도</a>, <a href="' +
         NTS_OVERVIEW_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 개요(가산세)</a>. 분납과 가산세는 신고 유형·납부 금액에 따라 달라지므로 홈택스 안내와 세무 상담으로 확인하세요.',
     },
@@ -373,23 +373,23 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2027년 세무일정과 종합소득세 안내, 소득세법과 시행령, 기획재정부 2026년 세제개편안, 감사원 사전컨설팅 관련 보도를 참고했습니다. 계산 예시는 모두 가정이며, 실제 세액과 신고 대상 여부는 소득, 경비, 공제, 원천징수 내역에 따라 달라집니다. 공식 자료: <a href="' +
     NTS_MAY_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 5월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 5월 세무일정</a>, <a href="' +
     NTS_MAR_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">2027년 3월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2027년 3월 세무일정</a>, <a href="' +
     NTS_OVERVIEW_URL +
-    '" target="_blank" rel="noopener noreferrer">종합소득세 개요</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">종합소득세 개요</a>, <a href="' +
     NTS_DEADLINE_URL +
-    '" target="_blank" rel="noopener noreferrer">신고납부기한</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">신고납부기한</a>, <a href="' +
     NTS_ALLFILL_URL +
-    '" target="_blank" rel="noopener noreferrer">모두채움 신고 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">모두채움 신고 안내</a>, <a href="' +
     NTS_HONEST_URL +
-    '" target="_blank" rel="noopener noreferrer">성실신고확인제도</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">성실신고확인제도</a>, <a href="' +
     LAW_70_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제70조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제70조</a>, <a href="' +
     LAW_77_URL +
-    '" target="_blank" rel="noopener noreferrer">제77조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">제77조</a>, <a href="' +
     LAW_129_URL +
-    '" target="_blank" rel="noopener noreferrer">제129조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">제129조</a>, <a href="' +
     MOFE_PLAN_URL +
     '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안</a>.',
 };

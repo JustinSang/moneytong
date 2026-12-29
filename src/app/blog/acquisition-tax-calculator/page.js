@@ -62,7 +62,7 @@ const model = {
           ['<strong>9억원 초과</strong>', '3.0%', '고정 3.0% (예: 10억원 주택 → 취득세 3,000만원)'],
         ],
       },
-      note: '※ 법정 산식 (취득가액(억원) × 2/3 − 3)% 적용 후 세율은 소수점 이하 넷째 자리까지 표시합니다. 7억원은 약 1.6667%, 본세 약 1,167만원입니다. <a href="' + SOURCE_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제11조</a> · <a href="' + WETAX_URL + '" target="_blank" rel="noopener noreferrer">위택스 미리계산</a>',
+      note: '※ 법정 산식 (취득가액(억원) × 2/3 − 3)% 적용 후 세율은 소수점 이하 넷째 자리까지 표시합니다. 7억원은 약 1.6667%, 본세 약 1,167만원입니다. <a href="' + SOURCE_URL + '" target="_blank" rel="noopener noreferrer">지방세법 제11조</a>, <a href="' + WETAX_URL + '" target="_blank" rel="noopener noreferrer">위택스 미리계산</a>',
     },
     {
       h2: '내 취득세는 얼마? 바로 계산해 보기',

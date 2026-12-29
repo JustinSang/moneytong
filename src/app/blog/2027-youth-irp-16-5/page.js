@@ -72,9 +72,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_URL +
-        '" target="_blank" rel="noopener noreferrer">국가법령정보센터 소득세법 일부개정법률(법률 제22151호) 개정문·부칙 제10조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국가법령정보센터 소득세법 일부개정법률(법률 제22151호) 개정문·부칙 제10조</a>, <a href="' +
         NABO_URL +
-        '" target="_blank" rel="noopener noreferrer">국회예산정책처 2026년 개정세법 심의 결과</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국회예산정책처 2026년 개정세법 심의 결과</a>, <a href="' +
         NTS_PENSION +
         '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a>. 2026년 납입분 공제율은 종전 법령 기준입니다.',
     },
@@ -96,7 +96,7 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3 제1항 개정문</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3 제1항 개정문</a>, <a href="' +
         NTS_PENSION +
         '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내(연금저축계좌·퇴직연금계좌 정의)</a>. 청년의 범위와 DC형 본인 추가납입 등 세부 요건은 시행령·국세청 안내를 확인하세요.',
     },
@@ -118,9 +118,9 @@ const model = {
       note:
         '출처: <a href="' +
         MOFE_DETAIL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a>, <a href="' +
         MOFE_QNA +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 문답자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 문답자료</a>, <a href="' +
         ENFORCEMENT_URL +
         '" target="_blank" rel="noopener noreferrer">국가법령정보센터 소득세법 시행령 연혁</a>. 시행령이 공포되면 청년 범위와 적용 기준을 다시 확인하세요.',
     },
@@ -179,9 +179,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3 제3항·제4항 개정문</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제59조의3 제3항·제4항 개정문</a>, <a href="' +
         MOFE_DETAIL +
-        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">기획재정부 2026년 세제개편안 상세본</a>, <a href="' +
         NTS_PENSION +
         '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제 안내</a>. 생산적금융 ISA 전환금의 세부 계산은 시행령 공포 후 확인하세요.',
     },
@@ -220,7 +220,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_WITHDRAW +
-        '" target="_blank" rel="noopener noreferrer">국세청 연금소득 원천징수방법</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 연금소득 원천징수방법</a>, <a href="' +
         FSS_URL +
         '" target="_blank" rel="noopener noreferrer">금융감독원 금융꿀팁(2021년, IRP·연금저축 차이점)</a>. 중도 인출 요건과 과세는 계좌 원천·해지 사유에 따라 달라지므로 금융회사와 국세청 안내를 확인하세요.',
     },
@@ -339,15 +339,15 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국가법령정보센터 소득세법 일부개정법률(법률 제22151호) 개정문과 부칙, 국세청 연금계좌 세액공제와 연금소득 원천징수 안내, 기획재정부 2026년 세제개편안 상세본과 문답자료, 국회예산정책처 2026년 개정세법 심의 결과, 금융감독원 금융꿀팁을 참고했습니다. 계산 예시는 모두 가정이며, 청년 범위와 세부 요건은 후속 시행령이 공포되면 달라질 수 있습니다. 공식 자료: <a href="' +
     LAW_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 개정문·부칙</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 개정문·부칙</a>, <a href="' +
     NTS_PENSION +
-    '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 연금계좌 세액공제</a>, <a href="' +
     NTS_WITHDRAW +
-    '" target="_blank" rel="noopener noreferrer">국세청 연금소득 원천징수</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 연금소득 원천징수</a>, <a href="' +
     MOFE_DETAIL +
-    '" target="_blank" rel="noopener noreferrer">기획재정부 세제개편안 상세본</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">기획재정부 세제개편안 상세본</a>, <a href="' +
     MOFE_QNA +
-    '" target="_blank" rel="noopener noreferrer">기획재정부 세제개편안 문답자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">기획재정부 세제개편안 문답자료</a>, <a href="' +
     NABO_URL +
     '" target="_blank" rel="noopener noreferrer">국회예산정책처 심의 결과</a>.',
 };

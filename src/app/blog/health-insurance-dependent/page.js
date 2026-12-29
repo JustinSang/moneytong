@@ -79,7 +79,7 @@ const model = {
     },
     {
       h2: '임의계속가입은 대상과 신청기한을 먼저 확인',
-      prose: '임의계속가입은 퇴직 등으로 직장가입자 자격을 잃은 사람 가운데 법정 가입기간 요건을 충족하는 경우에 신청할 수 있는 제도입니다. 퇴직 전 18개월 동안 직장가입 기간을 통산해 1년 이상 보유했는지 등 대상 요건을 확인해야 하며, 피부양자 자격을 상실한 사람 모두에게 열려 있는 대안은 아닙니다. 가입하면 보험료는 법정 산식에 따라 산정되며 본인이 부담합니다. <a href="' + sources.continued + '" target="_blank" rel="noopener noreferrer">국민건강보험공단 임의계속가입 안내</a>. 2027년 지역가입자 건강보험료율은 7.19%, 재산보험료부과점수당 금액은 211.5원으로 2026년과 같습니다. <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율·장기요양보험료율 정리</a>에서 보험료 계산 예시를 확인할 수 있습니다. 1월 고지서의 소득·재산 반영 시점, 자격 변동 신고, 임의계속가입 보험료 계산(최근 12개월 평균 보수월액의 50% 경감)은 <a href="/blog/2027-regional-health-insurance-january">2027년 지역가입자·피부양자 — 1월 고지서 전에 확인할 3가지</a>에서 더 자세히 다뤘습니다.',
+      prose: '임의계속가입은 퇴직 등으로 직장가입자 자격을 잃은 사람 가운데 법정 가입기간 요건을 충족하는 경우에 신청할 수 있는 제도입니다. 퇴직 전 18개월 동안 직장가입 기간을 통산해 1년 이상 보유했는지 등 대상 요건을 확인해야 하며, 피부양자 자격을 상실한 사람 모두에게 열려 있는 대안은 아닙니다. 가입하면 보험료는 법정 산식에 따라 산정되며 본인이 부담합니다. <a href="' + sources.continued + '" target="_blank" rel="noopener noreferrer">국민건강보험공단 임의계속가입 안내</a>. 2027년 지역가입자 건강보험료율은 7.19%, 재산보험료부과점수당 금액은 211.5원으로 2026년과 같습니다. <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율·장기요양보험료율 정리</a>에서 보험료 계산 예시를 확인할 수 있습니다. 1월 고지서의 소득·재산 반영 시점, 자격 변동 신고, 임의계속가입 보험료 계산(최근 12개월 평균 보수월액의 50% 경감)은 <a href="/blog/2027-regional-health-insurance-january">2027년 지역가입자·피부양자: 1월 고지서 전에 확인할 3가지</a>에서 더 자세히 다뤘습니다.',
       visual: {
         type: 'cards',
         cards: [
@@ -126,7 +126,7 @@ const model = {
     body: '피부양자 자격과 보험료는 소득자료, 재산, 가족관계 및 적용 시점에 따라 달라질 수 있습니다. <a href="https://www.nhis.or.kr" target="_blank" rel="noopener noreferrer">국민건강보험공단</a>에서 본인 자료로 확인하세요.',
   },
   byline:
-    '이 글은 국민건강보험 피부양자 인정기준과 공공기관 안내를 요약한 일반 정보입니다. 개인 작성자와 전문 검토자 정보는 이 페이지에서 확인할 수 없습니다. 이 내용만으로 자격이나 보험료를 확정할 수 없으므로 국민건강보험공단에 확인하십시오. 참고 자료: <a href="' + sources.rule + '" target="_blank" rel="noopener noreferrer">법령 별표</a> · <a href="' + sources.property + '" target="_blank" rel="noopener noreferrer">행정안전부 2026 과표 안내</a> · <a href="' + sources.continued + '" target="_blank" rel="noopener noreferrer">공단 임의계속가입 안내</a>.',
+    '이 글은 국민건강보험 피부양자 인정기준과 공공기관 안내를 요약한 일반 정보입니다. 개인 작성자와 전문 검토자 정보는 이 페이지에서 확인할 수 없습니다. 이 내용만으로 자격이나 보험료를 확정할 수 없으므로 국민건강보험공단에 확인하십시오. 참고 자료: <a href="' + sources.rule + '" target="_blank" rel="noopener noreferrer">법령 별표</a>, <a href="' + sources.property + '" target="_blank" rel="noopener noreferrer">행정안전부 2026 과표 안내</a>, <a href="' + sources.continued + '" target="_blank" rel="noopener noreferrer">공단 임의계속가입 안내</a>.',
 };
 
 export default function HealthInsuranceDependentPage() {

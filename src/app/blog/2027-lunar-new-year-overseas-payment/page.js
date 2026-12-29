@@ -72,9 +72,9 @@ const model = {
       note:
         '출처: <a href="' +
         KASI_CALENDAR_URL +
-        '" target="_blank" rel="noopener noreferrer">한국천문연구원 2027년 달력자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">한국천문연구원 2027년 달력자료</a>, <a href="' +
         KASI_ALMANAC_URL +
-        '" target="_blank" rel="noopener noreferrer">월력요항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">월력요항</a>, <a href="' +
         HOLIDAY_LAW_URL +
         '" target="_blank" rel="noopener noreferrer">공휴일에 관한 법률 제3조</a>. 달력자료 페이지는 공식 발표 자료가 월력요항이라고 안내하므로, 공식 발표는 월력요항에서 확인하세요. 2월 5일 5일 연휴는 연차를 냈다는 가정입니다.',
     },
@@ -95,9 +95,9 @@ const model = {
       note:
         '출처: <a href="' +
         FSS_DCC_URL +
-        '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 보도자료(2021.6.17.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 보도자료(2021.6.17.)</a>, <a href="' +
         KB_DCC_URL +
-        '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a>, <a href="' +
         SHINHAN_DCC_URL +
         '" target="_blank" rel="noopener noreferrer">신한카드 해외원화결제(DCC) 차단 안내</a>. 3~8%는 공식 안내 범위이며 특정 카드사의 2027년 수수료율로 단정하지 않습니다.',
     },
@@ -133,9 +133,9 @@ const model = {
       note:
         '출처: <a href="' +
         FSS_DCC_URL +
-        '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 보도자료(2021.6.17.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 보도자료(2021.6.17.)</a>, <a href="' +
         SHINHAN_DCC_URL +
-        '" target="_blank" rel="noopener noreferrer">신한카드 DCC 차단 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">신한카드 DCC 차단 안내</a>, <a href="' +
         KB_DCC_URL +
         '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a>. 2027년 카드사별 메뉴 이름·신청 경로는 카드사 앱·홈페이지에서 확인하세요.',
     },
@@ -310,15 +310,15 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 한국천문연구원 2027년 달력자료와 월력요항, 공휴일에 관한 법률 제3조, 금융감독원과 여신금융협회 2021년 6월 17일 DCC 보도자료, KB국민카드, 신한카드 공식 DCC 안내를 확인해 작성했습니다. 3~8%는 공식 안내 범위이고 2027년 카드사별 실제 DCC 수수료율, 차단 메뉴, 해외서비스 수수료는 다를 수 있습니다. 2월 5일 연차 5일 연휴와 금액 계산은 가정입니다. 공식 자료: <a href="' +
     KASI_CALENDAR_URL +
-    '" target="_blank" rel="noopener noreferrer">한국천문연구원 2027년 달력자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">한국천문연구원 2027년 달력자료</a>, <a href="' +
     KASI_ALMANAC_URL +
-    '" target="_blank" rel="noopener noreferrer">월력요항</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">월력요항</a>, <a href="' +
     HOLIDAY_LAW_URL +
-    '" target="_blank" rel="noopener noreferrer">공휴일에 관한 법률</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">공휴일에 관한 법률</a>, <a href="' +
     FSS_DCC_URL +
-    '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 DCC 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융감독원·여신금융협회 DCC 보도자료</a>, <a href="' +
     KB_DCC_URL +
-    '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">KB국민카드 해외원화결제 유의사항</a>, <a href="' +
     SHINHAN_DCC_URL +
     '" target="_blank" rel="noopener noreferrer">신한카드 DCC 차단 안내</a>.',
 };

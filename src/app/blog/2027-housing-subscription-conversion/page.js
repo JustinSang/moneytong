@@ -164,9 +164,9 @@ const model = {
       note:
         '출처: <a href="' +
         MOLIT_PRESS_URL +
-        '" target="_blank" rel="noopener noreferrer">국토교통부 보도참고(2026.9.23.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국토교통부 보도참고(2026.9.23.)</a>, <a href="' +
         APPLYHOME_URL +
-        '" target="_blank" rel="noopener noreferrer">청약홈</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">청약홈</a>, <a href="' +
         NHUF_URL +
         '" target="_blank" rel="noopener noreferrer">주택도시기금</a>. 은행별 앱 전환 가능 여부·필요 서류·처리 기간은 2026년 12월 24일 기준 미확인입니다.',
     },
@@ -292,9 +292,9 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국토교통부 2026년 9월 23일 보도참고와 첨부 PDF 원문을 확인해 작성했습니다. 전환기한은 2027년 9월 30일까지이며, 2026년 12월 24일 기준 아직 기한 전입니다. 전환은 의무가 아닌 선택이고, 기존 유형의 실적은 유지되지만 새로 생긴 유형은 전환 이후 실적부터 인정됩니다. 최고금리 3.1%는 가입기간 2년 이상 조건이며, 계산 예시는 가정입니다. 2027년 9월 30일 이후 미전환 처리, 명의변경 권리, 소득공제 적용, 은행별 앱, 서류, 처리 기간은 본문에 표시한 대로 미확인입니다. 공식 자료: <a href="' +
     MOLIT_PRESS_URL +
-    '" target="_blank" rel="noopener noreferrer">국토교통부 보도참고(2026.9.23.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국토교통부 보도참고(2026.9.23.)</a>, <a href="' +
     APPLYHOME_URL +
-    '" target="_blank" rel="noopener noreferrer">청약홈</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">청약홈</a>, <a href="' +
     NHUF_URL +
     '" target="_blank" rel="noopener noreferrer">주택도시기금</a>.',
 };

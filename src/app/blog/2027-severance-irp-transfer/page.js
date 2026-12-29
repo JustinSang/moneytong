@@ -78,11 +78,11 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_KRW_9_URL +
-        '" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법 제9조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법 제9조</a>, <a href="' +
         LAW_KRW_3_2_URL +
-        '" target="_blank" rel="noopener noreferrer">같은 법 시행령 제3조의2</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">같은 법 시행령 제3조의2</a>, <a href="' +
         LAW_146_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제146조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제146조</a>, <a href="' +
         NTS_DEFER_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연</a>. 개별 사안의 예외 해당 여부는 회사와 고용노동부 1350 상담으로 확인하세요.',
     },
@@ -106,9 +106,9 @@ const model = {
       note:
         '출처: <a href="' +
         MOEL_1350_URL +
-        '" target="_blank" rel="noopener noreferrer">고용노동부 1350 상담 “퇴직금 IRP 이전 의무·예외”</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">고용노동부 1350 상담 “퇴직금 IRP 이전 의무·예외”</a>, <a href="' +
         LAW_KRW_9_URL +
-        '" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법 제9조</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법 제9조</a>, <a href="' +
         LAW_KRW_3_2_URL +
         '" target="_blank" rel="noopener noreferrer">시행령 제3조의2</a>. 퇴직금 산정액 자체는 <a href="/blog/severance-pay-calculator">퇴직금 계산기</a>에서 함께 확인할 수 있습니다.',
     },
@@ -124,7 +124,7 @@ const model = {
       note:
         '출처: <a href="' +
         MOEL_1350_URL +
-        '" target="_blank" rel="noopener noreferrer">고용노동부 1350 상담</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">고용노동부 1350 상담</a>, <a href="' +
         LAW_KRW_9_URL +
         '" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법 제9조</a>. 회사별 지급 일정과 계좌 지정 방식은 인사팀 안내를 확인하세요.',
     },
@@ -140,9 +140,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_146_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 제146조 제2항</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 제146조 제2항</a>, <a href="' +
         NTS_DEFER_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연</a>, <a href="' +
         LAW_202_2_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제202조의2</a>. 지급일과 60일 계산은 회사·IRP 사업자 안내로 한 번 더 확인하세요.',
     },
@@ -164,7 +164,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DEFER_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연(환급신청 절차)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연(환급신청 절차)</a>, <a href="' +
         LAW_202_2_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제202조의2</a>. 환급 진행 상황과 필요 서류는 회사·IRP 사업자에게 확인하세요.',
     },
@@ -187,15 +187,15 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DEFER_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연</a>, <a href="' +
         NTS_WITHDRAW_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 연금소득 원천징수방법</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 연금소득 원천징수방법</a>, <a href="' +
         NTS_PENSION_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 연금소득의 범위(연금수령 요건)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 연금소득의 범위(연금수령 요건)</a>, <a href="' +
         LAW_40_2_URL +
-        '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제40조의2</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">소득세법 시행령 제40조의2</a>, <a href="' +
         FSS_TIP_URL +
-        '" target="_blank" rel="noopener noreferrer">금융감독원 금융꿀팁 200선 125호(2022.1.25.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융감독원 금융꿀팁 200선 125호(2022.1.25.)</a>, <a href="' +
         LAW_KRW_24_URL +
         '" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법 제24조</a>. 중도인출 요건·세율은 사유와 IRP 사업자 안내에 따라 달라질 수 있습니다.',
     },
@@ -211,9 +211,9 @@ const model = {
       note:
         '출처: <a href="' +
         MOEL_1350_URL +
-        '" target="_blank" rel="noopener noreferrer">고용노동부 1350 상담</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">고용노동부 1350 상담</a>, <a href="' +
         NTS_CALC_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세 계산방법</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세 계산방법</a>, <a href="' +
         NTS_DEFER_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연</a>. 300만 원·근속 1년은 계산 구조를 보여 주기 위한 가정입니다.',
     },
@@ -233,7 +233,7 @@ const model = {
       note:
         '출처: <a href="' +
         FSC_URL +
-        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 10월 30일 보도자료 “퇴직연금 기능강화를 위한 노사정 합의…”</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">금융위원회 2026년 10월 30일 보도자료 “퇴직연금 기능강화를 위한 노사정 합의…”</a>, <a href="' +
         MOEL_BILL_URL +
         '" target="_blank" rel="noopener noreferrer">고용노동부 2026년 12월 23일 보도자료 “15년만의 퇴직급여법 전부개정 추진”</a>. 2026년 12월 24일 기준 법 통과 전 추진안이므로 확정된 제도로 쓰지 않았습니다.',
     },
@@ -263,11 +263,11 @@ const model = {
     rows: [
       ['1. 퇴직급여·근속연수(가정)', '퇴직금 60,000,000원, 근속 10년', '60,000,000원'],
       ['2. 근속연수공제', '500만 원 + (10년 − 5년) × 200만 원', '15,000,000원'],
-      ['3. 환산급여', '(60,000,000 − 15,000,000) × 12 ÷ 10', '54,000,000원'],
+      ['3. 환산급여', '(60,000,000 − 15,000,000) × 12를 10년으로 나누면 54,000,000원', '54,000,000원'],
       ['4. 환산급여공제', '800만 원 + (5,400만 원 − 800만 원) × 60%', '35,600,000원'],
       ['5. 과세표준', '54,000,000 − 35,600,000', '18,400,000원'],
       ['6. 환산산출세액', '18,400,000 × 15% − 1,260,000(누진공제)', '1,500,000원'],
-      ['7. 퇴직소득 산출세액', '1,500,000 ÷ 12 × 10년', '1,250,000원'],
+      ['7. 퇴직소득 산출세액', '1,500,000원을 12로 나눈 뒤 10년을 곱하면 1,250,000원', '1,250,000원'],
       ['8. 지방소득세(소득세의 10%)', '1,250,000 × 10%', '125,000원'],
       ['9. 퇴직소득세 합계(가정)', '1,250,000 + 125,000', '1,375,000원'],
       ['10. ① 회사가 IRP 계좌로 바로 지급', '과세이연 → 원천징수 없음', '0원'],
@@ -276,11 +276,11 @@ const model = {
       ['13. ④ IRP에서 바로 연금 외 수령', '이연퇴직소득세 원천징수(가정)', '1,375,000원'],
       ['14. ⑤ IRP에서 연금으로 받으면(10년차 이하)', '1,375,000 × 70%', '962,500원'],
       ['15. 참고: 퇴직금 300만 원·근속 1년(가정)', '3,000,000원 − 근속연수공제 1,000,000원', '2,000,000원'],
-      ['16. 300만 원의 환산급여', '2,000,000 × 12 ÷ 1년', '24,000,000원'],
+      ['16. 300만 원의 환산급여', '2,000,000원 × 12를 1년으로 나누면 24,000,000원', '24,000,000원'],
       ['17. 환산급여공제', '800만 원 + (2,400만 원 − 800만 원) × 60%', '17,600,000원'],
       ['18. 과세표준', '24,000,000 − 17,600,000', '6,400,000원'],
       ['19. 환산산출세액', '6,400,000 × 6%', '384,000원'],
-      ['20. 300만 원 예외의 퇴직소득세(가정)', '384,000 ÷ 12 × 1년 = 32,000원 + 지방소득세 3,200원', '35,200원'],
+      ['20. 300만 원 예외의 퇴직소득세(가정)', '384,000원을 12로 나눈 뒤 1년을 곱하면 32,000원 + 지방소득세 3,200원', '35,200원'],
     ],
     total: ['퇴직금 6,000만 원·근속 10년의 퇴직소득세(가정)', '1,375,000원'],
     note:
@@ -348,23 +348,23 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 퇴직소득세의 이연, 퇴직소득세 계산방법, 연금소득의 범위, 연금소득 원천징수방법, 연금계좌 세액공제 안내, 고용노동부 1350 상담, 금융위원회 2026년 10월 30일 “퇴직연금 기능강화 방안”, 고용노동부 2026년 12월 23일 근로자퇴직급여 보장법 전부개정안 보도자료, 금융감독원 금융꿀팁 200선 125호, 근로자퇴직급여 보장법 제9조, 제24조, 시행령 제3조의2, 소득세법 제146조, 시행령 제202조의2, 제40조의2를 참고했습니다. 계산 예시는 모두 가정이며, 2028~2030년 사외적립 의무화는 법 통과 전 추진안입니다. 공식 자료: <a href="' +
     NTS_DEFER_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 퇴직소득세의 이연</a>, <a href="' +
     NTS_CALC_URL +
-    '" target="_blank" rel="noopener noreferrer">퇴직소득세 계산방법</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">퇴직소득세 계산방법</a>, <a href="' +
     NTS_PENSION_URL +
-    '" target="_blank" rel="noopener noreferrer">연금소득의 범위</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">연금소득의 범위</a>, <a href="' +
     NTS_WITHDRAW_URL +
-    '" target="_blank" rel="noopener noreferrer">연금소득 원천징수방법</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">연금소득 원천징수방법</a>, <a href="' +
     MOEL_1350_URL +
-    '" target="_blank" rel="noopener noreferrer">고용노동부 1350 상담</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">고용노동부 1350 상담</a>, <a href="' +
     FSC_URL +
-    '" target="_blank" rel="noopener noreferrer">금융위원회 퇴직연금 기능강화 방안</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융위원회 퇴직연금 기능강화 방안</a>, <a href="' +
     MOEL_BILL_URL +
-    '" target="_blank" rel="noopener noreferrer">고용노동부 2026년 12월 23일 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">고용노동부 2026년 12월 23일 보도자료</a>, <a href="' +
     FSS_TIP_URL +
-    '" target="_blank" rel="noopener noreferrer">금융감독원 금융꿀팁 125호</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">금융감독원 금융꿀팁 125호</a>, <a href="' +
     LAW_146_URL +
-    '" target="_blank" rel="noopener noreferrer">소득세법 제146조</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">소득세법 제146조</a>, <a href="' +
     LAW_KRW_9_URL +
     '" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법 제9조</a>.',
 };

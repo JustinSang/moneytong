@@ -71,21 +71,21 @@ const model = {
           ['2월 1일(화)', '2027년에는 종합소득세 중간예납분 분납·법인세 중간예납 등이 있던 날', '국세청 2028년 2월 페이지에 아직 없음'],
           ['2월 10일(목)', '2027년에는 부가가치세 면세사업자 사업장현황신고 등이 있던 날', '국세청 2028년 2월 페이지에 아직 없음'],
           ['2월 25일(금)', '2027년에는 한국은행 금통위 통화정책방향 결정회의가 있던 날', '2028년 금통위 일정 미공표'],
-          ['2월 29일(화)', '윤년의 마지막 날 — 2028년 1월 지급분 지급명세서 5건', '국세청 2028년 2월 페이지에 등재'],
-          ['2월 FOMC', '미국 연준 FOMC 회의', '없음 — 2028년 첫 회의는 1월 25~26일(잠정)'],
-          ['설 연휴·공휴일', '2028년 설 연휴와 2월 공휴일', '없음 — 설 연휴는 1월 26~28일'],
+          ['2월 29일(화)', '윤년의 마지막 날, 2028년 1월 지급분 지급명세서 5건', '국세청 2028년 2월 페이지에 등재'],
+          ['2월 FOMC', '미국 연준 FOMC 회의', '없음. 2028년 첫 회의는 1월 25~26일(잠정)'],
+          ['설 연휴·공휴일', '2028년 설 연휴와 2월 공휴일', '없음. 설 연휴는 1월 26~28일'],
         ],
       },
       note:
         '출처: <a href="' +
         NTS_SCHED_2028_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>, <a href="' +
         NTS_SCHED_2027_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
         FED_FOMC_URL +
-        '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a>, <a href="' +
         BOK_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금통위 정기회의 일정 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금통위 정기회의 일정 보도자료</a>, <a href="' +
         KASI_2028_URL +
         '" target="_blank" rel="noopener noreferrer">한국천문연구원 2028년 달력자료</a>.',
     },
@@ -98,7 +98,7 @@ const model = {
         head: ['연도', 'FOMC 회의 날짜', '2월 회의'],
         rows: [
           ['2027년(공표)', '1월 26~27일, 3월 16~17일, 4월 27~28일, 6월 8~9일, 7월 27~28일, 9월 14~15일, 10월 26~27일, 11월 16~17일 (8회)', '없음'],
-          ['2028년(일부만 안내)', '1월 25~26일(잠정) — 연준 페이지에 적힌 2028년 회의', '없음 — 전체 일정은 아직 공표 전'],
+          ['2028년(일부만 안내)', '1월 25~26일(잠정), 연준 페이지에 적힌 2028년 회의', '없음. 전체 일정은 아직 공표 전'],
         ],
       },
       note:
@@ -122,9 +122,9 @@ const model = {
       note:
         '출처: <a href="' +
         BOK_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">한국은행 보도자료 「2027년 금융통화위원회 정기회의 개최 및 의사록 공개 예정일정」</a>(2026.10.29) · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">한국은행 보도자료 「2027년 금융통화위원회 정기회의 개최 및 의사록 공개 예정일정」</a>(2026.10.29), <a href="' +
         BOK_2027_PDF_URL +
-        '" target="_blank" rel="noopener noreferrer">보도자료 PDF</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보도자료 PDF</a>, <a href="' +
         BOK_DECISION_LIST_URL +
         '" target="_blank" rel="noopener noreferrer">한국은행 통화정책방향 결정회의 일정 및 자료</a>.',
     },
@@ -139,13 +139,13 @@ const model = {
           ['2월 1일', '화요일', '2월 첫날'],
           ['2월 10일', '목요일', '2027년에는 사업장현황신고 등이 있던 날(2028년 페이지 미등재)'],
           ['2월 25일', '금요일', '2027년에는 금통위 결정회의가 있던 날(2028년 미공표)'],
-          ['2월 29일', '화요일', '윤년의 마지막 날 — 국세청 2028년 2월 페이지에 지급명세서 5건 등재'],
+          ['2월 29일', '화요일', '윤년의 마지막 날, 국세청 2028년 2월 페이지에 지급명세서 5건 등재'],
         ],
       },
       note:
         '출처: <a href="' +
         KASI_2028_URL +
-        '" target="_blank" rel="noopener noreferrer">한국천문연구원 2028년 달력자료</a>(2026년 6월 30일 생성, 월력요항 공식 발표 전 잠정 자료) · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">한국천문연구원 2028년 달력자료</a>(2026년 6월 30일 생성, 월력요항 공식 발표 전 잠정 자료), <a href="' +
         NTS_SCHED_2028_02_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>. 요일은 2028년 달력 기준으로 계산했습니다.',
     },
@@ -174,9 +174,9 @@ const model = {
         type: 'table',
         head: ['구분', '계산', '결과'],
         rows: [
-          ['2028년 2월 29일 가입한 1년 만기 예금', '365일 뒤', '2029년 2월 28일(수) — 달력 기준, 약정 방식 확인'],
-          ['2028년 2월 29일이 만기일인 예금', '요일', '화요일(영업일) — 만기 처리 시각·이자 지급 방식은 은행 확인'],
-          ['1,000만 원 · 연 3.5% · 12개월 단리', '세전 이자 1,000만 원 × 3.5% × 12/12', '350,000원'],
+          ['2028년 2월 29일 가입한 1년 만기 예금', '365일 뒤', '2029년 2월 28일(수). 달력 기준, 약정 방식 확인'],
+          ['2028년 2월 29일이 만기일인 예금', '요일', '화요일(영업일). 만기 처리 시각·이자 지급 방식은 은행 확인'],
+          ['1,000만 원, 연 3.5%, 12개월 단리', '세전 이자 1,000만 원 × 3.5% × 12/12', '350,000원'],
           ['일반과세 15.4% 가정', '350,000원 × 15.4%', '53,900원'],
           ['세후 이자', '350,000원 − 53,900원', '296,100원'],
         ],
@@ -194,10 +194,10 @@ const model = {
         type: 'table',
         head: ['구분', '2028년 2월 상태(2026.12.24 기준)'],
         rows: [
-          ['미국 FOMC', '없음 — 2028년 첫 회의는 1월 25~26일(잠정)'],
-          ['한국은행 금통위', '일정 미공표 — 2027년에는 2월 25일 결정회의'],
-          ['설 연휴', '없음 — 1월 26~28일'],
-          ['공휴일', '없음 — 2028년 달력자료(잠정) 기준, 다음 공휴일은 3월 1일'],
+          ['미국 FOMC', '없음. 2028년 첫 회의는 1월 25~26일(잠정)'],
+          ['한국은행 금통위', '일정 미공표. 2027년에는 2월 25일 결정회의'],
+          ['설 연휴', '없음. 1월 26~28일'],
+          ['공휴일', '없음. 2028년 달력자료(잠정) 기준, 다음 공휴일은 3월 1일'],
           ['국세청 세무일정', '2월 29일 2028년 1월 지급분 지급명세서 5건만 등재'],
           ['미국 경제지표', '고용보고서·CPI 등 2028년 발표 일정은 확인 필요(이 글에서 다루지 않음)'],
         ],
@@ -205,11 +205,11 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHED_2028_02_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>, <a href="' +
         FED_FOMC_URL +
-        '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a>, <a href="' +
         BOK_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금통위 일정 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금통위 일정 보도자료</a>, <a href="' +
         KASI_2028_URL +
         '" target="_blank" rel="noopener noreferrer">한국천문연구원 2028년 달력자료</a>.',
     },
@@ -344,19 +344,19 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 연준 FOMC 일정 페이지(2026년 12월 9일 갱신), 한국은행 2026년 10월 29일 보도자료와 통화정책방향 결정회의 일정 페이지, 국세청 2028년, 2027년 2월 세무일정, 한국천문연구원 2028년 달력자료(잠정), 금융위원회 예금자보호 안내를 확인해 작성했습니다. 2028년 2월 FOMC가 없다는 점은 연준이 안내한 2028년 회의가 1월 25~26일뿐이고 2027년에도 2월 회의가 없었다는 데 근거하며, 2028년 전체 일정이 공표되면 다시 확인해야 합니다. 2028년 금통위 일정은 아직 공표되지 않았고, 2028년 2월 29일 예금 만기와 이자 처리는 은행 확인 사항입니다. 공식 자료: <a href="' +
     FED_FOMC_URL +
-    '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">Federal Reserve FOMC meeting calendar</a>, <a href="' +
     BOK_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금통위 정기회의 일정 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">한국은행 2027년 금통위 정기회의 일정 보도자료</a>, <a href="' +
     BOK_2027_PDF_URL +
-    '" target="_blank" rel="noopener noreferrer">보도자료 PDF</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보도자료 PDF</a>, <a href="' +
     BOK_DECISION_LIST_URL +
-    '" target="_blank" rel="noopener noreferrer">한국은행 통화정책방향 결정회의 일정 및 자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">한국은행 통화정책방향 결정회의 일정 및 자료</a>, <a href="' +
     NTS_SCHED_2028_02_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2028년 2월 세무일정</a>, <a href="' +
     NTS_SCHED_2027_02_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2027년 2월 세무일정</a>, <a href="' +
     KASI_2028_URL +
-    '" target="_blank" rel="noopener noreferrer">한국천문연구원 2028년 달력자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">한국천문연구원 2028년 달력자료</a>, <a href="' +
     FSC_DEPOSIT_URL +
     '" target="_blank" rel="noopener noreferrer">금융위원회 예금자보호 안내</a>.',
 };

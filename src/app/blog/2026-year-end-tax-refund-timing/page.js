@@ -76,9 +76,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_SCHEDULE +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고(연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고(연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요)</a>, <a href="' +
         NTS_MARCH +
-        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>, <a href="' +
         NTS_EARLY +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고(2025년 귀속 사례)</a>. 2027년 조기 지급일은 발표되지 않았습니다.',
     },
@@ -100,9 +100,9 @@ const model = {
       note:
         '출처: <a href="' +
         LAW_137 +
-        '" target="_blank" rel="noopener noreferrer">국가법령정보센터 소득세법 제137조(근로소득세액의 연말정산)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국가법령정보센터 소득세법 제137조(근로소득세액의 연말정산)</a>, <a href="' +
         NTS_GUIDE +
-        '" target="_blank" rel="noopener noreferrer">국세청 2025년 귀속 근로자를 위한 연말정산 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2025년 귀속 근로자를 위한 연말정산 안내</a>, <a href="' +
         NTS_EARLY +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a>. 3월 18일·3월 31일·3월 23일은 모두 2025년 귀속 사례이고, 2027년 날짜는 확정되지 않았습니다.',
     },
@@ -124,9 +124,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_GUIDE +
-        '" target="_blank" rel="noopener noreferrer">국세청 2025년 귀속 근로자를 위한 연말정산 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2025년 귀속 근로자를 위한 연말정산 안내</a>, <a href="' +
         NTS_EARLY +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a>, <a href="' +
         NTS_MARCH +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 3월 세무일정</a>. 조회 경로는 2026년 12월 24일 기준 홈택스·손택스 안내를 따랐습니다.',
     },
@@ -148,7 +148,7 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_EARLY +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a>(참고2·참고4, 환급계좌 안내) · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a>(참고2·참고4, 환급계좌 안내), <a href="' +
         NTS_GUIDE +
         '" target="_blank" rel="noopener noreferrer">국세청 2025년 귀속 근로자를 위한 연말정산 안내</a>. 지급 지연 시 이자 지급을 안내한 국세청 자료는 확인되지 않았습니다.',
     },
@@ -168,9 +168,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_GUIDE +
-        '" target="_blank" rel="noopener noreferrer">국세청 2025년 귀속 근로자를 위한 연말정산 안내</a>(누락 공제 경정청구·종합소득세 신고) · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2025년 귀속 근로자를 위한 연말정산 안내</a>(누락 공제 경정청구·종합소득세 신고), <a href="' +
         NTS_EARLY +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a>(부도·폐업·임금체불 근로자 신청, 임금체불 진정) · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a>(부도·폐업·임금체불 근로자 신청, 임금체불 진정), <a href="' +
         NTS_INCOME +
         '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고 대상 안내</a>. “3월 10일까지 근로자 직접 환급신청”은 국세청 자료에서 확인되지 않습니다.',
     },
@@ -209,9 +209,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_MAY +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 29일 보도자료(5월 종합소득세·지방소득세 신고)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 29일 보도자료(5월 종합소득세·지방소득세 신고)</a>, <a href="' +
         NTS_INCOME +
-        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고 대상 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 종합소득세 신고 대상 안내</a>, <a href="' +
         NTS_MAYSCHEDULE +
         '" target="_blank" rel="noopener noreferrer">국세청 2027년 5월 세무일정</a>. 2027년 환급 지급일은 발표되지 않았습니다.',
     },
@@ -245,7 +245,7 @@ const model = {
       ['3. 차감징수세액', '900,000 − 1,200,000', '−300,000원'],
       ['4. 환급 예상액', '음수(−)는 돌려받을 세금', '300,000원 환급'],
       ['5. 반대 사례 결정세액(가정)', '1,500,000원 − 1,200,000원', '+300,000원'],
-      ['6. 추가 납부 분납(10만 원 초과)', '300,000 ÷ 3회(2~4월 급여)', '100,000원 × 3회'],
+      ['6. 추가 납부 분납(10만 원 초과)', '300,000원을 3회(2~4월 급여)로 나누면 회당 100,000원', '100,000원 × 3회'],
     ],
     total: ['환급 예상액(가정)', '300,000원'],
     note:
@@ -327,19 +327,19 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국세청 2026년 12월 16일 보도참고, 2026년 3월 6일 보도참고, 2026년 4월 29일 보도자료, 2025년 귀속 근로자를 위한 연말정산 안내, 2027년 3월, 5월 세무일정, 종합소득세 신고 대상 안내, 국가법령정보센터 소득세법 제137조를 참고했습니다. 계산 예시는 모두 가정이며, 2027년 조기 지급일과 개별 지급일이 발표되면 내용이 달라질 수 있습니다. 공식 자료: <a href="' +
     NTS_SCHEDULE +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고</a>, <a href="' +
     NTS_EARLY +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 3월 6일 보도참고</a>, <a href="' +
     NTS_MAY +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 29일 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 4월 29일 보도자료</a>, <a href="' +
     NTS_GUIDE +
-    '" target="_blank" rel="noopener noreferrer">2025년 귀속 근로자 연말정산 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2025년 귀속 근로자 연말정산 안내</a>, <a href="' +
     NTS_MARCH +
-    '" target="_blank" rel="noopener noreferrer">2027년 3월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2027년 3월 세무일정</a>, <a href="' +
     NTS_MAYSCHEDULE +
-    '" target="_blank" rel="noopener noreferrer">2027년 5월 세무일정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">2027년 5월 세무일정</a>, <a href="' +
     NTS_INCOME +
-    '" target="_blank" rel="noopener noreferrer">종합소득세 신고 대상 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">종합소득세 신고 대상 안내</a>, <a href="' +
     LAW_137 +
     '" target="_blank" rel="noopener noreferrer">소득세법 제137조</a>.',
 };

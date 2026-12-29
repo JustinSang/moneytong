@@ -71,7 +71,7 @@ const model = {
       note:
         '출처: <a href="' +
         MOLIT_PRESS_URL +
-        '" target="_blank" rel="noopener noreferrer">국토교통부 보도자료(2026.12.17.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국토교통부 보도자료(2026.12.17.)</a>, <a href="' +
         POLICY_NEWS_URL +
         '" target="_blank" rel="noopener noreferrer">정책브리핑 정책뉴스(2026.12.17.)</a>. 2026년 12월 24일 기준 아직 시행 전이며, 세부 절차는 HUG·HF 안내를 확인하세요.',
     },
@@ -139,7 +139,7 @@ const model = {
       note:
         '출처: <a href="' +
         POLICY_NEWS_URL +
-        '" target="_blank" rel="noopener noreferrer">정책브리핑 정책뉴스(2026.12.17.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">정책브리핑 정책뉴스(2026.12.17.)</a>, <a href="' +
         HF_PENSION_URL +
         '" target="_blank" rel="noopener noreferrer">HF 주택연금 안내</a>. 2027년 3월 월지급금 조정 여부·폭은 2026년 12월 24일 기준 공식 발표가 확인되지 않아 미확인입니다.',
     },
@@ -179,9 +179,9 @@ const model = {
       note:
         '출처: <a href="' +
         MOLIT_PRESS_URL +
-        '" target="_blank" rel="noopener noreferrer">국토교통부 보도자료(2026.12.17.)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국토교통부 보도자료(2026.12.17.)</a>, <a href="' +
         HUG_JEONSE_URL +
-        '" target="_blank" rel="noopener noreferrer">HUG 안심전세포털</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">HUG 안심전세포털</a>, <a href="' +
         HF_APPLY_URL +
         '" target="_blank" rel="noopener noreferrer">HF 주택연금 신청 안내</a>. 세부 준비물·임차인 매칭·감정평가 절차는 HUG·HF 확인이 필요합니다.',
     },
@@ -215,7 +215,7 @@ const model = {
     intro:
       '수도권 8억 2,000만 원 아파트, 76세, 72세 부부, 예치금 5억 2,000만 원 가정의 공식 예시입니다. 4.35%는 공고 약정수익률이며 보장 수익률이 아니고, 463만 원도 실제 수령액 보장이 아닙니다.',
     rows: [
-      ['1. 안심신탁 월수익', '예치금 5억 2,000만 원 × 연 4.35% ÷ 12', '189만 원'],
+      ['1. 안심신탁 월수익', '예치금 5억 2,000만 원에 연 4.35%를 적용해 12개월로 나누면 189만 원', '189만 원'],
       ['2. 주택연금 월지급금', '종신지급방식·정액형 기준', '274만 원'],
       ['3. 합계', '189만 원 + 274만 원', '463만 원'],
       ['4. 비수도권 전세금 기회비용', '전세금 1억 8,400만 원 자기자금 조달 가정', '56만 원'],
@@ -291,11 +291,11 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 국토교통부, 금융위원회, HUG, HF의 2026년 12월 17일 보도자료와 정책브리핑 원문을 확인해 작성했습니다. 2027년 1월 1일부터 신청하며, 2026년 12월 24일 기준 아직 시행 전입니다. 월 463만 원은 8억 2,000만 원 아파트, 76세, 72세, 예치금 5억 2,000만 원 가정의 공식 예시이고, 4.35%는 공고 약정수익률입니다. 2027년 3월 월지급금 조정 여부, 임대수익의 세금, 건강보험료, 기초연금 영향, 기존 가입자 참여 절차와 신탁 방식 전환 비용과 기간은 본문에 표시한 대로 확인이 필요합니다. 공식 자료: <a href="' +
     MOLIT_PRESS_URL +
-    '" target="_blank" rel="noopener noreferrer">국토교통부 보도자료(2026.12.17.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국토교통부 보도자료(2026.12.17.)</a>, <a href="' +
     POLICY_NEWS_URL +
-    '" target="_blank" rel="noopener noreferrer">정책브리핑 정책뉴스(2026.12.17.)</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">정책브리핑 정책뉴스(2026.12.17.)</a>, <a href="' +
     HUG_JEONSE_URL +
-    '" target="_blank" rel="noopener noreferrer">HUG 안심전세포털</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">HUG 안심전세포털</a>, <a href="' +
     HF_PENSION_URL +
     '" target="_blank" rel="noopener noreferrer">HF 주택연금 안내</a>.',
 };

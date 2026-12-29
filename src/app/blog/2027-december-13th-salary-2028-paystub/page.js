@@ -78,11 +78,11 @@ const model = {
       note:
         '출처: <a href="' +
         MW_DECISION_URL +
-        '" target="_blank" rel="noopener noreferrer">최저임금위원회 결정현황</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">최저임금위원회 결정현황</a>, <a href="' +
         MOHW_HEALTH_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 9월 8일 보도자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 9월 8일 보도자료</a>, <a href="' +
         NPS_RATE_URL +
-        '" target="_blank" rel="noopener noreferrer">국민연금공단 연금보험료율 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국민연금공단 연금보험료율 안내</a>, <a href="' +
         NTS_DEC16_URL +
         '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>. 2028년 최저임금·건강보험료율은 2026년 12월 24일 기준 미확정입니다.',
     },
@@ -103,9 +103,9 @@ const model = {
       note:
         '출처: <a href="' +
         NTS_DEC16_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
         NTS_GUIDE_URL +
-        '" target="_blank" rel="noopener noreferrer">국세청 연말정산 안내</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">국세청 연말정산 안내</a>, <a href="' +
         LAW_137_URL +
         '" target="_blank" rel="noopener noreferrer">소득세법 제137조</a>. 2027년 귀속 칸은 2026년 12월 24일 기준 미공지이며, 2026년 사례가 그대로 반복된다는 뜻이 아닙니다. 환급·추가 납부 예시는 가정입니다.',
     },
@@ -122,9 +122,9 @@ const model = {
       note:
         '출처: <a href="' +
         MW_DECISION_URL +
-        '" target="_blank" rel="noopener noreferrer">최저임금위원회 연도별 결정현황</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">최저임금위원회 연도별 결정현황</a>, <a href="' +
         MW_PROCESS_URL +
-        '" target="_blank" rel="noopener noreferrer">최저임금위원회 심의·결정과정</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">최저임금위원회 심의·결정과정</a>, <a href="' +
         MW_LAW_URL +
         '" target="_blank" rel="noopener noreferrer">최저임금법</a>. 2028년 최저임금은 2027년 7~8월 결정·고시 예정이며, 2026년 12월 24일 기준 미결정입니다.',
     },
@@ -141,7 +141,7 @@ const model = {
       note:
         '출처: <a href="' +
         MOHW_HEALTH_2027_URL +
-        '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 9월 8일 보도자료(2027년 건강보험료율 7.19% 동결)</a> · <a href="' +
+        '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 9월 8일 보도자료(2027년 건강보험료율 7.19% 동결)</a>, <a href="' +
         MOHW_LTC_DECISION_URL +
         '" target="_blank" rel="noopener noreferrer">보건복지부 장기요양위원회 자료(2027년 0.9994%)</a>. 2028년 요율·일정은 2026년 12월 24일 기준 미확정입니다.',
     },
@@ -352,21 +352,21 @@ const model = {
   byline:
     '이 글은 2026년 12월 24일 기준 최저임금위원회 결정현황, 심의, 결정과정, 최저임금법, 보건복지부 2026년 9월 8일 보도자료와 장기요양위원회 자료, 국민연금공단 연금보험료율 안내, 국세청 2026년 12월 16일 보도참고자료와 연말정산 안내, 소득세법 제137조를 확인해 작성했습니다. 계산 예시는 모두 가정이며, 2028년 최저임금, 건강보험료율, 장기요양보험료율과 2027년 귀속 연말정산 일정은 2027년 8~9월 공식 발표와 2028년 1월 국세청 공지로 확인해야 합니다. 공식 자료: <a href="' +
     MW_DECISION_URL +
-    '" target="_blank" rel="noopener noreferrer">최저임금위원회 결정현황</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">최저임금위원회 결정현황</a>, <a href="' +
     MW_PROCESS_URL +
-    '" target="_blank" rel="noopener noreferrer">최저임금위원회 심의·결정과정</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">최저임금위원회 심의·결정과정</a>, <a href="' +
     MW_LAW_URL +
-    '" target="_blank" rel="noopener noreferrer">최저임금법</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">최저임금법</a>, <a href="' +
     MOHW_HEALTH_2027_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 9월 8일 보도자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 2026년 9월 8일 보도자료</a>, <a href="' +
     MOHW_LTC_DECISION_URL +
-    '" target="_blank" rel="noopener noreferrer">보건복지부 장기요양위원회 자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">보건복지부 장기요양위원회 자료</a>, <a href="' +
     NPS_RATE_URL +
-    '" target="_blank" rel="noopener noreferrer">국민연금공단 연금보험료율 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국민연금공단 연금보험료율 안내</a>, <a href="' +
     NTS_DEC16_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 2026년 12월 16일 보도참고자료</a>, <a href="' +
     NTS_GUIDE_URL +
-    '" target="_blank" rel="noopener noreferrer">국세청 연말정산 안내</a> · <a href="' +
+    '" target="_blank" rel="noopener noreferrer">국세청 연말정산 안내</a>, <a href="' +
     LAW_137_URL +
     '" target="_blank" rel="noopener noreferrer">소득세법 제137조</a>.',
 };
