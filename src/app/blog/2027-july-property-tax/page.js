@@ -181,7 +181,7 @@ const model = {
         YONHAP_URL +
         '" target="_blank" rel="noopener noreferrer">연합뉴스 2026.12.21.</a>, <a href="' +
         ILGAN_URL +
-        '" target="_blank" rel="noopener noreferrer">일간경기 2026.12.23.</a>. 2027년 1세대 1주택 특례는 2026년 12월 24일 기준 확정 전입니다.',
+        '" target="_blank" rel="noopener noreferrer">일간경기 2026.12.23</a>. 2027년 1세대 1주택 특례는 2026년 12월 24일 기준 확정 전입니다.',
     },
     {
       h2: '6. 계산기로 가정 A, B 미리 보기: 특례 연장과 종료',
