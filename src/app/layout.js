@@ -9,7 +9,7 @@ export const metadata = {
     default: "머니통 (MoneyTong) - 일상 속 돈 정보 통하기",
     template: "%s | 머니통",
   },
-  description: "정부지원금, 환급금, 보험, 알뜰 금융계산기까지 5060을 위한 쉽고 빠른 돈 정보.",
+  description: "세금, 4대보험, 연금, 주택금융, 정부지원금을 공식 자료로 정리하고 무료 생활금융 계산기를 제공하는 머니통입니다.",
   icons: { icon: "/favicon.svg" },
   alternates: {
     canonical: "./",
