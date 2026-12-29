@@ -52,7 +52,7 @@ export const POST_DATES = {
   '2027-midyear-leaver-year-end-tax': '2026-12-24',
   '2027-severance-irp-transfer': '2026-12-24',
   '2027-april-vat-prepayment': '2026-12-24',
-  'salary-calculator': '2026-08-25',
+  'salary-calculator': '2026-12-30',
   'severance-pay-calculator': '2026-09-01',
   'interest-calculator': '2026-09-02',
   'dcc-calculator': '2026-12-30',

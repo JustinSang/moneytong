@@ -1387,7 +1387,57 @@ if os.path.exists(embed_salary_path):
     embed_salary_raw = open(embed_salary_path, encoding="utf-8").read()
     check("2027년 1월분 (기본)" in embed_salary_raw and "2026년" in embed_salary_raw,
           "embed/salary-calculator.html: 2027/2026 연도 토글 없음")
-
+# ---------- 2026-12-30 보강: 연봉 실수령액 계산기 비교표·상여금·비과세·상한·명세서 ----------
+salary_new_start = salary_body.find("연봉 3,000만 원부터 1억 원까지")
+salary_sources_start = salary_body.find("2026, 2027 요율, 상한 공식 출처", salary_new_start)
+salary_new_html = salary_body[salary_new_start:salary_sources_start] if salary_new_start != -1 and salary_sources_start != -1 else ""
+salary_new_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", salary_new_html)))
+salary_faq_start = salary_body.find("Q5. 연봉 1억 원이면")
+salary_faq_end = salary_body.find("월급에서 이어지는 계산", salary_faq_start)
+salary_faq_html = salary_body[salary_faq_start:salary_faq_end] if salary_faq_start != -1 and salary_faq_end != -1 else ""
+salary_faq_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", salary_faq_html)))
+check(bool(salary_new_html), "salary-calculator: 새 섹션 범위를 찾지 못함")
+check(bool(salary_faq_html), "salary-calculator: FAQ Q5~Q8 범위를 찾지 못함")
+check("급여명세서, 입사 전후로 많이 묻는 8가지" in salary_text, "salary-calculator: FAQ 제목이 8문항으로 바뀌지 않음")
+check("2026년 12월 30일 기준" in salary_text, "salary-calculator: 본문에 2026년 12월 30일 기준 문구 없음")
+check("연봉별 비교표와 4대보험 상한" in salary_title, "salary-calculator: 제목에 새 비교표·상한 문구 없음")
+check("연봉별 월 실수령액 비교표" in salary_desc, "salary-calculator: 설명 메타에 새 비교표 문구 없음")
+for heading in (
+    "연봉 3,000만 원부터 1억 원까지, 2027년 1월분 월 실수령액 비교표",
+    "상여금과 성과급을 받는 달, 4대보험료와 소득세는 어떻게 달라지나",
+    "식대 20만 원 비과세, 월 실수령액은 얼마나 늘어나나",
+    "4대보험료 상한: 국민연금 659만 원과 건강보험료 상한, 2027년 7월은",
+    "월급명세서에서 자주 틀리는 것: 공제대상 가족 수와 원천징수 변경",
+):
+    check(heading in salary_new_text, f"salary-calculator: 새 섹션 '{heading}' 없음")
+for question in (
+    "Q5. 연봉 1억 원이면 월 실수령액이 얼마인가요?",
+    "Q6. 상여금을 받는 달에 보험료가 더 많이 빠지나요?",
+    "Q7. 식대 20만 원을 비과세로 받으면 얼마나 이득인가요?",
+    "Q8. 계산기와 급여명세서 금액이 다른 이유는 무엇인가요?",
+):
+    check(question in salary_faq_text, f"salary-calculator: FAQ '{question}' 없음")
+for token in (
+    "2,216,172원", "2,904,190원", "3,537,945원", "4,157,884원", "5,329,170원", "6,498,987원",
+    "252,368원", "336,490원", "420,613원", "504,735원", "669,148원", "754,058원",
+    "28,600원", "84,230원", "189,190원", "306,710원", "607,590원", "982,080원", "23,945원",
+    "215,700원", "17,975원", "125,825원", "107,850원", "218,574원",
+    "49,394원", "20,189원", "26,550원", "2,655원", "3,587,339원", "162,640원", "16,264원",
+    "333,333원", "416,667원", "329,500원", "87,167원", "3,833원", "9,183,480원", "4,591,740원", "299,583원",
+    "20,830원", "45,830원", "33,330원", "80%", "120%",
+):
+    check(token in salary_text, f"salary-calculator: 보강 본문에 '{token}' 없음")
+for url_token in (
+    "getOHAF0006M0.do?menuId=MN24001107",
+    "nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=39",
+    "law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=69490",
+    "law.go.kr",
+    "korea.kr/news/policyNewsView.do?newsId=148978926",
+):
+    check(url_token in salary_raw, f"salary-calculator: 공식 출처 URL '{url_token}' 없음")
+for word in ("확정", "무조건", "완벽"):
+    check(word not in salary_new_text, f"salary-calculator: 새 섹션에 금지어 '{word}' 있음")
+    check(word not in salary_faq_text, f"salary-calculator: FAQ Q5~Q8에 금지어 '{word}' 있음")
 # ---------- 8차 초기 글 개선: 구직급여 2027년 하한·상한 비교 ----------
 unemp_raw = pages.get("unemployment-benefits", "")
 unemp_art = re.search(r"<article[^>]*>(.*?)</article>", unemp_raw, re.S)
