@@ -319,6 +319,7 @@ EXPECT = {
         "4,850,920원", "9,008,851원", "440만 원", "220만 원", "1,760만 원", "505만 원",
         "252만 5,000원", "2,020만 원", "260만 원", "100만 원", "50만 원", "400만 원", "1,360만 원",
     ],
+    "2027-simplified-payment-statement": ["20,000,000원", "50,000원", "25,000원", "1,000,000원", "5%"],
     "car-tax-calculator": [won(400_000), won(round(400_000 * 0.85)), won(round(400_000 * 0.85 * 0.3)), won(round(400_000 * 0.85 * 1.3)), won(200_000), won(260_000), won(442_000 - 260_000)],
     "contract-power-calculator": ["30,800원/월", "61,600원/월", won(6160 * 5 * 12)],
     "electricity-bill": [
@@ -910,8 +911,17 @@ check((date(2027, 1, 1).weekday(), date(2027, 1, 16).weekday(), date(2027, 1, 31
       "2027년 1월 1일(금)·1월 16일(토)·1월 31일(일)·2월 1일(월) 요일 불일치")
 check((date(2026, 12, 21).weekday(), date(2026, 12, 30).weekday()) == (0, 2),
       "부천시 2027년 안내 게시일(2026-12-21 월)·확인일(2026-12-30 수) 요일 불일치")
+# 2027년 상용근로 간이지급명세서: 가산세 가정과 주요 제출기한 요일 재계산.
+check((20_000_000 * 25 // 10_000, 20_000_000 * 125 // 100_000,
+       1_000_000 * 100 // 20_000_000) == (50_000, 25_000, 5),
+      "간이지급명세서 가산세와 불분명 지급액 비율 계산 불일치")
+check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
+       date(2027, 2, 28).weekday(), date(2027, 3, 1).weekday(), date(2027, 3, 2).weekday(),
+       date(2027, 3, 31).weekday(), date(2027, 7, 31).weekday(), date(2027, 8, 2).weekday(),
+       date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
+      "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-simplified-payment-statement")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -1781,6 +1791,35 @@ for link in ["/blog/2027-student-loan-first-semester", "/blog/2027-median-income
     check(f'href="{link}"' in ns_raw, f"national-scholarship-1st: 내부링크 {link} 없음")
 check("한국장학재단" in ns_text and "교육부" in ns_text and "경곗값" in ns_text,
       "national-scholarship-1st: 출처·경곗값 안내 없음")
+# 2027년 상용근로 간이지급명세서 빌드 HTML 확인.
+simp_raw = pages.get("2027-simplified-payment-statement", "")
+simp_text = html.unescape(re.sub(r"<[^>]+>", " ", simp_raw))
+check("2027년 간이지급명세서 매월 제출: 2월 말 첫 마감, 가산세·세액공제·한시 특례" in simp_raw
+      and "2026-12-30" in simp_raw, "simplified-payment-statement: 제목·수정일 없음")
+for token in ["3월 2일", "2월 1일", "3월 31일", "0.25%", "0.125%", "200원", "300만 원", "600만 원",
+              "1만 원", "국세정보통신망", "직전연도", "반기별", "2028년 12월 31일",
+              "의안번호 2222064", "위원회 심사", "가결", "공포", "2025년 12월 23일",
+              "가산세 특례(국세청 안내)"]:
+    check(token in simp_text, f"simplified-payment-statement: 본문에 '{token}' 없음")
+check("상용근로 간이지급명세서, 많이 묻는 일곱 가지" in simp_text
+      and all(f"Q{i}." in simp_text for i in range(1, 8)),
+      "simplified-payment-statement: FAQ 7문항 확인 실패")
+check(simp_raw.count('class="rel-card"') >= 6, "simplified-payment-statement: 관련 글 카드 6개 미만")
+check("급여와 세금 일정을 함께 확인할 글" in simp_text and "post-changelog" in simp_raw,
+      "simplified-payment-statement: 관련 글 제목·수정 기록 없음")
+check("/images/2027-simplified-payment-statement-hero.webp" in simp_raw
+      and "/images/og-2027-simplified-payment-statement.png" in simp_raw,
+      "simplified-payment-statement: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-march-tax-calendar", "/blog/2027-feb-business-status-report",
+             "/blog/2027-january-tax-calendar", "/blog/2027-may-comprehensive-income-tax-prep",
+             "/blog/2027-december-13th-salary-2028-paystub", "/blog/2027-january-paystub"]:
+    check(f'href="{link}"' in simp_raw, f"simplified-payment-statement: 내부링크 {link} 없음")
+for source in ["cntntsId=239032", "taxYear=2027&taxMonth=02", "taxYear=2027&taxMonth=03",
+               "lsJoLnkSeq=1017635031", "lsJoLnkSeq=1026641609", "lsJoLnkSeq=1031180855",
+               "제104조의5", "PRC_34D86913223F4978BA23B9B18691C3"]:
+    check(source in html.unescape(simp_raw), f"simplified-payment-statement: 공식 출처 {source} 없음")
+check('href="/blog/2027-simplified-payment-statement"' in pages.get("2027-march-tax-calendar", ""),
+      "simplified-payment-statement: 기존 글 자동 관련글에서 새 글로 가는 링크 없음")
 # 기존 글 3편에서 새 글로 가는 내부링크 확인
 check('href="/blog/2027-national-scholarship-1st"' in sl_raw,
       "student-loan-first-semester: 국가장학금 새 글 링크 없음")
