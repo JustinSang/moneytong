@@ -4,11 +4,10 @@
 export const CATEGORIES = [
   {
     id: "gov-pension",
-    label: "정부지원과 연금복지",
-    icon: "🏛️",
+    label: "정부지원·연금복지",
+    icon: "building",
     color: "blue",
-    gradient: "linear-gradient(135deg, #667eea, #764ba2)",
-    blurb: "환급, 지원금, 연금 제도 안내",
+    blurb: "환급·지원금·연금 제도 안내",
     posts: [
       { slug: "basic-pension", series: "2027-money-guide", tags: ["pension", "welfare"], title: "2027 기초연금: 2026년 기준연금액과 2027년 4월 개편안 비교", desc: "2026년 기준연금액 349,700원, 선정기준액과 2027년 4월 개편안(본회의 전) 비교. 2027년 기준연금액은 고시 전." },
       { slug: "2027-april-basic-pension-reform", series: "2027-money-guide", tags: ["pension", "welfare"], title: "2027년 4월 기초연금 개편: 38만 원 확정일까, 4월부터 달라지는 것", desc: "2027년 4월 기초연금 개편의 확정 여부와 38만 원 수치, 시행 시점을 구분해 확인합니다." },
@@ -25,11 +24,10 @@ export const CATEGORIES = [
   },
   {
     id: "tax-calc",
-    label: "세금과 생활금융 계산기",
-    icon: "🧮",
+    label: "세금·생활금융 계산기",
+    icon: "calculator",
     color: "purple",
-    gradient: "linear-gradient(135deg, #fa709a, #fee140)",
-    blurb: "취득, 재산, 자동차세, 연봉, 대출 바로 계산",
+    blurb: "취득·재산·자동차세·연봉·대출 바로 계산",
     posts: [
       { slug: "acquisition-tax-calculator", series: "2027-housing-finance", tags: ["housing", "acquisition-tax", "calculator"], title: "취득세 계산기: 주택 취득세와 생애최초 감면 안내", desc: "입력한 가정에 따른 주택 취득세 예상액을 확인합니다.", calc: true },
       { slug: "property-tax-calculator", series: "2027-housing-finance", tags: ["housing", "property-tax", "calculator"], title: "2027년 7월 재산세 계산기: 1주택 특례 연장 가정/종료 가정", desc: "특례 연장(가정 A: 43~45%, 0.05%p 인하)과 종료(가정 B: 60%, 표준세율)로 추정. 2026년 12월 24일 기준 연장안은 본회의 전.", calc: true },
@@ -88,8 +86,8 @@ export const CATEGORIES = [
 
 // 확장 로드맵 — 다음에 추가될 카테고리(대표님 승인 후 활성화).
 export const PLANNED_CATEGORIES = [
-  { id: "insurance", label: "보험과 실손", icon: "🛡️", blurb: "실손과 보험료 비교" },
-  { id: "realestate", label: "부동산과 청약", icon: "🏠", blurb: "청약, 전세, 대출" },
+  { id: "insurance", label: "보험·실손", icon: "shield", blurb: "실손·보험료 비교" },
+  { id: "realestate", label: "부동산·청약", icon: "home", blurb: "청약·전세·대출" },
 ];
 
 // 주요 글 바로가기 — 실제 존재하는 글로 연결.

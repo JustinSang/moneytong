@@ -10,10 +10,10 @@ export default function NewsletterForm() {
     <div className="v2-update-box">
       <div className="v2-update-actions">
         <a className="v2-update-btn" href="/downloads/2028-january-paycheck-checklist.pdf" download>
-          📄 2028년 1월 체크리스트 PDF 다운로드
+          2028년 1월 체크리스트 PDF 다운로드
         </a>
         <a className="v2-update-btn v2-update-btn--ghost" href="/rss.xml">
-          📡 RSS 구독
+          RSS 구독
         </a>
       </div>
       <p className="v2-update-note">
@@ -22,7 +22,7 @@ export default function NewsletterForm() {
         올리며, 이메일 주소는 받지 않습니다.
       </p>
       <button type="button" className="v2-bookmark-btn" onClick={handleBookmark}>
-        ⭐ 머니통 즐겨찾기(북마크) 추가
+        머니통 즐겨찾기(북마크) 추가
       </button>
       <small className="v2-bookmark-note">Ctrl+D (Mac은 Cmd+D)로 등록하고 필요할 때마다 확인하세요</small>
       <p className="v2-update-note" style={{ marginTop: '10px' }}>

@@ -38,7 +38,6 @@ export default function SiteNav() {
           <Link href="/" className="mt-nav-top" onClick={closeAll}>홈</Link>
 
           <Link href="/calculators" className="mt-nav-top" onClick={closeAll}>
-            <span className="mt-nav-emoji">🧮</span>
             계산기
           </Link>
           <Link href="/subscribe" className="mt-nav-top" onClick={closeAll}>
@@ -52,7 +51,6 @@ export default function SiteNav() {
               aria-expanded={openId === 'series'}
               onClick={() => setOpenId((cur) => (cur === 'series' ? null : 'series'))}
             >
-              <span className="mt-nav-emoji">📚</span>
               시리즈
               <span className="mt-nav-caret" aria-hidden>▾</span>
             </button>
@@ -60,7 +58,7 @@ export default function SiteNav() {
             <div className="mt-dropdown">
               <div className="mt-dropdown-inner">
                 <span className="mt-dropdown-head" style={{ color: 'var(--primary)' }}>
-                  머니통 시리즈 · 주제별로 모아보기
+                  머니통 시리즈: 주제별로 모아보기
                 </span>
                 {SERIES_LIST.map((series) => (
                   <Link
@@ -69,7 +67,7 @@ export default function SiteNav() {
                     className="mt-dropdown-link"
                     onClick={closeAll}
                   >
-                    <span className="mt-dropdown-title">{series.emoji} {series.title}</span>
+                    <span className="mt-dropdown-title">{series.title}</span>
                     <span className="mt-dropdown-desc">{series.subtitle}</span>
                   </Link>
                 ))}
@@ -89,7 +87,6 @@ export default function SiteNav() {
                   aria-expanded={open}
                   onClick={() => setOpenId((cur) => (cur === cat.id ? null : cat.id))}
                 >
-                  <span className="mt-nav-emoji">{cat.icon}</span>
                   {cat.label}
                   <span className="mt-nav-caret" aria-hidden>▾</span>
                 </button>
@@ -97,7 +94,7 @@ export default function SiteNav() {
                 <div className="mt-dropdown">
                   <div className="mt-dropdown-inner">
                     <span className="mt-dropdown-head" style={{ color: 'var(--primary)' }}>
-                      {cat.label} · {cat.blurb}
+                      {cat.label}: {cat.blurb}
                     </span>
                     {cat.posts.map((p) => (
                       <Link

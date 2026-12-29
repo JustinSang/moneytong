@@ -25,18 +25,18 @@ export default function SeriesRelated({ slug }) {
         ))}
         {series && (
           <Link className="series-hub-banner" href={series.href}>
-            <span className="series-hub-banner-kicker">{series.emoji} {series.badge} 시리즈</span>
+            <span className="series-hub-banner-kicker">{series.badge} 시리즈</span>
             <strong className="series-hub-banner-title">{series.title}</strong>
             <span className="series-hub-banner-sub">{series.subtitle}</span>
-            <span className="series-hub-banner-more">허브에서 전체 글 보기 →</span>
+            <span className="series-hub-banner-more">허브에서 전체 글 보기</span>
           </Link>
         )}
         {calculator && (
           <Link className="series-hub-banner calculator-hub-banner" href={CALCULATOR_HUB.href}>
-            <span className="series-hub-banner-kicker">🧮 다른 계산기</span>
+            <span className="series-hub-banner-kicker">다른 계산기</span>
             <strong className="series-hub-banner-title">{CALCULATOR_HUB.title}</strong>
             <span className="series-hub-banner-sub">급여·퇴직금·대출·세금·전기요금 계산기를 허브에서 한 번에 골라보세요.</span>
-            <span className="series-hub-banner-more">다른 계산기 보러 가기 →</span>
+            <span className="series-hub-banner-more">다른 계산기 보러 가기</span>
           </Link>
         )}
       </div>

@@ -1,10 +1,11 @@
 'use client';
 import { useState, useEffect } from 'react';
+import Icon from './Icon';
 
 // 3단계 테마 토글: 시스템 자동 → 라이트 → 다크 → (반복).
 // 시스템=속성 제거(prefers-color-scheme 따름), 라이트/다크=html[data-theme] 강제 + localStorage 저장.
 const ORDER = ['system', 'light', 'dark'];
-const ICON = { system: '🖥️', light: '☀️', dark: '🌙' };
+const ICON = { system: 'monitor', light: 'sun', dark: 'moon' };
 const LABEL = { system: '시스템', light: '라이트', dark: '다크' };
 
 export default function ThemeToggle() {
@@ -42,7 +43,7 @@ export default function ThemeToggle() {
       aria-label={`화면 테마: ${LABEL[mode]} (클릭하면 전환)`}
       title={`화면 테마: ${LABEL[mode]} · 클릭하면 전환`}
     >
-      <span className="mt-theme-ic" aria-hidden>{ICON[mode]}</span>
+      <Icon name={ICON[mode]} className="mt-theme-ic" />
       <span className="mt-theme-txt">{LABEL[mode]}</span>
     </button>
   );

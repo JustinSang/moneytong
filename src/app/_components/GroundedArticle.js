@@ -17,6 +17,8 @@ import DccCalculator from './DccCalculator';
 import PodcastPlayer from './PodcastPlayer';
 import SeriesRelated from './SeriesRelated';
 import EmbedCodeBox from './EmbedCodeBox';
+import { stripEmoji } from './Icon';
+import MetaText from './MetaText';
 
 // 고정된 글 데이터의 안전한 링크만 변환한다. 다른 HTML은 실행하지 않는다.
 function LinkedText({ text }) {
@@ -71,7 +73,7 @@ function Visual({ visual }) {
       if (!visual.items || visual.items.length === 0) return null;
       return (
         <div className="key-summary">
-          <strong>{visual.heading || '📌 3줄 핵심 요약'}</strong>
+          <strong>{stripEmoji(visual.heading) || '3줄 핵심 요약'}</strong>
           <ul>{visual.items.map((it, i) => <li key={i} dangerouslySetInnerHTML={{ __html: it }} />)}</ul>
         </div>
       );
@@ -117,7 +119,6 @@ function Visual({ visual }) {
         <div className="info-cards">
           {visual.cards.map((c, i) => (
             <div className="info-card" key={i}>
-              {c.icon && <span className="ic">{c.icon}</span>}
               <strong>{c.title}</strong>
               {c.body && <span><LinkedText text={c.body} /></span>}
             </div>
@@ -128,7 +129,6 @@ function Visual({ visual }) {
       if (!visual.body) return null;
       return (
         <div className={`callout${visual.tone ? ' ' + visual.tone : ''}`}>
-          {visual.icon && <span className="ic">{visual.icon}</span>}
           <div dangerouslySetInnerHTML={{ __html: visual.body }} />
         </div>
       );
@@ -237,7 +237,7 @@ function TableOfContents({ sections }) {
   if (!sections || sections.length < 3) return null;
   return (
     <nav className="toc-nav" aria-label="목차">
-      <strong className="toc-title">📑 목차</strong>
+      <strong className="toc-title">목차</strong>
       <ol className="toc-list">
         {sections.map((sec, i) => (
           <li key={i}><a href={`#section-${i}`}>{sec.h2}</a></li>
@@ -251,9 +251,9 @@ function TableOfContents({ sections }) {
 function PostMetaRow({ m, readMin }) {
   return (
     <div className="post-meta-row">
-      {m.postMeta && <span className="post-meta">{m.postMeta}</span>}
-      <span className="reading-time">⏱ 읽기 {readMin}분</span>
-      {m.lastModified && <span className="last-updated">📅 최종 업데이트: {m.lastModified}</span>}
+      {m.postMeta && <span className="post-meta"><MetaText text={m.postMeta} /></span>}
+      <span className="reading-time">읽기 {readMin}분</span>
+      {m.lastModified && <span className="last-updated">최종 업데이트: {m.lastModified}</span>}
       <span className="editorial-byline">
         머니통 편집팀 <a href="/editorial-policy">편집 원칙</a>
       </span>
@@ -272,11 +272,11 @@ function CalculatorLayout({ m, readMin }) {
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
 
-      {m.statusBadge && <p className="status-badge">{m.statusBadge}</p>}
+      {m.statusBadge && <p className="status-badge">{stripEmoji(m.statusBadge)}</p>}
 
       {m.hero && (
         <div className="hero-card hero-card--calc">
-          {m.hero.tag && <span className="tag">{m.hero.tag}</span>}
+          {m.hero.tag && <span className="tag"><MetaText text={stripEmoji(m.hero.tag)} /></span>}
           {m.hero.big && <p className="big" dangerouslySetInnerHTML={{ __html: m.hero.big }} />}
           {m.hero.sub && <p className="sub">{m.hero.sub}</p>}
         </div>
@@ -320,7 +320,7 @@ function GuideLayout({ m, readMin }) {
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
 
-      {m.statusBadge && <p className="status-badge">{m.statusBadge}</p>}
+      {m.statusBadge && <p className="status-badge">{stripEmoji(m.statusBadge)}</p>}
 
       {m.heroImage && (
         <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" />
@@ -328,7 +328,7 @@ function GuideLayout({ m, readMin }) {
 
       {m.hero && (
         <div className="hero-card">
-          {m.hero.tag && <span className="tag">{m.hero.tag}</span>}
+          {m.hero.tag && <span className="tag"><MetaText text={stripEmoji(m.hero.tag)} /></span>}
           {m.hero.big && <p className="big" dangerouslySetInnerHTML={{ __html: m.hero.big }} />}
           {m.hero.sub && <p className="sub">{m.hero.sub}</p>}
         </div>
@@ -363,7 +363,7 @@ function ComparisonLayout({ m, readMin }) {
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
 
-      {m.statusBadge && <p className="status-badge">{m.statusBadge}</p>}
+      {m.statusBadge && <p className="status-badge">{stripEmoji(m.statusBadge)}</p>}
 
       {m.summary && <Visual visual={{ type: 'summary', ...m.summary }} />}
 
@@ -508,7 +508,7 @@ export default function GroundedArticle({ model }) {
 
         {m.byline && (
           <div className="eeat-byline">
-            <strong>ℹ️ 안내 및 출처 고지</strong>
+            <strong>안내 및 출처 고지</strong>
             <LinkedText text={m.byline} />
           </div>
         )}

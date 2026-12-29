@@ -11,18 +11,17 @@ export default function HomeV2() {
       {/* 1. 다크 프리미엄 히어로 */}
       <section className="v2-hero">
         <div className="v2-hero-inner">
-          <div className="v2-badge-row">
-            <span className="v2-live-dot"></span>
-            <span className="v2-live-text">생활금융 정보 안내</span>
-          </div>
           <h1>
-            당신이 놓치고 있는<br />
-            <strong>돈이 되는 정보</strong>,<br />
-            머니통이 찾아드립니다
+            놓치기 쉬운 돈 정보,<br />
+            <strong>숫자와 출처로</strong> 확인합니다
           </h1>
           <p className="v2-hero-sub">
-            머니통에서 정부지원금, 환급금, 금융세제 정보를 한눈에 확인하세요.
+            정부지원금·환급금·세금·연금·생활금융 정보를 공식 자료 기준으로 정리합니다.
           </p>
+          <div className="v2-hero-actions">
+            <Link href="/calculators" className="v2-hero-cta">계산기 바로 보기</Link>
+            <Link href="#explore" className="v2-hero-cta v2-hero-cta--ghost">글 목록 보기</Link>
+          </div>
 
           {/* 정보 특성 지표 */}
           <div className="v2-stats-row">
@@ -64,8 +63,8 @@ export default function HomeV2() {
       {/* 5. 업데이트 알림 섹션 */}
       <section className="v2-newsletter">
         <div className="v2-newsletter-inner">
-          <h3>📬 업데이트 알림</h3>
-          <p>새 체크리스트와 세금, 금융 가이드를 PDF와 RSS로 바로 확인할 수 있습니다.</p>
+          <h3>업데이트 알림</h3>
+          <p>새 체크리스트와 세금·금융 가이드를 PDF와 RSS로 바로 확인할 수 있습니다.</p>
           <NewsletterForm />
         </div>
       </section>
