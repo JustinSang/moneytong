@@ -285,6 +285,14 @@ EXPECT = {
         "142,500원", "14,171원", "27,000원", "291,521원", "11,320원", "7,500원", "820원",
         "3,000원", "135,840원",
     ],
+    "2027-medical-expense-credit": [
+        "50,000,000원", "1,500,000원", "2,000,000원", "500,000원", "75,000원", "3,000,000원",
+        "450,000원", "525,000원", "52,500원", "577,500원", "40,000,000원", "1,200,000원",
+        "10,000,000원", "8,800,000원", "7,000,000원", "1,050,000원", "270,000원", "1,800,000원",
+        "800,000원", "120,000원", "12,000,000원", "10,500,000원", "1,575,000원", "5,000,000원",
+        "3,500,000원", "700,000원", "4,000,000원", "2,500,000원", "750,000원", "6,000,000원",
+        "4,500,000원", "0원",
+    ],
     "car-tax-calculator": [won(400_000), won(round(400_000 * 0.85)), won(round(400_000 * 0.85 * 0.3)), won(round(400_000 * 0.85 * 1.3)), won(200_000), won(260_000), won(442_000 - 260_000)],
     "contract-power-calculator": ["30,800원/월", "61,600원/월", won(6160 * 5 * 12)],
     "electricity-bill": [
@@ -840,7 +848,7 @@ check((1_000_000 * 10 // 100, 1_100_000 * 30 // 100, 100_000 * 30 // 100, 330_00
 check((date(2026, 12, 29).weekday(), date(2027, 1, 1).weekday(), date(2026, 9, 15).weekday(), date(2026, 11, 27).weekday()) == (1, 4, 1, 4),
       "2027년 외래진료 본인부담 시행일·의결일·공포일 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
