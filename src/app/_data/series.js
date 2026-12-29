@@ -69,6 +69,7 @@ export const POST_DATES = {
   '2027-may-card-point-local-voucher': '2026-12-24',
   '2027-spring-dividend': '2026-12-29',
   '2027-employment-insurance-80man': '2026-12-30',
+  '2027-wage-separate-payment': '2026-12-30',
   'acquisition-tax-calculator': '2026-08-15',
   'property-tax-calculator': '2026-08-20',
   'loan-calculator': '2026-09-02',
@@ -163,6 +164,7 @@ export const SERIES = {
           '2027-severance-irp-transfer',
           'unemployment-benefits',
           '2027-employment-insurance-80man',
+          '2027-wage-separate-payment',
         ],
       },
       {
@@ -226,6 +228,7 @@ export const SERIES = {
       'work-incentive': { labels: ['근로장려금'], check: ['2027년 9월 신청분', '180/310/360만 원', '2026년 귀속 165/285/330만 원'] },
       'unemployment-benefits': { labels: ['실업급여'], check: ['2027년 하한 68,480원', '상한 하한의 103% 연동', '소정급여일수'] },
       '2027-employment-insurance-80man': { labels: ['2027 고용보험 가입기준', '월 60시간에서 80만 원으로'], check: ['한 사업장 80만 원 이상 가입', '여러 곳 합산 본인 신청', '실업급여 보험료율 2.0%'] },
+      '2027-wage-separate-payment': { labels: ['2027 임금구분지급제', '민간 건설·조선업 확대'], check: ['도급인 임금비용 구분 매월 지급', '수급인 임금 외 용도 사용 금지', '민간 50억 원·조선 500억 원 기준'] },
       'car-tax-calculator': { labels: ['자동차세 계산'], check: ['배기량', '차령 경감', '연납 할인'] },
       '2027-car-tax-prepayment': { labels: ['2027.1~2', '자동차세 연납'], check: ['1월 16일~2월 1일', '실효 4.58%', '위택스 신청·환급'] },
       '2027-january-tax-calendar': { labels: ['2027년 1월', '세금 달력'], check: ['1월 15일 연말정산', '1월 25일 부가세', '2월 1일 간이지급명세서'] },
