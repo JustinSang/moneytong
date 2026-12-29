@@ -61,7 +61,7 @@ export const POST_DATES = {
   'ev-charging-calculator': '2026-09-05',
   'year-end-tax': '2026-09-02',
   '2026-year-end-tax-changes': '2026-12-24',
-  '2027-minimum-wage': '2026-12-24',
+  '2027-minimum-wage': '2026-12-30',
   'credit-card-loss-report-guide': '2026-12-24',
   '2027-lunar-new-year-overseas-payment': '2026-12-24',
   '2027-february-bok-rate-deposit-maturity': '2026-12-24',
