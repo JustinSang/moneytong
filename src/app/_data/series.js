@@ -54,7 +54,7 @@ export const POST_DATES = {
   '2027-april-vat-prepayment': '2026-12-24',
   'salary-calculator': '2026-12-30',
   'severance-pay-calculator': '2026-09-01',
-  'interest-calculator': '2026-09-02',
+  'interest-calculator': '2026-12-30',
   'dcc-calculator': '2026-12-30',
   'electricity-bill': '2026-12-30',
   'contract-power-calculator': '2026-12-30',
