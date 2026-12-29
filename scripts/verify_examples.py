@@ -1982,6 +1982,40 @@ for source in ["kif.re.kr/kif4/publication/viewer?cno=351495", "eiec.kdi.re.kr/p
     check(source in html.unescape(dcc_raw), f"dcc-calculator: 공식 출처 {source} 없음")
 check("확정" not in dcc_text and "무조건" not in dcc_text and "완벽" not in dcc_text,
       "dcc-calculator: 과장·단정 표현('확정'·'무조건'·'완벽') 남음")
+# 2027년 최저임금 글 보강(2026-12-30): 고시와 수습·명세서·구제·연동 제도 확인
+mw_raw = pages.get("2027-minimum-wage", "")
+mw_art = re.search(r"<article[^>]*>(.*?)</article>", mw_raw, re.S)
+mw_body = mw_art.group(1) if mw_art else ""
+mw_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", mw_body)))
+check("최종 업데이트: 2026-12-30" in mw_text, "2027-minimum-wage: 수정일 없음")
+for heading in ["9. 주휴 포함 월급 계산: 주 5일과 주 3일을 나눠 보기",
+                "10. 1월 급여명세서: 근무 기간과 수당을 따로 확인",
+                "11. 수습 감액: 계약기간과 실제 하는 일이 먼저입니다",
+                "12. 최저임금에 못 미치면: 차액 확인부터 노동청 진정까지",
+                "13. 최저임금과 구직급여, 연차, 퇴직금의 관계",
+                "14. 2028년 최저임금은 미정: 심의 일정과 준비할 점"]:
+    check(heading in mw_text, f"2027-minimum-wage: 새 섹션 '{heading}' 없음")
+for token in ["10,700원", "2,236,300원", "9,630원", "2,012,670원", "214,000원",
+              "42,800원", "51,360원", "308,160원", "68,480원", "15시간", "3년",
+              "1350", "2026년 12월 30일", "2028년에 적용할 최저임금은 정해지지 않았습니다"]:
+    check(token in mw_text, f"2027-minimum-wage: '{token}' 없음")
+check("많이 묻는 8가지" in mw_text and all(f"Q{i}." in mw_text for i in range(1, 9))
+      and mw_body.count('class="faq-item"') == 8, "2027-minimum-wage: FAQ 8문항 확인 실패")
+for source in ["www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260800150",
+               "www.minimumwage.go.kr/file/downloadSeq.do?bultnId=4778&fileSeq=2",
+               "www.minimumwage.go.kr/minWage/process/main.do",
+               "www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000118064",
+               "labor.moel.go.kr/minwonApply/minwonFormat.do?searchVal=SN001",
+               "www.law.go.kr/법령/최저임금법시행령", "www.law.go.kr/법령/근로기준법",
+               "www.law.go.kr/법령/고용보험법", "www.law.go.kr/법령/근로자퇴직급여보장법"]:
+    check(source in html.unescape(mw_raw), f"2027-minimum-wage: 공식 출처 {source} 없음")
+check(all(word not in mw_text for word in ("확정", "무조건", "완벽")),
+      "2027-minimum-wage: 금지 표현 존재")
+check(10700 * 9 // 10 == 9630 and 9630 * 209 == 2012670
+      and 10700 * 20 == 214000 and 10700 * 4 == 42800
+      and 10700 * 24 == 256800 and 10700 * 48 // 10 == 51360
+      and 256800 + 51360 == 308160 and 10700 * 8 * 80 // 100 == 68480,
+      "2027-minimum-wage: 신규 계산 불일치")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
