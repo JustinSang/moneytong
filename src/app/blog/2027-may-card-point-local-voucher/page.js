@@ -34,7 +34,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-may-card-point-local-voucher',
   lastModified: '2026-12-24',
-  heroImage: '/images/cardpoint-local-voucher-2027-hero.png',
+  heroImage: '/images/cardpoint-local-voucher-2027-hero.webp',
   heroImageAlt:
     '2027년 5월 카드포인트 지역사랑상품권 전환 안내 카드. 2027년 5월 개통 목표, 2.1조 원, 카드사 9개, 지역화폐 대행사 10개, 정확한 개시일은 확인 필요.',
   hero: {

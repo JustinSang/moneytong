@@ -32,7 +32,7 @@ const model = {
   slug: 'acquisition-tax-calculator',
   lastModified: '2026-12-24',
   faqHeading: '취득세 신고와 감면, 헷갈리는 5가지',
-  heroImage: '/images/acquisition-tax-hero.png',
+  heroImage: '/images/acquisition-tax-hero.webp',
   heroImageAlt: '부부(가족)가 새 집 거실에서 밝게 웃으며 계약 서류를 확인하는 따뜻한 일러스트',
   hero: {
     tag: '주택 취득세',

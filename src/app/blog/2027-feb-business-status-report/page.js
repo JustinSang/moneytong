@@ -37,7 +37,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-feb-business-status-report',
   lastModified: '2026-12-24',
-  heroImage: '/images/feb-business-status-report-2027-hero.png',
+  heroImage: '/images/feb-business-status-report-2027-hero.webp',
   heroImageAlt: '2027년 2월 10일 사업장현황신고를 정리한 카드. 면세사업자, 주택임대, 외국법인 연락사무소, 2026년 귀속부터 고가 2주택 간주임대료 과세.',
   hero: {
     tag: '2027년 2월 사업장현황신고, 2026.12.24 기준',

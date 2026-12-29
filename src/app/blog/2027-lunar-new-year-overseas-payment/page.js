@@ -35,7 +35,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-lunar-new-year-overseas-payment',
   lastModified: '2026-12-24',
-  heroImage: '/images/lunar-new-year-overseas-payment-hero.png',
+  heroImage: '/images/lunar-new-year-overseas-payment-hero.webp',
   heroImageAlt:
     '2027년 설 연휴 해외결제 안내 카드. 2월 6~9일 4일 연휴, 원화 결제 시 DCC 3~8%, 카드별 차단 신청, 현지통화 결제 가능.',
   hero: {

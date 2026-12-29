@@ -34,7 +34,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-february-bok-rate-deposit-maturity',
   lastModified: '2026-12-24',
-  heroImage: '/images/february-bok-rate-deposit-maturity-hero.png',
+  heroImage: '/images/february-bok-rate-deposit-maturity-hero.webp',
   heroImageAlt:
     '2027년 2월 25일 금통위와 예금 만기 안내 카드. 기준금리 3.25%는 2026년 11월 26일 기준, 예금자보호 1억 원, 만기 전 금리와 우대조건 확인.',
   hero: {

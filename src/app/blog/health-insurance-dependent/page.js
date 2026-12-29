@@ -35,7 +35,7 @@ const model = {
   slug: 'health-insurance-dependent',
   lastModified: '2026-12-24',
   faqHeading: '피부양자 자격, 경계선에서 많이 묻는 4가지',
-  heroImage: '/images/health-dependent-hero.png',
+  heroImage: '/images/health-dependent-hero.webp',
   heroImageAlt: '은퇴 부모님과 자녀가 건강보험 고지서를 상담하는 따뜻한 일러스트',
   hero: {
     tag: '건강보험과 피부양자 자격',

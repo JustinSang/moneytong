@@ -33,7 +33,7 @@ const model = {
   slug: 'long-term-care-insurance',
   lastModified: '2026-12-24',
   faqHeading: '장기요양 등급과 본인부담, 자주 묻는 4가지',
-  heroImage: '/images/long-term-care-hero.png',
+  heroImage: '/images/long-term-care-hero.webp',
   heroImageAlt: '어르신을 돌보는 요양보호사와 가족의 따뜻한 일러스트',
   hero: {
     tag: '노인장기요양보험',

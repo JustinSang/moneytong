@@ -35,7 +35,7 @@ const model = {
   slug: 'interest-calculator',
   lastModified: '2026-12-24',
   faqHeading: '예금 이자와 세금, 가입 전에 묻는 4가지',
-  heroImage: '/images/interest-calculator-hero.png',
+  heroImage: '/images/interest-calculator-hero.webp',
   heroImageAlt: '저금통과 동전을 앞에 두고 이자를 확인하는 따뜻한 일러스트',
   hero: {
     tag: '정기예금과 이자소득세',

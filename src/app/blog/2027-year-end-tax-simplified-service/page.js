@@ -40,7 +40,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-year-end-tax-simplified-service',
   lastModified: '2026-12-24',
-  heroImage: '/images/year-end-tax-simplified-2027-hero.png',
+  heroImage: '/images/year-end-tax-simplified-2027-hero.webp',
   heroImageAlt:
     '2027년 귀속 간소화 서비스 카드. 2028년 1월 15일은 토요일. 2026년 귀속 일정은 간소화 2027년 1월 15일(금) 개통 예정과 공제자료 46종, 회사 명단 1월 14일(목), 근로자 동의 1월 19일(화), 회사 자료 제공 1월 20일, 지급명세서 3월 10일. 2027년 귀속은 2028년 1월 15일이 토요일이고 개통일은 미발표, 1월 14일(금), 17일(월)은 추정일.',
   hero: {

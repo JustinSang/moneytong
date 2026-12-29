@@ -27,7 +27,7 @@ const model = {
   slug: 'ev-charging-calculator',
   lastModified: '2026-12-24',
   faqHeading: '충전 요금, 이용 전에 많이 묻는 4가지',
-  heroImage: '/images/ev-charging-calculator-hero.png',
+  heroImage: '/images/ev-charging-calculator-hero.webp',
   heroImageAlt: '전기차 충전소에서 충전기 단가와 스마트폰 요금 앱을 비교 확인하는 운전자 일러스트',
   hero: {
     tag: '전기차 충전 요금, 유지비 계산',

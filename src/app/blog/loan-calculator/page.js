@@ -28,7 +28,7 @@ const model = {
   lastModified: '2026-12-24',
   embedCode: true,
   faqHeading: '상환 방식, 계약 전에 많이 묻는 4가지',
-  heroImage: '/images/loan-calculator-hero.png',
+  heroImage: '/images/loan-calculator-hero.webp',
   heroImageAlt: '집과 계산기를 앞에 두고 대출 상환 계획을 세우는 따뜻한 일러스트',
   hero: {
     tag: '주택담보와 신용대출 상환',

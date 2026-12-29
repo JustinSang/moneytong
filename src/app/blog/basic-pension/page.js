@@ -34,7 +34,7 @@ const model = {
   lastModified: '2026-12-24',
   statusBadge: '2027년 4월 시행 추진, 2026년 12월 24일 기준 본회의 전',
   faqHeading: '2027 기초연금, 신청 전에 많이 묻는 5가지',
-  heroImage: '/images/basic-pension-hero.png',
+  heroImage: '/images/basic-pension-hero.webp',
   heroImageAlt: '어르신이 서류를 보며 밝게 웃는 따뜻한 일러스트',
   hero: {
     tag: '2027 기초연금, 2026.12.24 기준',

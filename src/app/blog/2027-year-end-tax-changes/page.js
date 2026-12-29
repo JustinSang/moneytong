@@ -50,7 +50,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-year-end-tax-changes',
   lastModified: '2026-12-24',
-  heroImage: '/images/year-end-tax-2027-changes-hero.png',
+  heroImage: '/images/year-end-tax-2027-changes-hero.webp',
   heroImageAlt:
     '2027년 귀속 연말정산 변경점 3가지 카드. 2027년 1~2월은 2026년 귀속, 2027년 귀속은 2028년 1~2월 정산. 월세 한도 1,400만 원(최대 238만 원), 청년 월세 17%, 부양가족 소득금액 300만 원(총급여 750만 원), 청년 IRP 15%, 생산적금융 ISA는 계좌 과세특례.',
   hero: {

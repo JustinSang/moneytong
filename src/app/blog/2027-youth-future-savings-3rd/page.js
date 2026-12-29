@@ -40,7 +40,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-youth-future-savings-3rd',
   lastModified: '2026-12-24',
-  heroImage: '/images/youth-savings-2027-hero.png',
+  heroImage: '/images/youth-savings-2027-hero.webp',
   heroImageAlt: '2027년 청년미래적금 3차 모집의 소득 요건 폐지와 기여금 15%, 25%를 안내하는 카드',
   hero: {
     tag: '청년미래적금 3차, 2026.12.24 기준',

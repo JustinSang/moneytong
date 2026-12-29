@@ -36,7 +36,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-youth-irp-16-5',
   lastModified: '2026-12-24',
-  heroImage: '/images/youth-irp-2027-hero.png',
+  heroImage: '/images/youth-irp-2027-hero.webp',
   heroImageAlt: '2027년 청년 IRP 16.5%를 정리한 카드. 2027년 1월 1일 이후 납입분, 퇴직연금계좌만 15%, 연금저축 제외, 한도 900만 원 유지, 청년 범위는 시행령 확인 전이라고 안내합니다.',
   hero: {
     tag: '2027년 청년 퇴직연금 세액공제, 2026.12.24 기준',

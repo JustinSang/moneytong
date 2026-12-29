@@ -43,7 +43,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-severance-irp-transfer',
   lastModified: '2026-12-24',
-  heroImage: '/images/severance-irp-transfer-2027-hero.png',
+  heroImage: '/images/severance-irp-transfer-2027-hero.webp',
   heroImageAlt: '퇴직금 IRP 이전을 정리한 카드. 회사는 원칙적으로 IRP로 지급, 예외는 55세 이후, 300만 원 이하, 일반계좌로 받으면 지급일부터 60일 안에 IRP로, 세금은 연금 외 수령 전까지 이연.',
   hero: {
     tag: '2027년 퇴직금 IRP 이전, 2026.12.24 기준',

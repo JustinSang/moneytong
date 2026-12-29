@@ -40,7 +40,7 @@ const model = {
   articleType: 'guide',
   slug: '2028-february-tax-calendar',
   lastModified: '2026-12-24',
-  heroImage: '/images/february-2028-tax-hero.png',
+  heroImage: '/images/february-2028-tax-hero.webp',
   heroImageAlt:
     '2028년 2월 세금 일정 카드. 2월 1일은 중간예납이 아니라 중간예납분 분납이고 중간예납은 2027년 11월 30일에 냈습니다. 국세청 2028년 2월 세무일정에는 2월 1일(화) 분납, 2월 10일(목) 사업장현황신고, 2월 25일(금) 개별소비세, 2월 29일(화) 1월 지급분 명세서 5건이 표시되어 있고, 2월 29일이 최종 기한인지 단정하지 않습니다.',
   hero: {

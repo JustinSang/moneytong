@@ -38,7 +38,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-employment-insurance-80man',
   lastModified: '2026-12-30',
-  heroImage: '/images/employment-insurance-80man-hero.png',
+  heroImage: '/images/employment-insurance-80man-hero.webp',
   heroImageAlt:
     '2027년 고용보험 가입기준 개편 안내 카드. 월 60시간에서 월 보수 80만 원으로, 한 사업장 80만 원 이상은 시간과 관계없이 가입하고 여러 곳 합산 80만 원 이상은 본인이 신청.',
   hero: {

@@ -33,7 +33,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-jeonse-loan-guarantee-restriction',
   lastModified: '2026-12-24',
-  heroImage: '/images/jeonse-loan-guarantee-restriction-hero.png',
+  heroImage: '/images/jeonse-loan-guarantee-restriction-hero.webp',
   heroImageAlt:
     '2027년 전세대출 보증 제한 안내 카드. 비거주 1주택자 3조건, 1주택자 보증비율 80%에서 70%, 90%에서 80%, 무주택자는 그대로.',
   hero: {

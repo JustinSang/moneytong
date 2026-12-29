@@ -32,7 +32,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-gen5-health-insurance-conversion',
   lastModified: '2026-12-24',
-  heroImage: '/images/gen5-health-insurance-conversion-hero.png',
+  heroImage: '/images/gen5-health-insurance-conversion-hero.webp',
   heroImageAlt:
     '2027년 5세대 실손보험 전환 안내 카드. 5월 22일 마감, 3년 50% 할인, 2013년 3월 이전 1, 2세대 실손 대상, 3년 후 100% 부담.',
   hero: {

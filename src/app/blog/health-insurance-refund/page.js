@@ -34,7 +34,7 @@ const model = {
   slug: 'health-insurance-refund',
   lastModified: '2026-12-24',
   faqHeading: '환급금, 언제와 얼마나 받는지 자주 묻는 4가지',
-  heroImage: '/images/health-insurance-refund-hero.png',
+  heroImage: '/images/health-insurance-refund-hero.webp',
   heroImageAlt: '시니어가 스마트폰으로 건강보험 환급금을 확인하는 따뜻한 일러스트',
   hero: {
     tag: '건강보험과 본인부담상한제',

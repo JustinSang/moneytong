@@ -38,7 +38,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-health-outpatient-300',
   lastModified: '2026-12-30',
-  heroImage: '/images/health-outpatient-300-hero.png',
+  heroImage: '/images/health-outpatient-300-hero.webp',
   heroImageAlt:
     '2027년 외래진료 300회 초과 본인부담 90% 안내 카드. 2027년 1월 1일 시행, 301회째부터 요양급여비용 총액의 90%, 아동·임산부 등 예외는 연도 말까지.',
   hero: {

@@ -48,7 +48,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-regional-health-insurance-january',
   lastModified: '2026-12-24',
-  heroImage: '/images/regional-health-2027-hero.png',
+  heroImage: '/images/regional-health-2027-hero.webp',
   heroImageAlt: '2027년 1월 고지서 전에 확인할 3가지를 정리한 카드. 건강보험료율 7.19% 동결, 장기요양만 0.9994%, 자동차보험료는 2024년 2월 폐지, 지역가입자 일괄 인상 아님을 안내합니다.',
   hero: {
     tag: '2027년 지역가입자와 피부양자, 2026.12.24 기준',

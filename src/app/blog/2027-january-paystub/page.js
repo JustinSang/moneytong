@@ -51,7 +51,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-january-paystub',
   lastModified: '2026-12-29',
-  heroImage: '/images/january-paystub-2027-hero.png',
+  heroImage: '/images/january-paystub-2027-hero.webp',
   heroImageAlt: '2027년 1월 급여명세서에서 국민연금과 장기요양보험료 공제가 늘어나는 금액을 안내하는 카드',
   hero: {
     tag: '2027년 1월 급여명세서',

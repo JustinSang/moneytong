@@ -43,7 +43,7 @@ const model = {
   articleType: 'guide',
   slug: 'credit-card-loss-report-guide',
   lastModified: '2026-12-24',
-  heroImage: '/images/credit-card-loss-guide-hero.png',
+  heroImage: '/images/credit-card-loss-guide-hero.webp',
   heroImageAlt:
     '신용카드 분실 신고 안내 카드. 즉시 신고, 접수번호와 시각 기록, 신고 전 60일은 보상 검토 범위이며 전액 보장이 아니라는 내용.',
   hero: {

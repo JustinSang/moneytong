@@ -41,7 +41,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-october-vat-preliminary-notice',
   lastModified: '2026-12-24',
-  heroImage: '/images/october-vat-preliminary-notice-2027-hero.png',
+  heroImage: '/images/october-vat-preliminary-notice-2027-hero.webp',
   heroImageAlt:
     '2027년 10월 2기 부가가치세 안내 카드. 10월 25일 예정신고, 개인 일반과 소규모 법인은 2027년 1기 납부세액의 50% 예정고지, 예정고지 납부기한은 고지서 확인, 10월 납부액은 2028년 1월 확정신고에서 정산.',
   hero: {

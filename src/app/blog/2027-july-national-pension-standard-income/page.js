@@ -39,7 +39,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-july-national-pension-standard-income',
   lastModified: '2026-12-24',
-  heroImage: '/images/july-national-pension-standard-income-2027-hero.png',
+  heroImage: '/images/july-national-pension-standard-income-2027-hero.webp',
   heroImageAlt:
     '2027년 7월 국민연금 기준소득월액 안내 카드. 보험료율 10%는 2027년 1월부터 적용되고, 7월에는 기준소득월액이 바뀝니다. 2026년 7월~2027년 6월 상한 659만 원, 하한 41만 원, 2027년 7월 상한과 하한은 고시 전입니다.',
   hero: {

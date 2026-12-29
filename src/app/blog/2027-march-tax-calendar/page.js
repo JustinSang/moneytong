@@ -55,7 +55,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-march-tax-calendar',
   lastModified: '2026-12-24',
-  heroImage: '/images/march-tax-calendar-2027-hero.png',
+  heroImage: '/images/march-tax-calendar-2027-hero.webp',
   heroImageAlt: '2027년 3월 세무일정을 정리한 카드. 3월 2일 가상자산과 이자배당 명세서, 3월 10일 지급명세서와 원천세, 3월 31일 법인세.',
   hero: {
     tag: '2027년 3월 세무일정, 2026.12.24 기준',

@@ -46,7 +46,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-may-comprehensive-income-tax-prep',
   lastModified: '2026-12-24',
-  heroImage: '/images/comprehensive-income-tax-2027-hero.png',
+  heroImage: '/images/comprehensive-income-tax-2027-hero.webp',
   heroImageAlt: '2027년 5월 종합소득세 신고 일정과 3월까지 챙길 것 정리',
   hero: {
     tag: '2027년 5월 종합소득세, 2026.12.24 기준',

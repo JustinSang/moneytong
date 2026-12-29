@@ -46,7 +46,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-midyear-leaver-year-end-tax',
   lastModified: '2026-12-24',
-  heroImage: '/images/midyear-leaver-year-end-tax-2027-hero.png',
+  heroImage: '/images/midyear-leaver-year-end-tax-2027-hero.webp',
   heroImageAlt: '중도퇴사와 이직자 연말정산을 정리한 카드. 퇴사한 달 급여일에 회사가 정산, 12월 말 최종 근무지에서 합산, 5월은 다른 소득이 있을 때.',
   hero: {
     tag: '2027년 중도퇴사와 이직자 연말정산, 2026.12.24 기준',

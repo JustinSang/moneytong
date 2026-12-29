@@ -48,7 +48,7 @@ const model = {
   articleType: 'guide',
   slug: '2027-august-sincerity-installment-corporate-interim',
   lastModified: '2026-12-24',
-  heroImage: '/images/august-sincerity-installment-corporate-interim-2027-hero.png',
+  heroImage: '/images/august-sincerity-installment-corporate-interim-2027-hero.webp',
   heroImageAlt:
     '2027년 8월 세금 안내 카드. 8월은 성실신고 분납과 법인세 중간예납이고, 개인 소득세 중간예납은 11월 30일입니다. 8월 2일은 5월 신고분 분납, 8월 31일은 성실신고 분납과 법인세 중간예납입니다.',
   hero: {
