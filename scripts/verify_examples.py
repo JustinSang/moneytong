@@ -3903,6 +3903,103 @@ check(abs(2.1 / 32.6 * 100 - 6.44) < 0.01 and abs(647 / 326_000 * 100 - 0.2) < 0
 check(100_000 * 0.19 == 19_000 and 100_000 - 19_000 == 81_000 and 1_000_000 * 0.86 == 860_000
       and abs(32.6 / 24 - 1 - 0.358) < 0.001,
       "cardpoint2027: 2027년 할인율과 발행 목표 재계산 불일치")
+# 2027 생산적금융 ISA 보강(2026-12-30): 세제 비교표, 소득·잔액별 절감액 계산, 편입 재산 요건, 가입 자격과 계좌 제한, 출시 전 준비.
+isa_raw = pages.get("2027-productive-finance-isa", "")
+isa_art = re.search(r"<article[^>]*>(.*?)</article>", isa_raw, re.S)
+isa_body = isa_art.group(1) if isa_art else ""
+isa_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", isa_body, flags=re.S)
+isa_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", isa_body_nolog, flags=re.S)
+isa_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", isa_body_notoc)))
+check("최종 업데이트: 2026-12-30" in isa_text, "productive-finance-isa: 수정일 2026-12-30 없음")
+ISA_HEADINGS = [
+    "법 시행일은 2027년 1월 1일, 계좌 출시일은 별개입니다",
+    "① 가입 대상: 19세 이상, 15세 이상은 직전 과세기간 근로소득 확인",
+    "② 납입한도: 총 2억 원, 연 한도는 매년 늘고 미사용분을 이월",
+    "③ 세제 혜택: 이자와 배당 비과세, 청년은 납입액 10% 소득공제",
+    "④ 편입 상품: 국내 상장주식, 국내주식형 펀드, 국민성장펀드, BDC, 예탁금",
+    "⑤ 계약, 중도해지, 이전, 최소 3년, 만기 전 연장 가능",
+    "⑥ 실제 출시: 공식 출시일 없음, 가입 전에 금융회사에 확인할 것",
+    "⑦ 세제 혜택 구조와 일반 ISA, 연금저축, IRP 비교",
+    "⑧ 소득과 투자금액별 절감액: 총급여 5,000만 원과 8,000만 원",
+    "⑨ 투자 대상 공식 요건: 국내 상장주식, 주식형 펀드, BDC, 국민성장펀드, 그리고 채권",
+    "⑩ 가입 자격과 계좌 제한: 1인 1계좌 조항은 없지만 한도는 합산",
+    "⑪ 출시 전 준비와 유의사항: 갈아타기, 연금계좌 전환, 중도해지, 해외 이주",
+    "가입 전 확인 순서: 법 시행일과 출시일을 나눠 보세요",
+]
+ISA_NEW_HEADINGS = ISA_HEADINGS[7:12]
+isa_sorted = sorted((isa_text.find(h), h) for h in ISA_HEADINGS)
+check(all(pos >= 0 for pos, _ in isa_sorted) and [h for _, h in isa_sorted] == ISA_HEADINGS,
+      "productive-finance-isa: 섹션 13개 제목과 순서 확인 실패")
+for token in ["1,225만 원", "3,625만 원", "1,375만 원", "6,475만 원",
+              "33만 원", "16만 5,000원", "42만 2,400원", "9만 2,400원", "15만 4,000원",
+              "46만 2,000원", "77만 원", "92만 4,000원", "154만 원",
+              "108만 원", "118만 8,000원", "15.4%",
+              "2027년 4분기", "제129조의2", "제91조의29", "제59조의3",
+              "1인 1계좌", "1명당 1개 계좌", "금융소득종합과세",
+              "기업성장집합투자기구", "국민성장집합투자기구", "예탁금",
+              "7,500만 원", "6,300만 원", "8,500만 원", "7,000만 원",
+              "최소모집가액 300억 원", "안전자산 10% 이상", "만기 5년 이상",
+              "2026년 12월 30일", "시행령 미확인", "개인투자용 국채"]:
+    check(token in isa_text, f"productive-finance-isa: 보강 본문에 '{token}' 없음")
+check("많이 묻는 9가지" in isa_text
+      and all(f"Q{i}." in isa_text for i in range(1, 10))
+      and isa_body.count('class="faq-item"') == 9, "productive-finance-isa: FAQ 9문항 확인 실패")
+for q in ["Q6. 연금저축이나 IRP와 무엇이 다른가요?",
+          "Q7. 총급여 5,000만 원이면 1년에 얼마를 아낄 수 있나요?",
+          "Q8. 국채나 채권, 생산적금융 펀드도 담을 수 있나요?",
+          "Q9. 계좌를 여러 개 만들거나 기존 ISA에서 갈아탈 수 있나요?"]:
+    check(q in isa_text, f"productive-finance-isa: FAQ 문항 '{q}' 없음")
+isa_rel = isa_raw.split("생산적금융 ISA와 함께 비교할 글", 1)[1].split(
+    "법 시행일은 정해졌고, 계좌 출시일은 확인 전입니다", 1)[0]
+check(isa_rel.count('class="rel-card"') == 6,
+      "productive-finance-isa: 관련 글 카드가 6개가 아님")
+for link in ["/blog/interest-calculator", "/blog/year-end-tax",
+             "/blog/2026-year-end-tax-changes", "/blog/2027-january-tax-calendar",
+             "/blog/2027-youth-irp-16-5", "/blog/2027-november-year-end-tax-isa"]:
+    check(f'href="{link}"' in isa_raw, f"productive-finance-isa: 관련 글 링크 {link} 없음")
+for source in ["law.go.kr/법령/조세특례제한법/(22152)", "lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=292831",
+               "lsLinkCommonInfo.do?lsJoLnkSeq=1024359131", "lsLinkCommonInfo.do?lsJoLnkSeq=1034806529",
+               "law.go.kr/법령/소득세법/(22151)", "fsc.go.kr/no010101/86386",
+               "korea.kr/briefing/pressReleaseView.do?newsId=156795866",
+               "khan.co.kr/article/202612291744001", "cntntsId=7875", "cntntsId=7888",
+               "fsc.go.kr/no010101", "donga.com/news/Economy/article/all/20260928/134744865/1"]:
+    check(source in html.unescape(isa_raw), f"productive-finance-isa: 공식 출처 {source} 없음")
+# 기존 제목과 본문에는 '확정 전' 표현이 있으므로 금지어 검사는 새 섹션 ⑦~⑪과 새 FAQ Q6~Q9에만 적용한다.
+isa_chunks = []
+for isa_i, (isa_start, isa_h) in enumerate(isa_sorted):
+    if isa_h in ISA_NEW_HEADINGS:
+        isa_end = isa_sorted[isa_i + 1][0] if isa_i + 1 < len(isa_sorted) else len(isa_text)
+        isa_chunks.append(isa_text[isa_start:isa_end])
+isa_q6 = isa_text.find("Q6. 연금저축이나 IRP와 무엇이 다른가요?")
+isa_qend = isa_text.find("생산적금융 ISA와 함께 비교할 글")
+check(isa_q6 >= 0 and isa_qend > isa_q6, "productive-finance-isa: FAQ Q6~Q9 구간 확인 실패")
+isa_new_text = " ".join(isa_chunks) + " " + isa_text[isa_q6:isa_qend]
+check(all(word not in isa_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "productive-finance-isa: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+isa_desc_m = re.search(r'<meta name="description" content="(.*?)"', isa_raw, re.S)
+isa_desc = html.unescape(isa_desc_m.group(1)) if isa_desc_m else ""
+check(50 <= len(isa_desc) <= 160 and "5,000만 원" in isa_desc and "출시일" in isa_desc,
+      f"productive-finance-isa: 설명 메타 확인 실패({len(isa_desc)}자)")
+check(len(re.sub(r"\s", "", isa_text.split("생산적금융 ISA와 함께 비교할 글")[0])) >= 11_000,
+      "productive-finance-isa: 본문 글자수(공백 제외) 11,000자 미만")
+ISA_R = lambda x: int(round(x))
+check(ISA_R(12_000_000 + (50_000_000 - 45_000_000) * 0.05) == 12_250_000
+      and ISA_R(50_000_000 - 12_250_000 - 1_500_000) == 36_250_000
+      and ISA_R(12_000_000 + (80_000_000 - 45_000_000) * 0.05) == 13_750_000
+      and ISA_R(80_000_000 - 13_750_000 - 1_500_000) == 64_750_000
+      and ISA_R(2_000_000 * 0.15) == 300_000 and ISA_R(300_000 * 1.1) == 330_000
+      and ISA_R(1_000_000 * 0.15 * 1.1) == 165_000
+      and ISA_R(9_000_000 * 0.12) == 1_080_000 and ISA_R(1_080_000 * 1.1) == 1_188_000
+      and abs((0.14 + 0.014) - 0.154) < 1e-9,
+      "productive-finance-isa: 과세표준과 소득공제·세액공제 재계산 불일치")
+check(ISA_R(20_000_000 * 0.03 * 0.154) == 92_400 and ISA_R(20_000_000 * 0.05 * 0.154) == 154_000
+      and ISA_R(100_000_000 * 0.03 * 0.154) == 462_000 and ISA_R(100_000_000 * 0.05 * 0.154) == 770_000
+      and ISA_R(200_000_000 * 0.03 * 0.154) == 924_000 and ISA_R(200_000_000 * 0.05 * 0.154) == 1_540_000
+      and ISA_R(330_000 + 92_400) == 422_400
+      and min(ISA_R(30_000_000 * 0.1), 3_000_000) == 3_000_000
+      and min(ISA_R(10_000_000 * 0.1), 3_000_000) == 1_000_000,
+      "productive-finance-isa: 비과세·합산 절감액과 전환 추가한도 재계산 불일치")
+print("- 2027 생산적금융 ISA(2026-12-30 보강): 새 섹션 5개(일반 ISA·연금저축·IRP 비교표, 총급여 5,000만 원·8,000만 원 절감액 계산, 편입 재산 법조문 요건과 BDC·국채, 1인 1계좌 조항 부재와 금융소득종합과세 제한, 출시 전 준비와 갈아타기·연금계좌 전환·중도해지·해외 이주), FAQ 9문항, 관련 글 6개, 본문 11,000자 이상, 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
