@@ -11,7 +11,7 @@ export const metadata = {
     type: 'article',
     images: [
       {
-        url: '/images/og-contract-power.png',
+        url: '/images/og-contract-power-calculator.png',
         width: 1200,
         height: 630,
         alt: '상가 계약전력 확인 안내',
