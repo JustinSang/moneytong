@@ -86,14 +86,32 @@ function Visual({ visual }) {
           ))}
         </div>
       );
-    case 'summary':
+    case 'summary': {
       if (!visual.items || visual.items.length === 0) return null;
+      const fit = visual.fit && (visual.fit.yes || visual.fit.no) ? visual.fit : null;
       return (
         <div className="key-summary">
           <strong>{stripEmoji(visual.heading) || '3줄 핵심 요약'}</strong>
           <ul>{visual.items.map((it, i) => <li key={i} dangerouslySetInnerHTML={{ __html: it }} />)}</ul>
+          {fit && (
+            <div className="key-summary-fit">
+              {fit.yes && (
+                <p className="fit-row fit-yes">
+                  <span className="fit-label">이런 분께 맞습니다</span>
+                  <span className="fit-text" dangerouslySetInnerHTML={{ __html: fit.yes }} />
+                </p>
+              )}
+              {fit.no && (
+                <p className="fit-row fit-no">
+                  <span className="fit-label">이런 경우에는 맞지 않습니다</span>
+                  <span className="fit-text" dangerouslySetInnerHTML={{ __html: fit.no }} />
+                </p>
+              )}
+            </div>
+          )}
         </div>
       );
+    }
     case 'calculator':
       if (!visual.config) return null;
       return <Calculator config={visual.config} />;

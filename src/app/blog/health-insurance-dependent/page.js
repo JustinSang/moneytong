@@ -61,6 +61,10 @@ const model = {
       '임의계속가입은 누구나 선택할 수 있는 제도가 아닙니다. 퇴직 등 법정 대상과 신청기한을 먼저 확인해야 합니다.',
       '취득 사유 발생 뒤 90일 이내 신고하면 사유 발생일을 취득일로 봅니다. 상실일은 사유에 따라 달라 공단 확인이 필요합니다.',
     ],
+    fit: {
+      yes: '퇴직 뒤 가족 건강보험 피부양자로 남을 수 있는지 소득 2,000만 원·재산 5억 4천만 원 기준으로 따져 보려는 분',
+      no: '직장가입자로 새로 취득해 지역보험료를 계산하려는 분은 이 글의 피부양자 자격 심사 기준과 다릅니다',
+    },
   },
   intro: '가족의 건강보험 피부양자로 등록할 수 있는지는 소득만으로 결정되지 않습니다. 재산 과표와 사업소득, 가족관계에 따른 요건까지 함께 심사합니다. 기준을 넘나드는 사례라면 어떤 자료가 소득으로 잡히는지부터 확인해야 합니다.' + '\n\n' + '2026년 12월 30일 확인한 법령과 공단 안내를 바탕으로 2,000만 원 소득 기준, 재산 과표와 공시가격 계산, 임의계속가입 보험료, 취득·상실 신고와 90일 소급 규정을 짚어봅니다. 개인 자격 판정은 소득·재산 자료와 가족관계를 반영한 국민건강보험공단 확인이 필요합니다.' + ' <a href="' + sources.rule + '" target="_blank" rel="noopener noreferrer">건강보험료 피부양자 인정기준</a>, <a href="' + sources.law + '" target="_blank" rel="noopener noreferrer">국민건강보험법령</a>, <a href="' + sources.nhisDep + '" target="_blank" rel="noopener noreferrer">공단 자격취득 안내</a>, <a href="' + sources.rule2 + '" target="_blank" rel="noopener noreferrer">시행규칙 제2조</a>, <a href="' + sources.property + '" target="_blank" rel="noopener noreferrer">행정안전부 과표 안내</a>, <a href="' + sources.mohw2027 + '" target="_blank" rel="noopener noreferrer">보건복지부 자료</a>도 확인했습니다.',
   sections: [

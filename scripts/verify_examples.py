@@ -6814,6 +6814,40 @@ check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2026, 1, 1
 if not errors:
     print(f"- 2027년 전기차 보조금과 개소세·취득세 감면(2026-12-31 발행): 섹션 14개, 표 {ev_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ev_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
 
+# ---------- 요약 박스 fit('맞는 사람·맞지 않는 사람' 한 줄) 검증 ----------
+FIT_FORBIDDEN = ("확정", "무조건", "완벽", "보장")
+BLOG_SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "app", "blog")
+fit_slugs = []
+plain_slugs = []
+for src_path in sorted(glob.glob(os.path.join(BLOG_SRC, "*", "page.js"))):
+    slug = os.path.basename(os.path.dirname(src_path))
+    src_text = open(src_path, encoding="utf-8").read()
+    summary_block = re.search(r"\n  summary: \{.*?\n  \},", src_text, re.S)
+    block = summary_block.group(0) if summary_block else ""
+    fit_m = re.search(r"fit:\s*\{(.*?)\n\s*\},", block, re.S)
+    raw = pages.get(slug)
+    if not fit_m:
+        plain_slugs.append(slug)
+        if raw is not None:
+            check("key-summary-fit" not in raw, f"{slug}: fit이 없는데 렌더 결과에 fit 블록이 있음")
+        continue
+    fit_body = fit_m.group(1)
+    yes_m = re.search(r"yes:\s*(['\"])((?:[^'\"\\]|\\.)*)\1", fit_body)
+    no_m = re.search(r"no:\s*(['\"])((?:[^'\"\\]|\\.)*)\1", fit_body)
+    yes_text = yes_m.group(2).strip() if yes_m else ""
+    no_text = no_m.group(2).strip() if no_m else ""
+    check(bool(yes_text), f"{slug}: summary.fit.yes가 비어 있음")
+    check(bool(no_text), f"{slug}: summary.fit.no가 비어 있음")
+    for w in FIT_FORBIDDEN:
+        check(w not in yes_text, f"{slug}: summary.fit.yes에 금지어 '{w}'")
+        check(w not in no_text, f"{slug}: summary.fit.no에 금지어 '{w}'")
+    fit_slugs.append(slug)
+    if raw is not None:
+        check('class="key-summary-fit"' in raw, f"{slug}: 빌드 페이지에 fit 블록 없음")
+        check(html.escape(yes_text, quote=False) in raw, f"{slug}: 빌드 페이지에 fit yes 문구 없음")
+        check(html.escape(no_text, quote=False) in raw, f"{slug}: 빌드 페이지에 fit no 문구 없음")
+check(len(fit_slugs) >= 30, f"summary.fit을 채운 글이 30편 미만: {len(fit_slugs)}편")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -6821,6 +6855,7 @@ if errors:
     sys.exit(1)
 
 print(f"검증 통과: {len(pages)}개 페이지 (계산 예시 포함 {len(EXPECT)}개 + 연말정산 가이드 1개 + 토큰증권 1개)")
+print(f"- 요약 박스 fit: {len(fit_slugs)}편에 '맞는 사람·맞지 않는 사람' 문구 존재, 나머지 {len(plain_slugs)}편은 fit 블록 없이 기존 요약만 렌더")
 print("- 상가 계약전력(2026-12-30 보강): 업종별 환산율 산정 사례(카페 9.797kW→10kW, 미용실 7.112kW→7kW, 편의점 10.1kW→10kW), 계약전력 10kW·월 5,000kWh 초과사용부가금(겨울 99,750/133,000/166,250원), 증설·감설 절차와 사용전검사, 고지서 확인 위치, 2027년 1분기 연료비조정단가 kWh당 5원 유지와 기본요금 미확인, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 건강보험 피부양자(2026-12-30 보강): 2027년 기준 미발표 배지, 소득 합산 가정 5가지(1,500만·2,000만 원), 공시가격별 과표(4억 1억 7,600만~20억 9억, 60% 비교), 임의계속가입 50% 경감 예시(89,875~143,800원), 90일 신고와 소급 상실, 자료 반영 시기, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 전기차 충전 요금 계산기(2026-12-30 보강): 월 1,000km 200kWh 기준 5단계 충전비(59,000~78,620원), 회원·비회원 차이, 집 충전 증분(46,970원·73,620원), 연간 유지비(911,440원 vs 2,043,077원), 회원카드·카드사 할인, 충전 전후 요금 확인 절차, 새 섹션 4개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
