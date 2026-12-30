@@ -29,7 +29,7 @@ export const TAG_LABELS = {
 export const POST_DATES = {
   'basic-pension': '2026-08-01',
   '2027-april-basic-pension-reform': '2026-12-24',
-  'national-pension': '2026-08-03',
+  'national-pension': '2026-12-30',
   'basic-pension-deduction': '2026-09-02',
   'long-term-care-insurance': '2026-09-02',
   'health-insurance-dependent': '2026-12-30',
@@ -259,7 +259,7 @@ export const SERIES = {
     cards: {
       'basic-pension': { labels: ['만 65세 이상', '소득 하위 70%'], check: ['월 최대 34만 9,700원', '소득인정액 기준', '신청 방법'] },
       '2027-april-basic-pension-reform': { labels: ['2027.4 개편', '기초연금'], check: ['38만 원 확정 여부', '2027년 4월 시행 시점', '부부 감액'] },
-      'national-pension': { labels: ['국민연금'], check: ['출생연도별 수령 나이', '예상수령액 조회', '조기·연기연금'] },
+      'national-pension': { labels: ['국민연금', '2027년 보험료'], check: ['월급별 보험료 표', '예상수령액 계산 구조', '감액·증액표와 신청 절차'] },
       'basic-pension-deduction': { labels: ['기초연금', '소득인정액'], check: ['기본재산공제', '금융재산 공제', '국민연금 연계감액'] },
       'long-term-care-insurance': { labels: ['2027년 한도액', '장기요양보험'], check: ['1등급 2,891,400원~700,200원', '재가급여 15% 본인부담', '1~5등급 판정'] },
       'health-insurance-dependent': { labels: ['피부양자'], check: ['소득 항목별 합산 사례', '공시가격별 재산 과표', '90일 신고와 임의계속가입'] },
