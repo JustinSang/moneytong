@@ -314,7 +314,7 @@ const model = {
   },
   bridge: {
     heading: '공식 자격 확인 경로',
-    body: '피부양자 자격과 보험료는 소득자료, 재산, 가족관계 및 적용 시점에 따라 달라질 수 있습니다. <a href="https://www.nhis.or.kr" target="_blank" rel="noopener noreferrer">국민건강보험공단</a>에서 본인 자료로 확인하세요.',
+    body: '피부양자 자격과 보험료는 소득자료, 재산, 가족관계 및 적용 시점에 따라 달라질 수 있습니다. <a href="https://www.nhis.or.kr" target="_blank" rel="noopener noreferrer">국민건강보험공단</a>에서 본인 자료로 확인하세요. 2027년 기준으로 소득·재산 기준과 2026년 9월 경감 종료, 지역 전환 보험료, 상실 시점과 이의신청·재취득 절차를 다시 정리한 <a href="/blog/2027-health-insurance-dependent">2027년 건강보험 피부양자 자격 조건 총정리</a>도 함께 보십시오.',
   },
   byline:
     '이 글은 국민건강보험 피부양자 인정기준과 공공기관 안내를 요약한 일반 정보입니다. 개인 작성자와 전문 검토자 정보는 이 페이지에서 확인할 수 없습니다. 이 내용만으로 자격이나 보험료를 단정할 수 없으므로 국민건강보험공단에 확인하십시오. 기준: 2026년 12월 30일 확인. 참고 자료: <a href="' + sources.rule + '" target="_blank" rel="noopener noreferrer">법령 별표</a>, <a href="' + sources.property + '" target="_blank" rel="noopener noreferrer">행정안전부 2026 과표 안내</a>, <a href="' + sources.continued + '" target="_blank" rel="noopener noreferrer">공단 임의계속가입 안내</a>, <a href="' + sources.nhisDep + '" target="_blank" rel="noopener noreferrer">공단 자격취득 안내</a>, <a href="' + sources.rule2 + '" target="_blank" rel="noopener noreferrer">시행규칙 제2조</a>, <a href="' + sources.mohw2027 + '" target="_blank" rel="noopener noreferrer">보건복지부 2027년 보험료율 보도자료</a>.',
