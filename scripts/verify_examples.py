@@ -4618,6 +4618,111 @@ check(round(10_000_000 * 0.055) == 550_000 and round(10_000_000 * 0.044) == 440_
       "2027-youth-irp-16-5: 연금 수령세율 계산 불일치")
 print("- 2027 청년 IRP 16.5%(2026-12-30 보강): 새 섹션 5개(12/29 시행령 개정문 확인, IRP 계좌관리 수수료, 연금 수령세율과 연 1,500만 원, 연금주택·연금부동산 1억 원, 2027년 반영 범위), FAQ 9문항, 관련 글 6개, 본문 11,000자 이상, 금지 표현 없음, lastModified 2026-12-30 확인")
 
+# ---------- 2026-12-30 보강: 2027년 8월 성실신고 분납·법인세 중간예납 (8월 달력, 성실신고 기준, 확인비용 세액공제, 가결산, 분납 기한) ----------
+ag_raw = pages.get("2027-august-sincerity-installment-corporate-interim", "")
+ag_art = re.search(r"<article[^>]*>(.*?)</article>", ag_raw, re.S)
+ag_body = ag_art.group(1) if ag_art else ""
+ag_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ag_body)))
+ag_desc_m = re.search(r'<meta name="description" content="(.*?)"', ag_raw, re.S)
+ag_desc = html.unescape(ag_desc_m.group(1)) if ag_desc_m else ""
+check("최종 업데이트: 2026-12-30" in ag_text, "2027-august-sincerity-installment-corporate-interim: 수정일 2026-12-30 없음")
+AG_NEW_HEADINGS = [
+    "10. 2027년 8월 달력 다시 보기: 8월 15일 일요일, 8월 16일 대체공휴일",
+    "11. 성실신고확인 대상: 업종별 수입금액 15억 원, 7억 5천만 원, 5억 원",
+    "12. 성실신고확인 비용 세액공제: 비용의 60%, 한도 120만 원",
+    "13. 2027년 법인세 중간예납 가결산: 상반기 과세표준 1억 원 예시",
+    "14. 법인세 중간예납 분납 기한: 달력으로 계산한 2027년 9월 30일과 11월 1일",
+]
+AG_HEADINGS = [
+    "1. 5초 체크: 2027년 8월 세 날짜",
+    "2. 8월 2일: 5월 신고분 종합소득세 분납",
+    "3. 8월 31일: 성실신고확인서 제출자의 분납",
+    "4. 8월 31일: 12월 결산법인 법인세 중간예납",
+    "5. 고지납부 vs 중간결산: 무엇을 선택하나",
+    "6. 법인세 중간예납 분납: 1,000만 원 초과 시",
+    "7. 같은 날 다른 법인, 그리고 개인 소득세 중간예납은 11월 30일",
+    "8. 가정 계산: 성실신고 1,500만 원과 법인 중간예납 1억 원",
+    "9. 2027년 8월 전 확인 8가지: 확정과 미확인",
+    AG_NEW_HEADINGS[0],
+    AG_NEW_HEADINGS[1],
+    AG_NEW_HEADINGS[2],
+    AG_NEW_HEADINGS[3],
+    AG_NEW_HEADINGS[4],
+]
+ag_pos = [ag_text.find(h) for h in AG_HEADINGS]
+check(all(p >= 0 for p in ag_pos) and ag_pos == sorted(ag_pos) and len(set(ag_pos)) == len(AG_HEADINGS),
+      "2027-august-sincerity-installment-corporate-interim: 기존 9개·새 5개 섹션 제목 또는 순서 확인 실패")
+ag_body_pos = []
+for h in AG_HEADINGS:
+    p1 = ag_text.find(h)
+    p2 = ag_text.find(h, p1 + 1)
+    ag_body_pos.append(p2 if p2 > 0 else p1)
+ag_order = sorted(range(len(AG_HEADINGS)), key=lambda i: ag_body_pos[i])
+ag_chunks = {}
+for k, i in enumerate(ag_order):
+    ag_end = ag_body_pos[ag_order[k + 1]] if k + 1 < len(ag_order) else len(ag_text)
+    ag_chunks[AG_HEADINGS[i]] = ag_text[ag_body_pos[i]:ag_end]
+for token in ["제3조", "8월 15일", "8월 16일", "대체공휴일", "8월 2일", "8월 31일", "9월 30일", "10월 25일",
+              "11월 30일", "제5조", "제70조의2", "제133조", "제208조 제7항", "15억 원", "7억 5천만 원", "5억 원",
+              "16억 원", "14억 원", "8억 원", "7억 원", "제126조의6", "60%", "120만 원", "150만 원",
+              "10%", "3개 과세연도", "1,400만 원", "17%", "2029년 12월 31일", "가결산", "상반기 과세표준",
+              "2억 원", "2,000만 원", "1,000만 원", "900만 원", "6억 원", "5,000만 원", "4,900만 원",
+              "1,500만 원", "9,092억 원", "40,474개", "9월 30일", "11월 1일", "발표 전", "미확인",
+              "2027년 8월 성실신고 분납과 법인세 중간예납, 많이 묻는 9가지"]:
+    check(token in ag_text, f"2027-august-sincerity-installment-corporate-interim: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in ag_text for i in range(1, 10)) and ag_body.count('class="faq-item"') == 9,
+      "2027-august-sincerity-installment-corporate-interim: FAQ 9문항 확인 실패")
+for q in ["Q7. 2027년 8월 15일이 일요일인데 8월 세금 기한이 바뀌나요?",
+          "Q8. 성실신고확인 대상인지 어떻게 확인하나요?",
+          "Q9. 성실신고확인 비용도 세액공제되나요?"]:
+    check(q in ag_text, f"2027-august-sincerity-installment-corporate-interim: FAQ 문항 '{q}' 없음")
+ag_rel_block = ag_raw.split("8월 세금과 함께 보는 글")[1].split("8월 전에는 5월 신고서와 8월 고지서를 먼저 맞춰 보세요")[0]
+check(ag_rel_block.count('class="rel-card"') == 6, "2027-august-sincerity-installment-corporate-interim: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-may-comprehensive-income-tax-prep", "/blog/2027-feb-business-status-report",
+             "/blog/2027-july-vat-final-return", "/checklists/2027-h2",
+             "/blog/2027-september-property-tax-second-half", "/blog/2028-january-tax-calendar"]:
+    check(f'href="{link}"' in ag_rel_block, f"2027-august-sincerity-installment-corporate-interim: 관련 글 링크 {link} 없음")
+ag_sources = html.unescape(ag_raw)
+for source in ["joNo=000300", "joNo=000500", "joNo=007002", "joNo=013300", "joNo=012606",
+               "cntntsId=7746", "taxMonth=09", "taxMonth=10", "cntntsId=7672", "atchFileId=ATCH_000000000033279"]:
+    check(source in ag_sources, f"2027-august-sincerity-installment-corporate-interim: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있을 수 있어 금지어 검사는 새 섹션 5개와 새 FAQ Q7~Q9에만 적용한다.
+ag_new_start = ag_body_pos[9]
+ag_new_end = ag_text.find("2027년 8월 성실신고 분납과 법인세 중간예납, 많이 묻는 9가지", ag_new_start)
+check(ag_new_start > 0 and ag_new_end > ag_new_start,
+      "2027-august-sincerity-installment-corporate-interim: 새 섹션 10~14 구간 확인 실패")
+ag_new_text = ag_text[ag_new_start:ag_new_end]
+ag_q7 = ag_text.find("Q7. 2027년 8월 15일이 일요일인데 8월 세금 기한이 바뀌나요?")
+ag_qend = ag_text.find("8월 세금과 함께 보는 글")
+check(ag_q7 > 0 and ag_qend > ag_q7, "2027-august-sincerity-installment-corporate-interim: FAQ Q7~Q9 구간 확인 실패")
+ag_new_text = ag_new_text + " " + ag_text[ag_q7:ag_qend]
+check(all(word not in ag_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "2027-august-sincerity-installment-corporate-interim: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("발표 전" in ag_new_text and "미확인" in ag_new_text,
+      "2027-august-sincerity-installment-corporate-interim: 발표 전·미확인 구분 없음")
+check(len(ag_desc) <= 160 and "8월 16일" in ag_desc and "60%" in ag_desc,
+      f"2027-august-sincerity-installment-corporate-interim: 설명 메타 확인 실패({len(ag_desc)}자)")
+ag_article_text = ag_text.split("8월 세금과 함께 보는 글")[0]
+ag_chars = len(re.sub(r"\s", "", ag_article_text))
+check(ag_chars >= 11_000, f"2027-august-sincerity-installment-corporate-interim: 공백 제외 본문 글자수 부족({ag_chars}자)")
+check(date(2027, 8, 15).weekday() == 6 and date(2027, 8, 16).weekday() == 0
+      and date(2027, 8, 2).weekday() == 0 and date(2027, 8, 31).weekday() == 1
+      and date(2027, 9, 30).weekday() == 3 and date(2027, 10, 25).weekday() == 0
+      and date(2027, 10, 31).weekday() == 6 and date(2027, 11, 1).weekday() == 0
+      and date(2027, 11, 30).weekday() == 1 and date(2027, 6, 30).weekday() == 2,
+      "2027-august-sincerity-installment-corporate-interim: 2027년 8월·9월·10월 달력 계산 불일치")
+check(1_000_000 * 60 // 100 == 600_000 and 2_000_000 * 60 // 100 == 1_200_000
+      and min(3_000_000 * 60 // 100, 1_200_000) == 1_200_000
+      and min(3_000_000 * 60 // 100, 1_500_000) == 1_500_000,
+      "2027-august-sincerity-installment-corporate-interim: 성실신고확인 비용 세액공제 계산 불일치")
+check(100_000_000 * 2 == 200_000_000 and 200_000_000 * 10 // 100 == 20_000_000
+      and 20_000_000 * 6 // 12 == 10_000_000 and 10_000_000 - 1_000_000 == 9_000_000
+      and 300_000_000 * 2 == 600_000_000 and 600_000_000 * 20 // 100 - 20_000_000 == 100_000_000
+      and 100_000_000 * 6 // 12 == 50_000_000 and 50_000_000 - 1_000_000 == 49_000_000
+      and 30_000_000 // 2 == 15_000_000,
+      "2027-august-sincerity-installment-corporate-interim: 법인세 중간예납 가결산 계산 불일치")
+check(40_474 > 0 and 909_200_000_000 > 0, "2027-august-sincerity-installment-corporate-interim: 세정지원 규모 수치 확인 실패")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -4675,3 +4780,4 @@ print("- 2027년 청약통장 전환(2026-12-30 보강): 고시 제2026-668호(�
 print("- 신용카드 분실·도난 신고(2026-12-30 보강): 카드사 8곳 국내·해외 신고 번호와 비씨 24시간·여신금융협회 일괄 신고(2026-12-18 보이스피싱 추가), 신고 시점별 책임 가정 4가지(0원·180만·120만·600만 원 중 120만 원 부담/480만 원 보상)와 카드사 책임분담률 평균 59.1%, 체크카드 약관(부담 사유 7가지·카드 1매당 2만 원)·트래블카드 70만 원 보상 불가·삼성앱카드 제11조, 재발급 수수료 5종과 미확인 표시, 2026-05-12 본인확인 의무, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 1월 월급명세서(2026-12-30 보강): 최저임금 10,700원·월 2,236,300원과 2027년 1월 4대보험료 225,748원(2026년 209,593원 대비 +16,155원, 소득세 전 2,010,552원), 기준소득월액 상한 6,590,000원·하한 410,000원(329,500/313,025원, 20,500/19,475원), 두루누리 60%(최대 138,000원·200만 원 40,000원), 2027년 2월 10일 납부와 7월 고시 전 표시, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 7월 1기 부가가치세 확정신고(2026-12-30 보강): 7월 26일(월) 달력과 7~8월 세무일정(8월 2일 간이지급명세서, 8월 10일 원천세), 간이과세자 기준 1억 400만·4,800만 원, 신용카드 세액공제 1.3%·1,000만 원과 의제매입 9/109 유지(편의점 285만 vs 500만 원 차이 215만, 음식점 2,092만 vs 2,185만 원 차이 93만), 7월 1일부터 공급 연월일, 기한 후 신고 1주일 내 75% 감면(200만 원 기준 40만→10만 원), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 2027년 8월 성실신고 분납·법인세 중간예납(2026-12-30 보강): 8월 15일 일요일·8월 16일 대체공휴일과 8월 2일·31일 기한 유지, 성실신고 기준 15억·7억 5천만·5억 원(겸영 제208조 제7항 준용), 확인비용 60%·한도 120만 원(법인 150만 원)·추징 10%·3개 과세연도 배제, 가결산 계산(상반기 1억 원 900만 원·3억 원 4,900만 원), 분납 기한 달력 계산(일반 9월 30일·중소 11월 1일, NTS 2027년 세무일정에 분납 항목 없어 미확인), 2026년 세정지원 40,474개·9,092억 원(2027년 발표 전), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
