@@ -2954,6 +2954,17 @@ nav .links a:hover {
   word-break: keep-all;
 }
 .calc-action-link:hover { border-color: var(--primary); background: var(--surface-soft); }
+/* 글 본문 아래 '이 글과 함께 쓰는 계산기' 보조 줄 */
+.calc-action-row--bottom {
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.calc-action-row--bottom .calc-action-link {
+  min-height: 32px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+}
 /* 홈 주제 카드의 전체 글 링크 */
 .v2-topic-more {
   display: inline-block;

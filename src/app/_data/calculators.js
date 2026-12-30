@@ -1,7 +1,8 @@
 // 계산기 허브 단일 소스 — 허브 카드와 계산기 글 하단 '다른 계산기' 배너가 함께 사용한다.
 // 각 항목의 href는 실제 계산기 글(/blog/{slug})로 연결된다.
 // guide: 계산기 페이지 상단 '이 계산기 설명 글' 카드가 함께 가리키는 설명 글(없으면 이 페이지의 설명 섹션으로 연결).
-// posts: 이 계산기가 도움이 되는 글. 글 상단 '직접 계산하기' 버튼을 자동으로 붙이는 데 쓴다(양방향 링크).
+// posts: 이 계산기가 도움이 되는 글. 글 상단 '직접 계산하기' 버튼과 본문 아래
+// '이 글과 함께 쓰는 계산기' 줄을 자동으로 붙이는 데 쓴다(양방향 링크).
 export const CALCULATOR_HUB = {
   href: '/calculators',
   title: '세금·생활금융 계산기 모음',
@@ -17,7 +18,16 @@ export const CALCULATORS = [
     tag: '급여',
     icon: 'wallet',
     guide: '2027-january-paystub',
-    posts: ['2027-january-paystub', '2027-health-insurance-rate', '2027-april-health-insurance-settlement', '2027-july-national-pension-standard-income'],
+    posts: [
+      '2027-january-paystub',
+      '2027-health-insurance-rate',
+      '2027-april-health-insurance-settlement',
+      '2027-july-national-pension-standard-income',
+      '2027-minimum-wage',
+      '2027-income-tax-bracket-meal-allowance-proposal',
+      '2027-employment-insurance-80man',
+      '2027-year-end-tax-changes',
+    ],
   },
   {
     slug: 'severance-pay-calculator',
@@ -26,7 +36,13 @@ export const CALCULATORS = [
     tag: '급여',
     icon: 'receipt',
     guide: '2027-severance-irp-transfer',
-    posts: ['2027-severance-irp-transfer', '2027-midyear-leaver-year-end-tax'],
+    posts: [
+      '2027-severance-irp-transfer',
+      '2027-midyear-leaver-year-end-tax',
+      '2027-minimum-wage',
+      'national-pension',
+      'unemployment-benefits',
+    ],
   },
   {
     slug: 'loan-calculator',
@@ -35,7 +51,13 @@ export const CALCULATORS = [
     tag: '대출',
     icon: 'bank',
     guide: '2027-jeonse-loan-guarantee-restriction',
-    posts: ['2027-jeonse-loan-guarantee-restriction', '2027-housing-subscription-conversion', '2027-student-loan-first-semester'],
+    posts: [
+      '2027-jeonse-loan-guarantee-restriction',
+      '2027-housing-subscription-conversion',
+      '2027-student-loan-first-semester',
+      '2027-housing-pension-safetrust',
+      '2027-seollal-bank-atm',
+    ],
   },
   {
     slug: 'interest-calculator',
@@ -44,7 +66,16 @@ export const CALCULATORS = [
     tag: '예금',
     icon: 'chartUp',
     guide: '2027-february-bok-rate-deposit-maturity',
-    posts: ['2027-february-bok-rate-deposit-maturity', '2027-youth-future-savings-3rd', '2027-productive-finance-isa'],
+    posts: [
+      '2027-february-bok-rate-deposit-maturity',
+      '2027-youth-future-savings-3rd',
+      '2027-productive-finance-isa',
+      '2027-pension-savings-irp-isa-comparison',
+      '2027-youth-irp-16-5',
+      '2027-november-year-end-tax-isa',
+      'military-savings-credit-score-boost-2027',
+      '2028-february-finance-calendar',
+    ],
   },
   {
     slug: 'acquisition-tax-calculator',
@@ -52,7 +83,15 @@ export const CALCULATORS = [
     desc: '주택 취득가액과 면적으로 취득세 예상액과 생애최초 감면을 확인합니다.',
     tag: '주택세금',
     icon: 'home',
-    posts: ['2027-registration-license-tax', '2027-july-property-tax', '2027-housing-pension-safetrust'],
+    guide: '2027-october-audit-tax-watchlist',
+    posts: [
+      '2027-registration-license-tax',
+      '2027-july-property-tax',
+      '2027-housing-pension-safetrust',
+      '2027-car-tax-prepayment',
+      '2027-housing-subscription-conversion',
+      '2027-october-audit-tax-watchlist',
+    ],
   },
   {
     slug: 'property-tax-calculator',
@@ -61,7 +100,12 @@ export const CALCULATORS = [
     tag: '주택세금',
     icon: 'home',
     guide: '2027-july-property-tax',
-    posts: ['2027-july-property-tax', '2027-september-property-tax-second-half', '2027-housing-pension-safetrust'],
+    posts: [
+      '2027-july-property-tax',
+      '2027-september-property-tax-second-half',
+      '2027-housing-pension-safetrust',
+      '2027-october-audit-tax-watchlist',
+    ],
   },
   {
     slug: 'car-tax-calculator',
@@ -70,7 +114,12 @@ export const CALCULATORS = [
     tag: '자동차',
     icon: 'car',
     guide: '2027-car-tax-prepayment',
-    posts: ['2027-car-tax-prepayment', '2027-january-tax-calendar'],
+    posts: [
+      '2027-car-tax-prepayment',
+      '2027-january-tax-calendar',
+      '2027-january-changes',
+      '2027-registration-license-tax',
+    ],
   },
   {
     slug: 'electricity-bill',
@@ -94,6 +143,7 @@ export const CALCULATORS = [
     desc: '주행거리·전비·충전 단가로 월 충전비 시나리오를 비교합니다.',
     tag: '전기요금',
     icon: 'bolt',
+    posts: ['2027-car-tax-prepayment', '2027-october-audit-tax-watchlist'],
   },
   {
     slug: 'dcc-calculator',
@@ -102,7 +152,12 @@ export const CALCULATORS = [
     tag: '카드',
     icon: 'card',
     guide: '2027-lunar-new-year-overseas-payment',
-    posts: ['2027-lunar-new-year-overseas-payment', '2027-june-fomc-exchange-rate', '2027-may-card-point-local-voucher'],
+    posts: [
+      '2027-lunar-new-year-overseas-payment',
+      '2027-june-fomc-exchange-rate',
+      '2027-january-tax-calendar',
+      '2027-january-changes',
+    ],
   },
 ];
 

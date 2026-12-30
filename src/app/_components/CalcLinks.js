@@ -48,3 +48,20 @@ export function PostCalculatorActions({ slug }) {
     </div>
   );
 }
+
+// 글 본문 아래 보조 링크 줄. 상단 '직접 계산하기'와 달리 연결된 계산기를 모두 보여 주고,
+// 관련 글 목록과 구분되도록 calc-action-row에 하단 변형만 더한다.
+export function PostCalculatorLinks({ slug }) {
+  const calcs = getCalculatorsForPost(slug);
+  if (!calcs.length) return null;
+  return (
+    <div className="calc-action-row calc-action-row--bottom" aria-label="이 글과 함께 쓰는 계산기">
+      <span className="calc-action-label">이 글과 함께 쓰는 계산기</span>
+      {calcs.map((calc) => (
+        <Link key={calc.slug} className="calc-action-link" href={`/blog/${calc.slug}`}>
+          {calc.name}
+        </Link>
+      ))}
+    </div>
+  );
+}
