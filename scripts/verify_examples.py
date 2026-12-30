@@ -394,6 +394,12 @@ EXPECT = {
         "2,500,000원", "3,750,000원", "4,250,000원", "5,000,000원", "15,600,000원",
         "20,600,000원", "7,200,000원", "31,200,000원", "2,389억 원",
     ],
+    "2027-seollal-local-subsidy": [
+        "1,200,000원", "800,000원", "600,000원", "500,000원", "100,000원", "400,000원",
+        "200,000원", "26일", "40일", "19일", "61일", "141일", "10개", "46,870명", "41,000명",
+        "9,500,000,000원", "178,000명", "300,000원 × 4명", "53,400,000,000원",
+        "9,374,000,000원", "8,200,000,000원", "100,000원 × 95,000명", "200,000원 × 3명",
+    ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
         "96,000원", "120,000원", "20,000원", "5,000원", "25,000원", "30,000원", "27,000원", "3,000원",
@@ -1056,7 +1062,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -5967,6 +5973,142 @@ check((date(2026, 12, 30).weekday(), date(2027, 1, 1).weekday(), date(2027, 1, 2
       "2027-child-benefit-first-1000man: 시행·일정 요일 검산 불일치")
 if not errors:
     print(f"- 2027년 아이맞이지원금과 아동기본수당(1월생 소급·7월 시행·1월 21일 자동지급) 총정리(2026-12-30 발행): 섹션 15개, 표 {cb_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {cb_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
+sl_raw = pages.get("2027-seollal-local-subsidy", "")
+sl_art = re.search(r"<article[^>]*>(.*?)</article>", sl_raw, re.S)
+sl_body = sl_art.group(1) if sl_art else ""
+sl_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", sl_body)))
+sl_desc_m = re.search(r'<meta name="description" content="(.*?)"', sl_raw, re.S)
+sl_desc = html.unescape(sl_desc_m.group(1)) if sl_desc_m else ""
+check("2027년 설 지자체 민생지원금, 정읍 30만 원 등 6개 지역 공고 현황" in sl_text,
+      "2027-seollal-local-subsidy: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in sl_text,
+      "2027-seollal-local-subsidy: 수정일 2026-12-30 없음")
+check(len(sl_desc) <= 160 and all(t in sl_desc for t in ["전국민 지급이 아닙니다", "정읍 30만 원", "기장 30만 원", "무안 10만 원", "1월 11일~2월 5일"]),
+      "2027-seollal-local-subsidy: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+SL_HEADINGS = [
+    "2027년 설 지자체 민생지원금은 전국민 지급이 아니다",
+    "지급이 공고된 6개 지역의 금액과 신청 기간을 한눈에 비교한다",
+    "정읍시는 1인 30만 원을 1월 11일부터 4주간 신청받는다",
+    "정읍시 첫 주는 출생연도 끝자리 5부제로 나누어 받는다",
+    "장성군과 성주군도 첫 주에 요일제를 두지만 끝자리 배정이 다르다",
+    "성주군은 1월 7일 기준 거주자에게 20만 원을 지급한다",
+    "장성군은 1월 1일 기준 거주자에게 20만 원을 선불카드로 준다",
+    "횡성군은 20만 원을 1월에 지급하기로 했고 세부 일정은 아직 나오지 않았다",
+    "기장군은 30만 원을 2월 1일부터 4월 2일까지 신청받는다",
+    "무안군은 10만 원을 12월 말에 마을 방문으로 지급했고 미수령자는 1월에 신청한다",
+    "의령군과 당진시는 예산만 통과됐고 신청 공고는 아직이다",
+    "신청 전에 기준일과 주민등록, 준비물을 먼저 확인한다",
+    "지급 수단과 사용 기한이 지역마다 달라 같은 30만 원도 쓰는 기간이 다르다",
+    "지역별 문의처와 새 공고를 확인하는 경로를 정해 둔다",
+    "확인된 사실과 확인이 필요한 항목을 나눈다",
+]
+sl_pos = [sl_text.find(h) for h in SL_HEADINGS]
+check(all(p >= 0 for p in sl_pos) and sl_pos == sorted(sl_pos) and len(set(sl_pos)) == len(SL_HEADINGS),
+      "2027-seollal-local-subsidy: 섹션 15개 제목 또는 순서 확인 실패")
+sl_body_pos = []
+for h in SL_HEADINGS:
+    p1 = sl_text.find(h)
+    p2 = sl_text.find(h, p1 + 1)
+    sl_body_pos.append(p2 if p2 > 0 else p1)
+sl_faq_pos = sl_text.find("2027년 설 지자체 민생지원금에 자주 나오는 질문")
+sl_rel_pos = sl_text.find("설 연휴와 2027년 1월 제도를 함께 보면 좋은 글")
+sl_work_pos = sl_text.find("가정에 따른 계산으로 본 가구별 수령액과 신청 기간 일수")
+check(sl_work_pos > sl_body_pos[-1] and sl_faq_pos > sl_work_pos and sl_rel_pos > sl_faq_pos,
+      "2027-seollal-local-subsidy: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "전국민 지급이 아니다", "1월 1일부터 10일 사이", "지자체 민생지원금", "정읍시", "기장군",
+    "성주군", "장성군", "횡성군", "무안군", "의령군", "당진시", "강릉시",
+    "30만 원", "20만 원", "10만 원", "17만 원", "68만 원", "80만 원",
+    "1월 11일", "2월 5일", "5월 31일", "9월 30일", "6월 30일", "1월 4일", "1월 29일",
+    "2월 1일", "4월 2일", "1월 18일", "2월 19일", "1월 15일", "1월 18일부터 22일까지", "1월 25일",
+    "2026년 12월 31일", "2027년 1월 1일", "2027년 1월 7일", "2026년 12월 3일", "2026년 12월 18일",
+    "063-539-6762", "5부제", "요일제", "무기명 선불카드", "정읍사랑상품권", "성주사랑카드",
+    "장성사랑상품권", "횡성사랑상품권", "무안사랑상품권", "농협 선불카드", "지류형",
+    "위임동의", "제2026-1472호", "8,459억 원", "534억 원", "93억 7,400만 원", "82억여 원",
+    "53억 원", "297억 5,712만 원", "524억 2,080만 원", "4만 1천 명", "4만 6천 명",
+    "9만 5천 명", "17만 8천 명", "93억", "확인일 2026-12-30", "발표 전", "확인 필요", "미확인",
+    "가정에 따른 계산",
+]:
+    check(token in sl_text, f"2027-seollal-local-subsidy: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in sl_text for i in range(1, 10)) and sl_body.count('class="faq-item"') == 9,
+      "2027-seollal-local-subsidy: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 설 민생지원금은 전국민이 받나요?",
+    "Q2. 정읍시 민생지원금은 얼마이고 언제 신청하나요?",
+    "Q3. 정읍시 첫 주 5부제는 어떻게 계산하나요?",
+    "Q4. 2027년 1월에 이사하면 받을 수 있나요?",
+    "Q5. 대리 신청은 누가 할 수 있나요?",
+    "Q6. 선불카드는 어디서 쓰고 남은 금액은 돌려받을 수 있나요?",
+    "Q7. 횡성군과 기장군은 언제 신청하나요?",
+    "Q8. 의령군과 당진시는 2027년 설에 받을 수 있나요?",
+    "Q9. 1월 1일부터 10일 사이 새 공고가 나오면 어디서 확인하나요?",
+]:
+    check(q in sl_text, f"2027-seollal-local-subsidy: FAQ 문항 '{q}' 없음")
+sl_rel_block = sl_raw.split("설 연휴와 2027년 1월 제도를 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(sl_rel_block.count('class="rel-card"') == 6,
+      "2027-seollal-local-subsidy: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-changes",
+             "/blog/2027-seollal-holiday-pay",
+             "/blog/2027-seollal-bank-atm",
+             "/blog/2027-lunar-new-year-overseas-payment",
+             "/blog/2027-median-income-livelihood",
+             "/blog/2027-child-benefit-first-1000man"]:
+    check(f'href="{link}"' in sl_rel_block,
+          f"2027-seollal-local-subsidy: 관련 글 링크 {link} 없음")
+check("/images/2027-seollal-local-subsidy-hero.webp" in sl_raw
+      and "/images/og-2027-seollal-local-subsidy.png" in sl_raw,
+      "2027-seollal-local-subsidy: 히어로·OG 이미지 경로 없음")
+for anchor_link in ['href="/blog/2027-january-changes">2027년 달라지는 것 총정리</a>',
+                    'href="/blog/2027-median-income-livelihood">2027년 기준 중위소득과 생계급여</a>',
+                    'href="/blog/2027-seollal-bank-atm">2027년 설 연휴 은행과 ATM</a>']:
+    check(anchor_link in sl_body, f"2027-seollal-local-subsidy: 본문 내부링크 {anchor_link} 없음")
+sl_sources = html.unescape(sl_raw)
+for source in ["jeongeupnews&logNo=224520010497", "dataSid=1424287", "idx=15208346", "idx=35354",
+               "posts/115564265", "1499174932405886", "AKR20261209094000053", "224524868082",
+               "AKR20261221038000062", "AKR20261218107400062", "dataSid=251868",
+               "AKR20261125133900051", "AKR20261210164200052", "idxno=880080"]:
+    check(source in sl_sources, f"2027-seollal-local-subsidy: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in sl_sources,
+      "2027-seollal-local-subsidy: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in sl_text, f"2027-seollal-local-subsidy: 금지 표현 '{bad}' 있음")
+check("발표 전" in sl_text and "미확인" in sl_text and "확인 필요" in sl_text,
+      "2027-seollal-local-subsidy: 발표 전·미확인·확인 필요 표시 부족")
+sl_chars = len(re.sub(r"\s", "", sl_text.split("설 연휴와 2027년 1월 제도를 함께 보면 좋은 글", 1)[0]))
+check(sl_chars >= 13_000, f"2027-seollal-local-subsidy: 공백 제외 본문 {sl_chars:,}자로 13,000자 미만")
+check(sl_body.count('class="faq-item"') == 9 and sl_body.count("<h2") >= 10,
+      "2027-seollal-local-subsidy: 섹션·FAQ 구조 확인 실패")
+check(sl_body.count("<table") >= 4, "2027-seollal-local-subsidy: 표가 4개 미만")
+check((300_000 * 4, 200_000 * 4, 200_000 * 3, 100_000 * 5, 300_000 - 200_000,
+       100_000 * 4, 300_000 - 100_000, 200_000 * 4, 5 * 2,
+       9_374_000_000 // 200_000, 8_200_000_000 // 200_000, 53_400_000_000 // 300_000,
+       100_000 * 95_000) ==
+      (1_200_000, 800_000, 600_000, 500_000, 100_000, 400_000, 200_000, 800_000, 10,
+       46_870, 41_000, 178_000, 9_500_000_000),
+      "2027-seollal-local-subsidy: 가구별 수령액·대상 인원 검산 불일치")
+check(((date(2027, 2, 5) - date(2027, 1, 11)).days + 1,
+       (date(2027, 2, 19) - date(2027, 1, 11)).days + 1,
+       (date(2027, 2, 5) - date(2027, 1, 18)).days + 1,
+       (date(2027, 4, 2) - date(2027, 2, 1)).days + 1,
+       (date(2027, 1, 29) - date(2027, 1, 4)).days + 1,
+       (date(2027, 5, 31) - date(2027, 1, 11)).days + 1,
+       (date(2027, 6, 30) - date(2027, 1, 1)).days + 1,
+       (date(2027, 9, 30) - date(2027, 2, 1)).days + 1) ==
+      (26, 40, 19, 61, 26, 141, 181, 242),
+      "2027-seollal-local-subsidy: 신청·사용 기간 일수 검산 불일치")
+check((date(2027, 1, 11).weekday(), date(2027, 1, 15).weekday(), date(2027, 1, 18).weekday(),
+       date(2027, 1, 22).weekday(), date(2027, 1, 25).weekday(), date(2027, 2, 1).weekday(),
+       date(2027, 2, 5).weekday(), date(2027, 2, 19).weekday(), date(2027, 4, 2).weekday(),
+       date(2027, 5, 31).weekday(), date(2027, 6, 30).weekday(), date(2027, 9, 30).weekday(),
+       date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2027, 1, 7).weekday(),
+       date(2026, 12, 18).weekday(), date(2026, 12, 3).weekday(), date(2027, 1, 4).weekday(),
+       date(2027, 1, 29).weekday()) ==
+      (0, 4, 0, 4, 0, 0, 4, 4, 4, 0, 2, 3, 3, 4, 3, 4, 3, 0, 4),
+      "2027-seollal-local-subsidy: 신청·기준일 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 설 지자체 민생지원금(정읍 30만 원 등 6개 지역, 2026-12-30 발행): 섹션 15개, 표 {sl_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {sl_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
