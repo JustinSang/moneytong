@@ -22,7 +22,7 @@ import MetaText from './MetaText';
 import AdSlot from './AdSlot';
 import ReadingProgress from './ReadingProgress';
 import Breadcrumb, { breadcrumbSchema as buildBreadcrumbSchema } from './Breadcrumb';
-import { CalculatorGuideCard, PostCalculatorActions } from './CalcLinks';
+import { CalculatorGuideCard, PostCalculatorActions, PostCalculatorLinks } from './CalcLinks';
 import { getPrimaryTopic } from '../_data/topics';
 import { Fragment } from 'react';
 
@@ -545,6 +545,7 @@ export default function GroundedArticle({ model }) {
           </section>
         )}
 
+        <PostCalculatorLinks slug={m.slug} />
         {m.related && (
           <section>
             <h2>{m.related.heading || '함께 보면 좋은 글'}</h2>
