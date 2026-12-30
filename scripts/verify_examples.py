@@ -6,7 +6,7 @@
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
@@ -284,6 +284,10 @@ EXPECT = {
     "2027-pension-savings-irp-isa-comparison": [
         "1,350,000원", "135,000원", "1,485,000원", "800,000원", "123,200원", "0원",
         "2,400,000원", "39,600원", "330,000원", "369,600원", "1,361,800원", "1,663,200원",
+    ],
+    "2027-gift-tax-exemption-limit": [
+        "120,000,000원", "50,000,000원", "70,000,000원", "7,000,000원", "210,000원", "6,790,000원",
+        "30,000,000원", "80,000,000원", "3,000,000원", "90,000원", "2,910,000원",
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -947,7 +951,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -6807,6 +6811,141 @@ check(round(350000 / 365, 2) == 958.9 and round(350000 / 366, 2) == 956.28
       and 27808 - 27732 == 76
       and round(350000 * 0.154) == 53900 and 350000 - 53900 == 296100,
       "2028-february-finance-calendar: 이자 일수 계산 예시 검산 불일치")
+# ---------- 2026-12-30 신규 글: 2027년 증여세 면제 한도 ----------
+gt_raw = pages.get("2027-gift-tax-exemption-limit", "")
+gt_art = re.search(r"<article[^>]*>(.*?)</article>", gt_raw, re.S)
+gt_body = gt_art.group(1) if gt_art else ""
+gt_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", gt_body)))
+gt_desc_m = re.search(r'<meta name="description" content="(.*?)"', gt_raw, re.S)
+gt_desc = html.unescape(gt_desc_m.group(1)) if gt_desc_m else ""
+check("2027년 증여세 면제 한도: 성인 자녀 5,000만 원, 미성년 2,000만 원, 10년 합산" in gt_text,
+      "2027-gift-tax-exemption-limit: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in gt_text,
+      "2027-gift-tax-exemption-limit: 수정일 2026-12-30 없음")
+check(len(gt_desc) <= 160 and all(t in gt_desc for t in ["2027년 증여세 면제 한도", "성인 자녀 5,000만 원", "미성년 자녀 2,000만 원", "10년 합산"]),
+      "2027-gift-tax-exemption-limit: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+GT_HEADINGS = [
+    "1. 2027년 증여세 면제 한도, 2026년과 달라진 것이 있나",
+    "2. 증여재산공제 한도 비교: 배우자 6억 원, 성인 자녀 5,000만 원, 미성년 자녀 2,000만 원",
+    "3. 10년 합산 규칙: 공제 한도는 수증자 기준, 과세가액 가산은 증여자 기준",
+    "4. 혼인·출산 증여재산 공제: 각 1억 원이지만 합쳐 1억 원입니다",
+    "5. 증여세율과 신고세액공제 3%: 1억 원 이하 10%부터",
+    "6. 10년 주기 분할 증여 사례: 5,000만 원씩 나누면 세금이 얼마인가",
+    "7. 배우자 증여 6억 원: 조건과 10년 합산",
+    "8. 증여세 신고 기한: 증여받은 달의 말일부터 3개월",
+    "9. 미성년 자녀 2,000만 원: 증여세보다 금융소득과 관리가 먼저입니다",
+    "10. 표로 보는 증여세 계산 예시: 5,000만 원부터 2억 원까지",
+    "11. 흔히 헷갈리는 5가지: 부모 합쳐 5,000만 원, 혼인·출산 1억 원",
+    "12. 2027년에 달라지는 증여세 제도: 공제 한도는 그대로, 다른 조문은 바뀝니다",
+    "13. 마무리: 10년 단위 증여 계획을 세우는 순서",
+]
+gt_pos = [gt_text.find(h) for h in GT_HEADINGS]
+check(all(p >= 0 for p in gt_pos) and gt_pos == sorted(gt_pos) and len(set(gt_pos)) == len(GT_HEADINGS),
+      "2027-gift-tax-exemption-limit: 섹션 13개 제목 또는 순서 확인 실패")
+gt_body_pos = []
+for h in GT_HEADINGS:
+    p1 = gt_text.find(h)
+    p2 = gt_text.find(h, p1 + 1)
+    gt_body_pos.append(p2 if p2 > 0 else p1)
+gt_faq_pos = gt_text.find("증여세 면제 한도, 많이 묻는 9가지")
+gt_rel_pos = gt_text.find("증여세 면제 한도와 함께 보면 좋은 글")
+gt_work_pos = gt_text.find("가정: 성인 자녀에게 2027년 1억 2,000만 원을 증여하면")
+check(gt_faq_pos > gt_work_pos > gt_body_pos[-1] and gt_rel_pos > gt_faq_pos,
+      "2027-gift-tax-exemption-limit: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "성인 자녀", "5,000만 원", "미성년 자녀", "2,000만 원", "배우자 6억 원", "기타 친족",
+    "1,000만 원", "10년 합산", "혼인·출산", "법률 제22150호", "2026년 12월 22일",
+    "2027년 1월 1일", "제53조", "제53조의2", "제47조", "제58조", "제69조", "제68조",
+    "3%", "3개월", "신고세액공제", "증여세율", "1억 원 이하 10%", "발표 전", "미확인",
+    "확인일 2026-12-30", "2026년 12월 29일", "소득세",
+    "6,790,000원", "2,910,000원", "120,000,000원", "80,000,000원", "70,000,000원",
+    "30,000,000원", "7,000,000원", "3,000,000원", "210,000원", "90,000원",
+    "485만 원", "970만 원", "194만 원", "1,940만 원", "679만 원", "291만 원", "97만 원",
+]:
+    check(token in gt_text, f"2027-gift-tax-exemption-limit: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in gt_text for i in range(1, 10)) and gt_body.count('class="faq-item"') == 9,
+      "2027-gift-tax-exemption-limit: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 증여세 면제 한도는 2026년과 같나요?",
+    "Q2. 성인 자녀에게 부모가 각각 5,000만 원씩 주면 면제되나요?",
+    "Q3. 10년이 지나면 공제 한도가 다시 생기나요?",
+    "Q4. 혼인 공제 1억 원과 출산 공제 1억 원을 합쳐 2억 원까지 받을 수 있나요?",
+    "Q5. 미성년 자녀에게 2,000만 원을 넘겨 증여하면 세금은 얼마인가요?",
+    "Q6. 증여세 신고는 언제까지 해야 하나요?",
+    "Q7. 신고세액공제 3%는 누구나 받을 수 있나요?",
+    "Q8. 미성년 자녀 명의 계좌의 이자와 배당은 어떻게 과세되나요?",
+    "Q9. 2027년에 증여세 공제 한도가 바뀔 예정인가요?",
+]:
+    check(q in gt_text, f"2027-gift-tax-exemption-limit: FAQ 문항 '{q}' 없음")
+gt_rel_block = gt_raw.split("증여세 면제 한도와 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(gt_rel_block.count('class="rel-card"') == 6,
+      "2027-gift-tax-exemption-limit: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-changes", "/blog/2027-income-tax-bracket-meal-allowance-proposal",
+             "/blog/2027-year-end-tax-changes", "/blog/2027-january-tax-calendar",
+             "/blog/2027-spring-dividend", "/blog/2027-pension-savings-irp-isa-comparison"]:
+    check(f'href="{link}"' in gt_rel_block, f"2027-gift-tax-exemption-limit: 관련 글 링크 {link} 없음")
+check("/images/2027-gift-tax-exemption-limit-hero.webp" in gt_raw and "/images/og-2027-gift-tax-exemption-limit.png" in gt_raw,
+      "2027-gift-tax-exemption-limit: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-january-changes", "/blog/2027-income-tax-bracket-meal-allowance-proposal", "/blog/2027-january-tax-calendar"]:
+    check(f'href="{link}"' in gt_body, f"2027-gift-tax-exemption-limit: 본문 내부링크 {link} 없음")
+gt_sources = html.unescape(gt_raw)
+for source in [
+    "nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6532", "mi=2340", "mi=2342", "mi=6533",
+    "lsId=001561", "joNo=005300000", "joNo=005302000", "joNo=004700000", "joNo=005800000",
+    "joNo=005500000", "lsRvsDocListP.do", "lsId=001565",
+    "korea.kr/news/policyNewsView.do?newsId=148978926", "hometax.go.kr",
+]:
+    check(source in gt_sources, f"2027-gift-tax-exemption-limit: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in gt_sources,
+      "2027-gift-tax-exemption-limit: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in gt_text, f"2027-gift-tax-exemption-limit: 금지 표현 '{bad}' 있음")
+check("발표 전" in gt_text and "미확인" in gt_text,
+      "2027-gift-tax-exemption-limit: 발표 전·미확인 표시 부족")
+gt_chars = len(re.sub(r"\s", "", gt_text.split("증여세 면제 한도와 함께 보면 좋은 글", 1)[0]))
+check(gt_chars >= 13_000, f"2027-gift-tax-exemption-limit: 공백 제외 본문 {gt_chars:,}자로 13,000자 미만")
+check((120_000_000 - 50_000_000 == 70_000_000 and 70_000_000 * 10 // 100 == 7_000_000
+       and 7_000_000 * 3 // 100 == 210_000 and 7_000_000 - 210_000 == 6_790_000
+       and 30_000_000 + 50_000_000 == 80_000_000 and 80_000_000 - 50_000_000 == 30_000_000
+       and 30_000_000 * 10 // 100 == 3_000_000 and 3_000_000 * 3 // 100 == 90_000
+       and 3_000_000 - 90_000 == 2_910_000
+       and 100_000_000 - 50_000_000 == 50_000_000 and 50_000_000 * 10 // 100 == 5_000_000
+       and 5_000_000 * 3 // 100 == 150_000 and 5_000_000 - 150_000 == 4_850_000
+       and 150_000_000 - 50_000_000 == 100_000_000 and 100_000_000 * 10 // 100 == 10_000_000
+       and 10_000_000 * 3 // 100 == 300_000 and 10_000_000 - 300_000 == 9_700_000
+       and 200_000_000 - 50_000_000 == 150_000_000 and 150_000_000 * 20 // 100 - 10_000_000 == 20_000_000
+       and 20_000_000 * 3 // 100 == 600_000 and 20_000_000 - 600_000 == 19_400_000
+       and 30_000_000 - 20_000_000 == 10_000_000 and 10_000_000 * 10 // 100 == 1_000_000
+       and 1_000_000 * 3 // 100 == 30_000 and 1_000_000 - 30_000 == 970_000
+       and 700_000_000 - 600_000_000 == 100_000_000 and 100_000_000 * 10 // 100 == 10_000_000
+       and 10_000_000 * 3 // 100 == 300_000 and 10_000_000 - 300_000 == 9_700_000
+       and 60_000_000 - 50_000_000 == 10_000_000 and 10_000_000 * 10 // 100 == 1_000_000
+       and 1_000_000 * 3 // 100 == 30_000 and 1_000_000 - 30_000 == 970_000
+       and 70_000_000 - 50_000_000 == 20_000_000 and 20_000_000 * 10 // 100 == 2_000_000
+       and 2_000_000 * 3 // 100 == 60_000 and 2_000_000 - 60_000 == 1_940_000
+       and 150_000_000 - 150_000_000 == 0
+       and 200_000_000 - 150_000_000 == 50_000_000 and 50_000_000 * 10 // 100 == 5_000_000
+       and 5_000_000 * 3 // 100 == 150_000 and 5_000_000 - 150_000 == 4_850_000
+       and 30_000_000 + 50_000_000 == 80_000_000 and 3_000_000 + 5_000_000 == 8_000_000
+       and 8_000_000 - 5_000_000 == 3_000_000 and 3_000_000 * 10 // 100 == 300_000
+       and 300_000 * 3 // 100 == 9_000 and 300_000 - 9_000 == 291_000
+       and 3_000_000 + 3_000_000 == 6_000_000 and 6_000_000 - 5_000_000 == 1_000_000
+       and 1_000_000 * 10 // 100 == 100_000 and 100_000 * 3 // 100 == 3_000
+       and 100_000 - 3_000 == 97_000
+       and 5_000_000 + 5_000_000 == 10_000_000 and 10_000_000 - 5_000_000 == 5_000_000
+       and 5_000_000 * 10 // 100 == 500_000 and 500_000 * 3 // 100 == 15_000
+       and 500_000 - 15_000 == 485_000
+       and 2_000_000 + 5_000_000 == 7_000_000 and 7_000_000 - 5_000_000 == 2_000_000
+       and 2_000_000 * 10 // 100 == 200_000 and 200_000 * 3 // 100 == 6_000
+       and 200_000 - 6_000 == 194_000),
+      "2027-gift-tax-exemption-limit: 증여세 계산 예시 검산 불일치")
+check((date(2027, 4, 30).weekday(), date(2027, 5, 31).weekday(), date(2027, 6, 30).weekday(),
+       date(2027, 9, 30).weekday(), date(2027, 12, 31).weekday(), date(2028, 3, 31).weekday(),
+       date(2027, 1, 1).weekday(), date(2026, 12, 22).weekday(), date(2026, 12, 30).weekday()) == (4, 0, 2, 3, 4, 4, 4, 1, 2),
+      "2027-gift-tax-exemption-limit: 신고기한·공포일·확인일 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 증여세 면제 한도(2026-12-30 발행): 섹션 13개, FAQ 9문항, 관련 글 6개, 본문 {gt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
 if not errors:
     print(f"- 2028년 2월 금융 일정(2026-12-30 보강): 새 섹션 5개(2028년 FOMC 일정, 2028년 금통위 일정, 기준금리 3.25% 이후 결정문과 의사록, 2028년 2월 지표와 실생활 금융 일정, 12월 29일 세제 발표안과 ISA, IRP), FAQ 9문항, 관련 글 6개, 본문 {fc_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 
