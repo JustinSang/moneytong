@@ -19,6 +19,9 @@ import SeriesRelated from './SeriesRelated';
 import EmbedCodeBox from './EmbedCodeBox';
 import { stripEmoji } from './Icon';
 import MetaText from './MetaText';
+import AdSlot from './AdSlot';
+import ReadingProgress from './ReadingProgress';
+import { Fragment } from 'react';
 
 // 고정된 글 데이터의 안전한 링크만 변환한다. 다른 HTML은 실행하지 않는다.
 function LinkedText({ text }) {
@@ -232,6 +235,24 @@ function estimateReadingTime(model) {
   return Math.max(3, Math.ceil(charCount / 500));
 }
 
+// 계산기 비주얼이 들어간 섹션인지 확인한다. 광고를 계산기 위젯·입력·결과 근처에 두지 않기 위한 가드.
+function hasCalcVisual(sec) {
+  return Boolean(sec && sec.visual && /[Cc]alc$/.test(sec.visual.type));
+}
+
+// 본문 중간 광고 위치: 계산기 비주얼이 아닌 H2 섹션 두 개가 지난 뒤의 섹션 인덱스.
+// 뒤에 이어지는 섹션이 없으면 광고를 넣지 않는다(-1).
+function midAdAfterIndex(sections) {
+  const list = sections || [];
+  let seen = 0;
+  for (let i = 0; i < list.length - 1; i += 1) {
+    if (hasCalcVisual(list[i])) continue;
+    seen += 1;
+    if (seen === 2) return i;
+  }
+  return -1;
+}
+
 // 자동 목차 생성 (가이드형 글에만 표시)
 function TableOfContents({ sections }) {
   if (!sections || sections.length < 3) return null;
@@ -255,7 +276,7 @@ function PostMetaRow({ m, readMin }) {
       <span className="reading-time">읽기 {readMin}분</span>
       {m.lastModified && <span className="last-updated">최종 업데이트: {m.lastModified}</span>}
       <span className="editorial-byline">
-        머니통 편집팀 <a href="/editorial-policy">편집 원칙</a>
+        머니통 편집팀 작성·검수 <a href="/editorial-policy">편집 원칙</a> · <a href="/how-we-make-money">수익 구조</a>
       </span>
     </div>
   );
@@ -266,6 +287,9 @@ function CalculatorLayout({ m, readMin }) {
   // 계산기가 들어있는 섹션을 찾아 분리
   const calcSections = (m.sections || []).filter(s => s.visual && /[Cc]alc$/.test(s.visual.type));
   const textSections = (m.sections || []).filter(s => !s.visual || !/[Cc]alc$/.test(s.visual.type));
+  // 계산기형은 계산기 위젯이 글 최상단에 있어 도입부 광고를 두지 않고,
+  // 설명 섹션 두 개가 지난 뒤와 FAQ 앞에만 슬롯을 둔다.
+  const textMidIdx = midAdAfterIndex(textSections);
 
   return (
     <>
@@ -302,12 +326,15 @@ function CalculatorLayout({ m, readMin }) {
 
       {/* 설명 섹션 */}
       {textSections.map((sec, i) => (
-        <section key={`text-${i}`} id={`section-${i}`}>
-          <h2>{sec.h2}</h2>
-          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
-          <Visual visual={sec.visual} />
-          {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
-        </section>
+        <Fragment key={`text-${i}`}>
+          <section id={`section-${i}`}>
+            <h2>{sec.h2}</h2>
+            {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
+            <Visual visual={sec.visual} />
+            {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
+          </section>
+          {i === textMidIdx && <AdSlot position="mid" />}
+        </Fragment>
       ))}
     </>
   );
@@ -315,6 +342,31 @@ function CalculatorLayout({ m, readMin }) {
 
 // 가이드형 글: 목차 + 풍부한 본문 구조
 function GuideLayout({ m, readMin }) {
+  const sections = m.sections || [];
+  const hasToc = sections.length >= 3;
+  const midIdx = midAdAfterIndex(sections);
+  const body = (
+    <>
+      {m.podcast && <PodcastPlayer {...m.podcast} />}
+
+      {m.cardnews && <Visual visual={{ type: 'cardnews', ...m.cardnews }} />}
+
+      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
+
+      {sections.map((sec, i) => (
+        <Fragment key={i}>
+          <section id={`section-${i}`}>
+            <h2>{sec.h2}</h2>
+            {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
+            <Visual visual={sec.visual} />
+            {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
+          </section>
+          {i === midIdx && <AdSlot position="mid" />}
+        </Fragment>
+      ))}
+    </>
+  );
+
   return (
     <>
       <h1>{m.title}</h1>
@@ -336,28 +388,26 @@ function GuideLayout({ m, readMin }) {
 
       {m.summary && <Visual visual={{ type: 'summary', ...m.summary }} />}
 
-      <TableOfContents sections={m.sections} />
+      {/* 도입부 요약 뒤 광고 슬롯(기본 꺼짐) */}
+      <AdSlot position="top" />
 
-      {m.podcast && <PodcastPlayer {...m.podcast} />}
-
-      {m.cardnews && <Visual visual={{ type: 'cardnews', ...m.cardnews }} />}
-
-      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
-
-      {(m.sections || []).map((sec, i) => (
-        <section key={i} id={`section-${i}`}>
-          <h2>{sec.h2}</h2>
-          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
-          <Visual visual={sec.visual} />
-          {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
-        </section>
-      ))}
+      {hasToc ? (
+        <div className="guide-layout">
+          <TableOfContents sections={sections} />
+          <div className="guide-main">{body}</div>
+        </div>
+      ) : (
+        body
+      )}
     </>
   );
 }
 
 // 비교형 글: 비교 테이블/카드를 강조, 히어로 없이 깔끔한 구조
 function ComparisonLayout({ m, readMin }) {
+  const sections = m.sections || [];
+  const midIdx = midAdAfterIndex(sections);
+
   return (
     <>
       <h1>{m.title}</h1>
@@ -367,6 +417,9 @@ function ComparisonLayout({ m, readMin }) {
 
       {m.summary && <Visual visual={{ type: 'summary', ...m.summary }} />}
 
+      {/* 도입부 요약 뒤 광고 슬롯(기본 꺼짐) */}
+      <AdSlot position="top" />
+
       {m.heroImage && (
         <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" fetchPriority="high" decoding="async" />
       )}
@@ -375,13 +428,16 @@ function ComparisonLayout({ m, readMin }) {
 
       {m.podcast && <PodcastPlayer {...m.podcast} />}
 
-      {(m.sections || []).map((sec, i) => (
-        <section key={i} id={`section-${i}`}>
-          <h2>{sec.h2}</h2>
-          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
-          <Visual visual={sec.visual} />
-          {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
-        </section>
+      {sections.map((sec, i) => (
+        <Fragment key={i}>
+          <section id={`section-${i}`}>
+            <h2>{sec.h2}</h2>
+            {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
+            <Visual visual={sec.visual} />
+            {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
+          </section>
+          {i === midIdx && <AdSlot position="mid" />}
+        </Fragment>
       ))}
     </>
   );
@@ -442,6 +498,7 @@ export default function GroundedArticle({ model }) {
 
   return (
     <>
+      <ReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       {faqSchema && (
@@ -455,6 +512,9 @@ export default function GroundedArticle({ model }) {
 
         {/* 공통 하단 영역: FAQ, 관련글, 브릿지, 바이라인 */}
         {m.workedExample && <WorkedExample ex={m.workedExample} />}
+
+        {/* FAQ 앞 광고 슬롯(기본 꺼짐) */}
+        <AdSlot position="end" />
 
         {m.faq && m.faq.length > 0 && (
           <section className="faq-section">

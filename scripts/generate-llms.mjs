@@ -250,6 +250,7 @@ const TRUST_PAGES = [
   { path: '/about', note: '운영 주체(유니블솔루션), 다루는 주제, 공식 출처 우선 원칙.' },
   { path: '/editorial-policy', note: '공식 자료 확인, 기준일 표시, AI 보조 사용 범위, 정정 절차.' },
   { path: '/corrections', note: '오류 신고 방법과 수정 기록.' },
+  { path: '/how-we-make-money', note: '현재 수익원(디스플레이 광고), 광고와 편집의 분리, 제휴 링크 표기, 정정 절차.' },
   { path: '/contact', note: '문의·오류 신고 연락처: support@moneytong.com.' },
 ];
 
