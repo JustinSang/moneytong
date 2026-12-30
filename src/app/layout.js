@@ -1,8 +1,19 @@
 import "./globals.css";
 import Link from "next/link";
 import Script from "next/script";
+import localFont from "next/font/local";
 import SiteNav from "./_components/SiteNav";
 import { TOPICS } from "./_data/topics";
+
+// 본문용 한글 웹폰트(Pretendard 가변) — 시스템 폰트 낙차를 없애고 자간·굵기를 일정하게 유지한다.
+const pretendard = localFont({
+  src: "./fonts/PretendardVariable.woff2",
+  weight: "45 920",
+  display: "swap",
+  variable: "--font-pretendard",
+  fallback: ["Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "sans-serif"],
+  adjustFontFallback: false,
+});
 
 export const metadata = {
   metadataBase: new URL("https://moneytong.com"),
@@ -23,7 +34,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko" suppressHydrationWarning className={pretendard.variable}>
       <body>
         <Script id="mt-theme-init" strategy="beforeInteractive">
           {"(function(){try{var t=localStorage.getItem('mt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"}
