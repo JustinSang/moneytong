@@ -428,6 +428,14 @@ EXPECT = {
         "20,000원", "40,820원", "57,760원", "164,940원", "162,317원", "16.7%",
         "100㎥ × 42.7MJ/㎥", "4,270MJ × 22.5268원", "148,000원 − 107,180원",
     ],
+    "2027-ev-subsidy-tax": [
+        "150만 원", "354만 5,000원", "304만 5,000원", "50만 원", "200만 원", "426만 원",
+        "376만 원", "250만 원", "497만 5,000원", "121만 5,000원", "300만 원", "569만 원",
+        "193만 원", "280만 원", "140만 원", "190만 원", "33.9%",
+        "3,000만 원 × 5%", "4,000만 원 × 7%", "193만 원 ÷ 569만 원",
+        "354만 5,000원 − 304만 5,000원", "497만 5,000원 − 376만 원",
+        "150만 원 + 45만 원 + 19만 5,000원 + 140만 원",
+    ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
         "96,000원", "120,000원", "20,000원", "5,000원", "25,000원", "30,000원", "27,000원", "3,000원",
@@ -1090,7 +1098,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening", "2027-national-employment-support", "2027-fuel-tax-cut-end", "2027-january-gas-heating-bill", "2027-benefit-auto-payment")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening", "2027-national-employment-support", "2027-fuel-tax-cut-end", "2027-january-gas-heating-bill", "2027-benefit-auto-payment", "2027-ev-subsidy-tax")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -6540,6 +6548,153 @@ check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2026, 12, 
       "2027-january-gas-heating-bill: 주요 날짜 요일 검산 불일치")
 if not errors:
     print(f"- 2027년 1월 도시가스·난방비 요금과 감면·캐시백(2026-12-31 발행): 섹션 14개, 표 {gh_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {gh_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
+
+ev_raw = pages.get("2027-ev-subsidy-tax", "")
+ev_art = re.search(r"<article[^>]*>(.*?)</article>", ev_raw, re.S)
+ev_body = ev_art.group(1) if ev_art else ""
+ev_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ev_body)))
+ev_title_m = re.search(r"<title>(.*?)</title>", ev_raw, re.S)
+ev_title = html.unescape(ev_title_m.group(1)) if ev_title_m else ""
+check("2027년 전기차 보조금 43만 대, 취득세 90만 원과 개소세 200만 원" in ev_text,
+      "2027-ev-subsidy-tax: 제목 확인 실패")
+check(ev_title.endswith(" | 머니통") and len(ev_title) <= 60,
+      f"2027-ev-subsidy-tax: 메타 제목 60자 이내 또는 ' | 머니통' 접미 확인 실패({len(ev_title)}자)")
+check("최종 업데이트: 2026-12-31" in ev_text,
+      "2027-ev-subsidy-tax: 수정일 2026-12-31 없음")
+ev_desc_m = re.search(r'<meta name="description" content="(.*?)"', ev_raw, re.S)
+ev_desc = html.unescape(ev_desc_m.group(1)) if ev_desc_m else ""
+check(len(ev_desc) <= 160
+      and all(t in ev_desc for t in ["2조 1,403억 원", "43만 대", "200만 원", "90만 원", "376만 원"]),
+      "2027-ev-subsidy-tax: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+EV_HEADINGS = [
+    "2027년 전기차 보조금 예산은 2조 1,403억 원이고 물량은 43만 대다",
+    "서울에서 5,000만 원 전기차를 2026년에 사면 보조금과 세금 감면을 합쳐 1,381만 원이다",
+    "개별소비세 감면 한도는 2027년 200만 원, 2028년 100만 원이고 2029년에는 사라진다",
+    "전기차 취득세 감면은 공포되면 90만 원이고 공포되지 않으면 2027년에 0원이다",
+    "차량 가격별로 세제 감면은 3,000만 원 차에서 50만 원, 6,000만 원 차에서 193만 원 줄어든다",
+    "취득세는 차를 인도받은 날, 개별소비세는 공장에서 반출된 날이 기준이다",
+    "하이브리드차와 플러그인하이브리드차는 2026년 12월 31일 반출분을 끝으로 개별소비세 감면이 끝난다",
+    "2027년 보조금 가격 기준 5,000만 원과 8,000만 원은 아직 예고 단계다",
+    "국비와 지자체 보조금은 따로 정해지고 서울은 2026년에 2만 2,526대를 배정했다",
+    "전환지원금 18만 6,820대와 고속도로 통행료 20% 할인도 함께 줄어든다",
+    "업무처리지침은 1월 중순에 나오고 지자체 공고는 그 뒤 3주 안에 이어진다",
+    "2027년 1월에 살까, 2026년 12월에 살까",
+    "보조금과 감면은 무공해차 통합누리집과 지자체 공고, 법령 원문에서 확인한다",
+    "확인된 사실과 1월에 다시 볼 항목을 나눈다",
+]
+ev_pos = [ev_text.find(h) for h in EV_HEADINGS]
+check(all(p >= 0 for p in ev_pos) and ev_pos == sorted(ev_pos) and len(set(ev_pos)) == len(EV_HEADINGS),
+      "2027-ev-subsidy-tax: 섹션 14개 제목 또는 순서 확인 실패")
+ev_body_pos = []
+for h in EV_HEADINGS:
+    p1 = ev_text.find(h)
+    p2 = ev_text.find(h, p1 + 1)
+    ev_body_pos.append(p2 if p2 > 0 else p1)
+ev_faq_pos = ev_text.find("2027년 전기차 보조금과 세금에 자주 나오는 질문")
+ev_rel_pos = ev_text.find("전기차를 사기 전에 함께 보면 좋은 글")
+ev_work_pos = ev_text.find("차량 가격별 전기차 세제 감면을 2026년과 2027년으로 계산한 표")
+check(ev_work_pos > ev_body_pos[-1] and ev_faq_pos > ev_work_pos and ev_rel_pos > ev_faq_pos,
+      "2027-ev-subsidy-tax: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "2조 1,403억 원", "1조 7,614억 원", "21.5%", "3,789억 원", "15.8%", "3,440억 원", "25조 1,986억 원",
+    "43만 대", "13만 대", "36만 8,160대", "4,500대", "6만 1,000대", "200대", "2만 대", "43만 3,860대",
+    "29만 9,640대", "300만 원", "7,000만 원", "800만 원", "115만 원", "18만 6,820대", "5.3%",
+    "23만 5,867대", "22만 919대", "35만 대", "50만 대", "5,500만 원", "1조 5,953억 7,000만 원",
+    "580만 원", "174만 원", "754만 원", "130만 원", "1,381만 5,000원", "305만 5,000원", "1,076만 원",
+    "497만 5,000원", "569만 원", "376만 원", "286만 원", "193만 원", "121만 5,000원", "304만 5,000원",
+    "354만 5,000원", "214만 5,000원", "429만 원", "286만 원", "200만 원", "100만 원", "150만 원",
+    "250만 원", "90만 원", "140만 원", "70만 원", "0원", "280만 원", "190만 원", "231명",
+    "2026년 12월 22일", "법률 제22152호", "제22152호", "2028년 12월 31일", "2029년 12월 31일",
+    "2026년 12월 29일", "2026년 12월 31일", "2027년 1월 1일", "12월 31일 오전 1시 15분",
+    "오후 5시", "7%", "5%", "30%", "10%", "60일", "100만 1,000원", "70만 원", "40만 원",
+    "163g", "235g", "188g", "14%", "5,300만 원", "8,500만 원", "5,000만 원", "8,000만 원",
+    "4,999만 원", "5,299만 원", "290만 원", "2만 2,526대", "2만 2,409대", "10,500대", "1,200대",
+    "840대", "158대", "21대", "1월 26일", "30일 이상", "689만 원", "260만 원", "1,004만 원",
+    "1,365만 원", "5,200만 원", "7,800만 원", "1억 원", "1억 4,950만 원", "1억 1,050만 원",
+    "3,900만 원", "20%", "300만 원", "500만 원", "50만 원", "40%", "50%", "1월 2일", "1월 13일",
+    "3주 이내", "2026년 4월", "28%", "목요일", "02-2133-3644", "1661-0970", "120",
+    "발표 전", "확인 필요", "미확인", "확인일 2026-12-31", "가정에 따른 계산",
+]:
+    check(token in ev_text, f"2027-ev-subsidy-tax: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in ev_text for i in range(1, 10)) and ev_body.count('class="faq-item"') == 9,
+      "2027-ev-subsidy-tax: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 전기차 보조금은 얼마인가요?",
+    "Q2. 2027년 전기차 취득세 감면은 90만 원인가요?",
+    "Q3. 2027년 개별소비세 감면은 얼마이고 언제 끝나나요?",
+    "Q4. 2027년에 전기차를 사면 세금이 얼마나 오르나요?",
+    "Q5. 2027년 1월에 살까요, 2026년 12월에 살까요?",
+    "Q6. 12월에 계약하고 1월에 출고하면 어느 기준인가요?",
+    "Q7. 2027년 전기차 보조금 가격 기준은 5,000만 원인가요?",
+    "Q8. 하이브리드차 개별소비세 감면은 끝났나요?",
+    "Q9. 2027년 전기차 보조금은 언제부터 신청할 수 있나요?",
+]:
+    check(q in ev_text, f"2027-ev-subsidy-tax: FAQ 문항 '{q}' 없음")
+ev_rel_block = ev_raw.split("전기차를 사기 전에 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(ev_rel_block.count('class="rel-card"') == 6,
+      "2027-ev-subsidy-tax: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-changes",
+             "/blog/2027-car-tax-prepayment",
+             "/blog/ev-charging-calculator",
+             "/blog/acquisition-tax-calculator",
+             "/blog/2027-fuel-tax-cut-end",
+             "/blog/2027-registration-license-tax"]:
+    check(f'href="{link}"' in ev_rel_block,
+          f"2027-ev-subsidy-tax: 관련 글 링크 {link} 없음")
+check("/images/2027-ev-subsidy-tax-hero.webp" in ev_raw
+      and "/images/og-2027-ev-subsidy-tax.png" in ev_raw,
+      "2027-ev-subsidy-tax: 히어로·OG 이미지 경로 없음")
+for anchor_link in ['href="/blog/2027-car-tax-prepayment">2027년 자동차세 연납</a>',
+                    'href="/blog/ev-charging-calculator">전기차 충전 요금 계산기</a>',
+                    'href="/blog/2027-january-changes">2027년 1월 달라지는 제도</a>',
+                    'href="/blog/2027-january-changes">2027년 1월 달라지는 것</a>']:
+    check(anchor_link in ev_body, f"2027-ev-subsidy-tax: 본문 내부링크 {anchor_link} 없음")
+ev_sources = html.unescape(ev_raw)
+for source in ["boardId=1912780", "AKR20260831182800530", "AKR20261203043500530",
+               "AKR20261229134851001", "AKR20260408058200003", "idxno=376710", "idxno=375530",
+               "135290993", "no=210231", "K02DnnoM6v", "6269647", "ncd=8732426",
+               "PKECU37U2JELFCPDM6Q2UK73W4", "lsiSeq=292831", "joNo=010900000",
+               "lsJoLnkSeq=1000891065", "joNo=015100000", "archives/200123",
+               "archives/2016844", "ARTC_ID=25446", "20260101n10133",
+               "initSubsidyPaymentCheckAction"]:
+    check(source in ev_sources, f"2027-ev-subsidy-tax: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-31" in ev_sources,
+      "2027-ev-subsidy-tax: 출처 확인일 2026-12-31 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in ev_text, f"2027-ev-subsidy-tax: 금지 표현 '{bad}' 있음")
+check("발표 전" in ev_text and "미확인" in ev_text and "확인 필요" in ev_text,
+      "2027-ev-subsidy-tax: 발표 전·미확인·확인 필요 표시 부족")
+ev_chars = len(re.sub(r"\s", "", ev_text.split("전기차를 사기 전에 함께 보면 좋은 글", 1)[0]))
+check(ev_chars >= 13_000, f"2027-ev-subsidy-tax: 공백 제외 본문 {ev_chars:,}자로 13,000자 미만")
+check(ev_body.count('class="faq-item"') == 9 and ev_body.count("<h2") >= 10,
+      "2027-ev-subsidy-tax: 섹션·FAQ 구조 확인 실패")
+check(ev_body.count("<table") >= 8, "2027-ev-subsidy-tax: 표가 8개 미만")
+check((368160 + 4500 + 61000 + 200, 260000 + 3500 + 35840 + 300) == (433860, 299640),
+      "2027-ev-subsidy-tax: 차종별 물량 합계 검산 불일치")
+check((int(1500000 * 1.3 * 1.1) + 1400000, int(2000000 * 1.3 * 1.1) + 1400000,
+       int(2500000 * 1.3 * 1.1) + 1400000, int(3000000 * 1.3 * 1.1) + 1400000) ==
+      (3545000, 4260000, 4975000, 5690000),
+      "2027-ev-subsidy-tax: 2026년 세제 감면 검산 불일치")
+check((int(2000000 * 1.3 * 1.1) + 900000, int(1500000 * 1.3 * 1.1) + 900000,
+       int(2000000 * 1.3 * 1.1), int(700000 * 1.3 * 1.1)) == (3760000, 3045000, 2860000, 1001000),
+      "2027-ev-subsidy-tax: 2027년 세제 감면과 하이브리드 감면 검산 불일치")
+check((40000000 * 7 // 100, 40000000 * 7 // 100 - 1400000, 40000000 * 7 // 100 - 900000) ==
+      (2800000, 1400000, 1900000),
+      "2027-ev-subsidy-tax: 4,000만 원 차 취득세 검산 불일치")
+check((5800000 + 1740000, 5800000 + 1740000 + 1300000 + 4975000,
+       2900000 + 870000 + 1300000 + 5690000, 13815000 - 10760000) ==
+      (7540000, 13815000, 10760000, 3055000),
+      "2027-ev-subsidy-tax: 서울 보조금 합산 검산 불일치")
+check((round(1930000 / 5690000 * 100, 1), 5800000 // 2, 5690000 - 3760000, 4975000 - 3760000,
+       round(17614 - 15953.7, 1), round(25198.6 - 21758.1, 1)) == (33.9, 2900000, 1930000, 1215000, 1660.3, 3440.5),
+      "2027-ev-subsidy-tax: 감소율·보조금·예산 차이 검산 불일치")
+check((10500 + 1200 + 840 + 158 + 21, 22409 + 117) == (12719, 22526),
+      "2027-ev-subsidy-tax: 서울시 물량 합계 검산 불일치")
+check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2026, 1, 13).weekday(),
+       date(2026, 1, 26).weekday(), date(2026, 12, 29).weekday()) == (3, 4, 1, 0, 1),
+      "2027-ev-subsidy-tax: 주요 날짜 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 전기차 보조금과 개소세·취득세 감면(2026-12-31 발행): 섹션 14개, 표 {ev_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ev_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
 
 if errors:
     print(f"검증 실패 {len(errors)}건:")
