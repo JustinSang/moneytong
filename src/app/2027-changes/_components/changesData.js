@@ -111,6 +111,7 @@ export const TOPIC_GROUPS = [
     desc: '2027년 귀속 연말정산 변경점과 2026년 귀속 정산 일정, 발표 단계인 과세표준·식대 개편까지 모았습니다.',
     slugs: [
       '2027-year-end-tax-changes',
+      '2027-year-end-tax-personal-deduction',
       '2026-year-end-tax-changes',
       '2027-year-end-tax-simplified-service',
       '2027-december-13th-salary-2028-paystub',
