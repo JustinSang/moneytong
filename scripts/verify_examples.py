@@ -40,17 +40,24 @@ def won(n):
 
 
 # ---------- 독립 재계산 (글에 적은 공식 그대로) ----------
-def electricity(u, summer=True):
+def js_round(x):
+    return math.floor(x + 0.5)
+def electricity(u, summer=True, season=None):
+    if season is None:
+        season = "summer" if summer else "other"
+    summer = season == "summer"
     fb, sb = (300, 450) if summer else (200, 400)
+    super_kwh = max(u - 1000, 0) if season in ("summer", "winter") else 0
+    regular = u - super_kwh
     basic = 910 if u <= fb else 1600 if u <= sb else 7300
-    energy = round(min(u, fb) * 120.0 + min(max(u - fb, 0), sb - fb) * 214.6 + max(u - sb, 0) * 307.3)
-    climate = round(u * 9.0)
-    fuel = round(u * 5.0)
+    energy = js_round(min(regular, fb) * 120.0 + min(max(regular - fb, 0), sb - fb) * 214.6 + max(regular - sb, 0) * 307.3) + js_round(super_kwh * 736.2)
+    climate = js_round(u * 9.0)
+    fuel = js_round(u * 5.0)
     sub = basic + energy + climate + fuel
-    vat = round(sub * 0.1)
+    vat = js_round(sub * 0.1)
     fund = math.floor((sub * 0.027) / 10) * 10
     total = math.floor((sub + vat + fund) / 10) * 10
-    return dict(basic=basic, energy=energy, climate=climate, fuel=fuel, sub=sub, vat=vat, fund=fund, total=total)
+    return dict(basic=basic, energy=energy, climate=climate, fuel=fuel, sub=sub, vat=vat, fund=fund, total=total, super_kwh=super_kwh)
 
 
 def loan_payment(P, annual, years):
@@ -2083,7 +2090,8 @@ for token in ["31,220원", "57,760원", "83,530원", "126,160원", "162,370원",
               "2,500원", "2,820원", "1,690원", "3,380원", "5,640원", "7,890원",
               "1,500원", "3,500원", "3,940원", "14만 7천원", "에너지바우처",
               "2026-06-15", "2026-12-31", "2027-05-31", "한전ON", "파워플래너",
-              "에너지마켓플레이스", "에너지캐시백", "20℃", "2~3℃"]:
+              "에너지마켓플레이스", "에너지캐시백", "20℃", "2~3℃",
+              "460,430원", "476,310원", "379,630원", "736.2원", "슈퍼유저"]:
     check(token in elec_text, f"electricity-bill: 본문에 '{token}' 없음")
 check("여름과 겨울에 많이 묻는 9가지" in elec_text
       and all(f"Q{i}." in elec_text for i in range(1, 10))
@@ -2095,6 +2103,7 @@ for link in ["/blog/contract-power-calculator", "/blog/ev-charging-calculator",
              "/blog/2027-april-health-insurance-settlement", "/blog/2027-january-tax-calendar"]:
     check(f'href="{link}"' in elec_raw, f"electricity-bill: 관련 글 링크 {link} 없음")
 for source in ["cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp",
+               "cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00401.jsp",
                "home.kepco.co.kr/kepco/EB/A/htmlView/EBAAHP002_05.do",
                "www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2872",
                "home.kepco.co.kr/kepco/EB/A/htmlView/EBAAHP002_07.do",
@@ -2114,6 +2123,15 @@ check(electricity(500, False)["total"] == 126160 and electricity(400, False)["to
       and electricity(200, False)["total"] == 31220 and electricity(500, True)["total"] == 110280
       and electricity(300, True)["total"] == 46320 and electricity(300, False)["total"] == 57760,
       "electricity-bill: 겨울·여름 시나리오 재계산 불일치")
+check(electricity(1200, season="summer")["total"] == 460430
+      and electricity(1200, season="winter")["total"] == 476310
+      and electricity(1200, season="other")["total"] == 379630
+      and electricity(1000, season="summer")["super_kwh"] == 0,
+      "electricity-bill: 1,200kWh 슈퍼유저 재계산 불일치")
+check(all(tok in elec_raw for tok in ['value="summer"', 'value="winter"', 'value="other"',
+                                      "하계 7~8월", "동계 12~2월", "봄·가을",
+                                      "슈퍼유저 단가 736.2원/kWh"]),
+      "electricity-bill: 계산기 계절 선택·슈퍼유저 고지 없음")
 # 상가 계약전력 글 보강(2026-12-30): 업종별 환산율 산정 사례, 초과사용부가금 계산 예시, 증설·감설 절차, 고지서 확인, 2027년 1분기 연료비조정단가
 cp_raw = pages.get("contract-power-calculator", "")
 cp_art = re.search(r"<article[^>]*>(.*?)</article>", cp_raw, re.S)
