@@ -4219,6 +4219,77 @@ check(R(102_961_000 * 0.0175 * 30 / 365) == 148_095 and R(102_961_000 * 0.033 * 
       and R(50_000_000 * 0.033) == 1_650_000 and R(1_650_000 * 0.154) == 254_100,
       "2027-february-bok-rate-deposit-maturity: 만기 후 이율·보호 한도 재계산 불일치")
 print("- 2027년 2월 금통위·예금 만기(2026-12-30 보강): 새 섹션 5개(기준금리 전달 경로와 시차, 8회 결정회의와 의사록 공개일·만기 캘린더, 1억 원 갈아타기 세후 계산과 세제, 인하·동결·인상 세 시나리오, 만기 후 이율과 1억 원 초과 분산), FAQ 9문항, 관련 글 6개, 본문 11,000자 이상, 금지 표현 없음, lastModified 2026-12-30 확인")
+# 2027 청년미래적금 3차 보강(2026-12-30): 기존 가입자 소급 신청·근속 심사, 신규 모집 미확인, 납입·해지 안내.
+yfs_raw = pages.get("2027-youth-future-savings-3rd", "")
+yfs_art = re.search(r"<article[^>]*>(.*?)</article>", yfs_raw, re.S)
+yfs_body = yfs_art.group(1) if yfs_art else ""
+yfs_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", yfs_body, flags=re.S)
+yfs_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", yfs_body_nolog, flags=re.S)
+yfs_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", yfs_body_notoc)))
+yfs_h2s = [
+    html.unescape(re.sub(r"<[^>]+>", " ", heading)).strip()
+    for heading in re.findall(r"<h2[^>]*>(.*?)</h2>", yfs_body_notoc, re.S)
+]
+YFS_NEW_HEADINGS = [
+    "기존 가입자 소급 신청: 1월 8일 오후 6시까지 별도 신청",
+    "비수도권 근무지와 만기 근속 심사: 기존 가입자 공지 기준",
+    "3차 신규 모집: 공고에서 확인할 항목과 신청 순서",
+    "자유납입과 기여금: 납입액에 따라 달라지는 몫",
+    "이직과 해지 전에 볼 것: 2차 기준과 3차 미확인 사항",
+]
+yfs_h2_positions = [yfs_h2s.index(h) if h in yfs_h2s else -1 for h in YFS_NEW_HEADINGS]
+check(all(p >= 0 for p in yfs_h2_positions) and yfs_h2_positions == sorted(yfs_h2_positions)
+      and all(yfs_h2s.count(h) == 1 for h in YFS_NEW_HEADINGS),
+      "youth-future-savings-3rd: 새 h2 제목 5개와 순서 확인 실패")
+check("최종 업데이트: 2026-12-30" in yfs_text,
+      "youth-future-savings-3rd: 수정일 2026-12-30 없음")
+for token in ["2027년 1월 8일 오후 6시까지", "29개월 이상", "18개월 이상", "18개월 기준은 잠정",
+              "3차 공고 전 미확인", "신규 3차 가입자의 세부 기준은 공고 전 미확인입니다.",
+              "월 30만 원", "1,080만 원", "64만 8,000원", "162만 원", "270만 원"]:
+    check(token in yfs_text, f"youth-future-savings-3rd: 핵심 사실 '{token}' 없음")
+for source in ["kinfa.or.kr/notificationPromotion/noticeDetail.do?seq=36014",
+               "fill4young.kinfa.or.kr/yfs/main", "fsc.go.kr/no010101/88309"]:
+    check(source in html.unescape(yfs_raw), f"youth-future-savings-3rd: 공식 출처 {source} 없음")
+check("많이 묻는 9가지" in yfs_text
+      and all(f"Q{i}." in yfs_text for i in range(1, 10))
+      and yfs_body.count('class="faq-item"') == 9,
+      "youth-future-savings-3rd: FAQ 9문항 확인 실패")
+for q in ["Q6. 기존 비수도권 우대형 가입자는 소급 신청을 따로 해야 하나요?",
+          "Q7. 본사는 수도권인데 실제 근무지는 비수도권이면 어떻게 보나요?",
+          "Q8. 25%를 받으려면 만기까지 근속해야 하나요?",
+          "Q9. 급하게 돈이 필요하면 적금을 바로 해지해야 하나요?"]:
+    check(q in yfs_text, f"youth-future-savings-3rd: FAQ 문항 '{q}' 없음")
+yfs_rel = yfs_raw.split("청년미래적금 3차와 함께 보면 좋은 글", 1)[1].split(
+    "3차 모집은 2027년 1분기 예정, 날짜는 아직 미정입니다", 1)[0] if "청년미래적금 3차와 함께 보면 좋은 글" in yfs_raw else ""
+check(yfs_rel.count('class="rel-card"') == 6,
+      "youth-future-savings-3rd: 관련 글 카드가 6개가 아님")
+for link in ["/blog/work-incentive", "/blog/2027-student-loan-first-semester",
+             "/blog/2027-national-scholarship-1st", "/blog/salary-calculator",
+             "/blog/interest-calculator", "/blog/2027-productive-finance-isa"]:
+    check(f'href="{link}"' in yfs_rel, f"youth-future-savings-3rd: 관련 글 링크 {link} 없음")
+# 기존 본문에는 '확정' 등 표현이 있으므로 금지어 검사는 새 섹션 5개와 새 FAQ Q6~Q9에만 적용한다.
+yfs_new_chunks = []
+for yfs_h in YFS_NEW_HEADINGS:
+    h2_idx = yfs_h2s.index(yfs_h) if yfs_h in yfs_h2s else -1
+    if h2_idx >= 0:
+        yfs_start = yfs_text.find(yfs_h)
+        next_start = min((yfs_text.find(h, yfs_start + len(yfs_h)) for h in yfs_h2s[h2_idx + 1:]
+                          if yfs_text.find(h, yfs_start + len(yfs_h)) >= 0), default=len(yfs_text))
+        yfs_new_chunks.append(yfs_text[yfs_start:next_start])
+yfs_q6 = yfs_text.find("Q6. 기존 비수도권 우대형 가입자는 소급 신청을 따로 해야 하나요?")
+yfs_qend = yfs_text.find("청년미래적금 3차와 함께 보면 좋은 글")
+check(yfs_q6 >= 0 and yfs_qend > yfs_q6, "youth-future-savings-3rd: FAQ Q6~Q9 구간 확인 실패")
+yfs_new_text = " ".join(yfs_new_chunks) + " " + (yfs_text[yfs_q6:yfs_qend] if yfs_q6 >= 0 and yfs_qend > yfs_q6 else "")
+check(len(yfs_new_chunks) == 5 and all(word not in yfs_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "youth-future-savings-3rd: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+yfs_article_text = yfs_text.split("청년미래적금 3차와 함께 보면 좋은 글", 1)[0]
+yfs_chars = len(re.sub(r"\s", "", yfs_article_text))
+check(yfs_chars >= 11_000,
+      f"youth-future-savings-3rd: 공백 제외 본문 글자수 부족({yfs_chars}자, 11,000자 이상 필요)")
+check(300_000 * 36 == 10_800_000 and 10_800_000 * 6 // 100 == 648_000
+      and 10_800_000 * 15 // 100 == 1_620_000 and 10_800_000 * 25 // 100 == 2_700_000,
+      "youth-future-savings-3rd: 월 30만 원 가정 기여금 계산 오류")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
