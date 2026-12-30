@@ -6,7 +6,7 @@
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
@@ -293,6 +293,11 @@ EXPECT = {
         "1,000,000,000원", "200,000,000원", "100,000,000원", "300,000,000원", "500,000,000원",
         "400,000,000원", "428,570,000원", "928,570,000원", "71,430,000원", "7,143,000원",
         "214,290원", "6,928,710원", "50,000,000원", "0원",
+    ],
+    "2027-parental-leave-benefit": [
+        "2,500,000원", "7,500,000원", "2,000,000원", "6,000,000원", "2,400,000원", "1,600,000원",
+        "9,600,000원", "23,100,000원", "3,000,000원", "3,500,000원", "4,000,000원", "4,500,000원",
+        "20,000,000원", "40,000,000원",
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -956,7 +961,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -7089,6 +7094,123 @@ check((date(2027, 3, 10).weekday(), date(2027, 9, 30).weekday(), date(2027, 6, 2
 if not errors:
     print(f"- 2027년 상속세 공제 한도(2026-12-30 발행): 섹션 13개, FAQ 9문항, 관련 글 6개, 본문 {it_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 
+# ---------- 2026-12-30 신규 글: 2027년 육아휴직급여 ----------
+pl_raw = pages.get("2027-parental-leave-benefit", "")
+pl_art = re.search(r"<article[^>]*>(.*?)</article>", pl_raw, re.S)
+pl_body = pl_art.group(1) if pl_art else ""
+pl_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", pl_body)))
+pl_desc_m = re.search(r'<meta name="description" content="(.*?)"', pl_raw, re.S)
+pl_desc = html.unescape(pl_desc_m.group(1)) if pl_desc_m else ""
+check("2027년 육아휴직급여: 첫 3개월 250만 원, 부모함께육아휴직제 450만 원, 달라지는 것" in pl_text,
+      "2027-parental-leave-benefit: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in pl_text,
+      "2027-parental-leave-benefit: 수정일 2026-12-30 없음")
+check(len(pl_desc) <= 160 and all(t in pl_desc for t in ["2027년 육아휴직급여", "첫 3개월 250만 원", "부모함께육아휴직제 450만 원", "한부모 300만 원", "2027년 6월"]),
+      "2027-parental-leave-benefit: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+PL_HEADINGS = [
+    "1. 2027년 육아휴직급여, 달라지는 것과 그대로인 것",
+    "2. 2027년 육아휴직급여 상한: 1~3개월 250만 원, 4~6개월 200만 원, 7개월부터 160만 원",
+    "3. 부모함께육아휴직제: 부모 각각 첫 6개월 250만 원에서 450만 원까지",
+    "4. 한부모 육아휴직급여: 첫 3개월 300만 원, 4~6개월 200만 원",
+    "5. 사후지급금 폐지: 2025년 1월 1일 이후 휴직 기간부터 매달 전액",
+    "6. 육아휴직 기간과 분할: 부모 각각 1년, 최대 1년 6개월, 3회 분할",
+    "7. 단기 육아휴직: 2026년 8월 20일 시행, 자녀당 연 1회 1주 또는 2주",
+    "8. 육아기 근로시간 단축 급여: 최초 10시간은 100%, 나머지는 80%",
+    "9. 신청 절차: 휴직 30일 전 사업주 신청, 급여는 고용24에서",
+    "10. 비과세와 180일 요건: 세금과 가입기간을 먼저 확인",
+    "11. \"2027년 월 300만 원 인상\"설, 사실일까: 법령과 예산으로 확인",
+    "12. 2027년 6월 고용보험 미적용자 육아수당 150만 원: 대상과 시기",
+    "13. 마무리: 2027년 육아휴직급여, 휴직 전에 확인할 다섯 가지",
+]
+pl_pos = [pl_text.find(h) for h in PL_HEADINGS]
+check(all(p >= 0 for p in pl_pos) and pl_pos == sorted(pl_pos) and len(set(pl_pos)) == len(PL_HEADINGS),
+      "2027-parental-leave-benefit: 섹션 13개 제목 또는 순서 확인 실패")
+pl_body_pos = []
+for h in PL_HEADINGS:
+    p1 = pl_text.find(h)
+    p2 = pl_text.find(h, p1 + 1)
+    pl_body_pos.append(p2 if p2 > 0 else p1)
+pl_faq_pos = pl_text.find("육아휴직급여, 많이 묻는 9가지")
+pl_rel_pos = pl_text.find("육아휴직급여와 함께 보면 좋은 글")
+pl_work_pos = pl_text.find("가정: 월 통상임금 300만 원으로 12개월 쉬는 경우와")
+check(pl_faq_pos > pl_work_pos > pl_body_pos[-1] and pl_rel_pos > pl_faq_pos,
+      "2027-parental-leave-benefit: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "250만 원", "200만 원", "160만 원", "70만 원", "300만 원", "450만 원", "부모함께육아휴직제",
+    "사후지급금", "2025년 1월 1일", "한부모", "단기 육아휴직", "2026년 8월 20일",
+    "육아기 근로시간 단축", "625,000원", "1,025,000원", "180일", "비과세",
+    "제95조", "제95조의3", "제70조", "제19조", "제19조의4", "제104조의2", "제12조",
+    "대통령령 제36588호", "2026년 12월 29일", "2027년 6월", "93억 원", "6,100명", "150만 원",
+    "발표 전", "미확인", "확인일 2026-12-30",
+    "23,100,000원", "20,000,000원", "40,000,000원", "9,000,000원", "10,800,000원", "21,600,000원",
+    "24,600,000원", "34,200,000원", "825,000원", "400,000원", "700,000원",
+    "3조 5,016억 원", "39조 1,401억 원", "4조 2,710억 원", "2026년 12월 3일", "2026년 12월 22일",
+]:
+    check(token in pl_text, f"2027-parental-leave-benefit: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in pl_text for i in range(1, 10)) and pl_body.count('class="faq-item"') == 9,
+      "2027-parental-leave-benefit: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 육아휴직급여는 월 300만 원으로 인상되나요?",
+    "Q2. 부모가 둘 다 육아휴직을 쓰면 얼마까지 받나요?",
+    "Q3. 한 사람만 육아휴직을 쓰면 상한이 어떻게 되나요?",
+    "Q4. 한부모는 얼마를 받나요?",
+    "Q5. 사후지급금은 이제 없나요?",
+    "Q6. 육아휴직급여는 세금을 떼나요?",
+    "Q7. 육아휴직급여를 받으려면 180일을 채워야 하나요?",
+    "Q8. 단기 육아휴직은 언제 쓸 수 있나요?",
+    "Q9. 2027년 6월 고용보험 미적용자 육아수당은 누가 받나요?",
+]:
+    check(q in pl_text, f"2027-parental-leave-benefit: FAQ 문항 '{q}' 없음")
+pl_rel_block = pl_raw.split("육아휴직급여와 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(pl_rel_block.count('class="rel-card"') == 6,
+      "2027-parental-leave-benefit: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-employment-insurance-80man", "/blog/unemployment-benefits",
+             "/blog/2027-january-paystub", "/blog/2027-january-changes",
+             "/blog/2027-minimum-wage", "/blog/salary-calculator"]:
+    check(f'href="{link}"' in pl_rel_block, f"2027-parental-leave-benefit: 관련 글 링크 {link} 없음")
+check("/images/2027-parental-leave-benefit-hero.webp" in pl_raw and "/images/og-2027-parental-leave-benefit.png" in pl_raw,
+      "2027-parental-leave-benefit: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-employment-insurance-80man", "/blog/2027-january-changes", "/blog/salary-calculator"]:
+    check(f'href="{link}"' in pl_body, f"2027-parental-leave-benefit: 본문 내부링크 {link} 없음")
+pl_sources = html.unescape(pl_raw)
+for source in [
+    "joNo=009500000", "joNo=009503000", "joNo=010402000", "joNo=007000000", "joNo=007302000",
+    "joNo=001900000", "joNo=001902000", "joNo=001904000", "joNo=001100000", "joNo=001200000",
+    "bbs_seq=20250100172", "bbs_seq=20261200473", "file_seq=20261200428", "news_seq=19885",
+    "bbs_seq=20261200686", "news_seq=20490", "rtmview.do?id=1000308449", "rtmview.do?id=1000315332",
+    "rtmview.do?id=1000285482", "CappBizCD=14900000303", "selecSimulate13.do",
+    "newsId=148978499", "newsId=148977335",
+]:
+    check(source in pl_sources, f"2027-parental-leave-benefit: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in pl_sources,
+      "2027-parental-leave-benefit: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in pl_text, f"2027-parental-leave-benefit: 금지 표현 '{bad}' 있음")
+check("발표 전" in pl_text and "미확인" in pl_text,
+      "2027-parental-leave-benefit: 발표 전·미확인 표시 부족")
+pl_chars = len(re.sub(r"\s", "", pl_text.split("육아휴직급여와 함께 보면 좋은 글", 1)[0]))
+check(pl_chars >= 13_000, f"2027-parental-leave-benefit: 공백 제외 본문 {pl_chars:,}자로 13,000자 미만")
+check((2_500_000 * 3 == 7_500_000 and 2_000_000 * 3 == 6_000_000
+       and 3_000_000 * 80 // 100 == 2_400_000 and 1_600_000 * 6 == 9_600_000
+       and 7_500_000 + 6_000_000 + 9_600_000 == 23_100_000
+       and 2_500_000 + 2_500_000 + 3_000_000 + 3_500_000 + 4_000_000 + 4_500_000 == 20_000_000
+       and 20_000_000 * 2 == 40_000_000
+       and 800_000 * 6 + 700_000 * 6 == 9_000_000
+       and 1_000_000 * 6 + 800_000 * 6 == 10_800_000
+       and 2_000_000 * 6 + 1_600_000 * 6 == 21_600_000
+       and 3_000_000 * 3 + 2_000_000 * 3 + 1_600_000 * 6 == 24_600_000
+       and 3_000_000 * 3 + 2_000_000 * 3 + 1_600_000 * 12 == 34_200_000
+       and 3_000_000 * 10 // 40 == 750_000 and 2_500_000 * 10 // 40 == 625_000
+       and 1_600_000 * 10 // 40 == 400_000 and 1_600_000 * 5 // 40 == 200_000
+       and 625_000 + 400_000 == 1_025_000 and 625_000 + 200_000 == 825_000
+       and 800_000 * 80 // 100 == 640_000 and 640_000 < 700_000),
+      "2027-parental-leave-benefit: 육아휴직급여 계산 예시 검산 불일치")
+check((date(2025, 1, 1).weekday(), date(2026, 8, 20).weekday(), date(2026, 9, 18).weekday(),
+       date(2026, 12, 3).weekday(), date(2026, 12, 22).weekday(), date(2026, 12, 29).weekday(),
+       date(2026, 12, 30).weekday(), date(2027, 1, 1).weekday()) == (2, 3, 4, 3, 1, 1, 2, 4),
+      "2027-parental-leave-benefit: 시행일·확인일 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 육아휴직급여(2026-12-30 발행): 섹션 13개, FAQ 9문항, 관련 글 6개, 본문 {pl_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if not errors:
     print(f"- 2028년 2월 금융 일정(2026-12-30 보강): 새 섹션 5개(2028년 FOMC 일정, 2028년 금통위 일정, 기준금리 3.25% 이후 결정문과 의사록, 2028년 2월 지표와 실생활 금융 일정, 12월 29일 세제 발표안과 ISA, IRP), FAQ 9문항, 관련 글 6개, 본문 {fc_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 
