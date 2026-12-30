@@ -400,17 +400,15 @@ EXPECT = {
         "9,500,000,000원", "178,000명", "300,000원 × 4명", "53,400,000,000원",
         "9,374,000,000원", "8,200,000,000원", "100,000원 × 95,000명", "200,000원 × 3명",
     ],
-<<<<<<< HEAD
     "2027-national-health-screening": [
         "1977년생", "2007년생", "1961년생", "1957년생", "1947년생", "1살", "70개", "62.9%",
         "12개", "58.3%", "41.7%", "32억 원", "35.6%", "13.2%", "365일", "91일", "90일", "31일", "2029년",
-=======
+    ],
     "2027-fuel-tax-cut-end": [
         "4,880원", "6,100원", "5,800원", "7,250원", "2,040원", "12,200원", "24,400원",
         "36,600원", "14,500원", "43,500원", "5,100원", "112,606원", "116,000원",
         "14.9%", "25.0%", "25.1%", "6.8%", "7.9%", "62일", "39,040원",
         "122원 × 40ℓ", "12,000km ÷ 13.0km/L = 923.1ℓ",
->>>>>>> article117-fuel-tax-cut-2027
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -1074,11 +1072,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-<<<<<<< HEAD
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening")
-=======
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-fuel-tax-cut-end")
->>>>>>> article117-fuel-tax-cut-2027
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-fuel-tax-cut-end", "2027-fuel-tax-cut-end")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -6125,7 +6119,6 @@ check((date(2027, 1, 11).weekday(), date(2027, 1, 15).weekday(), date(2027, 1, 1
 if not errors:
     print(f"- 2027년 설 지자체 민생지원금(정읍 30만 원 등 6개 지역, 2026-12-30 발행): 섹션 15개, 표 {sl_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {sl_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 
-<<<<<<< HEAD
 hs_raw = pages.get("2027-national-health-screening", "")
 hs_art = re.search(r"<article[^>]*>(.*?)</article>", hs_raw, re.S)
 hs_body = hs_art.group(1) if hs_art else ""
@@ -6247,7 +6240,6 @@ check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2027, 12, 
       "2027-national-health-screening: 기준일 요일 검산 불일치")
 if not errors:
     print(f"- 2027년 국가건강검진 대상과 달라지는 점(흉부 X선 50세·의료급여 66세 12개 항목, 2026-12-31 발행): 섹션 16개, 표 {hs_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {hs_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
-=======
 ft_raw = pages.get("2027-fuel-tax-cut-end", "")
 ft_art = re.search(r"<article[^>]*>(.*?)</article>", ft_raw, re.S)
 ft_body = ft_art.group(1) if ft_art else ""
@@ -6396,7 +6388,6 @@ check((date(2027, 1, 31) - date(2026, 12, 1)).days + 1 == 62
       "2027-fuel-tax-cut-end: 적용 일수·연간 주유량·종료 후 가격 검산 불일치")
 if not errors:
     print(f"- 유류세 인하 2027년 1월 31일 종료(휘발유 122원·경유 145원, 2026-12-31 발행): 섹션 14개, 표 {ft_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ft_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
->>>>>>> article117-fuel-tax-cut-2027
 
 if errors:
     print(f"검증 실패 {len(errors)}건:")
