@@ -4000,6 +4000,108 @@ check(ISA_R(20_000_000 * 0.03 * 0.154) == 92_400 and ISA_R(20_000_000 * 0.05 * 0
       and min(ISA_R(10_000_000 * 0.1), 3_000_000) == 1_000_000,
       "productive-finance-isa: 비과세·합산 절감액과 전환 추가한도 재계산 불일치")
 print("- 2027 생산적금융 ISA(2026-12-30 보강): 새 섹션 5개(일반 ISA·연금저축·IRP 비교표, 총급여 5,000만 원·8,000만 원 절감액 계산, 편입 재산 법조문 요건과 BDC·국채, 1인 1계좌 조항 부재와 금융소득종합과세 제한, 출시 전 준비와 갈아타기·연금계좌 전환·중도해지·해외 이주), FAQ 9문항, 관련 글 6개, 본문 11,000자 이상, 금지 표현 없음, lastModified 2026-12-30 확인")
+# ---------- 2026-12-30 보강: 국민연금 (2027 보험료율 10% 월급별 보험료, 기준소득월액 상·하한 고시 전, 납부예외·추납, 임의가입·임의계속가입, 예상수령액 계산 구조, 반환일시금·분할연금, FAQ 9) ----------
+np_raw = pages.get("national-pension", "")
+np_art = re.search(r"<article[^>]*>(.*?)</article>", np_raw, re.S)
+np_body = np_art.group(1) if np_art else ""
+np_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", np_body)))
+np_desc_m = re.search(r'<meta name="description" content="(.*?)"', np_raw, re.S)
+np_desc = html.unescape(np_desc_m.group(1)) if np_desc_m else ""
+check("최종 업데이트: 2026-12-30" in np_text, "national-pension: 수정일 2026-12-30 없음")
+NP_NEW_HEADINGS = [
+    "예상수령액은 어떻게 계산되나: A값, B값, 기본연금액, 지급률",
+    "2027년 월급별 국민연금 보험료: 250만, 300만, 400만, 500만, 600만 원",
+    "기준소득월액 상한 659만 원과 하한 41만 원: 2027년 7월 고시 전",
+    "지역가입자·납부예외·추납: 소득이 없던 달을 되살리는 방법",
+    "임의가입과 임의계속가입: 60세 전후로 가입기간을 이어 붙이기",
+]
+NP_HEADINGS = [
+    "몇 살부터 받나요? 출생연도별 지급개시연령",
+    "일하면 연금이 감액되나요? 2026년 기준과 적용 조건",
+    "예상수령액은 어디서 확인하나요?",
+    NP_NEW_HEADINGS[0],
+    "조기노령연금: 더 일찍 받는 조건",
+    "연기연금: 지급을 늦추는 조건",
+    "2027년 1월부터 보험료율 10%, 월급에서 얼마 더 빠지나",
+    NP_NEW_HEADINGS[1],
+    NP_NEW_HEADINGS[2],
+    NP_NEW_HEADINGS[3],
+    NP_NEW_HEADINGS[4],
+    "2027년 연금액 인상률: 2026-12-30 기준 발표 전",
+    "2027년 달라지는 출산·군복무 크레딧과 두루누리",
+    "소득활동 감액: 초과소득월액 구간별 계산",
+    "부양가족연금과 청구 절차, 반환일시금·분할연금",
+    "국민연금과 기초연금, 건강보험료는 함께 봅니다",
+]
+np_pos = [np_text.find(h) for h in NP_HEADINGS]
+check(all(p >= 0 for p in np_pos) and np_pos == sorted(np_pos) and len(set(np_pos)) == len(NP_HEADINGS),
+      "national-pension: 기존 11개·새 5개 섹션 제목 또는 순서 확인 실패")
+np_body_pos = []
+for h in NP_HEADINGS:
+    p1 = np_text.find(h)
+    p2 = np_text.find(h, p1 + 1)
+    np_body_pos.append(p2 if p2 > 0 else p1)
+np_order = sorted(range(len(NP_HEADINGS)), key=lambda i: np_body_pos[i])
+np_chunks = {}
+for k, i in enumerate(np_order):
+    np_end = np_body_pos[np_order[k + 1]] if k + 1 < len(np_order) else len(np_text)
+    np_chunks[NP_HEADINGS[i]] = np_text[np_body_pos[i]:np_end]
+for token in ["2027년 월급별 국민연금 보험료", "250만 원", "300만 원", "400만 원", "500만 원", "600만 원",
+              "237,500원", "250,000원", "125,000원", "6,250원", "285,000원", "300,000원", "150,000원", "7,500원",
+              "380,000원", "400,000원", "200,000원", "10,000원", "475,000원", "500,000원", "12,500원",
+              "570,000원", "600,000원", "15,000원", "626,050원", "659,000원", "329,500원", "16,475원",
+              "410,000원", "41,000원", "6,590,000원", "6,370,000원", "6,170,000원", "390,000원", "400,000원",
+              "제2026-31호", "3월 31일", "고시 전", "미확인", "1,013,000원", "101,300원", "119개월", "60회",
+              "3,193,511원", "5,193,511원", "1.29", "1,290/1,000", "665,802원", "998,703원", "773,302원", "1,159,953원",
+              "발표 전", "12월 31일", "1,021,000원", "2.1%", "306,630원", "204,360원", "2.2%",
+              "국민연금 보험료와 수령액, 자주 묻는 9가지"]:
+    check(token in np_text, f"national-pension: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in np_text for i in range(1, 10)) and np_body.count('class="faq-item"') == 9,
+      "national-pension: FAQ 9문항 확인 실패")
+for q in ["Q7. 2027년 7월부터 기준소득월액 상한과 하한은 얼마인가요?",
+          "Q8. 임의가입이나 임의계속가입을 하면 보험료를 얼마나 내나요?",
+          "Q9. 국민연금 예상수령액은 어떻게 계산하나요?"]:
+    check(q in np_text, f"national-pension: FAQ 문항 '{q}' 없음")
+np_rel_block = np_raw.split("연금 수령 전후로 함께 확인할 글")[1].split("본인 가입 이력으로 예상액을 확인하세요")[0]
+check(np_rel_block.count('class="rel-card"') == 6, "national-pension: 관련 글 카드가 6개가 아님")
+for link in ["/blog/basic-pension", "/blog/2027-july-national-pension-standard-income",
+             "/blog/2027-january-paystub", "/blog/salary-calculator",
+             "/blog/severance-pay-calculator", "/blog/2027-april-basic-pension-reform"]:
+    check(f'href="{link}"' in np_rel_block, f"national-pension: 관련 글 링크 {link} 없음")
+np_sources = html.unescape(np_raw)
+for source in ["getOHAF0038M0", "getOHAF0021M0", "getOHAF0047M0", "getOHAF0029M0", "getOHAF0032M0",
+               "getOHAF0079M0", "getOHAF0061M0", "getOHAF0048M0", "getOHAF0100M0", "getOHAF0104M0",
+               "getOHAF0056M0", "joNo=0088", "joNo=0051", "admRulSeq=2100000274228",
+               "lsJoLnkSeq=1000839877", "mods.go.kr/menu.es?mid=b70203020000",
+               "getOHAE0001M0List", "pstId=ZZ202600000000000027"]:
+    check(source in np_sources, f"national-pension: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있을 수 있어 금지어 검사는 새 섹션 5개와 새 FAQ Q7~Q9에만 적용한다.
+np_new_text = " ".join(np_chunks[h] for h in NP_NEW_HEADINGS)
+np_q7 = np_text.find("Q7. 2027년 7월부터 기준소득월액 상한과 하한은 얼마인가요?")
+np_qend = np_text.find("연금 수령 전후로 함께 확인할 글")
+check(np_q7 > 0 and np_qend > np_q7, "national-pension: FAQ Q7~Q9 구간 확인 실패")
+np_new_text = np_new_text + " " + np_text[np_q7:np_qend]
+check(all(word not in np_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "national-pension: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("발표 전" in np_new_text and "미확인" in np_new_text,
+      "national-pension: 발표 전·미확인 구분 없음")
+check(len(np_desc) <= 160 and "보험료" in np_desc and "예상수령액" in np_desc,
+      f"national-pension: 설명 메타 확인 실패({len(np_desc)}자)")
+np_article_text = np_text.split("연금 수령 전후로 함께 확인할 글")[0]
+np_chars = len(re.sub(r"\s", "", np_article_text))
+check(np_chars >= 11_000, f"national-pension: 공백 제외 본문 글자수 부족({np_chars}자)")
+check(2_500_000 * 0.095 == 237_500 and 2_500_000 * 0.10 == 250_000 and 250_000 / 2 == 125_000
+      and 3_000_000 * 0.095 == 285_000 and 3_000_000 * 0.10 == 300_000 and 150_000 - 142_500 == 7_500
+      and 4_000_000 * 0.10 == 400_000 and 5_000_000 * 0.10 == 500_000 and 6_000_000 * 0.10 == 600_000
+      and 6_590_000 * 0.095 == 626_050 and 6_590_000 * 0.10 == 659_000 and 659_000 / 2 == 329_500
+      and 410_000 * 0.10 == 41_000 and 1_013_000 * 0.10 == 101_300,
+      "national-pension: 2027년 보험료 계산 불일치")
+check(int(1.29 * (3_193_511 + 3_000_000) / 12) == 665_802
+      and int(1.29 * (3_193_511 + 3_000_000) * 1.5 / 12) == 998_703
+      and int(1.29 * (3_193_511 + 4_000_000) / 12) == 773_302
+      and int(1.29 * (3_193_511 + 4_000_000) * 1.5 / 12) == 1_159_953,
+      "national-pension: 기본연금액 산술 예시 불일치")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:

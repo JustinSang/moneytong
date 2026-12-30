@@ -11,7 +11,7 @@ export const CATEGORIES = [
     posts: [
       { slug: "basic-pension", series: "2027-money-guide", tags: ["pension", "welfare"], title: "2027 기초연금: 2026년 기준연금액과 2027년 4월 개편안 비교", desc: "2026년 기준연금액 349,700원, 선정기준액과 2027년 4월 개편안(본회의 표결 전) 비교. 2027년 기준연금액은 고시 전." },
       { slug: "2027-april-basic-pension-reform", series: "2027-money-guide", tags: ["pension", "welfare"], title: "2027년 4월 기초연금 개편: 38만 원 확정일까, 4월부터 달라지는 것", desc: "2027년 4월 기초연금 개편의 확정 여부와 38만 원 수치, 시행 시점을 구분해 확인합니다." },
-      { slug: "national-pension", series: "2027-money-guide", tags: ["pension"], title: "국민연금 예상수령액, 몇 살부터 얼마 받을까?", desc: "출생연도별 수령 나이, 예상액 조회, 조기와 연기연금 비교." },
+      { slug: "national-pension", series: "2027-money-guide", tags: ["pension"], title: "국민연금 예상수령액, 몇 살부터 얼마 받을까?", desc: "2027년 보험료율 10% 월급별 보험료, 기준소득월액 상한·하한, 예상수령액 계산 구조, 조기·연기 감액·증액표, 신청 절차." },
       { slug: "basic-pension-deduction", series: "2027-money-guide", tags: ["pension", "welfare"], title: "기초연금 감액 피하는 소득인정액 계산법 및 공제 총정리", desc: "기본재산공제, 금융재산 공제, 국민연금 연계감액 방어 실무 팁." },
       { slug: "long-term-care-insurance", series: "2027-money-guide", tags: ["health-insurance", "welfare"], title: "2027 노인장기요양보험 등급별 재가급여 월 한도액과 본인부담", desc: "2027년 1등급 2,891,400원부터 인지지원등급 700,200원까지 재가급여 월 한도액과 15% 본인부담 참고액, 등급 판정 기준과 신청 절차를 정리했습니다." },
       { slug: "health-insurance-dependent", series: "2027-money-guide", tags: ["health-insurance"], title: "건강보험 피부양자 자격 조건 안내", desc: "소득·재산 요건과 판정 사례, 재산 과표, 임의계속가입, 신고 절차." },
