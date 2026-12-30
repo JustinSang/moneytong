@@ -4102,6 +4102,123 @@ check(int(1.29 * (3_193_511 + 3_000_000) / 12) == 665_802
       and int(1.29 * (3_193_511 + 4_000_000) * 1.5 / 12) == 1_159_953,
       "national-pension: 기본연금액 산술 예시 불일치")
 
+# ---------- 2026-12-30 보강: 2027년 2월 금통위와 예금 만기 (기준금리 전달 경로와 시차, 8회 일정과 의사록 공개일, 갈아타기 세후 계산과 세제, 세 시나리오, 만기 후 이율과 1억 원 초과 분산) ----------
+feb_raw = pages.get("2027-february-bok-rate-deposit-maturity", "")
+feb_art = re.search(r"<article[^>]*>(.*?)</article>", feb_raw, re.S)
+feb_body = feb_art.group(1) if feb_art else ""
+feb_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", feb_body, flags=re.S)
+feb_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", feb_body_nolog, flags=re.S)
+feb_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", feb_body_notoc)))
+check("최종 업데이트: 2026-12-30" in feb_text, "2027-february-bok-rate-deposit-maturity: 수정일 2026-12-30 없음")
+FEB_NEW_HEADINGS = ["8. 기준금리 3.25%가 예금 금리로 오는 경로와 시차",
+                    "9. 2027년 금통위 8회 결정회의와 의사록 공개일: 만기 대응 캘린더",
+                    "10. 만기 예금 갈아타기 계산: 1억 원, 3.3% 재예치와 3.6% 다른 상품",
+                    "11. 기준금리 인하와 동결과 인상 세 시나리오: 1억 원 1년 이자 차이",
+                    "12. 만기 후 방치와 1억 원 초과 예금: 만기후이율, 보호 한도, 분산 계산"]
+FEB_HEADINGS = ["1. 2027년 2월 25일은 금통위 결정회의: 현재 기준금리 3.25%",
+                "2. 기준금리 3.25%와 예금 금리 3.25%는 다릅니다",
+                "3. 예금 만기 전 5문 체크: 만기일, 금리, 우대조건, 보호, 비교",
+                "4. 예금자보호 1억 원: 2025년 9월 1일 시행, 금융회사별",
+                "5. 1억 원 만기, 예금 금리를 3.25%로 가정하면 보호 한도는",
+                "6. 만기 재예치 vs 갈아타기: 비교 순서",
+                "7. 2월 25일 전 체크리스트: 만기, 금리, 보호 한도 8가지"] + FEB_NEW_HEADINGS
+feb_pos = {}
+feb_cursor = 0
+feb_order_ok = True
+for feb_h in FEB_HEADINGS:
+    feb_p = feb_text.find(feb_h, feb_cursor)
+    if feb_p < 0:
+        feb_order_ok = False
+        break
+    feb_pos[feb_h] = feb_p
+    feb_cursor = feb_p + len(feb_h)
+check(feb_order_ok and len(feb_pos) == len(FEB_HEADINGS),
+      "2027-february-bok-rate-deposit-maturity: 기존 섹션과 새 섹션 12개 제목 확인 실패")
+for token in ["금리, 자산가격, 신용, 환율, 기대", "파급 시차를 정확히 측정하기 어렵다",
+              "CD(91일)", "3.41%", "3.39%", "3.28%", "3.64%",
+              "저축성수신금리는 연 3.73%", "0.11%p", "12월 이후 새로 가입하는 상품",
+              "정기예금(이미 가입한 계좌)", "파킹통장", "CMA(RP형)", "MMF",
+              "2월 2일(화)", "3월 16일(화)", "4월 27일(화)", "6월 15일(화)",
+              "8월 3일(화)", "9월 13일(월)", "11월 2일(화)", "12월 14일(화)",
+              "2027년 1월 8일", "2028년 일정과 함께 추후 발표",
+              "100,000,000 × 0.035", "539,000원", "2,961,000원", "102,961,000원",
+              "3,397,713원", "523,248원", "2,874,465원", "3,706,596원", "570,816원",
+              "3,135,780원", "261,315원", "308,883원", "5,835,465원", "6,096,780원",
+              "15.4%", "2,000만 원", "다음 해 5월", "ISA", "비과세종합저축",
+              "2028년 12월 31일", "5·18 부상자", "1,650,000원", "254,100원",
+              "2,538,000원", "2,749,500원", "211,500원", "750,000원",
+              "148,095원", "279,264원", "131,169원", "96,852,300원", "96,618,357원",
+              "96,525,096원", "99,120,000원", "55,755,000원", "만기 후 1개월 미만은 약정이율의 50%",
+              "파산절차에서 배당", "합병 등기일부터 1년", "최초 전신환매입율"]:
+    check(token in feb_text, f"2027-february-bok-rate-deposit-maturity: 보강 본문에 '{token}' 없음")
+check("많이 묻는 9가지" in feb_text
+      and all(f"Q{i}." in feb_text for i in range(1, 10))
+      and feb_body.count('class="faq-item"') == 9,
+      "2027-february-bok-rate-deposit-maturity: FAQ 9문항 확인 실패")
+for q in ["Q7. 기준금리가 올랐는데 이미 가입한 정기예금 금리도 오르나요?",
+          "Q8. 만기일에 찾지 않으면 이자는 어떻게 되나요?",
+          "Q9. 예금이 1억 원을 넘으면 어떻게 나누는 것이 좋나요?"]:
+    check(q in feb_text, f"2027-february-bok-rate-deposit-maturity: FAQ 문항 '{q}' 없음")
+feb_rel_start = feb_raw.find("<h2>예금 만기 전에 함께 보는 글</h2>")
+feb_rel_end = feb_raw.find("</section>", feb_rel_start) if feb_rel_start >= 0 else -1
+feb_rel_html = feb_raw[feb_rel_start:feb_rel_end] if feb_rel_start >= 0 and feb_rel_end > feb_rel_start else ""
+check(feb_rel_html.count('class="rel-card"') == 6,
+      "2027-february-bok-rate-deposit-maturity: 관련 글 카드가 6개가 아님")
+for link in ["/blog/interest-calculator", "/blog/2027-january-paystub",
+             "/blog/2027-january-tax-calendar", "/blog/2028-february-finance-calendar",
+             "/blog/2027-june-fomc-exchange-rate", "/blog/2027-housing-subscription-conversion"]:
+    check(f'href="{link}"' in feb_raw, f"2027-february-bok-rate-deposit-maturity: 관련 글 링크 {link} 없음")
+for source in ["menuNo=200289", "nttId=11068264", "nttId=11067639", "dataSeCd=01",
+               "ProtSystFaq/selectScrn.do", "cntntsId=7912", "nttSn=1349597",
+               "lsJoLnkSeq=1026637371", "lsJoLnkSeq=1000758054", "lsJoLnkSeq=1024359131",
+               "1197601_2323.html", "lawFullScreenContent.do?seq=285",
+               "nttId=11066075", "nttId=11067084", "finlife/svings/fdrmDpst/list.do"]:
+    check(source in html.unescape(feb_raw),
+          f"2027-february-bok-rate-deposit-maturity: 공식 출처 {source} 없음")
+# 기존 섹션과 기존 FAQ Q1~Q6에는 '확정' 같은 표현이 있어 금지어 검사는 새로 쓴 섹션 5개와 Q7~Q9에만 적용한다.
+feb_limit = feb_text.find("가정: 예금 금리 3.00%, 3.25%, 3.50%, 원금별 1년 이자와 보호 한도")
+feb_sorted = sorted((feb_pos[h], h) for h in feb_pos)
+feb_chunks = []
+for feb_i, (feb_start, feb_h) in enumerate(feb_sorted):
+    if feb_h in FEB_NEW_HEADINGS:
+        feb_end = feb_sorted[feb_i + 1][0] if feb_i + 1 < len(feb_sorted) else feb_limit
+        if feb_limit > feb_start:
+            feb_end = min(feb_end, feb_limit)
+        feb_chunks.append(feb_text[feb_start:feb_end])
+feb_q7 = feb_text.find("Q7. 기준금리가 올랐는데 이미 가입한 정기예금 금리도 오르나요?")
+feb_qend = feb_text.find("예금 만기 전에 함께 보는 글")
+check(feb_q7 >= 0 and feb_qend > feb_q7 and feb_limit > 0,
+      "2027-february-bok-rate-deposit-maturity: 새 섹션·FAQ Q7~Q9 구간 확인 실패")
+feb_new_text = " ".join(feb_chunks) + " " + feb_text[feb_q7:feb_qend]
+check(len(feb_chunks) == 5 and all(word not in feb_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "2027-february-bok-rate-deposit-maturity: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("가정" in feb_new_text and "미정" in feb_new_text,
+      "2027-february-bok-rate-deposit-maturity: 가정 계산이나 미정 항목 표시 없음")
+feb_desc_m = re.search(r'<meta name="description" content="(.*?)"', feb_raw, re.S)
+feb_desc = html.unescape(feb_desc_m.group(1)) if feb_desc_m else ""
+check(50 <= len(feb_desc) <= 160 and "결정회의 8회" in feb_desc and "갈아타기" in feb_desc,
+      f"2027-february-bok-rate-deposit-maturity: 설명 메타 확인 실패({len(feb_desc)}자)")
+check(len(re.sub(r"\s", "", feb_text.split("예금 만기 전에 함께 보는 글")[0])) >= 11_000,
+      "2027-february-bok-rate-deposit-maturity: 본문 글자수(공백 제외) 11,000자 미만")
+check(R(100_000_000 * 0.035) == 3_500_000 and R(3_500_000 * 0.154) == 539_000
+      and 3_500_000 - 539_000 == 2_961_000 and 100_000_000 + 2_961_000 == 102_961_000
+      and R(102_961_000 * 0.033) == 3_397_713 and R(3_397_713 * 0.154) == 523_248
+      and 3_397_713 - 523_248 == 2_874_465 and R(102_961_000 * 0.036) == 3_706_596
+      and R(3_706_596 * 0.154) == 570_816 and 3_706_596 - 570_816 == 3_135_780
+      and 3_135_780 - 2_874_465 == 261_315 and 3_706_596 - 3_397_713 == 308_883
+      and 2_961_000 + 2_874_465 == 5_835_465 and 2_961_000 + 3_135_780 == 6_096_780,
+      "2027-february-bok-rate-deposit-maturity: 갈아타기 세후 재계산 불일치")
+check(R(100_000_000 * 0.03 * 0.846) == 2_538_000 and R(100_000_000 * 0.0325 * 0.846) == 2_749_500
+      and R(100_000_000 * 0.035 * 0.846) == 2_961_000 and R(100_000_000 * 0.0025) == 250_000
+      and R(250_000 * 0.846) == 211_500 and R(100_000_000 * 0.0025 * 3) == 750_000,
+      "2027-february-bok-rate-deposit-maturity: 시나리오 이자 재계산 불일치")
+check(R(102_961_000 * 0.0175 * 30 / 365) == 148_095 and R(102_961_000 * 0.033 * 30 / 365) == 279_264
+      and 279_264 - 148_095 == 131_169 and int(100_000_000 / 1.0325) == 96_852_300
+      and int(100_000_000 / 1.035) == 96_618_357 and int(100_000_000 / 1.036) == 96_525_096
+      and R(96_000_000 * 1.0325) == 99_120_000 and R(54_000_000 * 1.0325) == 55_755_000
+      and R(50_000_000 * 0.033) == 1_650_000 and R(1_650_000 * 0.154) == 254_100,
+      "2027-february-bok-rate-deposit-maturity: 만기 후 이율·보호 한도 재계산 불일치")
+print("- 2027년 2월 금통위·예금 만기(2026-12-30 보강): 새 섹션 5개(기준금리 전달 경로와 시차, 8회 결정회의와 의사록 공개일·만기 캘린더, 1억 원 갈아타기 세후 계산과 세제, 인하·동결·인상 세 시나리오, 만기 후 이율과 1억 원 초과 분산), FAQ 9문항, 관련 글 6개, 본문 11,000자 이상, 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
