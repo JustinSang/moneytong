@@ -15,6 +15,17 @@ const pretendard = localFont({
   adjustFontFallback: false,
 });
 
+// 헤드라인용 명조(나눔명조 Bold, OFL) — 신문 지면의 제목 활자를 본문 고딕(Pretendard)과 짝짓는다.
+// 한글 상용 2,350자(KS X 1001) + 라틴/문장부호로 서브셋해 392KB. 자세한 라이선스는 NOTICE.
+const nanumSerif = localFont({
+  src: "./fonts/NanumMyeongjo-Bold.woff2",
+  weight: "700",
+  style: "normal",
+  display: "swap",
+  variable: "--font-nanum-serif",
+  fallback: ["Nanum Myeongjo", "Noto Serif KR", "AppleMyungjo", "Batang", "serif"],
+  adjustFontFallback: false,
+});
 export const metadata = {
   metadataBase: new URL("https://moneytong.com"),
   title: {
@@ -34,7 +45,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko" suppressHydrationWarning className={pretendard.variable}>
+    <html lang="ko" suppressHydrationWarning className={`${pretendard.variable} ${nanumSerif.variable}`}>
       <body>
         <Script id="mt-theme-init" strategy="beforeInteractive">
           {"(function(){try{var t=localStorage.getItem('mt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"}
@@ -65,28 +76,41 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <footer className="site-footer">
-          <div className="footer-links">
-            <Link href="/calculators">계산기 모음</Link>
-            <Link href="/about">소개</Link>
-            <Link href="/editorial-policy">편집 원칙</Link>
-            <Link href="/how-we-make-money">수익 구조</Link>
-            <Link href="/corrections">정정 안내</Link>
-            <Link href="/privacy">개인정보처리방침</Link>
-            <Link href="/terms">이용약관</Link>
-            <Link href="/contact">문의하기</Link>
-            <a href="/rss.xml" className="footer-rss-link" aria-label="RSS 피드 구독">RSS 구독</a>
-          </div>
-          <nav className="footer-topics" aria-label="주제별 글 모음">
-            <span className="footer-topics-label">주제별 글</span>
-            {TOPICS.map((topic) => (
-              <Link key={topic.slug} href={`/blog/topic/${topic.slug}`}>
-                {topic.label}
+          <div className="footer-inner">
+            <div className="footer-brand">
+              <Link href="/" className="footer-logo" aria-label="머니통 홈">
+                MONEY<small>TONG</small>
               </Link>
-            ))}
-          </nav>
-          <p className="disclaimer-text">
-            본 사이트의 모든 금융 정보는 참고용이며, 법적 책임의 근거로 사용될 수 없습니다. 실제 거래 시 금융기관의 최신 정보를 확인하시기 바랍니다.
-          </p>
+              <p className="disclaimer-text">
+                본 사이트의 모든 금융 정보는 참고용이며, 법적 책임의 근거로 사용될 수 없습니다. 실제 거래 시 금융기관의 최신 정보를 확인하시기 바랍니다.
+              </p>
+            </div>
+            <nav className="footer-col" aria-label="사이트 안내">
+              <span className="footer-col-title">안내</span>
+              <div className="footer-links">
+                <Link href="/calculators">계산기 모음</Link>
+                <Link href="/about">소개</Link>
+                <Link href="/editorial-policy">편집 원칙</Link>
+                <Link href="/how-we-make-money">수익 구조</Link>
+                <Link href="/corrections">정정 안내</Link>
+                <Link href="/privacy">개인정보처리방침</Link>
+                <Link href="/terms">이용약관</Link>
+                <Link href="/contact">문의하기</Link>
+                <a href="/rss.xml" className="footer-rss-link" aria-label="RSS 피드 구독">RSS 구독</a>
+              </div>
+            </nav>
+            <nav className="footer-col footer-col-topics" aria-label="주제별 글 모음">
+              <span className="footer-col-title">주제별 글</span>
+              <div className="footer-topics">
+                {TOPICS.map((topic) => (
+                  <Link key={topic.slug} href={`/blog/topic/${topic.slug}`}>
+                    {topic.label}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          </div>
+          <p className="footer-legal">© 머니통 · 운영 유니블솔루션 · 공식 자료를 기준으로 정리하고, 오류는 정정 안내에 따라 고칩니다.</p>
         </footer>
       </body>
     </html>

@@ -53,10 +53,10 @@ export default function CalculatorHub() {
         <div className="hero-card">
           <span className="tag">머니통 계산기</span>
           <p className="big">
-            돈이 새는 곳,<br />
-            <em>숫자로 먼저 확인</em>
+            급여·퇴직금·대출·세금,<br />
+            <em>계산기로 바로 확인</em>
           </p>
-          <p className="sub">급여·퇴직금·대출·세금·전기요금까지 계산기 {CALCULATORS.length}개를 한 곳에 모았습니다.</p>
+          <p className="sub">계산기 {CALCULATORS.length}개를 한 곳에 모았습니다. 입력값은 브라우저에서만 계산합니다.</p>
         </div>
         <p className="series-hub-intro">
           연봉 실수령액, 퇴직금, 대출 상환액, 예금 이자, 취득세·재산세·자동차세, 상가 전기요금과 해외결제 DCC까지
@@ -74,7 +74,7 @@ export default function CalculatorHub() {
         <section className="series-group" aria-label="계산기 목록">
           <h2>계산기 {CALCULATORS.length}개</h2>
           <p className="series-group-desc">
-            입력형 계산기 {calcCount}개와 상가 계약전력 안내 {guideCount}개, 총 {CALCULATORS.length}개입니다. 카드를 누르면 해당 계산기와 계산 기준 설명으로 이동합니다.
+            입력형 계산기 {calcCount}개와 상가 계약전력 안내 {guideCount}개, 총 {CALCULATORS.length}개입니다. 이름을 누르면 해당 계산기와 계산 기준 설명으로 이동합니다.
           </p>
           <div className="blog-post-grid calculator-grid">
             {CALCULATORS.map((item) => (

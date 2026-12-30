@@ -180,7 +180,7 @@ export default function ChangesHub() {
           <h2>여섯 주제로 찾아보기</h2>
           <p className="series-group-desc">
             세금·연말정산, 4대보험·급여, 연금, 복지·지원금, 주택·부동산, 금융·저축 여섯 주제로 나눴습니다. 카드의
-            제목과 요약은 머니통 글 목록 데이터에서 그대로 가져왔고, 카드를 누르면 해당 글로 이동합니다.
+            제목과 요약은 머니통 글 목록 데이터에서 그대로 가져왔고, 제목을 누르면 해당 글로 이동합니다.
           </p>
           <p className={s.topicLinks}>
             {TOPIC_GROUPS.map((group) => (

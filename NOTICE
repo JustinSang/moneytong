@@ -1,0 +1,49 @@
+머니통(moneytong.com) — 저작권·라이선스 안내
+================================================
+
+이 저장소의 화면(design-2 작업)에 포함된 서드파티 글꼴과, 디자인 점검에 참고한
+외부 스킬의 출처·라이선스를 정리한다. 스킬은 조언·점검 도구로만 참고했으며
+제품 코드나 결과물에 포함되지 않는다.
+
+
+1. 웹폰트
+---------
+
+Nanum Myeongjo (나눔명조) Bold — 헤드라인용 명조
+  파일: src/app/fonts/NanumMyeongjo-Bold.woff2 (웹용 서브셋, 한글 자주 쓰는 음절만 수록)
+  Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),
+  with Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic,
+  NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush,
+  NanumPen, Naver NanumPen
+  라이선스: SIL Open Font License, Version 1.1
+  원문: https://openfontlicense.org/open-font-license-official-text/
+  참고: 예약 폰트 이름(Reserved Font Name) 조항에 따라, 서브셋 파일은 CSS에서
+        "Nanum Myeongjo" 패밀리 이름으로 직접 노출하지 않고 빌드가 만든 내부 이름으로만 쓴다.
+        원본 배포처: https://hangeul.naver.com/font
+
+Pretendard Variable — 본문·UI 고딕 (직전 작업에서 도입, 변경 없음)
+  파일: src/app/fonts/PretendardVariable.woff2
+  Copyright (c) 2021 Kil Hyung-jin
+  라이선스: SIL Open Font License, Version 1.1
+  배포처: https://github.com/orioncactus/pretendard
+
+
+2. 디자인 점검에 참고한 스킬 (제품에 포함되지 않음)
+----------------------------------------------------
+
+- unslop-ui — Attribution 4.0 International (CC BY 4.0)
+- anti-ai-slop-ui — MIT License, Copyright (c) 2026 Vinayak Shukla
+- noslop-design (sloplint·ui-lint·copy-lint 스크립트 포함) — 공개 스킬, 저장소 라이선스 파일 없음
+- anti-ai-slop-design — 공개 스킬, 저장소 라이선스 파일 없음
+- deslop-ui — 공개 스킬, 저장소 라이선스 파일 없음
+- humanize-design, taste-skill, taste-copywriting — 공개 스킬, 점검 기준으로만 참고
+
+각 스킬의 규칙은 머니통의 편집 디자인 결정을 검토하는 데 참고했고,
+문구·코드·이미지를 그대로 가져오지 않았다.
+
+
+3. 자체 제작 자산
+-----------------
+
+- 로고 워드마크 "MONEY TONG" — HTML/CSS 텍스트 조판(이미지 아님)
+- 글별 히어로 인포그래픽, 카드뉴스, 체크리스트 PDF — 머니통 자체 제작물

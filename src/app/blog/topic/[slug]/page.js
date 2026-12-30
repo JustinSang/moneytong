@@ -128,7 +128,7 @@ export default async function TopicHubPage({ params }) {
 
         <section className="series-group" aria-labelledby="topic-calculators">
           <h2 id="topic-calculators">계산기</h2>
-          <p className="series-group-desc">이 주제의 글과 함께 쓰면 좋은 계산기입니다. 카드를 누르면 계산기와 계산 기준으로 이동합니다.</p>
+          <p className="series-group-desc">이 주제의 글과 함께 쓰면 좋은 계산기입니다. 이름을 누르면 계산기와 계산 기준으로 이동합니다.</p>
           <div className="blog-post-grid calculator-grid">
             {calculators.map((item) => (
               <Link key={item.slug} href={`/blog/${item.slug}`} className="blog-post-card calculator-card">

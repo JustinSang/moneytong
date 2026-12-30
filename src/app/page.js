@@ -2,9 +2,10 @@ import Link from "next/link";
 import BrowseSection from "./_components/BrowseSection";
 import NewsletterForm from "./_components/NewsletterForm";
 import HomeSchema from "./_components/HomeSchema";
-import { ALL_POSTS, TRENDING } from "./_data/site";
+import { ALL_POSTS, TRENDING, CATEGORIES } from "./_data/site";
 import { POST_DATES } from "./_data/series";
 import { TOPICS, getTopicPosts } from "./_data/topics";
+import { CALCULATORS } from "./_data/calculators";
 
 const POST_BY_SLUG = new Map(ALL_POSTS.map((p) => [p.slug, p]));
 
@@ -36,9 +37,10 @@ export default function HomeV2() {
   return (
     <div className="v2-container">
       <HomeSchema />
-      {/* 1. 다크 프리미엄 히어로 */}
+      {/* 1. 매스트헤드 — 종이 지면 위 명조 헤드라인과 오른쪽 차례 */}
       <section className="v2-hero">
         <div className="v2-hero-inner">
+          <p className="v2-hero-kicker">머니통 · 세금·4대보험·연금·주택금융</p>
           <h1>
             놓치기 쉬운 돈 정보,<br />
             <strong>숫자와 출처로</strong> 확인합니다
@@ -49,33 +51,35 @@ export default function HomeV2() {
           <div className="v2-hero-actions">
             <Link href="/calculators" className="v2-hero-cta">계산기 바로 보기</Link>
             <Link href="/2027-changes" className="v2-hero-cta v2-hero-cta--ghost">2027년 변경 총정리</Link>
-            <Link href="#explore" className="v2-hero-cta v2-hero-cta--ghost">글 목록 보기</Link>
-          </div>
-
-          {/* 정보 특성 지표 */}
-          <div className="v2-stats-row">
-            <div className="v2-stat">
-              <span className="v2-stat-number">공식</span>
-              <span className="v2-stat-label">공공데이터</span>
-            </div>
-            <div className="v2-stat-divider"></div>
-            <div className="v2-stat">
-              <span className="v2-stat-number">FREE</span>
-              <span className="v2-stat-label">무료 공개</span>
-            </div>
-            <div className="v2-stat-divider"></div>
-            <div className="v2-stat">
-              <span className="v2-stat-number">3분</span>
-              <span className="v2-stat-label">핵심 요약</span>
-            </div>
           </div>
         </div>
+        <aside className="v2-hero-index" aria-label="머니통 지면 차례">
+          <p className="v2-hero-index-title">지면 차례</p>
+          <ol className="v2-hero-index-list">
+            <li>
+              <a href="#home-latest">최신 업데이트</a>
+              <span>최근 {LATEST_POSTS.length}편</span>
+            </li>
+            <li>
+              <a href="#home-calcs">많이 찾는 계산기</a>
+              <span>무료 {CALCULATORS.length}개</span>
+            </li>
+            <li>
+              <a href="#home-topics">주제별로 보기</a>
+              <span>{TOPICS.length}개 주제</span>
+            </li>
+            <li>
+              <a href="#explore">전체 콘텐츠</a>
+              <span>글 {ALL_POSTS.length}편 · {CATEGORIES.length}개 분류</span>
+            </li>
+          </ol>
+        </aside>
       </section>
 
       {/* 2. 주요 글 바로가기 */}
       <section className="v2-trending">
         <div className="v2-trending-inner">
-          <span className="v2-trending-label">주요 글 둘러보기</span>
+          <span className="v2-trending-label">주요 글</span>
           <div className="v2-trending-items">
             {TRENDING.map((t) => (
               <Link key={t.href} href={t.href} className="v2-trending-tag">

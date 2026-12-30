@@ -57,7 +57,7 @@
 }
 
 .pendingList a {
-  color: var(--primary);
+  color: var(--accent-ink);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
