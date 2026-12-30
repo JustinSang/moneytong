@@ -129,6 +129,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-seollal-local-subsidy',
     label: '2027년 설 지자체 민생지원금',
   },
+  {
+    item: '2027년 국가건강검진 대상과 흉부 X선·의료급여 검진',
+    now: '홀수년도 출생자 기본 대상, 2027년 검진분부터 흉부 X선 50세 이상, 66세 이상 의료급여 12개 항목',
+    change: '흉부 X선은 20세 이상에서 50세 이상으로, 20~49세는 고위험 직업군 70개 직종만 유지, 의료급여는 7개에서 12개 항목',
+    href: '/blog/2027-national-health-screening',
+    label: '2027년 국가건강검진 대상과 달라지는 점',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
