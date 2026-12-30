@@ -3019,3 +3019,80 @@ nav .links a:hover {
   .calc-guide-link { width: 100%; justify-content: center; }
   .calc-guide-link--ghost { text-align: left; justify-content: flex-start; }
 }
+
+/* 글 하단 공유 바 (ShareBar.js) — 기존 색·버튼 토큰만 사용, 라이트/다크 공통 */
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.75rem 0 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.share-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.share-bar-btn svg { width: 1.05em; height: 1.05em; flex: none; }
+.share-bar-btn:hover { border-color: var(--primary); color: var(--primary-hover); }
+.share-bar-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.share-bar-btn--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.share-bar-btn--primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #fff;
+}
+.share-bar-btn--done { border-color: var(--primary); color: var(--primary-hover); }
+.share-bar-note { flex: 1 1 100%; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+.share-bar-url {
+  flex: 1 1 100%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  word-break: break-all;
+  user-select: all;
+}
+.share-bar-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:root[data-theme="dark"] .share-bar-btn:hover,
+:root[data-theme="dark"] .share-bar-btn--done { color: var(--primary); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .share-bar-btn:hover,
+  :root:not([data-theme]) .share-bar-btn--done { color: var(--primary); }
+}
+@media (max-width: 640px) {
+  .share-bar { gap: 0.45rem; }
+  .share-bar-btn { flex: 1 1 auto; padding: 0 0.75rem; }
+}

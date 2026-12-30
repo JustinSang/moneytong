@@ -21,6 +21,7 @@ import { stripEmoji } from './Icon';
 import MetaText from './MetaText';
 import AdSlot from './AdSlot';
 import ReadingProgress from './ReadingProgress';
+import ShareBar from './ShareBar';
 import Breadcrumb, { breadcrumbSchema as buildBreadcrumbSchema } from './Breadcrumb';
 import { CalculatorGuideCard, PostCalculatorActions, PostCalculatorLinks } from './CalcLinks';
 import { getPrimaryTopic } from '../_data/topics';
@@ -587,6 +588,9 @@ export default function GroundedArticle({ model }) {
             <LinkedText text={m.byline} />
           </div>
         )}
+
+        {/* 글 하단 공유 바 — byline 뒤, 관련 시리즈 앞. 모든 그라운딩 글에 자동 적용된다. */}
+        <ShareBar slug={m.slug} title={m.title} />
 
         {m.embedCode && <EmbedCodeBox slug={m.slug} />}
 

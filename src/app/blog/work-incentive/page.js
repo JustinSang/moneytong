@@ -1,4 +1,5 @@
 import SeriesRelated from '../../_components/SeriesRelated';
+import ShareBar from '../../_components/ShareBar';
 import Breadcrumb, { breadcrumbSchema as buildBreadcrumbSchema } from '../../_components/Breadcrumb';
 import { getPrimaryTopic } from '../../_data/topics';
 
@@ -428,6 +429,8 @@ export default function WorkIncentivePage() {
           <p>이 페이지는 국세청 공개자료, 기획재정부 2026년 세법개정 자료와 법령을 요약한 일반 정보입니다. 개인 작성자·세무 검토자 정보는 확인할 수 없습니다. 일정·지급액·자격은 귀속연도와 개인 자료에 따라 달라질 수 있으며, 2027년 9월 신청분의 실제 신청 기간·지급일은 2026년 12월 30일 기준 국세청 공지 전입니다. <a href={sources.notice} target="_blank" rel="noopener noreferrer">국세청 일정 공지</a>, <a href={sources.halfYear} target="_blank" rel="noopener noreferrer">반기 신청·지급제도</a>, <a href={sources.schedule} target="_blank" rel="noopener noreferrer">신청기간 및 방법</a>, <a href={sources.qualifications} target="_blank" rel="noopener noreferrer">신청자격</a>, <a href={sources.review} target="_blank" rel="noopener noreferrer">심사·지급</a>, <a href={sources.reform} target="_blank" rel="noopener noreferrer">기재부 2026년 세법개정 보도자료</a>, <a href={sources.detail} target="_blank" rel="noopener noreferrer">세법개정안 상세자료</a>, <a href={sources.nts2027} target="_blank" rel="noopener noreferrer">국세청 2027년 9월 신청분 안내</a>.</p>
         </div>
 
+        {/* 이 글만 GroundedArticle을 쓰지 않는 직접 작성 페이지라 같은 위치(byline 뒤, 관련 시리즈 앞)에 공유 바를 둔다. */}
+        <ShareBar slug="work-incentive" title="2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터" />
         <SeriesRelated slug="work-incentive" />
       </article>
     </>
