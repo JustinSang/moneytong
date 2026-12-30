@@ -4102,6 +4102,118 @@ check(int(1.29 * (3_193_511 + 3_000_000) / 12) == 665_802
       and int(1.29 * (3_193_511 + 4_000_000) * 1.5 / 12) == 1_159_953,
       "national-pension: 기본연금액 산술 예시 불일치")
 
+# ---------- 2026-12-30 보강: 2027년 1월 월급명세서 (최저임금 10,700원 기준 4대보험료, 기준소득월액 상·하한, 두루누리 60%, 2월 10일 납부 일정, FAQ 9) ----------
+ps_raw = pages.get("2027-january-paystub", "")
+ps_art = re.search(r"<article[^>]*>(.*?)</article>", ps_raw, re.S)
+ps_body = ps_art.group(1) if ps_art else ""
+ps_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ps_body)))
+ps_desc_m = re.search(r'<meta name="description" content="(.*?)"', ps_raw, re.S)
+ps_desc = html.unescape(ps_desc_m.group(1)) if ps_desc_m else ""
+check("최종 업데이트: 2026-12-30" in ps_text, "2027-january-paystub: 수정일 2026-12-30 없음")
+PS_NEW_HEADINGS = [
+    "9. 최저임금 10,700원: 2027년 1월 급여명세서의 하한",
+    "10. 최저임금 월급 2,236,300원이면 4대보험료는 얼마인가",
+    "11. 국민연금 기준소득월액 상한 659만 원·하한 41만 원: 7월 조정은 고시 전",
+    "12. 두루누리 60%: 2027년 1월 국민연금 근로자 부담은 얼마인가",
+    "13. 2027년 1월 급여에서 뗀 4대보험료, 회사는 2월 10일까지 냅니다",
+]
+PS_HEADINGS = [
+    "1. 2027년 1월 급여명세서, 항목별로 무엇이 바뀌나",
+    "2. 국민연금 10%: 근로자 5%, 사업주 5%로 나뉩니다",
+    "3. 월급 300만, 400만, 500만 원이면 얼마가 더 빠지나",
+    "4. 건강보험 7.19% 동결, 장기요양만 0.9994%로 오릅니다",
+    "5. 고용보험 2.0%: 2027년 1월 1일부터 근로자 부담 1.0%입니다",
+    "6. 소득세와 실수령액: 4대보험료만으로 단정하지 마세요",
+    "7. 회사가 더 내는 돈: 사업주 국민연금 5%, 두루누리 지원은 줄어듭니다",
+    "8. 1월 급여명세서, 이 순서로 확인하세요",
+    PS_NEW_HEADINGS[0],
+    PS_NEW_HEADINGS[1],
+    PS_NEW_HEADINGS[2],
+    PS_NEW_HEADINGS[3],
+    PS_NEW_HEADINGS[4],
+]
+ps_pos = [ps_text.find(h) for h in PS_HEADINGS]
+check(all(p >= 0 for p in ps_pos) and ps_pos == sorted(ps_pos) and len(set(ps_pos)) == len(PS_HEADINGS),
+      "2027-january-paystub: 기존 8개·새 5개 섹션 제목 또는 순서 확인 실패")
+ps_body_pos = []
+for h in PS_HEADINGS:
+    p1 = ps_text.find(h)
+    p2 = ps_text.find(h, p1 + 1)
+    ps_body_pos.append(p2 if p2 > 0 else p1)
+ps_order = sorted(range(len(PS_HEADINGS)), key=lambda i: ps_body_pos[i])
+ps_chunks = {}
+for k, i in enumerate(ps_order):
+    ps_end = ps_body_pos[ps_order[k + 1]] if k + 1 < len(ps_order) else len(ps_text)
+    ps_chunks[PS_HEADINGS[i]] = ps_text[ps_body_pos[i]:ps_end]
+ps_faq_pos = ps_text.find("2027년 1월 월급명세서, 공제액 전에 많이 묻는 9가지")
+ps_rel_pos = ps_text.find("1월 급여명세서와 함께 보는 글")
+check(ps_faq_pos > ps_body_pos[-1] and ps_rel_pos > ps_faq_pos,
+      "2027-january-paystub: FAQ 제목·관련 글 제목 위치 확인 실패")
+for token in ["10,700원", "10,320원", "380원", "3.7%", "209시간", "2,236,300원", "2,156,880원", "79,420원", "953,040원",
+              "111,815원", "80,395원", "11,175원", "22,363원", "225,748원",
+              "102,452원", "77,540원", "10,189원", "19,412원", "209,593원",
+              "9,363원", "2,855원", "986원", "2,951원", "16,155원", "2,010,552원",
+              "6,590,000원", "410,000원", "329,500원", "313,025원", "16,475원", "20,500원", "19,475원", "1,025원",
+              "138,000원", "69,000원", "174,800원", "87,400원", "120,000원", "40,000원", "19,000원", "21,000원",
+              "270만 원", "36개월", "2027년 2월 10일", "다음 달 10일", "고시 전", "미확인",
+              "제2026-60호", "제2026-31호", "2027년 1월 월급명세서, 공제액 전에 많이 묻는 9가지"]:
+    check(token in ps_text, f"2027-january-paystub: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in ps_text for i in range(1, 10)) and ps_body.count('class="faq-item"') == 9,
+      "2027-january-paystub: FAQ 9문항 확인 실패")
+for q in ["Q6. 2027년 최저임금 10,700원이면 월급은 얼마인가요?",
+          "Q7. 국민연금 기준소득월액 상한 659만 원은 2027년 1월에도 그대로인가요?",
+          "Q8. 두루누리 지원을 받으면 2027년 1월 국민연금은 얼마나 빠지나요?",
+          "Q9. 2027년 1월 급여에서 뗀 4대보험료는 언제까지 내나요?"]:
+    check(q in ps_text, f"2027-january-paystub: FAQ 문항 '{q}' 없음")
+ps_rel_block = ps_raw.split("1월 급여명세서와 함께 보는 글")[1].split("1월 급여명세서가 평소와 다른 이유")[0]
+check(ps_rel_block.count('class="rel-card"') == 6, "2027-january-paystub: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-minimum-wage", "/blog/2027-july-national-pension-standard-income",
+             "/blog/2027-january-changes", "/blog/2027-health-insurance-rate",
+             "/blog/2027-employment-insurance-80man", "/blog/salary-calculator"]:
+    check(f'href="{link}"' in ps_rel_block, f"2027-january-paystub: 관련 글 링크 {link} 없음")
+ps_sources = html.unescape(ps_raw)
+for source in ["news_seq=19744", "admRulSeq=2100000283564", "admRulSeq=2100000274228",
+               "getOHAF0038M0", "getOHAE0001M1.do", "pstId=ZZ202600000000001403",
+               "joNo=007800", "joNo=001607", "joNo=012800", "확인일 2026-12-30"]:
+    check(source in ps_sources, f"2027-january-paystub: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있을 수 있어 금지어 검사는 새 섹션 5개와 새 FAQ Q6~Q9에만 적용한다.
+ps_new_text = " ".join(ps_chunks[h] for h in PS_NEW_HEADINGS)
+ps_q6 = ps_text.find("Q6. 2027년 최저임금 10,700원이면 월급은 얼마인가요?")
+check(ps_q6 > 0 and ps_rel_pos > ps_q6, "2027-january-paystub: FAQ Q6~Q9 구간 확인 실패")
+ps_new_text = ps_new_text + " " + ps_text[ps_q6:ps_rel_pos]
+check(all(word not in ps_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "2027-january-paystub: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("고시 전" in ps_new_text and "미확인" in ps_new_text,
+      "2027-january-paystub: 고시 전·미확인 구분 없음")
+check(len(ps_desc) <= 160 and "국민연금" in ps_desc and "최저임금" in ps_desc,
+      f"2027-january-paystub: 설명 메타 확인 실패({len(ps_desc)}자)")
+ps_article_text = ps_text.split("1월 급여명세서와 함께 보는 글")[0]
+ps_chars = len(re.sub(r"\s", "", ps_article_text))
+check(ps_chars >= 11_000, f"2027-january-paystub: 공백 제외 본문 글자수 부족({ps_chars}자)")
+check(10_700 * 209 == 2_236_300 and 10_320 * 209 == 2_156_880 and 2_236_300 - 2_156_880 == 79_420
+      and 79_420 * 12 == 953_040 and 10_700 - 10_320 == 380
+      and round(380 / 10_320 * 100, 1) == 3.7,
+      "2027-january-paystub: 최저임금 월 환산·인상률 계산 불일치")
+check(round(2_236_300 * 0.05) == 111_815 and round(2_236_300 * 0.03595) == 80_395
+      and round(80_395 * 0.139) == 11_175 and round(2_236_300 * 0.01) == 22_363
+      and 111_815 + 80_395 + 11_175 + 22_363 == 225_748
+      and round(2_156_880 * 0.0475) == 102_452 and round(2_156_880 * 0.03595) == 77_540
+      and round(77_540 * 0.1314) == 10_189 and round(2_156_880 * 0.009) == 19_412
+      and 102_452 + 77_540 + 10_189 + 19_412 == 209_593
+      and 225_748 - 209_593 == 16_155 and 111_815 - 102_452 == 9_363 and 80_395 - 77_540 == 2_855
+      and 11_175 - 10_189 == 986 and 22_363 - 19_412 == 2_951
+      and 2_236_300 - 225_748 == 2_010_552,
+      "2027-january-paystub: 최저임금 월급 4대보험료 계산 불일치")
+check(6_590_000 * 0.05 == 329_500 and 6_590_000 * 0.0475 == 313_025 and 329_500 - 313_025 == 16_475
+      and 410_000 * 0.05 == 20_500 and 410_000 * 0.0475 == 19_475 and 20_500 - 19_475 == 1_025,
+      "2027-january-paystub: 기준소득월액 상·하한 보험료 계산 불일치")
+check(138_000 / 2 == 69_000 and 174_800 / 2 == 87_400
+      and int(2_000_000 * 0.05) == 100_000 and int(100_000 * 0.6) == 60_000 and 100_000 - 60_000 == 40_000
+      and int(1_900_000 * 0.05) == 95_000 and int(95_000 * 0.8) == 76_000 and 95_000 - 76_000 == 19_000
+      and 40_000 - 19_000 == 21_000,
+      "2027-january-paystub: 두루누리 60% 계산 불일치")
+
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -4157,3 +4269,4 @@ print("- 2027년 건강보험료율(2026-12-30 보강): 요율 근거(법 제73�
 print("- 2027년 자동차세 연납(2026-12-30 보강): 배기량 5구간·차령 1~12년차 절감/납부 표(1,000cc 4,758/99,242원~3,000cc 35,688/744,312원, 2,000cc 5년차 20,223/421,777원), 3월·6월·12월 고지서 변화와 1,000cc 6월 일괄 101,400원, 양도·말소 환급(3월 31일 367,989원·6월 30일 238,345원), 손익분기 6.86%, 2027년 제도(장기렌터카 12월 30일 오전 표결 전·전기차 취득세 감면 한도 90만 원), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 청약통장 전환(2026-12-30 보강): 고시 제2026-668호(전환 계좌 1개월 초과 3.1%), 유형별 금리(2.1/2.85/3.1%)·소득공제(법률 제22152호, 연 300만 원 40%·최대 120만 원)·예금자보호, 실적 인정 사례 3개(2015년 100만 원·2012년 1,000만 원·2018년 1,200만 원)와 1순위 도달일, 이자 이득(10만/15만/1.5만/3만 원, 1개월 38,750원), 신청 절차(20영업일·하나원큐 평일 8~22시), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 신용카드 분실·도난 신고(2026-12-30 보강): 카드사 8곳 국내·해외 신고 번호와 비씨 24시간·여신금융협회 일괄 신고(2026-12-18 보이스피싱 추가), 신고 시점별 책임 가정 4가지(0원·180만·120만·600만 원 중 120만 원 부담/480만 원 보상)와 카드사 책임분담률 평균 59.1%, 체크카드 약관(부담 사유 7가지·카드 1매당 2만 원)·트래블카드 70만 원 보상 불가·삼성앱카드 제11조, 재발급 수수료 5종과 미확인 표시, 2026-05-12 본인확인 의무, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 2027년 1월 월급명세서(2026-12-30 보강): 최저임금 10,700원·월 2,236,300원과 2027년 1월 4대보험료 225,748원(2026년 209,593원 대비 +16,155원, 소득세 전 2,010,552원), 기준소득월액 상한 6,590,000원·하한 410,000원(329,500/313,025원, 20,500/19,475원), 두루누리 60%(최대 138,000원·200만 원 40,000원), 2027년 2월 10일 납부와 7월 고시 전 표시, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
