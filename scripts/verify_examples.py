@@ -4399,6 +4399,123 @@ check(138_000 / 2 == 69_000 and 174_800 / 2 == 87_400
       and int(1_900_000 * 0.05) == 95_000 and int(95_000 * 0.8) == 76_000 and 95_000 - 76_000 == 19_000
       and 40_000 - 19_000 == 21_000,
       "2027-january-paystub: 두루누리 60% 계산 불일치")
+# ---------- 2026-12-30 보강: 2027년 7월 1기 부가가치세 확정신고 (7월 달력·간이지급명세서 매월 제출, 간이과세자 기준 1억 400만·4,800만 원, 신용카드 세액공제 1.3%·의제매입 9/109 유지, 공급 연월일, 기한 후 신고 75% 감면, FAQ 9) ----------
+jv_raw = pages.get("2027-july-vat-final-return", "")
+jv_art = re.search(r"<article[^>]*>(.*?)</article>", jv_raw, re.S)
+jv_body = jv_art.group(1) if jv_art else ""
+jv_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", jv_body)))
+jv_desc_m = re.search(r'<meta name="description" content="(.*?)"', jv_raw, re.S)
+jv_desc = html.unescape(jv_desc_m.group(1)) if jv_desc_m else ""
+check("최종 업데이트: 2026-12-30" in jv_text, "2027-july-vat-final-return: 수정일 2026-12-30 없음")
+JV_NEW_HEADINGS = [
+    "11. 2027년 7월 달력 재확인: 7월 26일(월)과 그 앞뒤 세무 일정",
+    "12. 간이과세자 기준 확인: 공급대가 1억 400만 원과 4,800만 원",
+    "13. 2027년 세법 개정: 신용카드 매출 세액공제 1.3%, 의제매입 9/109 유지",
+    "14. 2027년 7월 1일부터 세금계산서에는 공급 연월일을 적습니다",
+    "15. 7월 26일을 넘기면: 무신고 20%, 1주일 안에 기한 후 신고하면 75% 감면",
+]
+JV_HEADINGS = [
+    "1. 5초 체크: 나는 7월에 신고하나요?",
+    "2. 7월 26일(월): 25일이 아니라 26일인 이유",
+    "3. 개인 일반과세자: 1~6월 실적을 한 번에",
+    "4. 법인: 예정고지 대상이면 1~6월, 아니면 4~6월",
+    "5. 간이과세자: 원칙은 내년 1월, 7월에 신고하는 예외",
+    "6. 4월에 낸 예정고지와 예정신고는 기납부세액: 환급이면 더 돌려받는다",
+    "7. 환급: 법정 30일, 조기 15일, 2027년 실제 지급일은 아직",
+    "8. 2026년에 달라진 점, 2027년에도 그대로일까",
+    "9. 2027년, 지금 확정된 것과 확인이 필요한 것",
+    "10. 신고 전 체크리스트: 7월 26일 전에",
+    JV_NEW_HEADINGS[0],
+    JV_NEW_HEADINGS[1],
+    JV_NEW_HEADINGS[2],
+    JV_NEW_HEADINGS[3],
+    JV_NEW_HEADINGS[4],
+]
+jv_pos = [jv_text.find(h) for h in JV_HEADINGS]
+check(all(p >= 0 for p in jv_pos) and jv_pos == sorted(jv_pos) and len(set(jv_pos)) == len(JV_HEADINGS),
+      "2027-july-vat-final-return: 기존 10개·새 5개 섹션 제목 또는 순서 확인 실패")
+jv_body_pos = []
+for h in JV_HEADINGS:
+    p1 = jv_text.find(h)
+    p2 = jv_text.find(h, p1 + 1)
+    jv_body_pos.append(p2 if p2 > 0 else p1)
+jv_faq_pos = jv_text.find("2027년 7월 부가가치세 확정신고, 많이 묻는 9가지")
+jv_rel_pos = jv_text.find("7월 부가가치세와 함께 보는 글")
+jv_worked_pos = jv_text.find("가정: 1~6월 매입세액이 매출세액보다 크면")
+jv_sections_end = jv_worked_pos if jv_worked_pos > 0 else jv_faq_pos
+jv_order = sorted(range(len(JV_HEADINGS)), key=lambda i: jv_body_pos[i])
+jv_chunks = {}
+for k, i in enumerate(jv_order):
+    jv_end = jv_body_pos[jv_order[k + 1]] if k + 1 < len(jv_order) else jv_sections_end
+    jv_chunks[JV_HEADINGS[i]] = jv_text[jv_body_pos[i]:jv_end]
+check(jv_faq_pos > jv_body_pos[-1] and jv_rel_pos > jv_faq_pos,
+      "2027-july-vat-final-return: FAQ 제목·관련 글 제목 위치 확인 실패")
+for token in ["7월 12일(월)", "7월 26일(월)", "7월 27일(화)", "7월 31일(토)", "8월 2일(월)", "8월 10일(화)", "8월 25일(수)",
+              "8월 16일(월)", "2027년 2월 1일(월)", "제헌절", "간이지급명세서(근로소득)", "매월 제출",
+              "1억 400만 원", "4,800만 원", "제62조", "제36조", "제109조", "2028년 1월 25일(화)", "발표 전",
+              "1.3%", "1,000만 원", "9/109", "8/108", "1.0%", "500만 원", "2027년 12월 31일", "2028년 12월 31일",
+              "715만 원", "550만 원", "285만 원", "215만 원", "3,000만 원", "908만 원", "815만 원", "2,092만 원",
+              "2,185만 원", "93만 원", "10억 원", "4억 원", "법률 제22149호", "법률 제22143호", "기획재정부",
+              "공급 연월일", "작성 연월일", "2027년 7월 1일", "제32조", "제34조", "제54조", "제67조", "미확인",
+              "무신고가산세", "75%", "0.022%", "100,000원", "200,000원", "280,000원", "320,000원", "400,000원",
+              "440원", "3,080원", "기한 후 신고", "많이 묻는 9가지"]:
+    check(token in jv_text, f"2027-july-vat-final-return: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in jv_text for i in range(1, 10)) and jv_body.count('class="faq-item"') == 9,
+      "2027-july-vat-final-return: FAQ 9문항 확인 실패")
+for q in ["Q7. 2027년 7월 신고에서도 신용카드 매출 세액공제를 1.3% 받을 수 있나요?",
+          "Q8. 세금계산서 공급 연월일은 2027년 7월 신고부터 적용되나요?",
+          "Q9. 7월 26일을 넘기면 가산세는 얼마인가요?"]:
+    check(q in jv_text, f"2027-july-vat-final-return: FAQ 문항 '{q}' 없음")
+jv_rel_block = jv_raw.split("7월 부가가치세와 함께 보는 글")[1].split("4월에 고지서로 냈다면")[0]
+check(jv_rel_block.count('class="rel-card"') == 6, "2027-july-vat-final-return: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-vat-final-return", "/blog/2027-april-vat-prepayment",
+             "/blog/2027-may-comprehensive-income-tax-prep", "/blog/2027-feb-business-status-report",
+             "/blog/2027-october-vat-preliminary-notice", "/blog/2028-january-tax-calendar"]:
+    check(f'href="{link}"' in jv_rel_block, f"2027-july-vat-final-return: 관련 글 링크 {link} 없음")
+jv_sources = html.unescape(jv_raw)
+for source in ["taxMonth=07&mi=2201", "taxMonth=08&mi=2201", "taxMonth=02&mi=2201", "cntntsId=239032",
+               "atchFileId=ATCH_000000000033279", "lsId=001571", "lsiSeq=292967", "joNo=010900",
+               "law.go.kr/법령/부가가치세법/제32조", "law.go.kr/법령/부가가치세법/제34조",
+               "law.go.kr/법령/부가가치세법/제36조", "law.go.kr/법령/부가가치세법/제42조",
+               "law.go.kr/법령/부가가치세법/제46조", "law.go.kr/법령/부가가치세법/제54조",
+               "law.go.kr/법령/부가가치세법/제62조", "law.go.kr/법령/국세기본법/제48조", "확인일 2026-12-30"]:
+    check(source in jv_sources, f"2027-july-vat-final-return: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있으므로 금지어 검사는 새 섹션 5개와 새 FAQ Q7~Q9에만 적용한다.
+jv_new_text = " ".join(jv_chunks[h] for h in JV_NEW_HEADINGS)
+jv_q7 = jv_text.find("Q7. 2027년 7월 신고에서도 신용카드 매출 세액공제를 1.3% 받을 수 있나요?")
+check(jv_q7 > 0 and jv_rel_pos > jv_q7, "2027-july-vat-final-return: FAQ Q7~Q9 구간 확인 실패")
+jv_new_text = jv_new_text + " " + jv_text[jv_q7:jv_rel_pos]
+check(all(word not in jv_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "2027-july-vat-final-return: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("발표 전" in jv_new_text and "미확인" in jv_new_text,
+      "2027-july-vat-final-return: 발표 전·미확인 구분 없음")
+check(len(jv_desc) <= 160 and "7월 26일" in jv_desc and "1.3%" in jv_desc,
+      f"2027-july-vat-final-return: 설명 메타 확인 실패({len(jv_desc)}자)")
+jv_article_text = jv_text.split("7월 부가가치세와 함께 보는 글")[0]
+jv_chars = len(re.sub(r"\s", "", jv_article_text))
+check(jv_chars >= 11_000, f"2027-july-vat-final-return: 공백 제외 본문 글자수 부족({jv_chars}자)")
+check(date(2027, 7, 25).weekday() == 6 and date(2027, 7, 26).weekday() == 0
+      and date(2027, 7, 26) + timedelta(days=7) == date(2027, 8, 2)
+      and date(2027, 7, 26) + timedelta(days=15) == date(2027, 8, 10)
+      and date(2027, 7, 26) + timedelta(days=30) == date(2027, 8, 25)
+      and date(2027, 7, 10).weekday() == 5 and date(2027, 7, 31).weekday() == 5
+      and date(2027, 8, 15).weekday() == 6 and date(2028, 1, 25).weekday() == 1,
+      "2027-july-vat-final-return: 2027년 7월 달력·기한 계산 불일치")
+check(550_000_000 // 11 - 440_000_000 // 11 == 10_000_000
+      and 550_000_000 * 13 // 1000 == 7_150_000 and 10_000_000 - 7_150_000 == 2_850_000
+      and 550_000_000 * 10 // 1000 == 5_500_000 and min(5_500_000, 5_000_000) == 5_000_000
+      and 10_000_000 - 5_000_000 == 5_000_000 and 5_000_000 - 2_850_000 == 2_150_000,
+      "2027-july-vat-final-return: 신용카드 매출 세액공제 사례 계산 불일치")
+check(330_000_000 // 11 == 30_000_000
+      and round(110_000_000 * 9 / 109) == 9_082_569 and round(110_000_000 * 8 / 108) == 8_148_148
+      and round(30_000_000 - 110_000_000 * 9 / 109) == 20_917_431
+      and round(30_000_000 - 110_000_000 * 8 / 108) == 21_851_852
+      and round(21_851_852 - 20_917_431) == 934_421,
+      "2027-july-vat-final-return: 의제매입세액공제 사례 계산 불일치")
+check(2_000_000 * 20 // 100 == 400_000 and 400_000 * 25 // 100 == 100_000 and 400_000 * 50 // 100 == 200_000
+      and 400_000 * 70 // 100 == 280_000 and 400_000 * 80 // 100 == 320_000
+      and 2_000_000 * 22 // 100_000 == 440 and 440 * 7 == 3_080,
+      "2027-july-vat-final-return: 기한 후 신고 가산세 계산 불일치")
 
 
 if errors:
@@ -4457,3 +4574,4 @@ print("- 2027년 자동차세 연납(2026-12-30 보강): 배기량 5구간·차�
 print("- 2027년 청약통장 전환(2026-12-30 보강): 고시 제2026-668호(전환 계좌 1개월 초과 3.1%), 유형별 금리(2.1/2.85/3.1%)·소득공제(법률 제22152호, 연 300만 원 40%·최대 120만 원)·예금자보호, 실적 인정 사례 3개(2015년 100만 원·2012년 1,000만 원·2018년 1,200만 원)와 1순위 도달일, 이자 이득(10만/15만/1.5만/3만 원, 1개월 38,750원), 신청 절차(20영업일·하나원큐 평일 8~22시), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 신용카드 분실·도난 신고(2026-12-30 보강): 카드사 8곳 국내·해외 신고 번호와 비씨 24시간·여신금융협회 일괄 신고(2026-12-18 보이스피싱 추가), 신고 시점별 책임 가정 4가지(0원·180만·120만·600만 원 중 120만 원 부담/480만 원 보상)와 카드사 책임분담률 평균 59.1%, 체크카드 약관(부담 사유 7가지·카드 1매당 2만 원)·트래블카드 70만 원 보상 불가·삼성앱카드 제11조, 재발급 수수료 5종과 미확인 표시, 2026-05-12 본인확인 의무, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 1월 월급명세서(2026-12-30 보강): 최저임금 10,700원·월 2,236,300원과 2027년 1월 4대보험료 225,748원(2026년 209,593원 대비 +16,155원, 소득세 전 2,010,552원), 기준소득월액 상한 6,590,000원·하한 410,000원(329,500/313,025원, 20,500/19,475원), 두루누리 60%(최대 138,000원·200만 원 40,000원), 2027년 2월 10일 납부와 7월 고시 전 표시, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 2027년 7월 1기 부가가치세 확정신고(2026-12-30 보강): 7월 26일(월) 달력과 7~8월 세무일정(8월 2일 간이지급명세서, 8월 10일 원천세), 간이과세자 기준 1억 400만·4,800만 원, 신용카드 세액공제 1.3%·1,000만 원과 의제매입 9/109 유지(편의점 285만 vs 500만 원 차이 215만, 음식점 2,092만 vs 2,185만 원 차이 93만), 7월 1일부터 공급 연월일, 기한 후 신고 1주일 내 75% 감면(200만 원 기준 40만→10만 원), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
