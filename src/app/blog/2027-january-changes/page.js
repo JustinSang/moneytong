@@ -69,7 +69,7 @@ const model = {
       note:
         '출처: <a href="' +
         MOEL_URL +
-        '" target="_blank" rel="noopener noreferrer">고용노동부 보도자료(2026-12-29, 고용보험법 시행령 등 6건 국무회의 의결)</a>, <a href="/blog/2027-january-paystub">2027년 1월 월급명세서</a>, <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a>. 2026년 국민연금 요율은 2026년 1월분부터 9.5%였고, 2027년에는 10%가 됩니다. 월급 300만 원은 계산을 위한 가정입니다.',
+        '" target="_blank" rel="noopener noreferrer">고용노동부 보도자료(2026-12-29, 고용보험법 시행령 등 6건 국무회의 의결)</a>, <a href="/blog/2027-january-paystub">2027년 1월 월급명세서</a>, <a href="/blog/2027-national-pension-retroactive-payment">국민연금 추납·반납·임의가입 2027</a>, <a href="/blog/2027-health-insurance-rate">2027년 건강보험료율</a>. 2026년 국민연금 요율은 2026년 1월분부터 9.5%였고, 2027년에는 10%가 됩니다. 월급 300만 원은 계산을 위한 가정입니다.',
     },
     {
       h2: '② 일자리·노동: 고용보험 가입기준 80만 원, 최저임금 10,700원',

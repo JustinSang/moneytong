@@ -6,7 +6,7 @@
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit, credit-card-income-deduction)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit, credit-card-income-deduction, 2027-national-pension-retroactive-payment)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
@@ -305,6 +305,11 @@ EXPECT = {
         "2,000만 원", "390만 원", "470만 원", "250만 원", "220만 원", "200만 원", "450만 원",
         "405만 원", "507.5만 원", "207.5만 원", "110만 원", "410만 원",
         "435만 원", "395만 원", "145만 원", "330만 원",
+    ],
+    "2027-national-pension-retroactive-payment": [
+        "95,000원", "100,000원", "1,140,000원", "1,200,000원", "60,000원", "626,050원",
+        "7,512,600원", "659,000원", "7,908,000원", "395,400원", "96,235원", "101,300원",
+        "5,065원", "1,215,600원", "105,000원", "1,260,000원", "1,013,000원", "6,590,000원",
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -968,7 +973,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -7331,6 +7336,128 @@ check((date(2026, 12, 22).weekday(), date(2026, 12, 30).weekday(), date(2027, 1,
        date(2027, 3, 10).weekday(), date(2027, 4, 9).weekday(), date(2027, 12, 31).weekday(),
        date(2028, 1, 14).weekday(), date(2028, 1, 15).weekday(), date(2028, 3, 10).weekday()) == (1, 2, 4, 3, 4, 1, 2, 0, 1, 2, 4, 4, 4, 5, 4),
       "credit-card-income-deduction: 공포일·시행일·일정 요일 검산 불일치")
+# ---------- 국민연금 추납·반납·임의가입 2027(2026-12-30) ----------
+np_raw = pages.get("2027-national-pension-retroactive-payment", "")
+np_art = re.search(r"<article[^>]*>(.*?)</article>", np_raw, re.S)
+np_body = np_art.group(1) if np_art else ""
+np_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", np_body)))
+np_desc_m = re.search(r'<meta name="description" content="(.*?)"', np_raw, re.S)
+np_desc = html.unescape(np_desc_m.group(1)) if np_desc_m else ""
+check("국민연금 추납·반납·임의가입 2027: 보험료율 10% 시대, 12월에 내면 9.5%인 이유" in np_text,
+      "2027-national-pension-retroactive-payment: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in np_text,
+      "2027-national-pension-retroactive-payment: 수정일 2026-12-30 없음")
+check(len(np_desc) <= 160 and all(t in np_desc for t in [
+    "9.5%", "10%", "119개월", "임의가입", "반납금", "2027년"]),
+      "2027-national-pension-retroactive-payment: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+NP_HEADINGS = [
+    "1. 2026년 12월 31일 목요일, 9.5%로 추납할 수 있는 마지막 날",
+    "2. 근거 법령: 국민연금법 제92조와 시행령 제62조",
+    "3. 추납 대상 기간 여섯 가지와 119개월 한도",
+    "4. 신청 자격과 자격 상실, 필요 서류와 절차",
+    "5. 추납보험료 산정식: 신청한 달의 소득 × 납부기한이 속한 달의 요율",
+    "6. 12월 특례는 2032년까지 이어집니다: 연도별 12월 요율과 다음 해 1월 요율",
+    "7. 분할 납부 60회와 이자: 12월 특례와 함께 쓰면 어떻게 되나",
+    "8. 임의가입: 소득이 없어도 가입기간을 쌓는 방법",
+    "9. 임의계속가입: 60세 이후 65세 생일 전날까지",
+    "10. 반환일시금: 가입기간 10년 미만이면 받을 수 있지만",
+    "11. 반납금: 받았던 반환일시금을 돌려주고 가입기간을 되살리는 방법",
+    "12. A값 3,193,511원: 임의가입자 추납보험료의 상한",
+    "13. 2027년 보험료율 10%와 기준소득월액: 무엇이 바뀌나",
+    "14. 추납하면 연금은 얼마나 늘어나나: 산식으로 보는 구조",
+    "15. 유의점: 추납이 항상 유리한 것은 아닙니다",
+]
+np_pos = [np_text.find(h) for h in NP_HEADINGS]
+check(all(p >= 0 for p in np_pos) and np_pos == sorted(np_pos) and len(set(np_pos)) == len(NP_HEADINGS),
+      "2027-national-pension-retroactive-payment: 섹션 15개 제목 또는 순서 확인 실패")
+np_body_pos = []
+for h in NP_HEADINGS:
+    p1 = np_text.find(h)
+    p2 = np_text.find(h, p1 + 1)
+    np_body_pos.append(p2 if p2 > 0 else p1)
+np_faq_pos = np_text.find("국민연금 추납과 반납, 임의가입, 많이 묻는 9가지")
+np_rel_pos = np_text.find("국민연금 추납과 함께 보면 좋은 글")
+np_work_pos = np_text.find("가정: 기준소득월액 1,000,000원과 상한 6,590,000원, 12개월 추납의 요율 차이")
+check(np_faq_pos > np_work_pos > np_body_pos[-1] and np_rel_pos > np_faq_pos,
+      "2027-national-pension-retroactive-payment: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "9.5%", "10%", "10.5%", "13%", "제92조", "제77조", "제78조", "제9조", "제10조", "제91조",
+    "제62조", "제52조", "제3조", "법률 제21146호", "법률 제20903호", "2025년 11월 25일",
+    "2026년 12월 31일", "2026년 12월 30일", "2027년 1월 1일", "2033년", "119개월", "10년 미만",
+    "1999년 4월 1일", "2001년 4월 1일", "2008년 1월 1일", "2015년 7월 29일", "1988년 1월 1일",
+    "혼인관계증명서", "제적등본", "병적증명서", "건강보험자격득실확인서", "60회", "1년 만기 정기예금 이자율",
+    "1,013,000원", "3,193,511원", "410,000원", "6,590,000원", "41,000원", "101,300원", "659,000원",
+    "발표 전", "미확인", "확인일 2026-12-30", "제92조 제3항", "제92조 제5항", "A값",
+    "임의가입", "임의계속가입", "반환일시금", "반납금", "65세 생일 전날", "6개월 이상",
+    "95,000원", "1,140,000원", "1,200,000원", "60,000원", "626,050원", "7,512,600원",
+    "7,908,000원", "395,400원", "96,235원", "5,065원", "1,215,600원", "1,260,000원",
+    "303,383.545원", "319,351.1원", "519만 원",
+]:
+    check(token in np_text, f"2027-national-pension-retroactive-payment: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in np_text for i in range(1, 10)) and np_body.count('class="faq-item"') == 9,
+      "2027-national-pension-retroactive-payment: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2026년 12월에 추납하면 정말 9.5%인가요?",
+    "Q2. 12월에 신청하고 1월에 내면 9.5%와 10% 중 어느 쪽인가요?",
+    "Q3. 추납할 수 있는 기간은 어디까지인가요?",
+    "Q4. 추납보험료는 어떻게 계산하나요?",
+    "Q5. 추납에 필요한 서류는 무엇인가요?",
+    "Q6. 임의가입자는 2027년에 보험료를 얼마 내나요?",
+    "Q7. 임의계속가입은 언제까지 할 수 있나요?",
+    "Q8. 반환일시금을 받았는데 반납금을 낼 수 있나요?",
+    "Q9. 추납하면 연금이 얼마나 오르나요?",
+]:
+    check(q in np_text, f"2027-national-pension-retroactive-payment: FAQ 문항 '{q}' 없음")
+np_rel_block = np_raw.split("국민연금 추납과 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(np_rel_block.count('class="rel-card"') == 6,
+      "2027-national-pension-retroactive-payment: 관련 글 카드가 6개가 아님")
+for link in ["/blog/national-pension", "/blog/2027-january-paystub", "/blog/2027-july-national-pension-standard-income",
+             "/blog/2027-december-13th-salary-2028-paystub", "/blog/2027-january-changes",
+             "/blog/2027-pension-savings-irp-isa-comparison"]:
+    check(f'href="{link}"' in np_rel_block, f"2027-national-pension-retroactive-payment: 관련 글 링크 {link} 없음")
+check("/images/2027-national-pension-retroactive-payment-hero.webp" in np_raw
+      and "/images/og-2027-national-pension-retroactive-payment.png" in np_raw,
+      "2027-national-pension-retroactive-payment: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/national-pension", "/blog/2027-january-paystub", "/blog/2027-july-national-pension-standard-income",
+             "/blog/salary-calculator", "/blog/2027-january-changes", "/blog/2027-pension-savings-irp-isa-comparison"]:
+    check(f'href="{link}"' in np_body, f"2027-national-pension-retroactive-payment: 본문 내부링크 {link} 없음")
+np_sources = html.unescape(np_raw)
+for source in ["joNo=009200000", "joNo=000900000", "joNo=001000000", "joNo=007700000", "joNo=007800000",
+               "joNo=009100000", "joNo=005200000", "joNo=006200000", "lsRvsDocListP", "lsId=001781",
+               "getOHAF0047M0", "getOHAF0046M0", "getOHAF0079M0", "getOHAF0029M0", "getOHAF0032M0",
+               "getOHAF0048M0", "getOHAF0056M0", "getOHAH0011P0", "pstId=ZZ202500000000001465",
+               "list_no=1487998", "advantages/4062"]:
+    check(source in np_sources, f"2027-national-pension-retroactive-payment: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in np_sources,
+      "2027-national-pension-retroactive-payment: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in np_text, f"2027-national-pension-retroactive-payment: 금지 표현 '{bad}' 있음")
+check("발표 전" in np_text and "미확인" in np_text,
+      "2027-national-pension-retroactive-payment: 발표 전·미확인 표시 부족")
+np_chars = len(re.sub(r"\s", "", np_text.split("국민연금 추납과 함께 보면 좋은 글", 1)[0]))
+check(np_chars >= 13_000, f"2027-national-pension-retroactive-payment: 공백 제외 본문 {np_chars:,}자로 13,000자 미만")
+check((1_000_000 * 95 // 1000 == 95_000 and 95_000 * 12 == 1_140_000
+       and 1_000_000 * 10 // 100 == 100_000 and 100_000 * 12 == 1_200_000
+       and 1_200_000 - 1_140_000 == 60_000
+       and 6_590_000 * 95 // 1000 == 626_050 and 626_050 * 12 == 7_512_600
+       and 6_590_000 * 10 // 100 == 659_000 and 659_000 * 12 == 7_908_000
+       and 7_908_000 - 7_512_600 == 395_400
+       and 1_013_000 * 95 // 1000 == 96_235 and 1_013_000 * 10 // 100 == 101_300
+       and 101_300 - 96_235 == 5_065 and 101_300 * 12 == 1_215_600
+       and 1_000_000 * 105 // 1000 == 105_000 and 105_000 * 12 == 1_260_000
+       and 1_260_000 - 1_200_000 == 60_000
+       and 3_193_511 * 95 == 303_383_545 and 3_193_511 * 10 == 31_935_110
+       and 6_590_000 * 9 // 100 == 593_100 and 6_590_000 * 105 // 1000 == 691_950
+       and 6_590_000 * 11 // 100 == 724_900 and 6_590_000 * 115 // 1000 == 757_850
+       and 6_590_000 * 12 // 100 == 790_800 and 6_590_000 * 125 // 1000 == 823_750
+       and 6_590_000 * 13 // 100 == 856_700 and 410_000 * 10 // 100 == 41_000
+       and 3_193_511 + 2_000_000 == 5_193_511),
+      "2027-national-pension-retroactive-payment: 추납보험료 계산 예시 검산 불일치")
+check((date(2026, 12, 30).weekday(), date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(),
+       date(2027, 12, 31).weekday(), date(2028, 1, 1).weekday()) == (2, 3, 4, 4, 5),
+      "2027-national-pension-retroactive-payment: 12월 31일·1월 1일 요일 검산 불일치")
+if not errors:
+    print(f"- 국민연금 추납·반납·임의가입 2027(2026-12-30 발행): 섹션 15개, FAQ 9문항, 관련 글 6개, 본문 {np_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if not errors:
     print(f"- 신용카드 소득공제(2026-12-30 발행): 섹션 14개, FAQ 9문항, 관련 글 6개, 본문 {cc_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if not errors:
