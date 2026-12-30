@@ -4955,6 +4955,117 @@ check(100_000_000 * 2 == 200_000_000 and 200_000_000 * 10 // 100 == 20_000_000
       "2027-august-sincerity-installment-corporate-interim: 법인세 중간예납 가결산 계산 불일치")
 check(40_474 > 0 and 909_200_000_000 > 0, "2027-august-sincerity-installment-corporate-interim: 세정지원 규모 수치 확인 실패")
 
+# ---------- 2026-12-30 보강: 2027년 지역가입자·피부양자 1월 고지서 (상한·하한, 장기요양 13.90% 계산, 납부기한, 재산 정률제 발표 전, 근거 문서 구분) ----------
+rg_raw = pages.get("2027-regional-health-insurance-january", "")
+rg_art = re.search(r"<article[^>]*>(.*?)</article>", rg_raw, re.S)
+rg_body = rg_art.group(1) if rg_art else ""
+rg_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", rg_body)))
+rg_desc_m = re.search(r'<meta name="description" content="(.*?)"', rg_raw, re.S)
+rg_desc = html.unescape(rg_desc_m.group(1)) if rg_desc_m else ""
+check("최종 업데이트: 2026-12-30" in rg_text, "2027-regional-health-insurance-january: 수정일 2026-12-30 없음")
+RG_NEW_HEADINGS = [
+    "9. 2027년 지역가입자 월별보험료 상한 4,715,790원, 하한 20,160원",
+    "10. 장기요양보험료 13.90% 계산: 건강보험료 20만 원이면 27,800원",
+    "11. 2027년 1월분 지역보험료 납부기한은 2027년 2월 10일입니다",
+    "12. 재산보험료 정률제: 2027년 시행 여부와 적용률은 발표 전입니다",
+    "13. 2027년 지역가입자 기준은 어느 문서에 적혀 있나: 법령, 고시, 공단 안내 구분",
+]
+RG_HEADINGS = [
+    "① 1월 고지서: 건강보험료는 요율 동결, 장기요양보험료만 올라갑니다",
+    "고지서의 소득과 재산은 2026년 11월에 바뀐 자료가 2027년 10월까지 이어집니다",
+    "지역보험료 계산: 소득분과 재산분, 자동차는 2024년 2월부터 빠졌습니다",
+    "② 피부양자: 소득 2,000만 원, 재산 5.4억 원만 보면 안 되는 이유",
+    "2026년, 2027년 피부양자 제도: 바뀐 것이 있는지 공식 자료로 확인했습니다",
+    "자격이 깨지거나 가족을 올릴 때, 전환 시점과 신고 절차",
+    "③ 퇴사와 소득 변동: 지역 전환과 임의계속가입, 무엇이 유리한지",
+    "소득이 줄었거나 재산을 팔았다면: 조정 신청과 다음 해 11월 정산",
+    "1월 고지서 전 체크리스트: 이 순서로 확인하세요",
+    RG_NEW_HEADINGS[0],
+    RG_NEW_HEADINGS[1],
+    RG_NEW_HEADINGS[2],
+    RG_NEW_HEADINGS[3],
+    RG_NEW_HEADINGS[4],
+]
+rg_pos = [rg_text.find(h) for h in RG_HEADINGS]
+check(all(p >= 0 for p in rg_pos) and rg_pos == sorted(rg_pos) and len(set(rg_pos)) == len(RG_HEADINGS),
+      "2027-regional-health-insurance-january: 기존 9개·새 5개 섹션 제목 또는 순서 확인 실패")
+rg_body_pos = []
+for h in RG_HEADINGS:
+    p1 = rg_text.find(h)
+    p2 = rg_text.find(h, p1 + 1)
+    rg_body_pos.append(p2 if p2 > 0 else p1)
+rg_order = sorted(range(len(RG_HEADINGS)), key=lambda i: rg_body_pos[i])
+rg_chunks = {}
+for k, i in enumerate(rg_order):
+    rg_end = rg_body_pos[rg_order[k + 1]] if k + 1 < len(rg_order) else len(rg_text)
+    rg_chunks[RG_HEADINGS[i]] = rg_text[rg_body_pos[i]:rg_end]
+for token in ["7.19%", "211.5원", "0.9994%", "13.90%", "13.14%", "0.9448%", "5.78%",
+              "4,715,790원", "4,591,740원", "124,050원", "9,431,580원", "9,183,480원", "248,100원",
+              "20,160원", "제2026-280호", "제2025-222호", "2.70%", "제78조", "제44조", "제9조", "제4조",
+              "제43조의4", "2025년도 귀속 소득", "2026년 6월 1일", "2026년 11월 26일", "2026년 12월 28일",
+              "2026년 12월 22일", "2027년 2월 10일", "2027년 1월 10일", "2026년 12월 10일",
+              "655,494.81원", "27,800원", "41,700원", "1,520원", "2,280원", "760원", "1,960.80원",
+              "정률제", "발표 전", "미확인", "확인일 2026-12-30",
+              "2027년 지역가입자와 피부양자, 많이 묻는 9가지"]:
+    check(token in rg_text, f"2027-regional-health-insurance-january: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in rg_text for i in range(1, 10)) and rg_body.count('class="faq-item"') == 9,
+      "2027-regional-health-insurance-january: FAQ 9문항 확인 실패")
+for q in ["Q6. 2027년 지역가입자 월 보험료 상한이 오르면 제 보험료도 오르나요?",
+          "Q7. 장기요양보험료는 2027년에 얼마나 오르나요?",
+          "Q8. 2027년 1월분 지역보험료 납부기한은 언제인가요?",
+          "Q9. 재산보험료 정률제는 2027년부터 시행되나요?"]:
+    check(q in rg_text, f"2027-regional-health-insurance-january: FAQ 문항 '{q}' 없음")
+rg_rel_block = rg_raw.split("지역가입자, 피부양자와 함께 볼 글")[1].split("1월 고지서는 건강보험료와 장기요양보험료를 나눠 보고")[0]
+check(rg_rel_block.count('class="rel-card"') == 6, "2027-regional-health-insurance-january: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-health-insurance-rate", "/blog/health-insurance-dependent", "/blog/long-term-care-insurance",
+             "/blog/2027-january-paystub", "/blog/2027-april-health-insurance-settlement", "/blog/2027-health-outpatient-300"]:
+    check(f'href="{link}"' in rg_rel_block, f"2027-regional-health-insurance-january: 관련 글 링크 {link} 없음")
+rg_sources = html.unescape(rg_raw)
+for source in ["list_no=1493345", "boardDownload.es?bid=0026&list_no=1493345", "lawFullView.do?SEQ=39",
+               "csmSeq=1141", "joNo=004400", "joNo=007800", "joNo=000900", "joNo=000400",
+               "articleNo=11015376", "society_general/1243167"]:
+    check(source in rg_sources, f"2027-regional-health-insurance-january: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있으므로 금지어 검사는 새 섹션 5개와 새 FAQ Q6~Q9에만 적용한다.
+rg_new_start = rg_body_pos[9]
+rg_new_end = rg_text.find("2027년 지역가입자와 피부양자, 많이 묻는 9가지", rg_new_start)
+check(rg_new_start > 0 and rg_new_end > rg_new_start,
+      "2027-regional-health-insurance-january: 새 섹션 9~13 구간 확인 실패")
+rg_new_text = rg_text[rg_new_start:rg_new_end]
+rg_q6 = rg_text.find("Q6. 2027년 지역가입자 월 보험료 상한이 오르면 제 보험료도 오르나요?")
+rg_qend = rg_text.find("지역가입자, 피부양자와 함께 볼 글")
+check(rg_q6 > 0 and rg_qend > rg_q6, "2027-regional-health-insurance-january: FAQ Q6~Q9 구간 확인 실패")
+rg_new_text = rg_new_text + " " + rg_text[rg_q6:rg_qend]
+check(all(word not in rg_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "2027-regional-health-insurance-january: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("발표 전" in rg_new_text and "미확인" in rg_new_text,
+      "2027-regional-health-insurance-january: 발표 전·미확인 구분 없음")
+check(len(rg_desc) <= 160 and "4,715,790원" in rg_desc and "2월 10일" in rg_desc and "13.90%" in rg_desc,
+      f"2027-regional-health-insurance-january: 설명 메타 확인 실패({len(rg_desc)}자)")
+rg_article_text = rg_text.split("지역가입자, 피부양자와 함께 볼 글")[0]
+rg_chars = len(re.sub(r"\s", "", rg_article_text))
+check(rg_chars >= 11_000, f"2027-regional-health-insurance-january: 공백 제외 본문 글자수 부족({rg_chars}자)")
+check(4_715_790 - 4_591_740 == 124_050 and 9_431_580 - 9_183_480 == 248_100
+      and round(124_050 / 4_591_740 * 100, 2) == 2.70 and round(248_100 / 9_183_480 * 100, 2) == 2.70,
+      "2027-regional-health-insurance-january: 상한 인상액 계산 불일치")
+check(round(0.9994 / 7.19 * 100, 4) == 13.8999 and round(0.9994 / 7.19 * 100, 2) == 13.90
+      and round(0.9448 / 7.19 * 100, 4) == 13.1405 and round(0.9448 / 7.19 * 100, 2) == 13.14
+      and round((0.9994 / 0.9448 - 1) * 100, 2) == 5.78,
+      "2027-regional-health-insurance-january: 장기요양보험료 비율 계산 불일치")
+check(round(100_000 * 0.1314) == 13_140 and round(100_000 * 0.139) == 13_900 and 13_900 - 13_140 == 760
+      and round(150_000 * 0.1314) == 19_710 and round(150_000 * 0.139) == 20_850 and 20_850 - 19_710 == 1_140
+      and round(200_000 * 0.1314) == 26_280 and round(200_000 * 0.139) == 27_800 and 27_800 - 26_280 == 1_520
+      and round(258_000 * 0.1314, 2) == 33_901.20 and round(258_000 * 0.139) == 35_862
+      and round(35_862 - 33_901.20, 2) == 1_960.80
+      and round(300_000 * 0.1314) == 39_420 and round(300_000 * 0.139) == 41_700 and 41_700 - 39_420 == 2_280,
+      "2027-regional-health-insurance-january: 장기요양보험료 사례 계산 불일치")
+check(round(4_715_790 * 0.139, 2) == 655_494.81,
+      "2027-regional-health-insurance-january: 상한 장기요양보험료 계산 불일치")
+check(date(2027, 2, 10).weekday() == 2 and date(2027, 1, 10).weekday() == 6 and date(2027, 1, 1).weekday() == 4
+      and date(2026, 12, 10).weekday() == 3 and date(2026, 12, 28).weekday() == 0 and date(2026, 12, 22).weekday() == 1
+      and date(2027, 3, 10).weekday() == 2,
+      "2027-regional-health-insurance-january: 2027년 1월·2월 납부기한 달력 계산 불일치")
+
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -5015,3 +5126,4 @@ print("- 2027년 7월 1기 부가가치세 확정신고(2026-12-30 보강): 7월
 
 print("- 2027년 7월 국민연금 기준소득월액(2026-12-30 보강): 2026년 고시 제2026-31호·A값 3.4%(637만→659만, 40만→41만, 86% 영향 없음), 두루누리 2027년 60%·월 최대 138,000원(2026년 174,800원)·기준소득월액 270만 원 미만·200만 원 사례 고지 8만 원, 청년 생애 첫 지원 41,000원(2009년생부터), 상·하한 변동 보험료 차이(22,000원·1,000원), 상한 초과 700만 원(700,000원→659,000원), 2027년 7월 상·하한 고시 전·A값 발표 전 표시, 새 섹션 5개·FAQ 9문항·관련 글 6개·본문 11,000자 이상·lastModified 2026-12-30 확인")
 print("- 2027년 8월 성실신고 분납·법인세 중간예납(2026-12-30 보강): 8월 15일 일요일·8월 16일 대체공휴일과 8월 2일·31일 기한 유지, 성실신고 기준 15억·7억 5천만·5억 원(겸영 제208조 제7항 준용), 확인비용 60%·한도 120만 원(법인 150만 원)·추징 10%·3개 과세연도 배제, 가결산 계산(상반기 1억 원 900만 원·3억 원 4,900만 원), 분납 기한 달력 계산(일반 9월 30일·중소 11월 1일, NTS 2027년 세무일정에 분납 항목 없어 미확인), 2026년 세정지원 40,474개·9,092억 원(2027년 발표 전), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+print("- 2027년 지역가입자·피부양자 1월 고지서(2026-12-30 보강): 고시 제2026-280호 상한 4,715,790원·하한 20,160원(직장 9,431,580원, 각 2.70% 인상), 장기요양 13.90% 계산(건강보험료 20만 원 27,800원·30만 원 41,700원·10만 원 13,900원·상한 655,494.81원), 납부기한 2027년 2월 10일(수)과 2026년 12월분 2027년 1월 10일(일) 미확인 표시, 재산 정률제 발표 전, 근거 문서 구분표, 새 섹션 5개·FAQ 9문항·관련 글 6개·본문 11,000자 이상·lastModified 2026-12-30 확인")
