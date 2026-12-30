@@ -385,6 +385,15 @@ EXPECT = {
         "159,600,000,000원", "16,840원", "17,590원", "750원", "4.45%", "5,052원", "5,277원",
         "225원",
     ],
+    "2027-child-benefit-first-1000man": [
+        "10,000,000원", "8,000,000원", "6,000,000원", "2,600,000원", "12,400,000원",
+        "1,200,000원", "600,000원", "1,000,000원", "3,000,000원", "7,000,000원", "200,000원",
+        "100,000원", "7,100,000원", "15,000,000원", "1,800,000원", "780,000원", "1,020,000원",
+        "12,000,000원", "26,400,000원", "38,400,000원", "48,400,000원", "14,400,000원",
+        "39,600,000원", "54,000,000원", "69,000,000원", "50,400,000원", "53,400,000원",
+        "2,500,000원", "3,750,000원", "4,250,000원", "5,000,000원", "15,600,000원",
+        "20,600,000원", "7,200,000원", "31,200,000원", "2,389억 원",
+    ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
         "96,000원", "120,000원", "20,000원", "5,000원", "25,000원", "30,000원", "27,000원", "3,000원",
@@ -1047,7 +1056,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -5824,6 +5833,140 @@ if not errors:
     print(f"- 2027년 10월 2기 부가가치세 예정고지(2026-12-30 보강): 새 섹션 5개(10월 세무일정과 대체공휴일, 예정고지 세액 산정, 법인 예정신고와 개인 예정고지, 조회·납부·연장·가산세, 2027년 7월~2028년 1월 일정표와 세금계산서·간이과세·12월 29일 발표안), FAQ 9문항, 관련 글 6개, 본문 {ovp_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if not errors:
     print(f"- 2027년 퇴직금 IRP 이전(2026-12-30 보강): 새 섹션 5개(2027년 세법 개정과 ISA 전환, IRP 중도인출 7가지, 연금수령한도와 연금 외 수령 16.5%, DC형·DB형·기업형 IRP, 퇴직금 미지급 벌칙과 디폴트옵션·IRP 수수료), FAQ 9문항, 관련 글 6개, 본문 {sir_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+cb_raw = pages.get("2027-child-benefit-first-1000man", "")
+cb_art = re.search(r"<article[^>]*>(.*?)</article>", cb_raw, re.S)
+cb_body = cb_art.group(1) if cb_art else ""
+cb_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cb_body)))
+cb_desc_m = re.search(r'<meta name="description" content="(.*?)"', cb_raw, re.S)
+cb_desc = html.unescape(cb_desc_m.group(1)) if cb_desc_m else ""
+check("2027년 1월 출생아부터 아이맞이지원금 첫째 1,000만 원, 아동기본수당 월 20만 원" in cb_text,
+      "2027-child-benefit-first-1000man: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in cb_text,
+      "2027-child-benefit-first-1000man: 수정일 2026-12-30 없음")
+check(len(cb_desc) <= 160 and all(t in cb_desc for t in ["1,000만", "1,200만", "1,500만", "월 20만 원", "1월 21일", "60일"]),
+      "2027-child-benefit-first-1000man: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+CB_HEADINGS = [
+    "2027년 1월 1일 출생아부터 양육지원 급여 세 가지가 둘로 바뀐다",
+    "아이맞이지원금은 첫째 1,000만 원, 셋째 이상은 1,500만 원이다",
+    "아동기본수당 월 20만 원은 절반이 현금, 절반이 지역사랑상품권이다",
+    "0~1세를 집에서 키우면 월 30만 원이 더 붙는다",
+    "우대지역은 지방우대지수로 정해지지만 명단은 아직 나오지 않았다",
+    "법은 7월 1일 시행이지만 대상은 1월 1일 출생아부터다",
+    "1~6월 출생아 차액은 이렇게 계산한다",
+    "1월 1일부터 20일 사이에 태어난 아이만 직접 신청해야 한다",
+    "1월 21일부터 아동수당과 부모급여, 첫만남이용권 신청 절차가 사라진다",
+    "2026년생 이하 아동수당은 월 10만 원 그대로다",
+    "예산은 의결됐지만 근거 법안은 12월 29일 본회의에 오르지 못했다",
+    "0~12세까지 받는 금액을 합치면 첫째 4,840만 원이다",
+    "출생 시기별로 지금 해야 할 일이 다르다",
+    "양육지원 예산은 6조 원 가까이 늘고 부모급여는 줄었다",
+    "확인된 사실과 발표를 기다리는 항목을 나눈다",
+]
+cb_pos = [cb_text.find(h) for h in CB_HEADINGS]
+check(all(p >= 0 for p in cb_pos) and cb_pos == sorted(cb_pos) and len(set(cb_pos)) == len(CB_HEADINGS),
+      "2027-child-benefit-first-1000man: 섹션 15개 제목 또는 순서 확인 실패")
+cb_body_pos = []
+for h in CB_HEADINGS:
+    p1 = cb_text.find(h)
+    p2 = cb_text.find(h, p1 + 1)
+    cb_body_pos.append(p2 if p2 > 0 else p1)
+cb_faq_pos = cb_text.find("2027년 아이맞이지원금과 아동기본수당에 자주 나오는 질문")
+cb_rel_pos = cb_text.find("출산과 양육 지원을 함께 보면 좋은 글")
+cb_work_pos = cb_text.find("가정에 따른 계산으로 본 1~6월생 차액 정산, 분기 지급액, 0~12세 총액")
+check(cb_work_pos > cb_body_pos[-1] and cb_faq_pos > cb_work_pos and cb_rel_pos > cb_faq_pos,
+      "2027-child-benefit-first-1000man: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "아이맞이지원금", "아동기본수당", "가정보육 가산금", "우대지역", "지방우대지수",
+    "1,000만 원", "1,200만 원", "1,500만 원", "2,000만 원", "월 20만 원", "월 30만 원",
+    "3,840만 원", "5,400만 원", "4,840만 원", "5,040만 원", "5,340만 원", "6,900만 원",
+    "7,100만 원", "7,400만 원", "1,560만 원", "3,120만 원", "720만 원",
+    "153조 3,397억 원", "137조 4,949억 원", "15조 8,447억 원", "148조 7,697억 원",
+    "4조 5,700억 원", "5조 1,510억 원", "5,810억 원", "5,745억 원", "3조 3,000억 원",
+    "1조 1,000억 원", "2,389억 원", "9,609억 원", "24만 3,312명", "13.9%", "15.7%",
+    "11.5%", "3.1%", "156개월", "60일", "3월 1일", "3월 20일", "만 10세 미만", "만 9세 미만",
+    "신청 간주", "계좌 확인 동의서", "출생신고", "첫만남이용권", "부모급여",
+    "지역사랑상품권", "제44조의3", "제3조", "제22101호", "제21489호", "2027년 1월 8일",
+    "필리버스터", "국회 의안정보시스템", "확인일 2026-12-30", "발표 전", "미확인",
+    "확인 필요", "가정에 따른 계산",
+]:
+    check(token in cb_text, f"2027-child-benefit-first-1000man: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in cb_text for i in range(1, 10)) and cb_body.count('class="faq-item"') == 9,
+      "2027-child-benefit-first-1000man: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년에 태어난 첫째 아이는 0~12세까지 얼마를 받나요?",
+    "Q2. 2026년 12월 31일생과 2027년 1월 1일생은 무엇이 다른가요?",
+    "Q3. 2027년 1~6월에 태어난 아이의 차액은 언제 받나요?",
+    "Q4. 2027년 1월 1일부터 20일 사이에 태어난 아이도 신청해야 하나요?",
+    "Q5. 2027년 1월 21일부터는 정말 신청하지 않아도 지급되나요?",
+    "Q6. 우대지역은 어디인가요?",
+    "Q7. 0~1세를 집에서 키우면 월 30만 원을 더 받나요?",
+    "Q8. 아이맞이지원금은 어떻게 지급되나요?",
+    "Q9. 아동수당법 개정안이 통과되지 않으면 어떻게 되나요?",
+]:
+    check(q in cb_text, f"2027-child-benefit-first-1000man: FAQ 문항 '{q}' 없음")
+cb_rel_block = cb_raw.split("출산과 양육 지원을 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(cb_rel_block.count('class="rel-card"') == 6,
+      "2027-child-benefit-first-1000man: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-changes",
+             "/blog/2027-parental-leave-benefit",
+             "/blog/2027-median-income-livelihood",
+             "/blog/basic-pension",
+             "/blog/2027-year-end-tax-personal-deduction",
+             "/blog/2027-gift-tax-exemption-limit"]:
+    check(f'href="{link}"' in cb_rel_block,
+          f"2027-child-benefit-first-1000man: 관련 글 링크 {link} 없음")
+check("/images/2027-child-benefit-first-1000man-hero.webp" in cb_raw
+      and "/images/og-2027-child-benefit-first-1000man.png" in cb_raw,
+      "2027-child-benefit-first-1000man: 히어로·OG 이미지 경로 없음")
+for anchor_link in ['href="/blog/2027-parental-leave-benefit">2027년 육아휴직급여</a>',
+                    'href="/blog/basic-pension">2027 기초연금 정리</a>',
+                    'href="/blog/2027-january-changes">2027년 달라지는 것 총정리</a>']:
+    check(anchor_link in cb_body, f"2027-child-benefit-first-1000man: 본문 내부링크 {anchor_link} 없음")
+cb_sources = html.unescape(cb_raw)
+for source in ["list_no=1492776", "boardDownload.es?bid=0027&list_no=1492776&seq=2",
+               "list_no=1492126", "boardDownload.es?bid=0027&list_no=1492126&seq=2",
+               "list_no=1492352", "list_no=1492590", "lsId=013103",
+               "idx=3131", "AKR20261221154600530", "AKR20261203084500530", "idxno=159276"]:
+    check(source in cb_sources, f"2027-child-benefit-first-1000man: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in cb_sources,
+      "2027-child-benefit-first-1000man: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in cb_text, f"2027-child-benefit-first-1000man: 금지 표현 '{bad}' 있음")
+check("발표 전" in cb_text and "미확인" in cb_text,
+      "2027-child-benefit-first-1000man: 발표 전·미확인 표시 부족")
+cb_chars = len(re.sub(r"\s", "", cb_text.split("출산과 양육 지원을 함께 보면 좋은 글", 1)[0]))
+check(cb_chars >= 13_000, f"2027-child-benefit-first-1000man: 공백 제외 본문 {cb_chars:,}자로 13,000자 미만")
+check(cb_body.count('class="faq-item"') == 9 and cb_body.count("<h2") >= 10,
+      "2027-child-benefit-first-1000man: 섹션·FAQ 구조 확인 실패")
+check(cb_body.count("<table") >= 4, "2027-child-benefit-first-1000man: 표가 4개 미만")
+check((10_000_000 - 8_000_000, 1_000_000 * 6 + 2_000_000, 200_000 * 6 - 100_000 * 6,
+       2_000_000 + 600_000, 8_000_000 + 600_000 + 2_600_000 + 1_200_000,
+       10_000_000 - 3_000_000, 200_000 - 100_000, 7_000_000 + 100_000,
+       15_000_000 - 8_000_000, 300_000 * 6 - 100_000 * 6, 300_000 * 6 - 130_000 * 6) ==
+      (2_000_000, 8_000_000, 600_000, 2_600_000, 12_400_000,
+       7_000_000, 100_000, 7_100_000, 7_000_000, 1_200_000, 1_020_000),
+      "2027-child-benefit-first-1000man: 1~6월생 정산 가정 계산 검산 불일치")
+check((500_000 * 24, 200_000 * 132, 12_000_000 + 26_400_000, 38_400_000 + 10_000_000,
+       600_000 * 24, 300_000 * 132, 14_400_000 + 39_600_000, 54_000_000 + 15_000_000,
+       38_400_000 + 12_000_000, 38_400_000 + 15_000_000) ==
+      (12_000_000, 26_400_000, 38_400_000, 48_400_000, 14_400_000, 39_600_000,
+       54_000_000, 69_000_000, 50_400_000, 53_400_000),
+      "2027-child-benefit-first-1000man: 0~12세 총액 가정 계산 검산 불일치")
+check((10_000_000 // 4, 15_000_000 // 4, 12_000_000 // 4, 17_000_000 // 4, 20_000_000 // 4,
+       100_000 * 156, 15_600_000 + 5_000_000, 300_000 * 24, 200_000 * 156,
+       3_980 + 4_154 - 5_745, 12 * 13) ==
+      (2_500_000, 3_750_000, 3_000_000, 4_250_000, 5_000_000,
+       15_600_000, 20_600_000, 7_200_000, 31_200_000, 2_389, 156),
+      "2027-child-benefit-first-1000man: 분기 지급액·누적 차이·소급 예산 검산 불일치")
+check((date(2026, 12, 30).weekday(), date(2027, 1, 1).weekday(), date(2027, 1, 21).weekday(),
+       date(2027, 7, 1).weekday(), date(2026, 12, 29).weekday(), date(2027, 1, 8).weekday(),
+       date(2026, 12, 2).weekday(), date(2026, 10, 1).weekday(), date(2026, 10, 20).weekday(),
+       date(2026, 3, 20).weekday(), date(2027, 3, 1).weekday(), date(2027, 3, 20).weekday(),
+       (date(2027, 3, 1) - date(2027, 1, 1)).days, (date(2027, 3, 20) - date(2027, 1, 20)).days) ==
+      (2, 4, 3, 3, 1, 4, 2, 3, 1, 4, 0, 5, 59, 59),
+      "2027-child-benefit-first-1000man: 시행·일정 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 아이맞이지원금과 아동기본수당(1월생 소급·7월 시행·1월 21일 자동지급) 총정리(2026-12-30 발행): 섹션 15개, 표 {cb_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {cb_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:

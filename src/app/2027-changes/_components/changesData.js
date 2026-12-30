@@ -115,6 +115,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-dental-implant-denture-coverage',
     label: '2027년 치과 건강보험',
   },
+  {
+    item: '2027년 출생아 아이맞이지원금과 아동기본수당',
+    now: '2027년 1월 1일 출생아부터 첫째 1,000만 원, 아동기본수당 월 20만 원, 7월 시행',
+    change: '기존 첫만남이용권·부모급여·아동수당 월 10만 원을 통합, 2026년생 이하는 종전 제도',
+    href: '/blog/2027-child-benefit-first-1000man',
+    label: '2027년 아이맞이지원금과 아동기본수당',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
