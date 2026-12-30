@@ -4102,6 +4102,107 @@ check(int(1.29 * (3_193_511 + 3_000_000) / 12) == 665_802
       and int(1.29 * (3_193_511 + 4_000_000) * 1.5 / 12) == 1_159_953,
       "national-pension: 기본연금액 산술 예시 불일치")
 
+# ---------- 2026-12-30 보강: 청년 IRP 16.5% (12/29 시행령 제36973호 개정문, IRP 수수료, 연금 수령세율, 연금주택·연금부동산 1억, FAQ 9) ----------
+yi_raw = pages.get("2027-youth-irp-16-5", "")
+yi_art = re.search(r"<article[^>]*>(.*?)</article>", yi_raw, re.S)
+yi_body = yi_art.group(1) if yi_art else ""
+yi_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", yi_body)))
+yi_desc_m = re.search(r'<meta name="description" content="(.*?)"', yi_raw, re.S)
+yi_desc = html.unescape(yi_desc_m.group(1)) if yi_desc_m else ""
+check("최종 업데이트: 2026-12-30" in yi_text, "2027-youth-irp-16-5: 수정일 2026-12-30 없음")
+YI_NEW_HEADINGS = [
+    "2026년 12월 29일 소득세법 시행령 개정: 청년 범위 조항은 아직 없습니다",
+    "IRP 계좌관리 수수료: 온라인 개설 0.09%, 영업점 0.31% 차이",
+    "IRP에서 연금으로 받을 때 세금: 5.5%, 4.4%, 3.3%와 연 1,500만 원",
+    "IRP에 1억 원 더 넣는 특례: 연금주택과 연금부동산",
+    "2027년 세액공제 반영 범위: 확인된 것과 아직 발표 전인 것",
+]
+YI_HEADINGS = [
+    "2027년 1월 1일 이후 납입분부터, 2026년에 넣은 돈은 기존 공제율입니다",
+    "청년 16.5% 대상: IRP, DC형 퇴직연금계좌만, 연금저축은 제외입니다",
+    "청년 나이와 소득 요건: 정부안은 15~34세+군복무 최대 6년, 시행령은 아직입니다",
+    YI_NEW_HEADINGS[0],
+    "2026년 vs 2027년 납입분: 소득 구간과 계좌에 따라 이렇게 다릅니다",
+    "한도는 그대로 900만 원: “연금저축 600+IRP 300”은 줄임말입니다",
+    "2027년 연금계좌 세액공제: 달라지는 것과 그대로인 것",
+    "누가 유리한가: 총급여 5,500만 원 이하 청년은 그대로, 초과 청년은 IRP에서 달라집니다",
+    "연금저축과 IRP: 세액공제 말고도 중도 인출과 과세가 다릅니다",
+    YI_NEW_HEADINGS[1],
+    YI_NEW_HEADINGS[2],
+    YI_NEW_HEADINGS[3],
+    YI_NEW_HEADINGS[4],
+    "연초 납입 체크리스트: 2026년 12월 31일 전과 2027년 1월 1일 이후를 나눠 보세요",
+]
+yi_pos = [yi_text.find(h) for h in YI_HEADINGS]
+check(all(p >= 0 for p in yi_pos) and yi_pos == sorted(yi_pos) and len(set(yi_pos)) == len(YI_HEADINGS),
+      "2027-youth-irp-16-5: 기존 9개·새 5개 섹션 제목 또는 순서 확인 실패")
+yi_body_pos = []
+for h in YI_HEADINGS:
+    p1 = yi_text.find(h)
+    p2 = yi_text.find(h, p1 + 1)
+    yi_body_pos.append(p2 if p2 > 0 else p1)
+yi_order = sorted(range(len(YI_HEADINGS)), key=lambda i: yi_body_pos[i])
+yi_chunks = {}
+for k, i in enumerate(yi_order):
+    yi_end = yi_body_pos[yi_order[k + 1]] if k + 1 < len(yi_order) else len(yi_text)
+    yi_chunks[YI_HEADINGS[i]] = yi_text[yi_body_pos[i]:yi_end]
+for token in ["제36973호", "2026년 12월 29일", "제36878호", "제51조", "제80조", "양식산업발전법", "노동조합비",
+              "제2026-267호", "입법예고", "2026년 12월 30일", "발표 전", "미확인",
+              "0.31%", "0.09%", "0.22%포인트", "11만 원", "295만 원", "155,000원", "45,000원", "110,000원",
+              "310,000원", "90,000원", "220,000원", "2,950,000원", "220만 원", "5,000만 원",
+              "39개사", "25개사", "15개사", "5개사", "8개사", "계좌전환서비스", "실물이전서비스", "핵심설명서",
+              "통합연금포털", "2026년 12월 3일",
+              "5.5%", "4.4%", "3.3%", "550,000원", "440,000원", "330,000원", "55만 원", "44만 원", "33만 원",
+              "700,000원", "600,000원", "500,000원", "49만 5,000원", "495,000원", "70세 미만", "80세 이상",
+              "종신계약", "1,500만 원", "1,200만 원", "연금수령한도", "5년",
+              "제40조의2", "연금주택", "연금부동산", "기준시가 12억 원", "10년 이상", "6개월", "1억 원",
+              "60세 이상", "1,800만 원", "1주택", "무주택", "기초연금", "매년 2월 말",
+              "2027년 청년 IRP, 많이 묻는 9가지"]:
+    check(token in yi_text, f"2027-youth-irp-16-5: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in yi_text for i in range(1, 10)) and yi_body.count('class="faq-item"') == 9,
+      "2027-youth-irp-16-5: FAQ 9문항 확인 실패")
+for q in ["Q6. 2026년 12월 29일 소득세법 시행령 개정으로 청년 범위가 정해졌나요?",
+          "Q7. IRP를 영업점에서 열면 수수료가 얼마나 더 드나요?",
+          "Q8. IRP에서 연금으로 받으면 세금이 얼마인가요?",
+          "Q9. 집을 팔고 IRP에 1억 원을 더 넣을 수 있나요?"]:
+    check(q in yi_text, f"2027-youth-irp-16-5: FAQ 문항 '{q}' 없음")
+yi_rel_block = yi_raw.split("청년 IRP 16.5%와 함께 비교할 글")[1].split("2027년 1월 1일 이후 퇴직연금계좌에 넣는 돈부터 청년 15%가 적용됩니다")[0]
+check(yi_rel_block.count('class="rel-card"') == 6, "2027-youth-irp-16-5: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2026-year-end-tax-changes", "/blog/2027-student-loan-first-semester",
+             "/blog/year-end-tax", "/blog/2027-productive-finance-isa",
+             "/blog/2026-year-end-tax-refund-timing", "/blog/2027-year-end-tax-changes"]:
+    check(f'href="{link}"' in yi_rel_block, f"2027-youth-irp-16-5: 관련 글 링크 {link} 없음")
+yi_sources = html.unescape(yi_raw)
+for source in ["lsiSeq=292829", "cntntsId=7875", "cntntsId=7885", "cntntsId=7888", "lsId=003956",
+               "joNo=004002", "lawSeq=89316", "controlno=370565", "menuNo=200967", "fileSn=6", "idx=9590"]:
+    check(source in yi_sources, f"2027-youth-irp-16-5: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있을 수 있어 금지어 검사는 새 섹션 5개와 새 FAQ Q6~Q9에만 적용한다.
+yi_new_text = " ".join(yi_chunks[h] for h in YI_NEW_HEADINGS)
+yi_q6 = yi_text.find("Q6. 2026년 12월 29일 소득세법 시행령 개정으로 청년 범위가 정해졌나요?")
+yi_qend = yi_text.find("청년 IRP 16.5%와 함께 비교할 글")
+check(yi_q6 > 0 and yi_qend > yi_q6, "2027-youth-irp-16-5: FAQ Q6~Q9 구간 확인 실패")
+yi_new_text = yi_new_text + " " + yi_text[yi_q6:yi_qend]
+check(all(word not in yi_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "2027-youth-irp-16-5: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("발표 전" in yi_new_text and "미확인" in yi_new_text,
+      "2027-youth-irp-16-5: 발표 전·미확인 구분 없음")
+check(len(yi_desc) <= 160 and "청년" in yi_desc and "IRP" in yi_desc,
+      f"2027-youth-irp-16-5: 설명 메타 확인 실패({len(yi_desc)}자)")
+yi_article_text = yi_text.split("청년 IRP 16.5%와 함께 비교할 글")[0]
+yi_chars = len(re.sub(r"\s", "", yi_article_text))
+check(yi_chars >= 11_000, f"2027-youth-irp-16-5: 공백 제외 본문 글자수 부족({yi_chars}자)")
+check(50_000_000 * 0.0031 == 155_000 and 50_000_000 * 0.0009 == 45_000 and 155_000 - 45_000 == 110_000
+      and round(0.0031 - 0.0009, 6) == 0.0022
+      and 100_000_000 * 0.0031 == 310_000 and 100_000_000 * 0.0009 == 90_000 and 310_000 - 90_000 == 220_000
+      and 50_000_000 * 0.0022 * 20 == 2_200_000,
+      "2027-youth-irp-16-5: IRP 수수료 계산 불일치")
+check(round(10_000_000 * 0.055) == 550_000 and round(10_000_000 * 0.044) == 440_000
+      and round(10_000_000 * 0.033) == 330_000 and round(9_000_000 * 0.055) == 495_000
+      and round(10_000_000 * 0.07) == 700_000 and round(10_000_000 * 0.06) == 600_000
+      and round(10_000_000 * 0.05) == 500_000,
+      "2027-youth-irp-16-5: 연금 수령세율 계산 불일치")
+print("- 2027 청년 IRP 16.5%(2026-12-30 보강): 새 섹션 5개(12/29 시행령 개정문 확인, IRP 계좌관리 수수료, 연금 수령세율과 연 1,500만 원, 연금주택·연금부동산 1억 원, 2027년 반영 범위), FAQ 9문항, 관련 글 6개, 본문 11,000자 이상, 금지 표현 없음, lastModified 2026-12-30 확인")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
