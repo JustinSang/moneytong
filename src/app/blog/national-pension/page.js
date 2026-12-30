@@ -209,7 +209,7 @@ const model = {
           ['청년 생애 첫 지원', '2027년 1월 1일 시행, 2009년생부터, 18~26세 신청', '2027년 1월 하한 410,000원의 보험료 41,000원'],
         ],
       },
-      note: '※ 추납은 소득 신고 중이거나 임의가입·임의계속가입 중일 때만 신청할 수 있습니다. <a href="' + NPS_REGIONAL_URL + '" target="_blank" rel="noreferrer">국민연금공단 지역가입자·납부예외 안내</a>, <a href="' + NPS_ARREAR_URL + '" target="_blank" rel="noreferrer">연금보험료의 추후납부 안내</a>, <a href="' + NPS_CONTRIB_URL + '" target="_blank" rel="noreferrer">보험료 지원 안내</a>',
+      note: '※ 추납은 소득 신고 중이거나 임의가입·임의계속가입 중일 때만 신청할 수 있습니다. <a href="' + NPS_REGIONAL_URL + '" target="_blank" rel="noreferrer">국민연금공단 지역가입자·납부예외 안내</a>, <a href="' + NPS_ARREAR_URL + '" target="_blank" rel="noreferrer">연금보험료의 추후납부 안내</a>, <a href="' + NPS_CONTRIB_URL + '" target="_blank" rel="noreferrer">보험료 지원 안내</a> · 2026년 12월 9.5% 추납 특례와 반납금은 <a href="/blog/2027-national-pension-retroactive-payment">국민연금 추납·반납·임의가입 2027</a> 글에서 다뤘습니다.',
     },
     {
       h2: '임의가입과 임의계속가입: 60세 전후로 가입기간을 이어 붙이기',
