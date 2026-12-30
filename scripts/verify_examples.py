@@ -6247,6 +6247,153 @@ check((date(2027, 1, 1) - date(2028, 1, 1)).days == -365
       "2028-january-tax-calendar: 날짜 간격·윤년 검산 불일치")
 if not errors:
     print(f"- 2028년 1월 세금 달력(2026-12-30 보강): 새 섹션 5개(세무일정 7건과 요일, 설 연휴 1월 26~28일, 2027년 귀속 간소화, 2028년 시행분과 12월 29일 발표안, 서류와 홈택스 절차), FAQ 9문항, 관련 글 6개, 본문 {jt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+# ---------- 2026-12-30 보강: 2028년 2월 세금 달력 (2월 달력 요일과 2월 29일 5건, 설 연휴 1월 26~28일, 2027년 귀속 환급금 4월 9일, 간소화와 12월 29일 발표안, 간이지급명세서 매월 제출과 3월 기한) ----------
+ft_raw = pages.get("2028-february-tax-calendar", "")
+ft_art = re.search(r"<article[^>]*>(.*?)</article>", ft_raw, re.S)
+ft_body = ft_art.group(1) if ft_art else ""
+ft_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ft_body)))
+ft_desc_m = re.search(r'<meta name="description" content="(.*?)"', ft_raw, re.S)
+ft_desc = html.unescape(ft_desc_m.group(1)) if ft_desc_m else ""
+check("최종 업데이트: 2026-12-30" in ft_text,
+      "2028-february-tax-calendar: 수정일 2026-12-30 없음")
+check("2026년 12월 24일" not in ft_text,
+      "2028-february-tax-calendar: 본문에 2026년 12월 24일 기준 문구가 남아 있음")
+check(len(ft_desc) <= 160 and all(t in ft_desc for t in ["2026년 12월 30일", "5건", "설 연휴", "발표 전"]),
+      "2028-february-tax-calendar: 메타 설명 160자 이내 또는 기준일·5건·설 연휴·발표 전 문구 확인 실패")
+FT_NEW_HEADINGS = [
+    "11. 2028년 2월 세무일정 5건과 날짜별 요일: 2월 29일 화요일, 빈 날 세 개",
+    "12. 2028년 설 연휴 1월 26~28일: 천문연구원 달력자료와 2월 일정에 미치는 영향",
+    "13. 2027년 귀속 연말정산 환급금: 2028년 4월 9일 일요일, 발표 전 일정",
+    "14. 2027년 귀속 간소화 서비스와 2월에 근로자가 확인할 것, 12월 29일 발표안 적용 시점",
+    "15. 사업자가 2월에 챙길 지급명세서와 부가세 신고, 2028년 3월 기한 미리보기",
+]
+FT_HEADINGS = [
+    "1. 2028년 2월 세금 일정 한눈에: 네 날짜",
+    "2. 2월 1일은 종합소득세 중간예납이 아니라 중간예납분 분납입니다",
+    "3. 2월 1일 국세청 일정 13건: 누가 무엇을 내나",
+    "4. 2월 10일: 사업장현황신고, 외국법인 연락사무소, 원천세",
+    "5. 2월 10일 사업장현황신고, 내가 대상인지 1분 체크",
+    "6. 2월 25일: 개별소비세 과세유흥장소",
+    "7. 2028년 2월 페이지에 지금 올라와 있는 것: 2월 29일 5건",
+    "8. 윤년이 만든 2월 29일: 2028년 달력에서 확인할 것",
+    "9. 2028년 2월 1일 전에 확인할 것 3개",
+    "10. 확인된 것과 확인할 것: 2026년 12월 30일 기준",
+] + FT_NEW_HEADINGS
+ft_pos = [ft_text.find(h) for h in FT_HEADINGS]
+check(all(p >= 0 for p in ft_pos) and ft_pos == sorted(ft_pos) and len(set(ft_pos)) == len(FT_HEADINGS),
+      "2028-february-tax-calendar: 기존 10개·새 5개 섹션 제목 또는 순서 확인 실패")
+ft_body_pos = []
+for h in FT_HEADINGS:
+    p1 = ft_text.find(h)
+    p2 = ft_text.find(h, p1 + 1)
+    ft_body_pos.append(p2 if p2 > 0 else p1)
+ft_faq_pos = ft_text.find("2028년 2월 세금 일정, 많이 묻는 9가지")
+ft_rel_pos = ft_text.find("2028년 2월 세금 일정과 함께 보는 글")
+ft_work_pos = ft_text.find("가정: 2028년 2월 날짜와 중간예납 분납 한도")
+check(ft_faq_pos > ft_work_pos > ft_body_pos[-1] and ft_rel_pos > ft_faq_pos,
+      "2028-february-tax-calendar: FAQ 제목·관련 글 제목 위치 확인 실패")
+ft_order = sorted(range(len(FT_HEADINGS)), key=lambda i: ft_body_pos[i])
+ft_chunks = {}
+for k, i in enumerate(ft_order):
+    ft_end = ft_body_pos[ft_order[k + 1]] if k + 1 < len(ft_order) else ft_work_pos
+    ft_chunks[FT_HEADINGS[i]] = ft_text[ft_body_pos[i]:ft_end]
+ft_new_text = " ".join(ft_chunks[h] for h in FT_NEW_HEADINGS)
+for token in [
+    "5건", "2월 29일(화)", "2월 1일(화)", "2월 10일(목)", "2월 25일(금)", "2월 28일(월)",
+    "3월 1일(수)", "토요일", "일요일", "2028년 3월 페이지", "4월 페이지", "비어 있습니다",
+    "2028년 1월", "1월 10일(월)", "1월 25일(화)", "1월 31일(월)", "12월 10일(금)",
+    "12월 15일(수)", "12월 28일(화)", "12월 31일(금)", "반기별 납부", "종합부동산세",
+    "한국천문연구원", "2026년 6월 30일", "월력요항", "우주항공청", "1월 26~28일", "설날",
+    "1월 27일(목)", "임시공휴일", "국세기본법 제5조", "삼일절", "2.28민주운동", "납세자의 날",
+    "4월 12일(수)", "2026년 12월 16일", "12월 28일", "간소화 서비스", "46종", "부양가족",
+    "100만 원", "500만 원", "국민성장펀드", "2028년 1월 15일", "1월 14일(금)", "1월 17일(월)",
+    "추정일", "2027년 1월 15일", "2026년 12월 29일", "1,500만 원", "5,300만 원", "7.3%",
+    "2년마다", "1억 2,000만 원", "식대", "25만 원", "60만 원", "9만 원", "15만 원",
+    "2027년 소득분", "국회 통과 전", "발표 단계", "2028년 4월 9일", "4월 10일(월)", "30일",
+    "간이지급명세서(근로소득)", "2027년 지급분부터 매월 제출", "소득세법 제164조의3", "0.25%",
+    "0.125%", "5%", "한시 특례", "세액공제", "200원", "300만 원", "600만 원", "1만 원",
+    "20명", "3월 10일", "6월 10일", "3월 2일", "4월 25일", "1기 부가가치세 예정신고",
+    "수입금액검토표", "0.5%", "발표 전", "미확인", "확인일 2026-12-30", "예상",
+]:
+    check(token in ft_new_text, f"2028-february-tax-calendar: 새 섹션에 '{token}' 없음")
+check(all(f"Q{i}." in ft_text for i in range(1, 10)) and ft_body.count('class="faq-item"') == 9,
+      "2028-february-tax-calendar: FAQ 9문항 확인 실패")
+for q in ["Q7. 2028년 2월 국세청 세무일정은 모두 몇 건인가요?",
+          "Q8. 2027년 귀속 연말정산 환급금은 언제 받나요?",
+          "Q9. 2026년 12월 29일 발표된 소득세 개정안은 2028년 초 연말정산에 적용되나요?"]:
+    check(q in ft_text, f"2028-february-tax-calendar: FAQ 문항 '{q}' 없음")
+ft_rel_block = ft_raw.split("2028년 2월 세금 일정과 함께 보는 글")[1].split("bridge-box")[0]
+check(ft_rel_block.count('class="rel-card"') == 6,
+      "2028-february-tax-calendar: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2028-january-tax-calendar", "/blog/2027-feb-business-status-report",
+             "/blog/2027-year-end-tax-simplified-service", "/blog/2027-march-tax-calendar",
+             "/blog/2027-july-vat-final-return", "/blog/2027-december-13th-salary-2028-paystub"]:
+    check(f'href="{link}"' in ft_rel_block, f"2028-february-tax-calendar: 관련 글 링크 {link} 없음")
+for gone in ["/blog/salary-calculator", "/blog/loan-calculator",
+             "/blog/2028-february-finance-calendar", "/blog/2027-january-tax-calendar",
+             "/blog/2027-february-bok-rate-deposit-maturity"]:
+    check(f'href="{gone}"' not in ft_rel_block, f"2028-february-tax-calendar: 정리한 관련 글 링크 {gone}가 남아 있음")
+ft_sources = html.unescape(ft_raw)
+for source in [
+    "taxYear=2027&taxMonth=02", "taxYear=2028&taxMonth=02", "taxYear=2028&taxMonth=01",
+    "taxYear=2028&taxMonth=03", "taxYear=2028&taxMonth=04", "taxYear=2027&taxMonth=12",
+    "taxYear=2027&taxMonth=04", "taxYear=2027&taxMonth=11", "mi=2237&cntntsId=7674",
+    "cntntsId=7699&mi=2283", "mi=40678&cntntsId=239032", "mi=12242&cntntsId=8631",
+    "search_year=2028&bbs_uniq_id=calendardata", "newsId=148978926", "wmdtcXDE",
+    "nttSn=1356780", "nttSn=1356941", "taxlaw.nts.go.kr/cm/USECMC001M.do",
+    "law.go.kr/법령/소득세법", "법령/국세기본법/제5조",
+]:
+    check(source in ft_sources, f"2028-february-tax-calendar: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in ft_sources, "2028-february-tax-calendar: 출처 확인일 2026-12-30 없음")
+ft_q7 = ft_text.find("Q7. 2028년 2월 국세청 세무일정은 모두 몇 건인가요?")
+ft_new_faq = ft_text[ft_q7:ft_rel_pos]
+ft_new_all = ft_new_text + " " + ft_new_faq
+for bad in ["확정", "무조건", "완벽", "보장", "—", "·"]:
+    check(bad not in ft_new_all, f"2028-february-tax-calendar: 새 섹션·새 FAQ에 금지 표현 '{bad}' 있음")
+check("발표 전" in ft_new_all and "미확인" in ft_new_all and "확인일 2026-12-30" in ft_new_all,
+      "2028-february-tax-calendar: 새 섹션·새 FAQ에 발표 전·미확인·확인일 표시 부족")
+ft_chars = len(re.sub(r"\s", "", ft_text.split("2028년 2월 세금 일정과 함께 보는 글", 1)[0]))
+check(ft_chars >= 11_000, f"2028-february-tax-calendar: 공백 제외 본문 {ft_chars:,}자로 11,000자 미만")
+FT_WEEKDAYS = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
+FT_DATES = {
+    "2027-01-15": "금요일", "2027-02-01": "월요일", "2027-02-10": "수요일",
+    "2027-02-25": "목요일", "2027-02-28": "일요일", "2027-03-02": "화요일",
+    "2027-03-10": "수요일", "2027-04-09": "금요일", "2027-04-12": "월요일",
+    "2027-04-26": "월요일", "2027-11-30": "화요일", "2027-12-10": "금요일",
+    "2027-12-15": "수요일", "2027-12-28": "화요일", "2027-12-31": "금요일",
+    "2028-01-10": "월요일", "2028-01-14": "금요일", "2028-01-15": "토요일",
+    "2028-01-17": "월요일", "2028-01-25": "화요일", "2028-01-28": "금요일",
+    "2028-01-31": "월요일", "2028-02-01": "화요일", "2028-02-02": "수요일",
+    "2028-02-03": "목요일", "2028-02-04": "금요일", "2028-02-05": "토요일",
+    "2028-02-06": "일요일", "2028-02-07": "월요일", "2028-02-08": "화요일",
+    "2028-02-09": "수요일", "2028-02-10": "목요일", "2028-02-11": "금요일",
+    "2028-02-12": "토요일", "2028-02-13": "일요일", "2028-02-14": "월요일",
+    "2028-02-15": "화요일", "2028-02-16": "수요일", "2028-02-17": "목요일",
+    "2028-02-18": "금요일", "2028-02-19": "토요일", "2028-02-20": "일요일",
+    "2028-02-21": "월요일", "2028-02-22": "화요일", "2028-02-23": "수요일",
+    "2028-02-24": "목요일", "2028-02-25": "금요일", "2028-02-26": "토요일",
+    "2028-02-27": "일요일", "2028-02-28": "월요일", "2028-02-29": "화요일",
+    "2028-03-01": "수요일", "2028-03-02": "목요일", "2028-03-10": "금요일",
+    "2028-04-09": "일요일", "2028-04-10": "월요일", "2028-04-12": "수요일",
+    "2028-04-25": "화요일", "2028-06-10": "토요일",
+}
+check(all(FT_WEEKDAYS[date.fromisoformat(d).weekday()] == w for d, w in FT_DATES.items()),
+      "2028-february-tax-calendar: 날짜와 요일 검산 불일치")
+check((date(2028, 2, 1) - date(2027, 2, 1)).days == 365
+      and (date(2028, 2, 29) - date(2027, 2, 28)).days == 366
+      and (date(2028, 2, 1) - date(2027, 11, 30)).days == 63
+      and (date(2028, 2, 1) - date(2028, 1, 28)).days == 4
+      and (date(2028, 2, 29) - date(2028, 2, 1)).days == 28
+      and (date(2028, 2, 29) - date(2028, 1, 31)).days == 29
+      and (date(2028, 3, 1) - date(2028, 2, 29)).days == 1
+      and (date(2028, 3, 10) - date(2028, 2, 29)).days == 10
+      and (date(2028, 4, 9) - date(2028, 3, 10)).days == 30
+      and (date(2028, 4, 9) - date(2028, 2, 1)).days == 68
+      and (date(2028, 4, 9) - date(2028, 2, 29)).days == 40
+      and date(2028, 2, 29).day == 29,
+      "2028-february-tax-calendar: 날짜 간격·윤년 검산 불일치")
+if not errors:
+    print(f"- 2028년 2월 세금 달력(2026-12-30 보강): 새 섹션 5개(2월 달력 요일과 2월 29일 5건, 설 연휴 1월 26~28일, 2027년 귀속 환급금 4월 9일, 간소화와 12월 29일 발표안, 간이지급명세서 매월 제출과 3월 기한), FAQ 9문항, 관련 글 6개, 본문 {ft_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
