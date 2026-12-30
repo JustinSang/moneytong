@@ -5256,8 +5256,95 @@ check(date(2027, 2, 10).weekday() == 2 and date(2027, 1, 10).weekday() == 6 and 
       and date(2026, 12, 10).weekday() == 3 and date(2026, 12, 28).weekday() == 0 and date(2026, 12, 22).weekday() == 1
       and date(2027, 3, 10).weekday() == 2,
       "2027-regional-health-insurance-january: 2027년 1월·2월 납부기한 달력 계산 불일치")
-
-
+# ---------- 2026-12-30 보강: 2026년 귀속 연말정산 환급 시점 (일괄제공, 3월 10일·4월 9일, 중도퇴사·이직, 홈택스·지급 지연, 경정청구) ----------
+import urllib.parse
+rt_raw = pages.get("2026-year-end-tax-refund-timing", "")
+rt_art = re.search(r"<article[^>]*>(.*?)</article>", rt_raw, re.S)
+rt_body = rt_art.group(1) if rt_art else ""
+rt_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", rt_body)))
+rt_desc_m = re.search(r'<meta name="description" content="(.*?)"', rt_raw, re.S)
+rt_desc = html.unescape(rt_desc_m.group(1)) if rt_desc_m else ""
+check("최종 업데이트: 2026-12-30" in rt_text, "2026-year-end-tax-refund-timing: 수정일 2026-12-30 없음")
+check("2026년 귀속 연말정산 환급, 2026.12.30 기준" in rt_text
+      and re.search(r"2026-12-30\s*·?\s*머니통", rt_text) is not None,
+      "2026-year-end-tax-refund-timing: 히어로 기준일과 postMeta 날짜가 2026-12-30으로 일치하지 않음")
+RT_NEW_HEADINGS = [
+    "1월 간소화 자료 일괄제공: 동의와 회사 제공은 다른 단계입니다",
+    "3월 10일 수요일과 4월 9일 금요일: 누구에게 해당하는 날짜인가요",
+    "중도퇴사와 이직: 전 직장 정산과 새 직장 합산을 나눠 봅니다",
+    "홈택스 조회부터 입금 지연까지: 제출과 지급을 구분하세요",
+    "빠뜨린 공제는 언제까지 고칠 수 있나요: 5월 신고와 경정청구",
+]
+rt_secs = re.findall(r'<section id="section-(\d+)"[^>]*>(.*?)</section>', rt_body, re.S)
+rt_sec_map = {}
+rt_sec_headings = []
+for n, chunk in rt_secs:
+    rt_sec_map[int(n)] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", chunk)))
+    h = re.search(r"<h2[^>]*>(.*?)</h2>", chunk, re.S)
+    rt_sec_headings.append(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h.group(1)))).strip() if h else "")
+check(len(rt_secs) == 13 and [int(n) for n, _ in rt_secs] == list(range(13))
+      and rt_sec_headings[-5:] == RT_NEW_HEADINGS,
+      "2026-year-end-tax-refund-timing: 기존 8개·새 5개 섹션 제목 또는 순서 확인 실패")
+rt_new_sections = " ".join(rt_sec_map.get(i, "") for i in range(8, 13))
+for token in ["2027년 1월 15일 금요일", "46종", "1월 14일 목요일", "1월 19일 화요일",
+              "1월 20일 수요일", "1월 22일 금요일", "1월 15일부터 17일", "하루나 이틀",
+              "3월 10일 수요일", "4월 9일 금요일", "3월 11일 목요일", "30일", "22일",
+              "소득세법 제137조", "최종 근무지", "원천징수영수증", "원천징수부",
+              "제출 다음 날", "차감징수세액", "국세기본법 제51조", "국세기본법 제45조의2",
+              "나의 소득과 연말정산", "지급명세서 등 조회", "5년", "경정청구",
+              "체납", "임금체불", "5월 31일", "발표 전", "미확인", "확인일 2026-12-30"]:
+    check(token in rt_text, f"2026-year-end-tax-refund-timing: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in rt_text for i in range(1, 10)) and rt_body.count('class="faq-item"') == 9,
+      "2026-year-end-tax-refund-timing: FAQ 9문항 확인 실패")
+for q in ["Q6. 일괄제공에 동의하면 회사는 자료를 언제 받나요?",
+          "Q7. 2026년에 이직했다면 전 직장 자료는 어떻게 하나요?",
+          "Q8. 지급명세서가 조회되면 환급금도 입금된 건가요?",
+          "Q9. 놓친 공제는 몇 년 안에 다시 청구할 수 있나요?"]:
+    check(q in rt_text, f"2026-year-end-tax-refund-timing: FAQ 문항 '{q}' 없음")
+rt_rel_start = rt_raw.find('class="rel-cards"')
+rt_bridge_start = rt_raw.find('class="bridge-box"', rt_rel_start)
+rt_rel_block = rt_raw[rt_rel_start:rt_bridge_start] if rt_rel_start > 0 and rt_bridge_start > rt_rel_start else ""
+check(rt_rel_block.count('class="rel-card"') == 6,
+      "2026-year-end-tax-refund-timing: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2026-year-end-tax-changes", "/blog/2027-january-tax-calendar",
+             "/blog/2027-january-paystub", "/blog/salary-calculator",
+             "/blog/2027-midyear-leaver-year-end-tax", "/blog/2027-year-end-tax-simplified-service"]:
+    check(f'href="{link}"' in rt_rel_block, f"2026-year-end-tax-refund-timing: 관련 글 링크 {link} 없음")
+rt_sources = urllib.parse.unquote(html.unescape(rt_raw))
+for source in ["nttSn=1356780", "nttSn=1356610", "nttSn=1349564",
+               "taxYear=2027&taxMonth=03", "taxYear=2027&taxMonth=05",
+               "fileKey=eb079dcdb9aedea1fe391cc9cbd9569c", "cntntsId=7664",
+               "law.go.kr/법령/국세기본법/제45조의2", "law.go.kr/법령/국세기본법/제51조",
+               "law.go.kr/법령/국세기본법/제52조", "law.go.kr/법령/소득세법/제137조",
+               "확인일 2026-12-30"]:
+    check(source in rt_sources, f"2026-year-end-tax-refund-timing: 공식 출처 {source} 없음")
+rt_q6 = rt_text.find("Q6. 일괄제공에 동의하면 회사는 자료를 언제 받나요?")
+rt_qend = rt_text.find("연말정산 환급 시기와 함께 보면 좋은 글")
+check(rt_q6 > 0 and rt_qend > rt_q6, "2026-year-end-tax-refund-timing: FAQ Q6~Q9 구간 확인 실패")
+rt_new_text = rt_new_sections + " " + (rt_text[rt_q6:rt_qend] if rt_q6 > 0 and rt_qend > rt_q6 else "")
+check(all(word not in rt_new_text for word in ("확정", "무조건", "완벽", "보장", "—", "·")),
+      "2026-year-end-tax-refund-timing: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장'·엠대시·가운뎃점) 있음")
+check("발표 전" in rt_new_text and "미확인" in rt_new_text and "확인일 2026-12-30" in rt_new_text,
+      "2026-year-end-tax-refund-timing: 새 본문에 발표 전·미확인·확인일 구분 없음")
+check(len(rt_desc) <= 160 and "2027년 1월" in rt_desc and "3월 10일" in rt_desc and "4월 9일" in rt_desc,
+      f"2026-year-end-tax-refund-timing: 설명 메타 확인 실패({len(rt_desc)}자)")
+rt_article_text = rt_text.split("연말정산 환급 시기와 함께 보면 좋은 글", 1)[0]
+rt_chars = len(re.sub(r"\s", "", rt_article_text))
+check(rt_chars >= 11_000,
+      f"2026-year-end-tax-refund-timing: 공백 제외 본문 글자수 부족({rt_chars}자, 11,000자 이상 필요)")
+check((date(2027, 1, 14).weekday(), date(2027, 1, 15).weekday(), date(2027, 1, 19).weekday(),
+       date(2027, 1, 20).weekday(), date(2027, 1, 22).weekday(), date(2027, 2, 1).weekday(),
+       date(2027, 3, 2).weekday(), date(2027, 3, 10).weekday(), date(2027, 3, 11).weekday(),
+       date(2027, 4, 9).weekday(), date(2027, 5, 31).weekday(), date(2026, 3, 18).weekday(),
+       date(2026, 5, 31).weekday()) == (3, 4, 1, 2, 4, 0, 1, 2, 3, 4, 0, 2, 6),
+      "2026-year-end-tax-refund-timing: 2027년 일정과 2026년 사례 요일 계산 불일치")
+check((date(2027, 4, 9) - date(2027, 3, 10)).days == 30
+      and (date(2026, 4, 9) - date(2026, 3, 18)).days == 22
+      and (date(2027, 1, 22) - date(2027, 1, 20)).days == 2
+      and (date(2027, 1, 17) - date(2027, 1, 15)).days == 2,
+      "2026-year-end-tax-refund-timing: 3월 10일~4월 9일 등 일수 계산 불일치")
+if not errors:
+    print(f"- 2026년 귀속 연말정산 환급 시점(2026-12-30 보강): 새 섹션 5개, FAQ 9문항, 관련 글 6개, 본문 {rt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
