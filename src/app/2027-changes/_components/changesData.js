@@ -108,6 +108,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-freelancer-3-3-withholding',
     label: '2027년 프리랜서 원천징수와 종합소득세',
   },
+  {
+    item: '노인 치과 임플란트와 청소년 복합레진',
+    now: '2027년 1월 1일부터 치아가 없는 65세 이상도 임플란트 평생 2개, 레진은 13세까지',
+    change: '기존에는 부분무치악만 임플란트 지원, 레진은 12세까지',
+    href: '/blog/2027-dental-implant-denture-coverage',
+    label: '2027년 치과 건강보험',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
