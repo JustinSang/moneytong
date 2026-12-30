@@ -5525,3 +5525,126 @@ check(1_000_000 * 15 // 100 == 150_000 and 2_380_000 - 1_500_000 == 880_000
       "2027-year-end-tax-changes: 자주 틀리는 계산 사례 검산 불일치")
 if not errors:
     print(f"- 2027년 귀속 연말정산 변경점(2026-12-30 보강): 새 섹션 5개(신용카드 추가한도 200만 원·100만 원, 자녀와 교육비, 주택자금과 연금계좌·중소기업 감면, 2027년 1월 일정, 자주 틀리는 계산 사례), FAQ 9문항, 관련 글 6개, 본문 {ye_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+# ---------- 2026-12-30 보강: 2027년 4월 부가가치세 예정신고·예정고지 (간이과세자 예정부과, 2027년 세액공제와 면세, 4월 세무일정, 신규와 폐업, 가산세와 납부기한 연장) ----------
+av_raw = pages.get("2027-april-vat-prepayment", "")
+av_art = re.search(r"<article[^>]*>(.*?)</article>", av_raw, re.S)
+av_body = av_art.group(1) if av_art else ""
+av_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", av_body)))
+av_desc_m = re.search(r'<meta name="description" content="(.*?)"', av_raw, re.S)
+av_desc = html.unescape(av_desc_m.group(1)) if av_desc_m else ""
+check("최종 업데이트: 2026-12-30" in av_text, "2027-april-vat-prepayment: 수정일 2026-12-30 없음")
+AV_NEW_HEADINGS = [
+    "간이과세자 예정부과: 1월 1일부터 6월 30일까지 납부세액의 50%, 7월 26일(월)까지",
+    "2027년 1월 1일부터 바뀌는 부가가치세 세액공제와 면세: 카드매출 1.3% 연장, 문학관 입장료 면제",
+    "2027년 4월 세무일정: 4월 12일 원천세, 4월 26일 부가가치세, 4월 27일 개별소비세, 4월 30일 지급명세서",
+    "신규 사업자와 폐업 사업자: 4월 기한이 달라지는 경우",
+    "예정고지를 늦게 내면: 가산세와 납부기한 연장, 분할납부",
+]
+AV_HEADINGS = [
+    "5초 체크: 내가 신고인가, 고지인가",
+    "2027년 4월 26일: 4월 25일이 아니라 26일인 이유",
+    "법인은 예정신고: 1~3월 실적을 4월 26일까지",
+    "개인 일반과세자와 소규모 법인은 예정고지: 신고가 아니라 고지서 금액을 냅니다",
+    "예정고지에서 빠지는 경우, 50만 원 미만, 간이과세자에서 일반과세자로의 전환 등",
+    "예정고지를 받았어도 예정신고로 바꿀 수 있습니다. 사업 부진과 조기환급",
+    "예정고지 세액과 대상은 어디서 확인하나: 고지서, 홈택스, ARS",
+    "간이과세자는 4월 신고 대상이 아닙니다. 1월 25일, 7월 예외",
+] + AV_NEW_HEADINGS[:2] + [
+    "2027년에 달라지는 것과 아직 확인되지 않은 것",
+] + AV_NEW_HEADINGS[2:] + [
+    "4월 26일 전 체크리스트: 3월 말까지 준비할 것",
+]
+av_pos = [av_text.find(h) for h in AV_HEADINGS]
+check(len(AV_HEADINGS) == 15 and all(p >= 0 for p in av_pos)
+      and av_pos == sorted(av_pos) and len(set(av_pos)) == len(AV_HEADINGS),
+      "2027-april-vat-prepayment: 기존 10개·새 5개 섹션 제목 또는 순서 확인 실패")
+av_body_pos = []
+for h in AV_HEADINGS:
+    p1 = av_text.find(h)
+    p2 = av_text.find(h, p1 + 1)
+    av_body_pos.append(p2 if p2 > 0 else p1)
+av_faq_pos = av_text.find("4월 부가가치세 예정신고와 예정고지, 많이 묻는 9가지")
+av_rel_pos = av_text.find("4월 부가가치세와 함께 볼 글")
+av_work_pos = av_text.find("가정: 직전 6개월 납부세액 200만 원: 예정고지 100만 원, 예정신고로 바꾸면?")
+check(av_work_pos > av_body_pos[-1] and av_faq_pos > av_work_pos and av_rel_pos > av_faq_pos,
+      "2027-april-vat-prepayment: 예시·FAQ 제목·관련 글 제목 위치 확인 실패")
+av_order = sorted(range(len(AV_HEADINGS)), key=lambda i: av_body_pos[i])
+av_chunks = {}
+for k, i in enumerate(av_order):
+    av_end = av_body_pos[av_order[k + 1]] if k + 1 < len(av_order) else av_work_pos
+    av_chunks[AV_HEADINGS[i]] = av_text[av_body_pos[i]:av_end]
+av_new_all = " ".join(av_chunks[h] for h in AV_NEW_HEADINGS)
+for token in ["간이과세자 예정부과", "제66조", "제67조", "7월 26일(월)", "1,200,000원", "600,000원",
+              "800,000원", "400,000원", "1,001,900원", "500,950원", "500,000원", "제5조 제4항",
+              "1,000원 미만", "2027년 12월 31일", "2028년 12월 31일", "1.3%", "9/109", "8/108",
+              "10억 원", "4억 원", "문학관", "소액 담배", "특수용 담배", "제22149호",
+              "2026년 12월 22일", "2026년 12월 2일", "2026년 12월 29일", "2026년 12월 3일",
+              "1,400만 원", "1,500만 원", "5,000만 원", "5,300만 원", "20만 원", "25만 원",
+              "4월 12일(월)", "4월 26일(월)", "4월 27일(화)", "4월 30일(금)", "7월 25일",
+              "5월 25일(화)", "4월 20일", "2월 10일", "3월 15일", "22/100,000", "0.022%",
+              "9개월", "2년 이내", "분할납부", "발표 전", "미확인", "확인일 2026-12-30",
+              "노동절", "대체공휴일", "2025년 11월 11일", "2027년 7월 1일", "2027년 1월 1일",
+              "간이지급명세서", "교통에너지환경세", "개별소비세", "문학관 입장료"]:
+    check(token in av_new_all, f"2027-april-vat-prepayment: 보강 본문에 '{token}' 없음")
+check("부가가치세 확정신고 납부(2027년 1~6월분)를 7월 26일(월)로 표시합니다" in av_text
+      and "7월 26일(월)을 2027년 1기 부가가치세 확정신고 납부 기한으로 표시" in av_text
+      and "2026년 12월 30일 기준으로 2027년 1기 예정신고와 예정고지의 기본 구조" in av_text,
+      "2027-april-vat-prepayment: 7월 신고 기한·기준일 수정 문구 확인 실패")
+check("근로자의 날이면" not in av_text and "토요일이나 일요일, 공휴일이나 대체공휴일, 노동절" in av_text,
+      "2027-april-vat-prepayment: 국세기본법 제5조 기한 특례 문구 수정 확인 실패")
+check(all(f"Q{i}." in av_text for i in range(1, 10)) and av_body.count('class="faq-item"') == 9,
+      "2027-april-vat-prepayment: FAQ 9문항 확인 실패")
+for q in ["Q6. 2027년 4월에는 부가가치세 외에 어떤 신고 일정이 있나요?",
+          "Q7. 2027년에 새로 사업을 시작했거나 폐업했다면 4월 기한은 어떻게 되나요?",
+          "Q8. 2027년에 카드매출 세액공제율은 그대로인가요?",
+          "Q9. 예정고지를 기한까지 내지 못하면 어떻게 되나요? 납부기한을 늘릴 수 있나요?"]:
+    check(q in av_text, f"2027-april-vat-prepayment: FAQ 문항 '{q}' 없음")
+av_rel_block = av_raw.split("4월 부가가치세와 함께 볼 글")[1].split("bridge-box")[0]
+check(av_rel_block.count('class="rel-card"') == 6,
+      "2027-april-vat-prepayment: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-vat-final-return", "/blog/2027-january-tax-calendar",
+             "/blog/2027-march-tax-calendar", "/blog/2027-may-comprehensive-income-tax-prep",
+             "/blog/2027-feb-business-status-report", "/blog/2027-july-vat-final-return"]:
+    check(f'href="{link}"' in av_rel_block, f"2027-april-vat-prepayment: 관련 글 링크 {link} 없음")
+av_sources = html.unescape(av_raw)
+for source in ["taxYear=2027&taxMonth=04", "taxYear=2027&taxMonth=07", "mi=2201",
+               "cntntsId=7694", "cntntsId=7697", "lsId=001571", "ATCH_000000000033279",
+               "wmdtcXDE", "newsId=148978926", "부가가치세법/제66조", "부가가치세법/제67조",
+               "부가가치세법/제46조", "부가가치세법/제42조", "부가가치세법/제26조",
+               "부가가치세법/제32조", "부가가치세법/제34조", "부가가치세법시행령/제88조",
+               "국세징수법/제13조", "국세징수법시행령/제12조", "부가가치세법/(22149)",
+               "확인일 2026-12-30"]:
+    check(source in av_sources, f"2027-april-vat-prepayment: 공식 출처 {source} 없음")
+av_q6 = av_text.find("Q6. 2027년 4월에는 부가가치세 외에 어떤 신고 일정이 있나요?")
+check(av_q6 > 0 and av_rel_pos > av_q6, "2027-april-vat-prepayment: FAQ Q6~Q9 구간 확인 실패")
+av_new_text = av_new_all + " " + av_text[av_q6:av_rel_pos]
+check(all(word not in av_new_text for word in ("확정", "무조건", "완벽", "보장", "—", "·")),
+      "2027-april-vat-prepayment: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장' 등) 있음")
+check("발표 전" in av_new_all and "미확인" in av_new_all and "확인일 2026-12-30" in av_new_all,
+      "2027-april-vat-prepayment: 발표 전·미확인·확인일 구분 없음")
+check("2026년 12월 24일" not in av_text and "2026.12.24" not in av_raw,
+      "2027-april-vat-prepayment: 기준일이 2026년 12월 24일로 남아 있음")
+av_full_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", av_raw)))
+check("2026-12-30 머니통" in av_full_text and "2027년 4월 부가가치세, 2026.12.30 기준" in av_full_text,
+      "2027-april-vat-prepayment: postMeta 또는 히어로 기준일이 2026-12-30으로 맞춰지지 않음")
+check(len(av_desc) <= 160 and "2026년 12월 30일" in av_desc and "카드매출" in av_desc
+      and "문학관" in av_desc,
+      f"2027-april-vat-prepayment: 설명 메타 확인 실패({len(av_desc)}자)")
+av_article_text = av_text.split("4월 부가가치세와 함께 볼 글", 1)[0]
+av_chars = len(re.sub(r"\s", "", av_article_text))
+check(av_chars >= 11_000,
+      f"2027-april-vat-prepayment: 공백 제외 본문 글자수 부족({av_chars}자, 11,000자 이상 필요)")
+check((date(2027, 4, 10).weekday(), date(2027, 4, 12).weekday(), date(2027, 4, 25).weekday(),
+       date(2027, 4, 26).weekday(), date(2027, 4, 27).weekday(), date(2027, 4, 30).weekday(),
+       date(2027, 5, 25).weekday(), date(2027, 7, 25).weekday(), date(2027, 7, 26).weekday(),
+       date(2027, 6, 30).weekday(), date(2027, 2, 10).weekday(), date(2027, 1, 25).weekday())
+      == (5, 0, 6, 0, 1, 4, 1, 6, 0, 2, 2, 0),
+      "2027-april-vat-prepayment: 2027년 4월·5월·6월·7월·2월·1월 요일 계산 불일치")
+check(1_001_900 * 50 // 100 == 500_950 and 500_950 // 1000 * 1000 == 500_000
+      and 1_200_000 // 2 == 600_000 and 800_000 // 2 == 400_000
+      and 900_000 // 2 == 450_000 and 2_000_000 // 2 == 1_000_000
+      and (date(2027, 7, 25) - date(2027, 6, 30)).days == 25
+      and (date(2027, 4, 25) - date(2027, 3, 31)).days == 25,
+      "2027-april-vat-prepayment: 예정부과·예정고지 계산과 25일 기한 검산 불일치")
+if not errors:
+    print(f"- 2027년 4월 부가가치세 예정신고·예정고지(2026-12-30 보강): 새 섹션 5개(간이과세자 예정부과, 2027년 세액공제와 면세, 4월 세무일정, 신규와 폐업, 가산세와 납부기한 연장), FAQ 9문항, 관련 글 6개, 본문 {av_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
