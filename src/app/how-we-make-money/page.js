@@ -77,7 +77,8 @@ export default function HowWeMakeMoneyPage() {
       <h3>5. 함께 확인할 수 있는 문서</h3>
       <p>
         운영 주체와 다루는 주제는 <a href="/about">머니통 소개</a>, 공식 출처 확인과 검증 절차는{' '}
-        <a href="/editorial-policy">편집 원칙</a>, 개인정보 처리 기준은 <a href="/privacy">개인정보처리방침</a>에
+        <a href="/editorial-policy">편집 원칙</a>, 글을 쓰고 검수하는 명의와 절차는{' '}
+        <a href="/authors">편집팀 소개</a>, 개인정보 처리 기준은 <a href="/privacy">개인정보처리방침</a>에
         정리했습니다.
       </p>
     </div>

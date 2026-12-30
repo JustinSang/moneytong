@@ -12,6 +12,7 @@
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
 10) 2028년 1월 월급·연말정산 체크리스트 PDF의 존재·%PDF 헤더·크기, 새 글·계산기 허브·체크리스트 페이지의 PDF 링크, 홈의 PDF/RSS 링크·이메일 입력란 없음·sitemap 제외 확인
 11) /about·/editorial-policy·/corrections 정적 페이지의 필수 문구·title/description/canonical/OG·BreadcrumbList, 금지·미확인 문구 없음, sitemap.xml lastmod, 푸터·문의 페이지 링크, 공통 편집 byline('머니통 편집팀' + '편집 원칙' 링크) 확인
+12) 2026-12-31 저자·검수자 레이어: /authors·/authors/[slug] 페이지의 필수 문구·Person JSON-LD·BreadcrumbList, 모든 글 Article 스키마 author=Person(/authors)·reviewedBy·datePublished/dateModified, byline의 작성·검수·검수일과 /authors 링크, 푸터·신뢰 페이지의 /authors 링크, sitemap lastmod 확인
 사용: python3 scripts/verify_examples.py [out_dir]   (실패 시 종료코드 1)
 """
 import glob
@@ -1529,6 +1530,123 @@ for slug, raw in pages.items():
               f"{slug}: byline의 '편집 원칙' 링크가 /editorial-policy가 아님")
 check(byline_ok >= len(pages) - 1,
       f"공통 편집 byline이 적용된 글이 {byline_ok}개뿐(공통 컴포넌트 사용 글 {len(pages) - 1}개 이상이어야 함)")
+# ---------- 2026-12-31: 저자·검수자 레이어(/authors, Article author=Person·reviewedBy) ----------
+AUTHORS_PATH = os.path.join(OUT, "authors.html")
+check(os.path.exists(AUTHORS_PATH), "authors.html 없음")
+authors_raw = open(AUTHORS_PATH, encoding="utf-8").read() if os.path.exists(AUTHORS_PATH) else ""
+authors_text = visible_text(authors_raw)
+for phrase in (
+    "편집팀 소개", "머니통 편집팀", "머니통 검수 데스크", "작성", "검수", "공식 자료", "검증 스크립트",
+    "발행", "정정", "support@moneytong.com", "세금", "4대보험", "연금", "주택금융", "정부지원금",
+    "생활금융 계산기", "편집 원칙", "수익 구조",
+):
+    check(phrase in authors_text, f"authors: 필수 문구 없음 → {phrase}")
+for forbidden in ("상형주", "세무사 감수", "전문가 검토"):
+    check(forbidden not in authors_text, f"authors: 쓰지 않기로 한 문구가 있음 → {forbidden}")
+check(re.search(r"<title>편집팀 소개: 작성·검수 명의와 절차 \| 머니통</title>", authors_raw),
+      "authors: title이 예상과 다름")
+check("머니통 편집팀" in meta_content(authors_raw, "name", "description") and
+      "머니통 검수 데스크" in meta_content(authors_raw, "name", "description"),
+      "authors: description에 편집팀·검수 명의 문구 없음")
+check(bool(re.search(r'<link[^>]*rel="canonical"[^>]*href="https://moneytong\.com/authors"', authors_raw)) or
+      bool(re.search(r'<link[^>]*href="https://moneytong\.com/authors"[^>]*rel="canonical"', authors_raw)),
+      "authors: canonical이 https://moneytong.com/authors가 아님")
+check(bool(meta_content(authors_raw, "property", "og:title")), "authors: og:title 없음")
+check(meta_content(authors_raw, "property", "og:url") == "https://moneytong.com/authors",
+      "authors: og:url이 https://moneytong.com/authors가 아님")
+check(meta_content(authors_raw, "property", "og:type") == "website", "authors: og:type이 website가 아님")
+authors_ld = json_ld_objects(authors_raw)
+authors_persons = [obj for obj in authors_ld if obj.get("@type") == "Person"]
+check(any(p.get("name") == "머니통 편집팀" and p.get("url") == "https://moneytong.com/authors/moneytong-editorial"
+          for p in authors_persons), "authors: Person JSON-LD(머니통 편집팀, url=/authors/moneytong-editorial) 없음")
+check(any(p.get("name") == "머니통 검수 데스크" and p.get("url") == "https://moneytong.com/authors/moneytong-review-desk"
+          for p in authors_persons), "authors: Person JSON-LD(머니통 검수 데스크, url=/authors/moneytong-review-desk) 없음")
+check(any(p.get("worksFor", {}).get("@type") == "Organization" for p in authors_persons),
+      "authors: Person JSON-LD에 worksFor Organization 없음")
+authors_bc = next((obj for obj in authors_ld if obj.get("@type") == "BreadcrumbList"), None)
+check(authors_bc is not None, "authors: BreadcrumbList JSON-LD 없음")
+if authors_bc:
+    authors_bc_items = authors_bc.get("itemListElement") or []
+    check(len(authors_bc_items) == 2 and authors_bc_items[-1].get("item") == "https://moneytong.com/authors",
+          "authors: BreadcrumbList 항목이 홈→/authors 구조가 아님")
+for profile_slug, profile_name, role_label in (
+    ("moneytong-editorial", "머니통 편집팀", "작성"),
+    ("moneytong-review-desk", "머니통 검수 데스크", "검수"),
+):
+    profile_path = os.path.join(OUT, "authors", f"{profile_slug}.html")
+    check(os.path.exists(profile_path), f"authors/{profile_slug}.html 없음")
+    if not os.path.exists(profile_path):
+        continue
+    profile_raw = open(profile_path, encoding="utf-8").read()
+    profile_text = visible_text(profile_raw)
+    check(profile_name in profile_text and role_label in profile_text,
+          f"authors/{profile_slug}: 이름·역할 문구 없음")
+    check("support@moneytong.com" in profile_text, f"authors/{profile_slug}: 연락처 없음")
+    check('href="/editorial-policy"' in profile_raw and 'href="/how-we-make-money"' in profile_raw and 'href="/authors"' in profile_raw,
+          f"authors/{profile_slug}: 편집 원칙·수익 구조·편집팀 소개 링크 없음")
+    profile_ld = json_ld_objects(profile_raw)
+    profile_person = next((obj for obj in profile_ld if obj.get("@type") == "Person"), None)
+    check(profile_person is not None and profile_person.get("name") == profile_name,
+          f"authors/{profile_slug}: Person JSON-LD 없음")
+    check(bool(profile_person) and profile_person.get("url") == f"https://moneytong.com/authors/{profile_slug}",
+          f"authors/{profile_slug}: Person url이 /authors/{profile_slug}가 아님")
+    profile_bc = next((obj for obj in profile_ld if obj.get("@type") == "BreadcrumbList"), None)
+    check(profile_bc is not None, f"authors/{profile_slug}: BreadcrumbList JSON-LD 없음")
+    if profile_bc:
+        profile_bc_items = profile_bc.get("itemListElement") or []
+        check(len(profile_bc_items) == 3 and profile_bc_items[-1].get("item") == f"https://moneytong.com/authors/{profile_slug}",
+              f"authors/{profile_slug}: BreadcrumbList가 홈→편집팀 소개→프로필 구조가 아님")
+for authors_loc in ("authors", "authors/moneytong-editorial", "authors/moneytong-review-desk"):
+    check(re.search(rf'<loc>https://moneytong\.com/{re.escape(authors_loc)}</loc>\s*<lastmod>2026-12-31</lastmod>', sitemap_raw),
+          f"sitemap.xml: {authors_loc} lastmod 2026-12-31 항목 없음")
+check(re.search(r'<a[^>]*href="/authors"[^>]*>편집팀</a>', index_raw), "푸터: 편집팀(/authors) 링크 없음")
+for trust_slug, trust_text in trust_texts.items():
+    check(f'href="/authors"' in open(os.path.join(OUT, f"{trust_slug}.html"), encoding="utf-8").read(),
+          f"{trust_slug}: /authors 링크 없음")
+how_raw = open(os.path.join(OUT, "how-we-make-money.html"), encoding="utf-8").read()
+check(re.search(r'<a[^>]*href="/authors"[^>]*>편집팀 소개</a>', how_raw), "how-we-make-money: 편집팀 소개(/authors) 링크 없음")
+article_author_ok = 0
+article_reviewed_ok = 0
+article_byline_ok = 0
+for slug, raw in pages.items():
+    ld = json_ld_objects(raw)
+    article = next((obj for obj in ld if obj.get("@type") == "Article"), None)
+    author = article.get("author") if article else None
+    reviewer = article.get("reviewedBy") if article else None
+    publisher = article.get("publisher") if article else None
+    if isinstance(author, dict) and author.get("@type") == "Person" and \
+            author.get("name") == "머니통 편집팀" and \
+            author.get("url") == "https://moneytong.com/authors/moneytong-editorial" and \
+            article.get("datePublished") and article.get("dateModified") and \
+            isinstance(publisher, dict) and publisher.get("@type") == "Organization" and \
+            publisher.get("name") == "머니통":
+        article_author_ok += 1
+    if isinstance(reviewer, dict) and reviewer.get("@type") == "Person" and \
+            reviewer.get("name") == "머니통 검수 데스크" and \
+            reviewer.get("url") == "https://moneytong.com/authors/moneytong-review-desk":
+        article_reviewed_ok += 1
+    byline_match = re.search(r'<span class="editorial-byline">(.*?)</span>', raw, re.S)
+    byline_block = byline_match.group(1) if byline_match else ""
+    if "작성 " in byline_block and "검수 " in byline_block and "검수일 20" in byline_block and \
+            re.search(r'<a[^>]*href="/authors/moneytong-editorial"[^>]*>머니통 편집팀</a>', byline_block) and \
+            re.search(r'<a[^>]*href="/authors/moneytong-review-desk"[^>]*>머니통 검수 데스크</a>', byline_block):
+        article_byline_ok += 1
+check(article_author_ok == len(pages),
+      f"Article 스키마 author가 Person(/authors)인 글이 {article_author_ok}/{len(pages)}개뿐")
+check(article_reviewed_ok == len(pages),
+      f"Article 스키마 reviewedBy가 Person인 글이 {article_reviewed_ok}/{len(pages)}개뿐")
+check(article_byline_ok == len(pages),
+      f"byline에 작성·검수·검수일과 /authors 링크가 있는 글이 {article_byline_ok}/{len(pages)}개뿐")
+ev_raw = pages.get("2027-ev-subsidy-tax", "")
+ev_article = next((obj for obj in json_ld_objects(ev_raw) if obj.get("@type") == "Article"), None)
+check(bool(ev_article) and isinstance(ev_article.get("author"), dict) and
+      ev_article["author"].get("@type") == "Person" and bool(ev_article["author"].get("url")) and
+      isinstance(ev_article.get("reviewedBy"), dict),
+      "2027-ev-subsidy-tax: Article 스키마 author Person·url·reviewedBy 없음")
+ev_byline_m = re.search(r'<span class="editorial-byline">(.*?)</span>', ev_raw, re.S)
+ev_byline = ev_byline_m.group(1) if ev_byline_m else ""
+check("작성 " in ev_byline and "검수 " in ev_byline and "검수일 2026-12-31" in ev_byline,
+      "2027-ev-subsidy-tax: byline에 작성·검수·검수일(2026-12-31) 없음")
 # ---------- 8차 초기 글 개선: 연봉 실수령액 계산기(2027년 1월분 기본·2026년 모드) ----------
 salary_raw = pages.get("salary-calculator", "")
 salary_art = re.search(r"<article[^>]*>(.*?)</article>", salary_raw, re.S)
@@ -6724,6 +6842,7 @@ print(f"- 2028년 1월 체크리스트 PDF: {PDF_2028} ({os.path.getsize(pdf_202
 print(f"- {GUIDE_SLUG}: 제목 7가지, 국민성장펀드 소득공제 섹션·핵심 수치 확인")
 print(f"- rss.xml: RSS 2.0, {len(pages)}개 항목, 필수 태그·+0900 pubDate 확인, 홈 alternate 링크 존재")
 print("- 신뢰 페이지 /about·/editorial-policy·/corrections: 3개 정적 페이지·필수 문구·title/description/canonical/OG·BreadcrumbList·쓰지 않은 문구 없음·sitemap lastmod·푸터/문의 페이지 링크 확인")
+print(f"- 저자·검수자 레이어: /authors·/authors/[slug] 3개 페이지·Person JSON-LD·BreadcrumbList, Article author Person·reviewedBy {article_reviewed_ok}/{len(pages)}개, byline 작성·검수·검수일 {article_byline_ok}/{len(pages)}개, /authors 링크·sitemap 확인")
 print(f"- 공통 편집 byline: {byline_ok}개 글에 '머니통 편집팀'과 '편집 원칙'(/editorial-policy) 링크, 대표 글 {', '.join(BYLINE_SLUGS)} 확인")
 print("- 재산세 계산기(2027년 7월): 제목 2026년 제거·연장/종료 2모드·본회의 전 배지·2027년 7월/9월 일정 링크, 가정 A 859,200원·가정 B 1,476,000원(차이 616,800원·71.8%) 재계산 일치 확인")
 print("- 기초연금(2027): 2026년 현행 vs 2027년 4월 개편안(본회의 표결 전) 3열 비교표·고시 전 배지·3구간 38/35.9/35만 원 표기, 349,700원·279,760원·559,520원·차이 209,820원 재계산 일치 확인·2027년 1월 물가연동 2.6%·2.7% 가정(35만 8,790원·35만 9,140원)과 기초연금법 제5조·12월 29일 본회의 표결 전 확인")
