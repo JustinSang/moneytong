@@ -394,6 +394,11 @@ EXPECT = {
         "2,500,000원", "3,750,000원", "4,250,000원", "5,000,000원", "15,600,000원",
         "20,600,000원", "7,200,000원", "31,200,000원", "2,389억 원",
     ],
+    "2027-benefit-auto-payment": [
+        "3월 1일(월요일)", "3월 10일(수요일)", "3월 20일(토요일)", "0건", "100,000원", "200,000원",
+        "1,000,000원", "2,000,000원", "2,200,000원", "3,300,000원", "729일", "730일",
+        "2027년 1월 20일(수요일)", "2027년 1월 22일(금요일)",
+    ],
     "2027-seollal-local-subsidy": [
         "1,200,000원", "800,000원", "600,000원", "500,000원", "100,000원", "400,000원",
         "200,000원", "26일", "40일", "19일", "61일", "141일", "10개", "46,870명", "41,000명",
@@ -1085,7 +1090,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening", "2027-national-employment-support", "2027-fuel-tax-cut-end", "2027-january-gas-heating-bill")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening", "2027-national-employment-support", "2027-fuel-tax-cut-end", "2027-january-gas-heating-bill", "2027-benefit-auto-payment")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -9798,6 +9803,123 @@ check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2027, 12, 
        date(2026, 12, 28).weekday(), (date(2027, 12, 31) - date(2027, 1, 1)).days + 1) ==
       (3, 4, 4, 0, 3, 15, 1, 1, 1, 2, 3, 4, 2, 0, 365),
       "2027-national-employment-support: 기준일·발표일 요일과 일수 검산 불일치")
+ba_raw = pages.get("2027-benefit-auto-payment", "")
+ba_art = re.search(r"<article[^>]*>(.*?)</article>", ba_raw, re.S)
+ba_body = ba_art.group(1) if ba_art else ""
+ba_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ba_body)))
+ba_desc_m = re.search(r'<meta name="description" content="(.*?)"', ba_raw, re.S)
+ba_desc = html.unescape(ba_desc_m.group(1)) if ba_desc_m else ""
+ba_title_m = re.search(r"<title>(.*?)</title>", ba_raw, re.S)
+ba_title = html.unescape(ba_title_m.group(1)) if ba_title_m else ""
+check(ba_title.endswith(" | 머니통") and len(ba_title) <= 60 and "아동수당 신청 없이 자동 지급" in ba_title,
+      "2027-benefit-auto-payment: 제목 길이 또는 문구 확인 실패")
+check("최종 업데이트: 2026-12-31" in ba_text,
+      "2027-benefit-auto-payment: 수정일 2026-12-31 없음")
+check(len(ba_desc) <= 160 and all(t in ba_desc for t in ["1월 21일", "60일", "신청 간주", "출생한 달"]),
+      "2027-benefit-auto-payment: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+BA_HEADINGS = [
+    "복지급여 창구가 세 갈래로 나뉜다",
+    "아동수당은 신청서 대신 동의서 한 장으로 받는다",
+    "부모급여와 첫만남이용권도 같은 법에서 함께 바뀐다",
+    "첫만남이용권은 신청하지 않은 아동에게도 거슬러 준다",
+    "1월 1일부터 20일 사이 출생아는 60일 안에 직접 신청한다",
+    "기초연금은 신청 간주이지 자동 지급이 아니다",
+    "장애인연금은 생계급여와 의료급여 수급권자부터 신청 간주로 바뀐다",
+    "생계급여는 공무원이 대신 신청하는 직권신청이 열린다",
+    "여전히 본인이 신청해야 하는 급여가 남아 있다",
+    "출생 유형에 따라 지급 시기의 기준일이 다르다",
+    "아동수당은 25일, 생계급여와 장애인연금은 20일에 들어온다",
+    "1월 21일 이후 출생아의 첫 입금은 이렇게 계산한다",
+    "출생 시기와 나이에 따라 2027년에 할 일이 다르다",
+    "확인된 사실과 시행령을 기다리는 항목을 나눈다",
+]
+ba_pos = [ba_text.find(h) for h in BA_HEADINGS]
+check(all(p >= 0 for p in ba_pos) and ba_pos == sorted(ba_pos) and len(set(ba_pos)) == len(BA_HEADINGS),
+      "2027-benefit-auto-payment: 섹션 14개 제목 또는 순서 확인 실패")
+ba_body_pos = []
+for h in BA_HEADINGS:
+    p1 = ba_text.find(h)
+    p2 = ba_text.find(h, p1 + 1)
+    ba_body_pos.append(p2 if p2 > 0 else p1)
+ba_faq_pos = ba_text.find("2027년 1월 21일 복지급여 신청 절차 폐지에 자주 묻는 질문")
+ba_rel_pos = ba_text.find("복지급여 신청주의 개선과 함께 보면 좋은 글")
+ba_work_pos = ba_text.find("2027년 1월 출생아의 60일 기한과 첫 입금을 숫자로 계산한다")
+check(ba_work_pos > ba_body_pos[-1] and ba_faq_pos > ba_work_pos and ba_rel_pos > ba_faq_pos,
+      "2027-benefit-auto-payment: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "2027년 1월 21일", "아동수당법", "기초연금법", "장애인연금법", "제22101호", "제22097호",
+    "제22108호", "제10조의2", "제8조제3항", "제10조제4항", "자동지급", "신청 간주", "직권신청",
+    "출생한 달", "60일", "3월 1일", "3월 10일", "3월 20일", "출생신고", "계좌 확인 동의서",
+    "수급희망 이력관리", "34,000명", "부모급여", "첫만남이용권", "생계급여", "의료급여",
+    "25일", "20일", "2027년 1월 20일", "2027년 4월 21일", "2027년 7월 1일", "2027년 1월 8일",
+    "1962년 1월", "729일", "730일", "확인일 2026년 12월 31일", "발표 전", "미확인", "확인 필요",
+]:
+    check(token in ba_text, f"2027-benefit-auto-payment: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in ba_text for i in range(1, 10)) and ba_body.count('class="faq-item"') == 9,
+      "2027-benefit-auto-payment: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 아동수당과 부모급여를 신청하지 않아도 되나요?",
+    "Q2. 2027년 1월 1일부터 20일 사이에 태어났는데 어떻게 하나요?",
+    "Q3. 기초연금과 장애인연금도 신청하지 않으면 자동으로 나오나요?",
+    "Q4. 2027년 1월 21일 이전에 태어난 아이의 아동수당은 어떻게 되나요?",
+    "Q5. 첫만남이용권을 아직 신청하지 않은 2025년생도 신청 없이 받게 되나요?",
+    "Q6. 계좌 확인 동의서는 어디에 내나요?",
+    "Q7. 1962년 1월생인데 기초연금을 따로 신청해야 하나요?",
+    "Q8. 생계급여 직권신청은 내가 아무것도 하지 않아도 공무원이 해 주나요?",
+    "Q9. 2027년 1월에 태어난 아이의 첫 아동수당은 언제 들어오나요?",
+]:
+    check(q in ba_text, f"2027-benefit-auto-payment: FAQ 문항 '{q}' 없음")
+ba_rel_block = ba_raw.split("복지급여 신청주의 개선과 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(ba_rel_block.count('class="rel-card"') == 6,
+      "2027-benefit-auto-payment: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-child-benefit-first-1000man",
+             "/blog/2027-median-income-livelihood",
+             "/blog/basic-pension",
+             "/blog/2027-april-basic-pension-reform",
+             "/blog/2027-january-changes",
+             "/blog/2027-national-employment-support"]:
+    check(f'href="{link}"' in ba_rel_block,
+          f"2027-benefit-auto-payment: 관련 글 링크 {link} 없음")
+check("/images/2027-benefit-auto-payment-hero.webp" in ba_raw
+      and "/images/og-2027-benefit-auto-payment.png" in ba_raw,
+      "2027-benefit-auto-payment: 히어로·OG 이미지 경로 없음")
+for anchor_link in ['href="/blog/2027-child-benefit-first-1000man">2027년 아이맞이지원금과 아동기본수당</a>',
+                    'href="/blog/2027-april-basic-pension-reform">2027년 4월 기초연금 개편</a>',
+                    'href="/blog/2027-median-income-livelihood">2027년 기준 중위소득과 생계급여</a>',
+                    'href="/blog/2027-national-employment-support">2027년 국민취업지원제도</a>']:
+    check(anchor_link in ba_body, f"2027-benefit-auto-payment: 본문 내부링크 {anchor_link} 없음")
+ba_sources = html.unescape(ba_raw)
+for source in ["list_no=1492126", "boardDownload.es?bid=0027&list_no=1492126&seq=2",
+               "list_no=1492352", "list_no=1492590", "list_no=346127", "lsId=013103",
+               "lsId=012045", "lsiSeq=291327", "lsId=013126"]:
+    check(source in ba_sources, f"2027-benefit-auto-payment: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026년 12월 31일" in ba_sources,
+      "2027-benefit-auto-payment: 출처 확인일 2026년 12월 31일 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in ba_text, f"2027-benefit-auto-payment: 금지 표현 '{bad}' 있음")
+check("발표 전" in ba_text and "미확인" in ba_text and "확인 필요" in ba_text,
+      "2027-benefit-auto-payment: 발표 전·미확인·확인 필요 표시 부족")
+ba_chars = len(re.sub(r"\s", "", ba_text.split("복지급여 신청주의 개선과 함께 보면 좋은 글", 1)[0]))
+check(ba_chars >= 13_000, f"2027-benefit-auto-payment: 공백 제외 본문 {ba_chars:,}자로 13,000자 미만")
+check(ba_body.count('class="faq-item"') == 9 and ba_body.count("<h2") >= 10,
+      "2027-benefit-auto-payment: 섹션·FAQ 구조 확인 실패")
+check(ba_body.count("<table") >= 4, "2027-benefit-auto-payment: 표가 4개 미만")
+check((100_000 * 3 + 1_000_000 * 3, 200_000 + 2_000_000, 100_000 * 2, 1_000_000 * 2,
+       100_000 + 1_000_000, (date(2027, 1, 21) - date(2025, 1, 22)).days,
+       (date(2027, 1, 21) - date(2025, 1, 21)).days,
+       date(2027, 1, 1) + timedelta(days=59) == date(2027, 3, 1),
+       date(2027, 1, 10) + timedelta(days=59) == date(2027, 3, 10),
+       date(2027, 1, 20) + timedelta(days=59) == date(2027, 3, 20)) ==
+      (3_300_000, 2_200_000, 200_000, 2_000_000, 1_100_000, 729, 730, True, True, True),
+      "2027-benefit-auto-payment: 60일 기한·첫 입금액·생후 일수 검산 불일치")
+check((date(2027, 1, 21).weekday(), date(2027, 1, 20).weekday(), date(2027, 1, 22).weekday(),
+       date(2027, 3, 1).weekday(), date(2027, 3, 10).weekday(), date(2027, 3, 20).weekday(),
+       date(2027, 1, 25).weekday(), date(2027, 2, 20).weekday(), date(2027, 2, 25).weekday(),
+       date(2027, 3, 25).weekday(), date(2027, 4, 21).weekday(), date(2027, 7, 1).weekday()) ==
+      (3, 2, 4, 0, 2, 5, 0, 5, 3, 3, 2, 3),
+      "2027-benefit-auto-payment: 시행일·지급일·기한 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 1월 21일 복지급여 신청 절차 폐지와 자동 지급(2026-12-31 발행): 섹션 14개, 표 {ba_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ba_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
 if not errors:
     print(f"- 2027년 국민취업지원제도 구직촉진수당 월 65만 원·청년첫취업지원제도 신설(2026-12-31 발행): 섹션 16개, 표 {ne_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ne_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
 if errors:

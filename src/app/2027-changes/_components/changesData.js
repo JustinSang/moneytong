@@ -157,6 +157,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-january-gas-heating-bill',
     label: '2027년 1월 도시가스·난방비 요금과 감면·캐시백',
   },
+  {
+    item: '복지급여 신청주의 개선, 아동수당 신청 절차 폐지',
+    now: '2027년 1월 21일부터 아동수당, 부모급여, 첫만남이용권 신청 없이 출생한 달부터 지급. 기초연금과 장애인연금은 신청 간주',
+    change: '기존에는 신청한 달부터 지급하고 60일이 지나면 출생월부터 신청월 전월까지 소급 불가, 1월 1~20일 출생아는 60일 내 직접 신청',
+    href: '/blog/2027-benefit-auto-payment',
+    label: '2027년 1월 21일 복지급여 신청 절차 폐지와 자동 지급',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
