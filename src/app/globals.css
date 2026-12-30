@@ -3780,3 +3780,450 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 /* 히어로 인포그래픽이 바로 앞에 있으면 같은 문구를 반복하는 리드 카드는 숨긴다 */
 .hero-illust + .hero-card { display: none; }
+
+/* ══════════════════════════════════════════════════════════════
+   design-3 · 읽기 경험 레이어
+   지면 측정 폭 · 활자 리듬 · 표 · 목차 · 이어 읽기 · 인쇄
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1. 지면 폭: 본문 열 704px(1.06rem 기준 약 41자), 오른쪽 200px는 목차 여백 ── */
+.post { max-width: 62.5rem; --measure: 44rem; }
+.guide-layout { max-width: 62.5rem; }
+
+/* ── 2. 본문 활자: 도입·절 문단을 같은 크기·행간으로 맞추고 절마다 가는 괘선 ── */
+.post section > p,
+.post > p,
+.post .guide-main > p {
+  font-size: 1.06rem;
+  line-height: 1.82;
+  margin: 0 0 1.2em;
+  color: var(--foreground);
+  word-break: keep-all;
+}
+.post section > h2,
+.post > section > h2,
+.faq-section h2 {
+  margin: 3rem 0 1.05rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--border);
+  max-width: none;
+}
+.post section > h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  line-height: 1.42;
+  margin: 1.9rem 0 0.55rem;
+  color: var(--foreground);
+  word-break: keep-all;
+}
+
+/* 출처·각주 한 줄 — 푸른 회색(#789)을 종이 팔레트의 muted로 바꾸고 본문보다 한 단 작게 */
+.note-inline,
+.post section > .note-inline,
+.post .note-inline {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--muted);
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0 0.55rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  max-width: none;
+  word-break: keep-all;
+}
+
+/* 본문 속 링크 — 밑줄과 클라렛 잉크로 본문 글자와 구분 */
+.post :is(p, dd, td, .note-inline, .callout, .bridge-box, .eeat-byline, .post-changelog, .key-summary, .info-card, .steps, .timeline) a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.post :is(p, dd, td, .note-inline, .callout, .bridge-box, .eeat-byline, .post-changelog, .key-summary, .info-card, .steps, .timeline) a:hover {
+  color: var(--primary-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* ── 3. 표: 열 수에 맞춘 최소 폭 + 가로 스크롤, 단어는 통째로 ── */
+.we-scroll {
+  margin: 1.4rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.we-scroll:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.we-scroll > .post-table { margin: 0; }
+.post-table { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.post-table th,
+.post-table td { padding: 12px 16px; word-break: keep-all; overflow-wrap: break-word; }
+.post-table th { font-size: 0.84rem; letter-spacing: 0.01em; border-bottom: 1px solid var(--border-strong); }
+.we-scroll[data-cols="3"] > .post-table { min-width: 29rem; }
+.we-scroll[data-cols="4"] > .post-table { min-width: 37rem; }
+.we-scroll[data-cols="5"] > .post-table { min-width: 45rem; }
+.table-scroll-hint { display: none; }
+.table-scroll-hint + .we-scroll { margin-top: 0.45rem; }
+
+/* ── 4. 목차: 데스크톱은 오른쪽 여백의 스티키 목차(현재 절 표시), 모바일은 접어 둔다 ── */
+.toc-nav { margin: 1.4rem 0 2rem; }
+.toc-title { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--muted); }
+.toc-fold { display: block; }
+.toc-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+.toc-fold > summary::-webkit-details-marker { display: none; }
+.toc-fold > summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.toc-fold[open] > summary::after { content: "\2212"; }
+.toc-count { margin-left: 0.5rem; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+.toc-fold .toc-list { margin: 0.2rem 0 0.35rem; }
+.toc-panel { display: block; }
+.toc-fold .toc-title { display: none; }
+.toc-list { list-style: none; margin: 0; padding-left: 0; counter-reset: toc-item; }
+.toc-list li {
+  position: relative;
+  counter-increment: toc-item;
+  margin: 0;
+  padding: 0.2rem 0 0.2rem 1.5rem;
+  line-height: 1.5;
+}
+.toc-list li::before {
+  content: counter(toc-item);
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.toc-list a {
+  display: inline-block;
+  padding: 0.1rem 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--secondary);
+  text-decoration: none;
+  border-bottom: 0;
+  word-break: keep-all;
+  transition: color var(--dur) var(--ease);
+}
+.toc-list a:hover { color: var(--accent-ink); border-bottom-color: transparent; }
+.toc-list li.is-active a { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.toc-list li.is-active::before { color: var(--accent-ink); font-weight: 700; }
+
+@media (min-width: 1024px) {
+  .guide-layout { grid-template-columns: minmax(0, 1fr) 12.5rem; column-gap: 2rem; }
+  .guide-layout > .toc-nav {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    padding: 0 0 0 1.15rem;
+    margin: 0;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+  .guide-layout .toc-fold > summary { display: none; }
+  .toc-panel { display: block; }
+  .guide-layout .toc-title { display: block; margin-bottom: 0.65rem; font-size: 0.76rem; letter-spacing: 0.04em; }
+  .guide-layout .toc-list a { font-size: 0.84rem; }
+  .guide-layout .toc-list li { padding: 0.22rem 0 0.22rem 1.4rem; }
+  .guide-layout .toc-list li::before { font-size: 0.7rem; }
+}
+
+/* ── 5. 글자 크기 조절(작게·보통·크게) — 루트 글자 크기만 바꾼다 ── */
+.read-size { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; }
+.post-meta-row > .read-size::before { content: none; }
+.read-size-label { margin-right: 0.3rem; font-size: 0.78rem; color: var(--muted); }
+.read-size-btn {
+  min-height: 32px;
+  min-width: 36px;
+  padding: 0 0.45rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.read-size-btn:hover { color: var(--foreground); }
+.read-size-btn[aria-pressed="true"] { color: var(--accent-ink); border-color: var(--border-strong); font-weight: 700; }
+:root[data-read-size="sm"] { font-size: 94%; }
+:root[data-read-size="lg"] { font-size: 110%; }
+
+/* ── 6. 자가진단·브릿지·고지 — 카드 대신 지면 괘선과 활자로 ── */
+.self-check {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--foreground);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0.95rem 0 1.05rem;
+  margin: 1.8rem 0;
+}
+.self-check h3 { font-family: var(--font-serif); font-size: 1.16rem; line-height: 1.4; color: var(--accent-ink); margin: 0 0 0.35rem; }
+.self-check .lead { margin: 0 0 0.7rem; font-size: 0.94rem; line-height: 1.65; color: var(--muted); opacity: 1; }
+.self-check ul { margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.self-check li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.62rem 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-weight: 500;
+  line-height: 1.62;
+  word-break: keep-all;
+}
+.self-check li + li { border-top: 1px solid var(--border); }
+.self-check li::before {
+  content: "✓";
+  position: static;
+  flex: none;
+  width: auto;
+  height: auto;
+  transform: none;
+  background: none;
+  border-radius: 0;
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.self-check .verdict { margin: 0.8rem 0 0; font-weight: 700; color: var(--accent-ink); }
+
+.bridge-box,
+:root[data-theme="dark"] .bridge-box,
+:root:not([data-theme]) .bridge-box {
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  padding: 1.05rem 0;
+  margin: 2rem 0;
+}
+.bridge-box h3,
+:root[data-theme="dark"] .bridge-box h3,
+:root:not([data-theme]) .bridge-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.45;
+  margin: 0 0 0.45rem;
+  color: var(--foreground);
+}
+.bridge-box p { margin: 0; font-size: 0.94rem; line-height: 1.75; color: var(--secondary); word-break: keep-all; }
+
+.eeat-byline {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0.95rem 0;
+  opacity: 1;
+  color: var(--secondary);
+  font-size: 0.88rem;
+  line-height: 1.72;
+}
+.eeat-byline strong { font-family: var(--font-serif); font-size: 0.98rem; color: var(--foreground); margin-bottom: 0.35rem; }
+
+.faq-item dd { color: var(--foreground); font-size: 1.02rem; line-height: 1.75; word-break: keep-all; }
+
+.embed-code-box pre {
+  background: var(--surface-strong);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+/* ── 7. 본문 꼬리 블록은 본문과 같은 측정 폭으로(FAQ·고지·공유·이어 읽기) ── */
+.post > p,
+.post > .note-inline,
+.post > .worked-example,
+.post > .faq-section,
+.post > .post-pdf-download,
+.post > .bridge-box,
+.post > .post-changelog,
+.post > .eeat-byline,
+.post > .share-bar,
+.post > .post-continue,
+.post > .subscribe-cta { max-width: var(--measure); }
+
+/* ── 8. 이어 읽기: 이전 글·다음 글 ── */
+.post-continue { margin: 2.4rem 0 0; }
+.post-continue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1.6rem; }
+.post-continue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.95rem 0 1rem;
+  border-top: 1px solid var(--border-strong);
+  color: inherit;
+  text-decoration: none;
+}
+.post-continue-dir { font-size: 0.76rem; font-weight: 700; color: var(--accent-ink); }
+.post-continue-title { font-family: var(--font-serif); font-size: 1.04rem; line-height: 1.46; color: var(--foreground); word-break: keep-all; transition: color var(--dur) var(--ease); }
+.post-continue-card:hover .post-continue-title { color: var(--accent-ink); }
+
+/* ── 9. 새 글 받아보기 CTA — 입력란 없이 실제로 되는 두 갈래만 ── */
+.subscribe-cta { margin: 2.5rem 0 0; padding: 1.35rem 0 0; border-top: 2px solid var(--foreground); }
+.subscribe-cta-kicker { margin: 0 0 0.35rem; font-size: 0.78rem; font-weight: 700; color: var(--accent-ink); }
+.subscribe-cta-title { font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.4; margin: 0 0 0.45rem; color: var(--foreground); word-break: keep-all; }
+.subscribe-cta-body { margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.7; color: var(--secondary); word-break: keep-all; max-width: 36em; }
+.subscribe-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; }
+.subscribe-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: var(--r-sm);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--dur) var(--ease);
+}
+.subscribe-cta-primary:hover { background: var(--btn-bg-hover); }
+.subscribe-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* ── 10. 포커스 링·선택 영역: 다크에서도 3:1 이상 ── */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+:root[data-theme="dark"] ::selection { background: color-mix(in srgb, var(--accent-ink) 30%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) ::selection { background: color-mix(in srgb, var(--accent-ink) 30%, transparent); }
+}
+
+/* ── 11. 좁은 화면 ── */
+@media (max-width: 640px) {
+  .post section > p,
+  .post > p,
+  .post .guide-main > p { font-size: 1.02rem; line-height: 1.78; }
+  .post section > .note-inline,
+  .post .note-inline { font-size: 0.95rem; line-height: 1.7; }
+  .post section > h2,
+  .post > section > h2,
+  .faq-section h2 { margin: 2.4rem 0 0.9rem; padding-top: 0.9rem; }
+  .post section > h3 { font-size: 1.1rem; margin: 1.6rem 0 0.45rem; }
+  .table-scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 1.1rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .table-scroll-hint::before { content: "↔"; flex: none; font-size: 0.92rem; line-height: 1; color: var(--accent-ink); }
+  .we-scroll { margin: 1.1rem 0; }
+  .post-table { font-size: 0.93rem; }
+  .post-table th,
+  .post-table td { padding: 8px 12px; }
+  .post-table th { font-size: 0.8rem; }
+  .self-check { padding: 0.85rem 0 0.9rem; }
+  .self-check li { padding: 0.58rem 0; }
+  .post-continue { margin-top: 2rem; }
+  .subscribe-cta { margin-top: 2.2rem; padding-top: 1.25rem; }
+  .subscribe-cta-title { font-size: 1.2rem; }
+  .read-size { flex-basis: 100%; justify-content: flex-end; margin-left: 0; }
+}
+
+/* ── 12. 인쇄: 지면 그대로 흰 종이에 — 내비·공유·목차·구독·광고는 뺀다 ── */
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root {
+    --background: #fff !important;
+    --foreground: #111 !important;
+    --ink: #111 !important;
+    --secondary: #333 !important;
+    --muted: #444 !important;
+    --border: #bbb !important;
+    --border-strong: #888 !important;
+    --card-bg: #fff !important;
+    --surface-soft: #f4f4f2 !important;
+    --surface-strong: #ececea !important;
+    --accent-ink: #111 !important;
+    --primary: #111 !important;
+    --link: #111 !important;
+    --notice: #333 !important;
+    --warn-tint: #f4f4f2 !important;
+    --warn-line: #bbb !important;
+    --btn-bg: #111 !important;
+    --btn-fg: #fff !important;
+    --on-ink: #fff !important;
+  }
+  html, body { background: #fff !important; }
+  .mt-nav, .site-footer, .breadcrumb, .reading-progress, .share-bar, .toc-nav, .ad-slot,
+  .post-changelog, .post-continue, .subscribe-cta, .series-related, .embed-code-box,
+  .calc-box, .read-size, .table-scroll-hint, .post-pdf-download a { display: none !important; }
+  .post { max-width: none; padding: 0; }
+  .guide-layout { display: block; max-width: none; }
+  .post h1 { font-size: 20pt; margin-top: 0; }
+  .post section > h2,
+  .post > section > h2,
+  .faq-section h2 { font-size: 14pt; margin: 16pt 0 5pt; padding-top: 7pt; break-after: avoid; page-break-after: avoid; }
+  .post section > h3 { break-after: avoid; page-break-after: avoid; }
+  .post section > p,
+  .post > p,
+  .post .guide-main > p,
+  .post section > .note-inline,
+  .post .note-inline { font-size: 10.5pt; line-height: 1.62; max-width: none; }
+  .post > p,
+  .post > .note-inline,
+  .post > .worked-example,
+  .post > .faq-section,
+  .post > .post-pdf-download,
+  .post > .bridge-box,
+  .post > .post-changelog,
+  .post > .eeat-byline { max-width: none; }
+  .we-scroll { overflow: visible; }
+  .we-scroll[data-cols] > .post-table { min-width: 0; }
+  .post-table { font-size: 9pt; }
+  .post-table th,
+  .post-table td { padding: 4pt 6pt; }
+  .post-table th { background: #f0f0ee !important; color: #111 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  thead { display: table-header-group; }
+  .post-table tr, .callout, .key-summary, .self-check, .info-card, .rel-card, .faq-item, .hero-card, .cardnews-card, .steps li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .post :is(p, dd, td, .note-inline, .callout, .bridge-box, .eeat-byline) a { color: #111; text-decoration: underline; }
+  .post .hero-illust,
+  .post .hero-card,
+  .post .calc-action-row,
+  .post .calc-hero-section,
+  .post .cardnews-card { display: none !important; }
+}

@@ -22,6 +22,9 @@ import MetaText from './MetaText';
 import AdSlot from './AdSlot';
 import ReadingProgress from './ReadingProgress';
 import ShareBar from './ShareBar';
+import ReadingTools from './ReadingTools';
+import Toc from './Toc';
+import { PostContinue, SubscribeCta } from './PostEnd';
 import Breadcrumb, { breadcrumbSchema as buildBreadcrumbSchema } from './Breadcrumb';
 import { CalculatorGuideCard, PostCalculatorActions, PostCalculatorLinks } from './CalcLinks';
 import { getPrimaryTopic } from '../_data/topics';
@@ -139,16 +142,22 @@ function Visual({ visual }) {
           <div dangerouslySetInnerHTML={{ __html: visual.body }} />
         </div>
       );
-    case 'table':
+    case 'table': {
       if (!visual.rows || visual.rows.length === 0) return null;
+      // 열 수를 CSS에 넘겨 좁은 화면에서 표가 뭉개지지 않게 최소 폭을 준다(넘치면 가로 스크롤).
+      const cols = Math.max((visual.head || []).length, ...visual.rows.map((row) => row.length));
       return (
-        <div className="we-scroll">
-          <table className="post-table">
-            {visual.head && <thead><tr>{visual.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>}
-            <tbody>{visual.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j} dangerouslySetInnerHTML={{ __html: c }} />)}</tr>)}</tbody>
-          </table>
-        </div>
+        <>
+          {cols >= 3 && <p className="table-scroll-hint" aria-hidden="true">옆으로 밀면 표 전체가 보입니다</p>}
+          <div className="we-scroll" data-cols={cols} tabIndex={0} role="region" aria-label="표">
+            <table className="post-table">
+              {visual.head && <thead><tr>{visual.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>}
+              <tbody>{visual.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j} dangerouslySetInnerHTML={{ __html: c }} />)}</tr>)}</tbody>
+            </table>
+          </div>
+        </>
       );
+    }
     case 'infographic':
       if (!visual.src) return null;
       return (
@@ -201,7 +210,8 @@ function WorkedExample({ ex }) {
     <section className="worked-example">
       <h2>{ex.heading || '숫자로 따라 해 보는 계산 예시'}</h2>
       {ex.intro && ex.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
-      <div className="we-scroll">
+      <p className="table-scroll-hint" aria-hidden="true">옆으로 밀면 표 전체가 보입니다</p>
+      <div className="we-scroll" data-cols="3" tabIndex={0} role="region" aria-label="계산 예시 표">
         <table className="post-table we-table">
           <thead>
             <tr>{columns.map((c, i) => <th key={i}>{c}</th>)}</tr>
@@ -263,21 +273,6 @@ function midAdAfterIndex(sections) {
   return -1;
 }
 
-// 자동 목차 생성 (가이드형 글에만 표시)
-function TableOfContents({ sections }) {
-  if (!sections || sections.length < 3) return null;
-  return (
-    <nav className="toc-nav" aria-label="목차">
-      <strong className="toc-title">목차</strong>
-      <ol className="toc-list">
-        {sections.map((sec, i) => (
-          <li key={i}><a href={`#section-${i}`}>{sec.h2}</a></li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-
 // 글 상단 메타 행 — 날짜·읽기 시간·최종 업데이트와 공통 편집 byline.
 function PostMetaRow({ m, readMin }) {
   return (
@@ -288,6 +283,7 @@ function PostMetaRow({ m, readMin }) {
       <span className="editorial-byline">
         머니통 편집팀 작성·검수 <a href="/editorial-policy">편집 원칙</a> · <a href="/how-we-make-money">수익 구조</a>
       </span>
+      <ReadingTools />
     </div>
   );
 }
@@ -408,7 +404,7 @@ function GuideLayout({ m, readMin }) {
 
       {hasToc ? (
         <div className="guide-layout">
-          <TableOfContents sections={sections} />
+          <Toc items={sections.map((sec) => sec.h2)} />
           <div className="guide-main">{body}</div>
         </div>
       ) : (
@@ -595,6 +591,10 @@ export default function GroundedArticle({ model }) {
         {m.embedCode && <EmbedCodeBox slug={m.slug} />}
 
         <SeriesRelated slug={m.slug} />
+
+        {/* 다음 행동: 다음/이전 글 → 새 글 받아보기(이메일 입력란 없이 RSS·안내 페이지로) */}
+        <PostContinue slug={m.slug} />
+        <SubscribeCta />
       </article>
     </>
   );

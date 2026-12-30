@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
     <html lang="ko" suppressHydrationWarning className={`${pretendard.variable} ${nanumSerif.variable}`}>
       <body>
         <Script id="mt-theme-init" strategy="beforeInteractive">
-          {"(function(){try{var t=localStorage.getItem('mt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"}
+          {"(function(){try{var t=localStorage.getItem('mt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('mt-read-size');if(s==='sm'||s==='lg')document.documentElement.setAttribute('data-read-size',s);}catch(e){}})();"}
         </Script>
         {/* 애드센스 광고 로더 — NEXT_PUBLIC_ADSENSE_ENABLED가 'true'일 때만 렌더한다.
             재심사 중에는 로더도 내보내지 않아 광고 요청이 0건이 되게 한다. 사이트 소유 확인은
