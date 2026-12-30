@@ -786,41 +786,6 @@ nav .links a:hover {
   word-break: keep-all;
 }
 
-.search-bar-mock {
-  display: flex;
-  max-width: 500px;
-  margin: 0 auto;
-  box-shadow: 0 8px 15px rgba(0,0,0,0.08);
-  border-radius: 30px;
-  overflow: hidden;
-  background: white;
-  border: 2px solid var(--primary);
-}
-
-.search-bar-mock input {
-  flex: 1;
-  padding: 1rem 1.5rem;
-  border: none;
-  font-size: 1.1rem;
-  outline: none;
-  background: transparent;
-}
-
-.search-bar-mock .search-btn {
-  background: var(--primary);
-  color: white;
-  border: none;
-  padding: 0 2rem;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.search-bar-mock .search-btn:hover {
-  background: var(--primary-light);
-}
-
 /* 퀵 카테고리 */
 .quick-categories {
   max-width: 800px;
@@ -3095,4 +3060,64 @@ nav .links a:hover {
 @media (max-width: 640px) {
   .share-bar { gap: 0.45rem; }
   .share-bar-btn { flex: 1 1 auto; padding: 0 0.75rem; }
+}
+/* ═══════════════════════════════════════════════════════════
+   사이트 내 검색 (/search) — 2026-12-30
+   결과 카드 그리드는 홈과 같은 .mt-card-grid / .mt-card를 그대로 쓴다.
+   ═══════════════════════════════════════════════════════════ */
+.mt-search { max-width: 980px; margin: 0 auto; padding: 2rem 0 3.2rem; }
+.mt-search-head { padding: 0 1.5rem; }
+.mt-search-head h1 { margin: 0 0 0.5rem; font-size: 1.75rem; line-height: 1.3; color: var(--foreground); }
+.mt-search-lead {
+  margin: 0 0 1.4rem; font-size: 0.98rem; color: var(--muted);
+  line-height: 1.55; word-break: keep-all;
+}
+.mt-search-form { padding: 0 1.5rem; }
+/* 입력란 라벨은 화면에는 숨기고 화면 읽기 프로그램에만 남긴다. */
+.mt-search-label {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.mt-search-field { display: flex; gap: 0.5rem; }
+.mt-search-input {
+  flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0.65rem 0.95rem;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  background: var(--card-bg); color: var(--foreground);
+  font-family: inherit; font-size: 1rem; line-height: 1.4;
+  -webkit-appearance: none; appearance: none;
+  transition: border-color 0.15s ease;
+}
+.mt-search-input::placeholder { color: var(--muted); opacity: 0.9; }
+.mt-search-input:hover { border-color: var(--primary); }
+.mt-search-input:focus-visible { border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: 2px; }
+.mt-search-submit {
+  flex: 0 0 auto; min-height: 48px; padding: 0 1.05rem;
+  border: 1px solid var(--primary); border-radius: 12px;
+  background: var(--primary); color: #fff;
+  font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.mt-search-submit:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.mt-search-submit:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.mt-search-hint { margin: 0.6rem 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.mt-search-status {
+  margin: 1.5rem 0 0.3rem; padding: 0 1.5rem;
+  font-size: 0.9rem; font-weight: 600; color: var(--foreground);
+}
+.mt-search-results { list-style: none; margin-top: 0.3rem; }
+.mt-search-item { display: flex; flex-direction: column; }
+.mt-search-item .mt-card { flex: 1; }
+.mt-search-empty, .mt-search-browse { padding: 0 1.5rem; }
+.mt-search-empty-title { margin: 0.6rem 0 0.4rem; font-size: 1.05rem; font-weight: 700; color: var(--foreground); }
+.mt-search-empty-desc { margin: 0 0 0.4rem; font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
+.mt-search-cats { margin-top: 1.5rem; }
+.mt-search-subhead { margin: 0 0 0.7rem; font-size: 0.95rem; font-weight: 700; color: var(--foreground); }
+.mt-search-chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+.mt-search-chip { white-space: normal; text-align: left; }
+.mt-search-noscript { margin: 1.2rem 1.5rem 0; font-size: 0.88rem; color: var(--muted); }
+/* 다크 모드: 밝은 하늘색 버튼 위 흰 글자는 대비가 낮아 어두운 글자로 바꾼다. */
+:root[data-theme="dark"] .mt-search-submit { color: #0b1220; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .mt-search-submit { color: #0b1220; }
 }
