@@ -101,6 +101,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-january-changes',
     label: '2027년 1월부터 달라지는 것',
   },
+  {
+    item: '인적용역 사업소득 원천징수세율',
+    now: '2%(지방소득세 포함 2.2%), 2027년 1월 1일 지급분부터',
+    change: '2026년 지급분 3%(3.3%)에서 인하, 의료보건 용역과 보험모집인 등은 3% 유지',
+    href: '/blog/2027-freelancer-3-3-withholding',
+    label: '2027년 프리랜서 원천징수와 종합소득세',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
@@ -112,6 +119,7 @@ export const TOPIC_GROUPS = [
     slugs: [
       '2027-year-end-tax-changes',
       '2027-year-end-tax-personal-deduction',
+      '2027-freelancer-3-3-withholding',
       '2026-year-end-tax-changes',
       '2027-year-end-tax-simplified-service',
       '2027-december-13th-salary-2028-paystub',
