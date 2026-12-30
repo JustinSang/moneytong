@@ -5657,3 +5657,117 @@ check(1_000_000 * 15 // 100 == 150_000 and 2_380_000 - 1_500_000 == 880_000
       "2027-year-end-tax-changes: 자주 틀리는 계산 사례 검산 불일치")
 if not errors:
     print(f"- 2027년 귀속 연말정산 변경점(2026-12-30 보강): 새 섹션 5개(신용카드 추가한도 200만 원·100만 원, 자녀와 교육비, 주택자금과 연금계좌·중소기업 감면, 2027년 1월 일정, 자주 틀리는 계산 사례), FAQ 9문항, 관련 글 6개, 본문 {ye_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
+# ---------- 2026-12-30 보강: 2027년 5월 종합소득세 미리 준비 (12월 29일 발표안, 소득별 합산 기준, 8월 2일 분납과 11월 30일 중간예납, 홈택스 절차와 경비율, 지방소득세와 농어촌특별세, 2027년 1~4월 준비) ----------
+mc_raw = pages.get("2027-may-comprehensive-income-tax-prep", "")
+mc_art = re.search(r"<article[^>]*>(.*?)</article>", mc_raw, re.S)
+mc_body = mc_art.group(1) if mc_art else ""
+mc_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", mc_body)))
+mc_desc_m = re.search(r'<meta name="description" content="(.*?)"', mc_raw, re.S)
+mc_desc = html.unescape(mc_desc_m.group(1)) if mc_desc_m else ""
+check("최종 업데이트: 2026-12-30" in mc_text, "2027-may-comprehensive-income-tax-prep: 수정일 2026-12-30 없음")
+MC_NEW_HEADINGS = [
+    "2026년 12월 29일 정부 발표안: 과세표준 구간 상향과 식대 비과세 25만 원은 발표 전입니다",
+    "2026년 귀속 소득별 합산 기준: 사업소득, 기타소득, 금융소득, 연금소득을 숫자로 비교합니다",
+    "5월 신고 뒤에도 세금은 이어집니다: 8월 2일 분납과 11월 30일 중간예납",
+    "홈택스 신고 절차와 경비율 신고, 지방소득세와 농어촌특별세까지",
+    "2027년 1~4월에 준비할 것: 5월 신고 전에 손볼 수 있는 절세 항목",
+]
+MC_HEADINGS = [
+    "3월이 아니라 5월입니다. 2026년 귀속 확정신고는 2027년 5월 1일~31일",
+    "누가 신고하나: 3.3% 프리랜서도, 근로소득이 두 곳이어도 대상입니다",
+    "3월까지 챙길 것: 1월 25일 부가세부터 3월 31일 간이지급명세서까지",
+    "프리랜서 3.3%에서 2.2%로, 2027년 지급분부터, 2026년 귀속 신고는 그대로",
+    "5월 전에 모아둘 서류: 장부, 경비 증빙, 원천징수영수증",
+    "신고와 납부 방법: 홈택스, 모두채움, 그리고 예약신고는 계획 단계입니다",
+    "세금이 한 번에 부담되면: 분납, 성실신고, 가산세",
+    "가정 계산: 프리랜서 총수입 5,000만 원, 필요경비 1,000만 원이면",
+    "5월 전 체크리스트: 3월 10일과 31일을 지나기 전에",
+] + MC_NEW_HEADINGS
+mc_body_pos = []
+for h in MC_HEADINGS:
+    p1 = mc_text.find(h)
+    p2 = mc_text.find(h, p1 + 1) if p1 >= 0 else -1
+    mc_body_pos.append(p2 if p2 > 0 else p1)
+check(all(p >= 0 for p in mc_body_pos) and mc_body_pos == sorted(mc_body_pos)
+      and len(set(mc_body_pos)) == len(MC_HEADINGS),
+      "2027-may-comprehensive-income-tax-prep: 기존 9개·새 5개 섹션 제목 또는 순서 확인 실패")
+mc_faq_pos = mc_text.find("2027년 5월 종합소득세, 많이 묻는 9가지")
+mc_rel_pos = mc_text.find("5월 종합소득세와 함께 볼 글")
+mc_work_pos = mc_text.find("가정: 프리랜서 총수입 5,000만 원, 필요경비 1,000만 원이면 2027년 5월 추가 납부")
+check(mc_faq_pos > mc_work_pos > mc_body_pos[-1] and mc_rel_pos > mc_faq_pos,
+      "2027-may-comprehensive-income-tax-prep: FAQ 제목·관련 글 제목 위치 확인 실패")
+mc_order = sorted(range(len(MC_HEADINGS)), key=lambda i: mc_body_pos[i])
+mc_chunks = {}
+for k, i in enumerate(mc_order):
+    mc_end = mc_body_pos[mc_order[k + 1]] if k + 1 < len(mc_order) else mc_work_pos
+    mc_chunks[MC_HEADINGS[i]] = mc_text[mc_body_pos[i]:mc_end]
+for token in ["1,400만 원", "1,500만 원", "5,000만 원", "5,300만 원", "25만 원", "60만 원",
+              "9만 원", "15만 원", "7.3%", "2,000만 원", "300만 원", "14%", "15%", "20%",
+              "11월 30일", "50만 원", "30%", "2.8배", "3.4배", "제2026-14호", "4,800만 원",
+              "100분의 20", "100분의 10", "4월 26일", "4월 30일", "4월 12일", "발표 전",
+              "미확인", "확인일 2026-12-30", "1억 2,000만 원", "12,500,000원", "2,500,000원",
+              "15% 분리과세", "20% 분리과세", "14% 분리과세", "3.3%", "2.2%", "2028년 5월",
+              "11월 1일~30일", "11월 1일~15일", "2월 1일", "1월 25일", "3월 10일", "3월 31일",
+              "3월 2일", "5월 31일", "6월 30일", "8월 2일", "8월 31일", "제62조", "제65조",
+              "제92조", "제95조", "제4조", "제5조", "제6조", "제7조", "제129조", "제77조",
+              "제140조", "미달", "소액부징수", "추계액", "기준경비율", "단순경비율",
+              "위택스", "원클릭", "예약신고", "국회 통과 전"]:
+    check(token in mc_text, f"2027-may-comprehensive-income-tax-prep: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in mc_text for i in range(1, 10)) and mc_body.count('class="faq-item"') == 9,
+      "2027-may-comprehensive-income-tax-prep: FAQ 9문항 확인 실패")
+for q in ["Q6. 2026년 12월 29일 발표된 과세표준 구간 상향은 2027년 5월 신고에도 적용되나요?",
+          "Q7. 11월 30일 중간예납 고지서를 받았는데 어떤 세금인가요?",
+          "Q8. 장부 없이 경비율로 신고하면 어떻게 되나요?",
+          "Q9. 5월 신고 때 지방소득세와 농어촌특별세도 함께 내나요?"]:
+    check(q in mc_text, f"2027-may-comprehensive-income-tax-prep: FAQ 문항 '{q}' 없음")
+mc_rel_block = mc_raw.split("5월 종합소득세와 함께 볼 글")[1].split("bridge-box")[0]
+check(mc_rel_block.count('class="rel-card"') == 6,
+      "2027-may-comprehensive-income-tax-prep: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-tax-calendar", "/blog/2026-year-end-tax-refund-timing",
+             "/blog/2026-year-end-tax-changes", "/blog/year-end-tax",
+             "/blog/2027-spring-dividend", "/blog/2027-march-tax-calendar"]:
+    check(f'href="{link}"' in mc_rel_block,
+          f"2027-may-comprehensive-income-tax-prep: 관련 글 링크 {link} 없음")
+mc_sources = html.unescape(mc_raw)
+for source in ["newsId=148978926", "taxMonth=11", "taxMonth=04", "cntntsId=7673",
+               "cntntsId=7674", "cntntsId=239072", "nttSn=1350024", "joNo=006500",
+               "joNo=006200", "joNo=009200", "joNo=009500", "joNo=000400", "joNo=000500",
+               "확인일 2026-12-30"]:
+    check(source in mc_sources, f"2027-may-comprehensive-income-tax-prep: 공식 출처 {source} 없음")
+mc_new_chunks = [mc_chunks[h] for h in MC_NEW_HEADINGS]
+mc_q6 = mc_text.find("Q6. 2026년 12월 29일 발표된 과세표준 구간 상향은 2027년 5월 신고에도 적용되나요?")
+check(len(mc_new_chunks) == 5 and mc_q6 > 0 and mc_rel_pos > mc_q6,
+      "2027-may-comprehensive-income-tax-prep: 새 섹션 5개와 FAQ Q6~Q9 구간 확인 실패")
+mc_new_text = " ".join(mc_new_chunks) + " " + mc_text[mc_q6:mc_rel_pos]
+check(all(word not in mc_new_text for word in ("확정", "무조건", "완벽", "보장", "—", "·")),
+      "2027-may-comprehensive-income-tax-prep: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장' 등) 있음")
+check("발표 전" in mc_new_text and "미확인" in mc_new_text and "확인일 2026-12-30" in mc_new_text,
+      "2027-may-comprehensive-income-tax-prep: 발표 전·미확인·확인일 구분 없음")
+check("2026년 12월 24일" not in mc_text,
+      "2027-may-comprehensive-income-tax-prep: 기준일이 2026년 12월 24일로 남아 있음")
+check(len(mc_desc) <= 160 and "2026년 12월 30일" in mc_desc and "발표 전" in mc_desc
+      and "중간예납" in mc_desc,
+      f"2027-may-comprehensive-income-tax-prep: 설명 메타 확인 실패({len(mc_desc)}자)")
+mc_article_text = mc_text.split("5월 종합소득세와 함께 볼 글", 1)[0]
+mc_chars = len(re.sub(r"\s", "", mc_article_text))
+check(mc_chars >= 11_000,
+      f"2027-may-comprehensive-income-tax-prep: 공백 제외 본문 글자수 부족({mc_chars}자, 11,000자 이상 필요)")
+check((date(2027, 5, 31).weekday(), date(2027, 6, 30).weekday(), date(2027, 8, 2).weekday(),
+       date(2027, 8, 31).weekday(), date(2027, 11, 30).weekday(), date(2027, 4, 12).weekday(),
+       date(2027, 4, 26).weekday(), date(2027, 4, 30).weekday(), date(2027, 5, 1).weekday(),
+       date(2027, 5, 10).weekday(), date(2027, 2, 1).weekday(), date(2027, 1, 25).weekday(),
+       date(2027, 3, 2).weekday(), date(2027, 3, 10).weekday(), date(2027, 3, 31).weekday())
+      == (0, 2, 0, 1, 1, 0, 0, 4, 5, 0, 0, 0, 1, 2, 2),
+      "2027-may-comprehensive-income-tax-prep: 2027년 세무일정 요일 계산 불일치")
+check(14_000_000 * 6 // 100 == 840_000 and 15_000_000 * 6 // 100 == 900_000
+      and 50_000_000 * 33 // 1000 == 1_650_000 and 50_000_000 * 22 // 1000 == 1_100_000
+      and 1_650_000 - 1_100_000 == 550_000
+      and 4_515_000 * 10 // 100 == 451_500
+      and 12_500_000 - 10_000_000 == 2_500_000
+      and 25_000_000 - 20_000_000 == 5_000_000 and 5_000_000 * 12 == 60_000_000
+      and 10_000_000 * 30 // 100 == 3_000_000
+      and 5_000_000 + 3_500_000 == 8_500_000,
+      "2027-may-comprehensive-income-tax-prep: 세율 구간·원천징수·분납·식대 계산 검산 불일치")
+if not errors:
+    print(f"- 2027년 5월 종합소득세 준비(2026-12-30 보강): 새 섹션 5개(12월 29일 발표안과 발표 전 구분, 소득별 합산 기준, 8월 2일 분납과 11월 30일 중간예납, 홈택스 절차와 경비율·지방소득세·농어촌특별세, 2027년 1~4월 준비), FAQ 9문항, 관련 글 6개, 본문 {mc_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
