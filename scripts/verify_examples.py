@@ -5345,6 +5345,138 @@ check((date(2027, 4, 9) - date(2027, 3, 10)).days == 30
       "2026-year-end-tax-refund-timing: 3월 10일~4월 9일 등 일수 계산 불일치")
 if not errors:
     print(f"- 2026년 귀속 연말정산 환급 시점(2026-12-30 보강): 새 섹션 5개, FAQ 9문항, 관련 글 6개, 본문 {rt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+# ---------- 2026-12-30 보강: 2027년 퇴직금 IRP 이전 (2027년 세법 개정과 ISA 전환, IRP 중도인출 7가지, 연금수령한도와 16.5%, DC형·DB형·기업형 IRP, 퇴직금 미지급 벌칙과 디폴트옵션·IRP 수수료) ----------
+sir_raw = pages.get("2027-severance-irp-transfer", "")
+sir_art = re.search(r"<article[^>]*>(.*?)</article>", sir_raw, re.S)
+sir_body = sir_art.group(1) if sir_art else ""
+sir_body_nolog = re.sub(r'<details class="post-changelog">.*?</details>', "", sir_body, flags=re.S)
+sir_body_notoc = re.sub(r'<nav class="toc-nav".*?</nav>', "", sir_body_nolog, flags=re.S)
+sir_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", sir_body_notoc)))
+check("최종 업데이트: 2026-12-30" in sir_text, "2027-severance-irp-transfer: 수정일 2026-12-30 없음")
+check("2026.12.30 기준" in html.unescape(sir_raw)
+      and '"datePublished":"2026-12-30T00:00:00.000Z"' in sir_raw
+      and '"dateModified":"2026-12-30T00:00:00.000Z"' in sir_raw,
+      "2027-severance-irp-transfer: 히어로 기준일 또는 postMeta·구조화 데이터 날짜가 2026-12-30이 아님")
+SIR_NEW_HEADINGS = [
+    "2027년 세법 개정과 IRP: 퇴직소득세 계산은 그대로, 세액공제와 ISA 전환은 달라집니다",
+    "IRP 중도인출: 법정 사유 일곱 가지와 사유별 세금",
+    "연금수령한도와 연금 외 수령 16.5%: 55세 이후에도 한도를 넘기면 세금이 달라집니다",
+    "DC형과 DB형, 기업형 IRP: 제도 유형에 따라 퇴직금이 IRP로 오는 방식이 다릅니다",
+    "회사가 IRP 계좌를 안내하지 않을 때: 지급 기한과 상담, 진정 절차, 디폴트옵션",
+]
+SIR_HEADINGS = [
+    "5초 체크: 회사가 주는 단계와 내가 옮기는 단계를 나눠 봅니다",
+    "회사는 원칙적으로 IRP 계좌로 지급: 예외는 다섯 가지입니다",
+    "IRP 계좌가 없어도 퇴직금은 받습니다. 회사가 일반계좌로 줄 수 있는 경우와 아닌 경우",
+    "60일 과세이연: 기준은 퇴직일이 아니라 퇴직금을 지급받은 날입니다",
+    "이미 퇴직소득세를 뗐다면: 환급 신청은 회사와 IRP 사업자를 거칩니다",
+    "IRP에 넣은 뒤 꺼내면: 연금으로 받을 때와 연금 외로 받을 때",
+    "55세 이후 퇴직, 300만 원 이하: IRP 의무의 예외이지 세금 0원이 아닙니다",
+    "2028~2030년 사외적립 의무화: 법 통과 전 추진안입니다",
+] + SIR_NEW_HEADINGS + [
+    "2027년에 달라지는 것과 퇴직 전 체크리스트",
+]
+sir_cursor = 0
+sir_order_ok = True
+sir_found = 0
+for sir_h in SIR_HEADINGS:
+    sir_p = sir_text.find(sir_h, sir_cursor)
+    if sir_p < 0:
+        sir_order_ok = False
+        break
+    sir_found += 1
+    sir_cursor = sir_p + len(sir_h)
+check(sir_order_ok and sir_found == len(SIR_HEADINGS) == 14,
+      "2027-severance-irp-transfer: 기존 9개와 새 섹션 5개, 모두 14개 제목 순서 확인 실패")
+for token in ["법률 제22151호", "2026년 12월 22일 공포", "부칙 제10조", "연금저축은 대상에서 빠지고",
+              "연 900만 원", "청년의 범위는 시행령에 위임", "발표 전", "대통령령 제36973호",
+              "제59조의3 제3항과 제4항", "생산적금융 ISA", "전환금액의 10%와 300만 원 중 적은 금액",
+              "연 1,800만 원", "495,000원", "세액공제 대상 납입이 아니라 과세이연 절차",
+              "제24조 제5항과 시행령 제18조", "하나의 사업에 대하여 1회", "12.5%", "500만 원",
+              "시행령 제2조 제1항 제4호의2", "중도인출 사유가 아닙니다", "16.5%",
+              "제40조의2", "11에서 연금수령연차를 뺀 수", "120%", "1,200만 원", "2,000만 원",
+              "1억 2,000만 원", "11년차 이상", "962,500원", "412,500원", "종신형은 3%",
+              "제17조", "시행령 제9조", "제20조 제6항과 제7항", "12분의 1 이상",
+              "연 10%", "연 20%", "3,600만 원", "300만 원 이상", "제25조",
+              "10명 미만", "제43조", "5년 이하의 징역 또는 5천만 원 이하의 벌금",
+              "2026년 7월 1일 시행", "피해자의 명시적인 의사에 반하여", "근로기준법 제43조의2",
+              "소멸시효는 3년", "제21조의3 제4항", "시행령 제13조의3", "2주 안에",
+              "2026년 10월 31일 등록", "미확인", "감독규정", "금융감독원이 2026년 12월 3일",
+              "39개사", "0.31%", "0.09%", "0.22%포인트", "연 11만 원", "연 22만 원",
+              "계좌전환서비스", "2027년 안에", "확인일 2026년 12월 30일"]:
+    check(token in sir_text, f"2027-severance-irp-transfer: 보강 본문에 '{token}' 없음")
+check("많이 묻는 9가지" in sir_text
+      and all(f"Q{i}." in sir_text for i in range(1, 10))
+      and sir_body.count('class="faq-item"') == 9,
+      "2027-severance-irp-transfer: FAQ 9문항 확인 실패")
+for q in ["Q6. 2027년 세법 개정으로 퇴직금 IRP 이전이나 퇴직소득세 계산이 달라지나요?",
+          "Q7. IRP에 넣은 퇴직금을 중도인출할 수 있는 사유는 무엇인가요?",
+          "Q8. 연금수령한도를 넘겨 받으면 세금이 어떻게 달라지나요?",
+          "Q9. 회사가 IRP 계좌 안내를 하지 않거나 퇴직금을 늦게 주면 어떻게 하나요?"]:
+    check(q in sir_text, f"2027-severance-irp-transfer: FAQ 문항 '{q}' 없음")
+sir_rel = sir_raw.split("<h2>퇴직금 IRP 이전과 함께 볼 글</h2>", 1)[1].split(
+    "회사가 IRP로 주든", 1)[0] if "<h2>퇴직금 IRP 이전과 함께 볼 글</h2>" in sir_raw else ""
+check(sir_rel.count('class="rel-card"') == 6,
+      "2027-severance-irp-transfer: 관련 글 카드가 6개가 아님")
+for link in ["/blog/severance-pay-calculator", "/blog/2027-youth-irp-16-5",
+             "/blog/2027-midyear-leaver-year-end-tax", "/blog/basic-pension-deduction",
+             "/blog/2027-productive-finance-isa", "/blog/2027-year-end-tax-changes"]:
+    check(f'href="{link}"' in sir_rel, f"2027-severance-irp-transfer: 관련 글 링크 {link} 없음")
+for source in ["lsiSeq=292829", "lsId=003956", "fileSn=6", "bbs_seq=20261001078",
+               "controlno=370565", "menuNo=200967", "cntntsId=7875", "cntntsId=7885",
+               "cntntsId=7888", "근로자퇴직급여보장법/제43조", "근로자퇴직급여보장법/제25조",
+               "근로자퇴직급여보장법시행령/제18조", "근로자퇴직급여보장법시행령/제14조",
+               "근로자퇴직급여보장법시행령/제9조", "근로자퇴직급여보장법시행령/제11조",
+               "근로자퇴직급여보장법시행령/제2조", "근로자퇴직급여보장법시행령/제13조의3"]:
+    check(source in html.unescape(sir_raw), f"2027-severance-irp-transfer: 공식 출처 {source} 없음")
+check("2026년 12월 24일" not in sir_text,
+      "2027-severance-irp-transfer: 옛 기준일 2026년 12월 24일이 본문에 남아 있음")
+sir_desc_m = re.search(r'<meta name="description" content="(.*?)"', sir_raw, re.S)
+sir_desc = html.unescape(sir_desc_m.group(1)) if sir_desc_m else ""
+check(50 <= len(sir_desc) <= 160 and "2026년 12월 30일" in sir_desc,
+      f"2027-severance-irp-transfer: meta description 길이 또는 기준일 확인 실패({len(sir_desc)}자)")
+# 기존 본문에는 '확정' 등 표현이 있으므로 금지어 검사는 새 섹션 5개와 새 FAQ Q6~Q9에만 적용한다.
+sir_new_chunks = []
+sir_all_pos = {}
+sir_pos_cursor = 0
+for sir_h in SIR_HEADINGS:
+    sir_p = sir_text.find(sir_h, sir_pos_cursor)
+    if sir_p >= 0:
+        sir_all_pos[sir_h] = sir_p
+        sir_pos_cursor = sir_p + len(sir_h)
+for sir_i, sir_h in enumerate(SIR_NEW_HEADINGS):
+    if sir_h not in sir_all_pos:
+        continue
+    sir_start = sir_all_pos[sir_h]
+    sir_next = SIR_HEADINGS[SIR_HEADINGS.index(sir_h) + 1]
+    sir_end = sir_all_pos.get(sir_next, len(sir_text))
+    sir_new_chunks.append(sir_text[sir_start:sir_end])
+sir_q6 = sir_text.find("Q6. 2027년 세법 개정으로 퇴직금 IRP 이전이나 퇴직소득세 계산이 달라지나요?")
+sir_qend = sir_text.find("퇴직금 IRP 이전과 함께 볼 글")
+check(sir_q6 >= 0 and sir_qend > sir_q6, "2027-severance-irp-transfer: FAQ Q6~Q9 구간 확인 실패")
+sir_new_text = " ".join(sir_new_chunks) + " " + (sir_text[sir_q6:sir_qend] if sir_q6 >= 0 and sir_qend > sir_q6 else "")
+check(len(sir_new_chunks) == 5
+      and all(word not in sir_new_text for word in ("확정", "무조건", "완벽", "보장", "—", "·")),
+      "2027-severance-irp-transfer: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장'·'—'·'·') 있음")
+check("발표 전" in sir_new_text and "미확인" in sir_new_text,
+      "2027-severance-irp-transfer: 새 본문에 '발표 전' 또는 '미확인' 표시 없음")
+sir_article_text = sir_text.split("퇴직금 IRP 이전과 함께 볼 글", 1)[0]
+sir_chars = len(re.sub(r"\s", "", sir_article_text))
+check(sir_chars >= 11_000,
+      f"2027-severance-irp-transfer: 공백 제외 본문 글자수 부족({sir_chars}자, 11,000자 이상 필요)")
+check(R(100_000_000 / 10 * 1.2) == 12_000_000 and R(100_000_000 / 6 * 1.2) == 20_000_000
+      and R(100_000_000 / 1 * 1.2) == 120_000_000
+      and R(1_375_000 * 0.7) == 962_500 and 1_375_000 - 962_500 == 412_500
+      and R(40_000_000 * 0.125) == 5_000_000
+      and R(36_000_000 / 12) == 3_000_000,
+      "2027-severance-irp-transfer: 연금수령한도·의료비·기업형 IRP 계산 검산 불일치")
+check(R(30_000_000 * 0.1) == 3_000_000 and R(3_000_000 * 0.165) == 495_000
+      and R(3_000_000 * 0.15) == 450_000
+      and R(50_000_000 * 0.0022) == 110_000 and R(100_000_000 * 0.0022) == 220_000
+      and round(0.31 - 0.09, 2) == 0.22,
+      "2027-severance-irp-transfer: ISA 전환 세액공제·IRP 수수료 계산 검산 불일치")
+if not errors:
+    print(f"- 2027년 퇴직금 IRP 이전(2026-12-30 보강): 새 섹션 5개(2027년 세법 개정과 ISA 전환, IRP 중도인출 7가지, 연금수령한도와 연금 외 수령 16.5%, DC형·DB형·기업형 IRP, 퇴직금 미지급 벌칙과 디폴트옵션·IRP 수수료), FAQ 9문항, 관련 글 6개, 본문 {sir_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
