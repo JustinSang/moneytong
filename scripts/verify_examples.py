@@ -378,6 +378,13 @@ EXPECT = {
         "1,080,000원", "50,000,000원", "8,700,000원", "41,300,000원", "39,800,000원",
         "4,710,000원", "32,050,000원", "17,950,000원", "16,450,000원", "1,207,500원", "3,502,500원",
     ],
+    "2027-dental-implant-denture-coverage": [
+        "2,280,000원", "684,000원", "1,596,000원", "342,000원", "1,140,000원에서 1,280,000원",
+        "2,280,000원에서 2,560,000원", "768,000원", "2,000,000원", "600,000원", "180,000원",
+        "50,000원", "15,000원", "35,000원", "140,000명", "220,000원", "30,800,000,000원",
+        "159,600,000,000원", "16,840원", "17,590원", "750원", "4.45%", "5,052원", "5,277원",
+        "225원",
+    ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
         "96,000원", "120,000원", "20,000원", "5,000원", "25,000원", "30,000원", "27,000원", "3,000원",
@@ -1040,7 +1047,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -8818,6 +8825,126 @@ if not errors:
     print(f"- 2027년 프리랜서 3.3% 원천징수와 종합소득세 신고 총정리(2026-12-30 발행): 섹션 20개, 표 {fr_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {fr_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if not errors:
     print(f"- 2027년 월세 세액공제 총정리(2026-12-30 발행): 섹션 15개, 표 {rt_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {rt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+dn_raw = pages.get("2027-dental-implant-denture-coverage", "")
+dn_art = re.search(r"<article[^>]*>(.*?)</article>", dn_raw, re.S)
+dn_body = dn_art.group(1) if dn_art else ""
+dn_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", dn_body)))
+dn_desc_m = re.search(r'<meta name="description" content="(.*?)"', dn_raw, re.S)
+dn_desc = html.unescape(dn_desc_m.group(1)) if dn_desc_m else ""
+check("2027년 치과 건강보험, 치아 없는 65세도 임플란트 2개 평생 지원" in dn_text,
+      "2027-dental-implant-denture-coverage: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in dn_text,
+      "2027-dental-implant-denture-coverage: 수정일 2026-12-30 없음")
+check(len(dn_desc) <= 160 and all(t in dn_desc for t in ["평생 2개", "230만 원", "13세", "30%", "연 1회"]),
+      "2027-dental-implant-denture-coverage: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+DN_HEADINGS = [
+    "2027년 1월 1일부터 완전무치악도 임플란트 대상이 된다",
+    "어르신 7만 명과 13세 아동 14만 명, 규모는 이렇게 추정됐다",
+    "완전틀니를 받은 지 7년이 지나야 임플란트를 받는다",
+    "임플란트 급여는 평생 2개, 턱이 달라도 추가되지 않는다",
+    "2027년 1월 1일 전에 시작한 시술은 급여가 되지 않는다",
+    "임플란트 본인부담률은 30%, 상한제에서는 빠진다",
+    "임플란트 2개에 환자가 내는 돈은 얼마인가",
+    "65세 이상 틀니는 완전틀니와 부분틀니로 나뉜다",
+    "틀니 비용은 단계별로 나누어 낸다",
+    "틀니를 낀 뒤 3개월 동안은 무상으로 보상받는다",
+    "스케일링은 만 19세 이상 연 1회 급여다",
+    "광중합형 복합레진은 13세까지 급여가 적용된다",
+    "10대 충치 진료는 늘고 다른 연령은 줄었다",
+    "2027년 치과의원 초진 진찰료는 17,590원으로 오른다",
+    "확인된 사실과 고시를 기다리는 항목을 나눈다",
+]
+dn_pos = [dn_text.find(h) for h in DN_HEADINGS]
+check(all(p >= 0 for p in dn_pos) and dn_pos == sorted(dn_pos) and len(set(dn_pos)) == len(DN_HEADINGS),
+      "2027-dental-implant-denture-coverage: 섹션 15개 제목 또는 순서 확인 실패")
+dn_body_pos = []
+for h in DN_HEADINGS:
+    p1 = dn_text.find(h)
+    p2 = dn_text.find(h, p1 + 1)
+    dn_body_pos.append(p2 if p2 > 0 else p1)
+dn_faq_pos = dn_text.find("2027년 치과 건강보험에 자주 나오는 질문")
+dn_rel_pos = dn_text.find("치과 건강보험과 함께 보면 좋은 글")
+dn_work_pos = dn_text.find("가정에 따른 계산으로 본 임플란트 2개, 틀니 단계, 스케일링, 레진, 2027년 진찰료")
+check(dn_work_pos > dn_body_pos[-1] and dn_faq_pos > dn_work_pos and dn_rel_pos > dn_faq_pos,
+      "2027-dental-implant-denture-coverage: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "2027년 1월 1일", "평생 2개", "7만 명", "230만 원", "228만 원", "13세", "14만 명", "22만 원",
+    "완전무치악", "부분무치악", "사전등록", "본인부담상한제", "지르코니아", "PFM", "스케일링",
+    "치석제거", "광중합형 복합레진", "완전틀니", "부분틀니", "7년", "17,590원", "16,840원",
+    "5,277원", "5,052원", "750원", "225원", "228만 원에서 256만 원", "68만 4,000원", "76만 8,000원",
+    "684,000원", "1,596,000원", "확인일 2026-12-30", "발표 전", "미확인", "가정에 따른 계산",
+    "확인 필요", "제41조", "제19조", "고시 제2025-23호", "고시 제2023-56호", "2012년 7월 1일",
+    "2013년 7월 1일", "2015년 7월 1일", "1단계 혁신방안", "제15차 건강보험정책심의위원회", "30%",
+    "연 1회", "제3대구치", "상악동거상술", "골이식술", "맞춤형 지대주", "요양기관 정보마당",
+    "클라스프", "어태치먼트", "레진상", "금속상", "5세 이상 13세 이하", "5세 이상 12세 이하",
+]:
+    check(token in dn_text, f"2027-dental-implant-denture-coverage: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in dn_text for i in range(1, 10)) and dn_body.count('class="faq-item"') == 9,
+      "2027-dental-implant-denture-coverage: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년부터 치아가 없는 65세 이상도 임플란트를 받을 수 있나요?",
+    "Q2. 완전틀니를 받은 적이 있는데 바로 임플란트를 받을 수 있나요?",
+    "Q3. 이미 임플란트 2개를 건강보험으로 받았으면 추가로 받을 수 있나요?",
+    "Q4. 임플란트 2개에 환자는 얼마를 내나요?",
+    "Q5. 65세 이상 틀니는 어떤 경우에 건강보험이 적용되나요?",
+    "Q6. 틀니는 얼마 동안 다시 받기 어렵나요?",
+    "Q7. 스케일링은 매년 건강보험이 되나요?",
+    "Q8. 광중합형 복합레진은 몇 살까지 건강보험이 되나요?",
+    "Q9. 2027년 치과 진료비는 더 오르나요?",
+]:
+    check(q in dn_text, f"2027-dental-implant-denture-coverage: FAQ 문항 '{q}' 없음")
+dn_rel_block = dn_raw.split("치과 건강보험과 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(dn_rel_block.count('class="rel-card"') == 6,
+      "2027-dental-implant-denture-coverage: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-health-outpatient-300",
+             "/blog/2027-medical-expense-credit",
+             "/blog/health-insurance-refund",
+             "/blog/long-term-care-insurance",
+             "/blog/2027-health-insurance-rate",
+             "/blog/2027-january-changes"]:
+    check(f'href="{link}"' in dn_rel_block,
+          f"2027-dental-implant-denture-coverage: 관련 글 링크 {link} 없음")
+check("/images/2027-dental-implant-denture-coverage-hero.webp" in dn_raw
+      and "/images/og-2027-dental-implant-denture-coverage.png" in dn_raw,
+      "2027-dental-implant-denture-coverage: 히어로·OG 이미지 경로 없음")
+for anchor in ['href="/blog/health-insurance-refund">본인부담상한제 환급금</a>']:
+    check(anchor in dn_body, f"2027-dental-implant-denture-coverage: 본문 내부링크 {anchor} 없음")
+dn_sources = html.unescape(dn_raw)
+for source in ["list_no=1493404", "boardDownload.es?bid=0027&list_no=1493404&seq=2",
+               "list_no=1491824", "list_no=1492342", "boardDownload.es?bid=0027&list_no=1492342&seq=2",
+               "list_no=344643", "list_no=330878", "wbmac0217.html", "wbmac0221.html",
+               "wbmac0221_2.pdf", "wbmac0218.html", "mtgHmeDd=20250201", "mtgHmeDd=20230329",
+               "joNo=004100", "joNo=001900", "국민건강보험법시행령"]:
+    check(source in dn_sources, f"2027-dental-implant-denture-coverage: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in dn_sources,
+      "2027-dental-implant-denture-coverage: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in dn_text, f"2027-dental-implant-denture-coverage: 금지 표현 '{bad}' 있음")
+check("발표 전" in dn_text and "미확인" in dn_text,
+      "2027-dental-implant-denture-coverage: 발표 전·미확인 표시 부족")
+dn_chars = len(re.sub(r"\s", "", dn_text.split("치과 건강보험과 함께 보면 좋은 글", 1)[0]))
+check(dn_chars >= 13_000, f"2027-dental-implant-denture-coverage: 공백 제외 본문 {dn_chars:,}자로 13,000자 미만")
+check(dn_body.count('class="faq-item"') == 9 and dn_body.count("<h2") >= 10,
+      "2027-dental-implant-denture-coverage: 섹션·FAQ 구조 확인 실패")
+check(dn_body.count("<table") >= 4, "2027-dental-implant-denture-coverage: 표가 4개 미만")
+check((round(2_280_000 * 0.3), 2_280_000 - round(2_280_000 * 0.3), round(2_280_000 * 0.3) // 2,
+       round(2_300_000 * 0.3), round(2_560_000 * 0.3), round(2_000_000 * 0.3),
+       round(2_000_000 * 0.3 * 0.3), round(50_000 * 0.3), round(50_000 * 0.7)) ==
+      (684_000, 1_596_000, 342_000, 690_000, 768_000, 600_000, 180_000, 15_000, 35_000),
+      "2027-dental-implant-denture-coverage: 임플란트·틀니·스케일링 가정 계산 검산 불일치")
+check((140_000 * 220_000, 70_000 * 2_280_000, 70_000 * 2_300_000,
+       round(17_590 - 16_840), round(750 / 16_840 * 100, 2), round(16_840 * 0.3), round(17_590 * 0.3),
+       round(17_590 * 0.3) - round(16_840 * 0.3), 21_210 - 18_840, 5_480 - 5_150,
+       145 - 113, 105 - 89, 79 - 68, 2_280_000 // 1_140_000) ==
+      (30_800_000_000, 159_600_000_000, 161_000_000_000, 750, 4.45, 5_052, 5_277, 225,
+       2_370, 330, 32, 16, 11, 2),
+      "2027-dental-implant-denture-coverage: 규모·수가 가정 계산 검산 불일치")
+check((date(2026, 12, 30).weekday(), date(2027, 1, 1).weekday(), date(2026, 9, 8).weekday(),
+       date(2026, 10, 28).weekday(), date(2027, 12, 31).weekday(), date(2025, 2, 1).weekday()) ==
+      (2, 4, 1, 2, 4, 5),
+      "2027-dental-implant-denture-coverage: 시행·일정 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 치과 건강보험(무치아 임플란트·틀니·스케일링) 총정리(2026-12-30 발행): 섹션 15개, 표 {dn_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {dn_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
