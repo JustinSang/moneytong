@@ -58,7 +58,7 @@ function Visual({ visual }) {
           {visual.heading && <h3>{visual.heading}</h3>}
           {visual.lead && <p className="lead">{visual.lead}</p>}
           <ul>{visual.items.map((it, i) => <li key={i} dangerouslySetInnerHTML={{ __html: it }} />)}</ul>
-          {visual.verdict && <p className="verdict">{visual.verdict}</p>}
+          {visual.verdict && <p className="verdict"><LinkedText text={visual.verdict} /></p>}
         </div>
       );
     case 'steps':
@@ -201,6 +201,44 @@ function Visual({ visual }) {
   }
 }
 
+// 섹션 안에서 문단·소제목·표·안내문을 원래 순서대로 섞어 쓸 때의 블록 렌더러.
+// blocks가 없으면 기존 prose → visual → note 순서를 그대로 쓴다.
+function Blocks({ blocks }) {
+  if (!Array.isArray(blocks)) return null;
+  return blocks.map((b, i) => {
+    if (typeof b === 'string') {
+      return (
+        <Fragment key={i}>
+          {b.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
+        </Fragment>
+      );
+    }
+    if (!b) return null;
+    if (b.h3) return <h3 key={i}>{b.h3}</h3>;
+    if (b.p) {
+      return (
+        <Fragment key={i}>
+          {b.p.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
+        </Fragment>
+      );
+    }
+    if (b.note) return <p key={i} className="note-inline"><LinkedText text={b.note} /></p>;
+    if (b.visual) return <Visual key={i} visual={b.visual} />;
+    return null;
+  });
+}
+
+function SectionContent({ sec }) {
+  if (Array.isArray(sec.blocks)) return <Blocks blocks={sec.blocks} />;
+  return (
+    <>
+      {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
+      <Visual visual={sec.visual} />
+      {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
+    </>
+  );
+}
+
 // 글별 계산 예시 — 숫자를 단계별로 검산할 수 있게 표로 보여준다.
 // rows: [[단계, 계산식, 금액], ...], total: [라벨, 금액], columns: [선택적 열 제목]
 function WorkedExample({ ex }) {
@@ -238,10 +276,24 @@ function WorkedExample({ ex }) {
   );
 }
 
+function blockText(blocks) {
+  if (!Array.isArray(blocks)) return '';
+  return blocks.map((b) => {
+    if (typeof b === 'string') return b;
+    if (!b) return '';
+    if (b.h3 || b.p || b.note) return (b.h3 || '') + (b.p || '') + (b.note || '');
+    const v = b.visual;
+    if (!v) return '';
+    if (v.type === 'table') return (v.head || []).join('') + (v.rows || []).flat().join('');
+    if (v.type === 'callout') return (v.body || '').replace(/<[^>]+>/g, '');
+    return (v.heading || '') + (v.lead || '') + (v.verdict || '') + (v.items || []).join('');
+  }).join('');
+}
+
 // 읽기 시간 추정 (한국어 평균 500자/분 기준)
 function estimateReadingTime(model) {
-  let text = (model.title || '') + (model.intro || '');
-  (model.sections || []).forEach(s => { text += (s.h2 || '') + (s.prose || ''); });
+  let text = (model.title || '') + (model.intro || '') + blockText(model.preface);
+  (model.sections || []).forEach(s => { text += (s.h2 || '') + (s.prose || '') + blockText(s.blocks); });
   (model.faq || []).forEach(f => { text += f.q + f.a; });
   if (model.workedExample) {
     text += (model.workedExample.intro || '') + (model.workedExample.note || '');
@@ -257,7 +309,9 @@ function estimateReadingTime(model) {
 // midAdAfterIndex가 계산기 섹션을 건너뛰고 설명 섹션 두 개 뒤에만 mid 슬롯을 둔다.
 // 자세한 내용은 docs/adsense-calculator-safety.md.
 function hasCalcVisual(sec) {
-  return Boolean(sec && sec.visual && /[Cc]alc$/.test(sec.visual.type));
+  if (!sec) return false;
+  if (sec.visual && /[Cc]alc$/.test(sec.visual.type)) return true;
+  return Array.isArray(sec.blocks) && sec.blocks.some(b => b && b.visual && /[Cc]alc$/.test(b.visual.type));
 }
 
 // 본문 중간 광고 위치: 계산기 비주얼이 아닌 H2 섹션 두 개가 지난 뒤의 섹션 인덱스.
@@ -320,9 +374,7 @@ function CalculatorLayout({ m, readMin }) {
       {calcSections.map((sec, i) => (
         <section key={`calc-${i}`} id={`section-calc-${i}`} className="calc-hero-section">
           <h2>{sec.h2}</h2>
-          {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
-          <Visual visual={sec.visual} />
-          {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
+          <SectionContent sec={sec} />
         </section>
       ))}
 
@@ -339,9 +391,7 @@ function CalculatorLayout({ m, readMin }) {
         <Fragment key={`text-${i}`}>
           <section id={`section-${i}`}>
             <h2>{sec.h2}</h2>
-            {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
-            <Visual visual={sec.visual} />
-            {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
+            <SectionContent sec={sec} />
           </section>
           {i === textMidIdx && <AdSlot position="mid" />}
         </Fragment>
@@ -363,13 +413,13 @@ function GuideLayout({ m, readMin }) {
 
       {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
 
+      {m.preface && <Blocks blocks={m.preface} />}
+
       {sections.map((sec, i) => (
         <Fragment key={i}>
           <section id={`section-${i}`}>
             <h2>{sec.h2}</h2>
-            {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
-            <Visual visual={sec.visual} />
-            {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
+            <SectionContent sec={sec} />
           </section>
           {i === midIdx && <AdSlot position="mid" />}
         </Fragment>
@@ -438,15 +488,15 @@ function ComparisonLayout({ m, readMin }) {
 
       {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
 
+      {m.preface && <Blocks blocks={m.preface} />}
+
       {m.podcast && <PodcastPlayer {...m.podcast} />}
 
       {sections.map((sec, i) => (
         <Fragment key={i}>
           <section id={`section-${i}`}>
             <h2>{sec.h2}</h2>
-            {sec.prose && sec.prose.split('\n\n').map((p, j) => <p key={j}><LinkedText text={p} /></p>)}
-            <Visual visual={sec.visual} />
-            {sec.note && <p className="note-inline"><LinkedText text={sec.note} /></p>}
+            <SectionContent sec={sec} />
           </section>
           {i === midIdx && <AdSlot position="mid" />}
         </Fragment>
