@@ -3639,6 +3639,29 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 .key-summary li { line-height: 1.7; }
 
+.key-summary-fit {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.key-summary-fit .fit-row { margin: 0.3rem 0 0; }
+.key-summary-fit .fit-row:first-child { margin-top: 0; }
+.key-summary-fit .fit-label {
+  display: inline-block;
+  margin-right: 0.45em;
+  font-weight: 600;
+  color: var(--foreground);
+  letter-spacing: 0.01em;
+}
+.key-summary-fit .fit-no .fit-label { color: var(--accent-ink); }
+@media (max-width: 560px) {
+  .key-summary-fit { font-size: 0.84rem; }
+  .key-summary-fit .fit-label { display: block; margin: 0 0 0.1rem; }
+}
+
 .info-cards { gap: 0 1.6rem; }
 .info-card {
   border: 0;
