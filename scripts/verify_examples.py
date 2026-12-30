@@ -5657,3 +5657,130 @@ check(1_000_000 * 15 // 100 == 150_000 and 2_380_000 - 1_500_000 == 880_000
       "2027-year-end-tax-changes: 자주 틀리는 계산 사례 검산 불일치")
 if not errors:
     print(f"- 2027년 귀속 연말정산 변경점(2026-12-30 보강): 새 섹션 5개(신용카드 추가한도 200만 원·100만 원, 자녀와 교육비, 주택자금과 연금계좌·중소기업 감면, 2027년 1월 일정, 자주 틀리는 계산 사례), FAQ 9문항, 관련 글 6개, 본문 {ye_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+# ---------- 2026-12-30 보강: 2028년 1월 세금 달력 (세무일정 7건, 설 연휴 1월 26~28일, 2027년 귀속 간소화, 2028년 시행분과 2026년 12월 29일 발표안, 서류와 홈택스 절차) ----------
+jt_raw = pages.get("2028-january-tax-calendar", "")
+jt_art = re.search(r"<article[^>]*>(.*?)</article>", jt_raw, re.S)
+jt_body = jt_art.group(1) if jt_art else ""
+jt_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", jt_body)))
+jt_desc_m = re.search(r'<meta name="description" content="(.*?)"', jt_raw, re.S)
+jt_desc = html.unescape(jt_desc_m.group(1)) if jt_desc_m else ""
+check("최종 업데이트: 2026-12-30" in jt_text,
+      "2028-january-tax-calendar: 수정일 2026-12-30 없음")
+check("2026년 12월 24일" not in jt_text,
+      "2028-january-tax-calendar: 본문에 2026년 12월 24일 기준 문구가 남아 있음")
+check(len(jt_desc) <= 160 and all(t in jt_desc for t in ["2026년 12월 30일", "7건", "설 연휴", "발표 전"]),
+      "2028-january-tax-calendar: 메타 설명 160자 이내 또는 기준일·7건·설 연휴·발표 전 문구 확인 실패")
+JT_NEW_HEADINGS = [
+    "11. 2028년 1월 세무일정 7건: 날짜와 요일, 2027년 12월과 이어지는 기한",
+    "12. 2028년 설 연휴 1월 26~28일: 천문연구원 달력자료와 기한 처리",
+    "13. 2027년 귀속 연말정산 간소화 서비스: 2028년 1월 15일 토요일, 개통일은 발표 전",
+    "14. 2028년 1월에 시작되는 제도 변경: 2026년 12월 29일 발표와 2028년 시행분",
+    "15. 사업자가 1월에 챙길 서류와 홈택스 신고 절차, 2028년 2월과 3월 기한",
+]
+JT_HEADINGS = [
+    "1. 2028년 1월 세금 일정 한눈에: 다섯 날짜",
+    "2. 1월 10일(월): 2027년 12월분 ICL 원천공제",
+    "3. 1월 11일(화): 원천세, ICL, 인지세, 2028년 페이지에 아직 없음",
+    "4. 1월 15일(토): 간소화 서비스, 토요일입니다",
+    "5. 1월 25일(화): 2027년 2기 부가가치세 확정신고, 그리고 FOMC 첫날",
+    "6. 1월 31일(월): 2027년 12월 지급분 지급명세서 5건",
+    "7. 1월 26~28일 설 연휴: 세금 마감 다음에 옵니다",
+    "8. 2027년 1월과 2028년 1월: 요일이 하루씩 밀립니다",
+    "9. 1월 1일 전에 확인할 것 3개",
+    "10. 확인된 것과 확인할 것: 2026년 12월 30일 기준",
+] + JT_NEW_HEADINGS
+jt_pos = [jt_text.find(h) for h in JT_HEADINGS]
+check(all(p >= 0 for p in jt_pos) and jt_pos == sorted(jt_pos) and len(set(jt_pos)) == len(JT_HEADINGS),
+      "2028-january-tax-calendar: 기존 10개·새 5개 섹션 제목 또는 순서 확인 실패")
+jt_body_pos = []
+for h in JT_HEADINGS:
+    p1 = jt_text.find(h)
+    p2 = jt_text.find(h, p1 + 1)
+    jt_body_pos.append(p2 if p2 > 0 else p1)
+jt_faq_pos = jt_text.find("2028년 1월 세금 달력, 많이 묻는 9가지")
+jt_rel_pos = jt_text.find("2028년 1월 세금 달력과 함께 보는 글")
+jt_work_pos = jt_text.find("가정: 2028년 1월 날짜와 간격")
+check(jt_faq_pos > jt_work_pos > jt_body_pos[-1] and jt_rel_pos > jt_faq_pos,
+      "2028-january-tax-calendar: FAQ 제목·관련 글 제목 위치 확인 실패")
+jt_order = sorted(range(len(JT_HEADINGS)), key=lambda i: jt_body_pos[i])
+jt_chunks = {}
+for k, i in enumerate(jt_order):
+    jt_end = jt_body_pos[jt_order[k + 1]] if k + 1 < len(jt_order) else jt_work_pos
+    jt_chunks[JT_HEADINGS[i]] = jt_text[jt_body_pos[i]:jt_end]
+jt_new_text = " ".join(jt_chunks[h] for h in JT_NEW_HEADINGS)
+for token in [
+    "7건", "1월 10일(월)", "ICL", "1월 11일(화)", "1월 15일(토)", "1월 25일(화)", "1월 31일(월)",
+    "2027년 12월", "12월 10일(금)", "12월 15일(수)", "12월 28일(화)", "12월 31일(금)", "반기별 납부",
+    "2028년 2월", "2월 29일(화)", "2028년 3월", "2028년 4월", "비어 있습니다",
+    "한국천문연구원", "2026년 6월 30일", "월력요항", "우주항공청", "1월 26~28일", "설날",
+    "1월 27일(목)", "임시공휴일", "국세기본법 제5조", "신정", "삼일절", "2028년 1월 15일",
+    "발표 전", "2027년 1월 15일", "1월 14일", "1월 17일", "추정일", "2월 1일", "3월 2일",
+    "3월 10일", "4월 9일", "2026년 12월 16일", "12월 28일", "일괄제공", "2026년 12월 29일",
+    "2026년 12월 22일", "법률 제22151호", "장기보유특별공제", "장기거주소득공제", "20억 원",
+    "10억 원", "2주택", "3주택", "600만 원", "1,500만 원", "5,300만 원", "7.3%", "2년마다",
+    "1억 2,000만 원", "식대", "25만 원", "60만 원", "9만 원", "15만 원", "2027년 소득분",
+    "국회 통과 전", "발표 단계", "2027년 12월 29일", "부가가치세 신고서", "세금계산서합계표",
+    "신용카드매출전표등수령명세서", "현금매출명세서", "홈택스", "세금신고", "정기신고", "미리보기",
+    "2월 10일", "2월 25일", "예상", "등재되지 않아 미확인입니다", "확인일 2026-12-30",
+]:
+    check(token in jt_new_text, f"2028-january-tax-calendar: 새 섹션에 '{token}' 없음")
+check(all(f"Q{i}." in jt_text for i in range(1, 10)) and jt_body.count('class="faq-item"') == 9,
+      "2028-january-tax-calendar: FAQ 9문항 확인 실패")
+for q in ["Q7. 2028년 1월 국세청 세무일정은 모두 몇 건인가요?",
+          "Q8. 2028년 설 연휴가 부가세나 지급명세서 기한을 밀어 주나요?",
+          "Q9. 2026년 12월 29일 발표된 소득세 개정안은 2028년 1월 연말정산에 적용되나요?"]:
+    check(q in jt_text, f"2028-january-tax-calendar: FAQ 문항 '{q}' 없음")
+jt_rel_block = jt_raw.split("2028년 1월 세금 달력과 함께 보는 글")[1].split("bridge-box")[0]
+check(jt_rel_block.count('class="rel-card"') == 6,
+      "2028-january-tax-calendar: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-tax-calendar", "/blog/2028-february-tax-calendar",
+             "/blog/2027-year-end-tax-simplified-service", "/blog/2027-feb-business-status-report",
+             "/blog/2027-july-vat-final-return", "/blog/2027-december-13th-salary-2028-paystub"]:
+    check(f'href="{link}"' in jt_rel_block, f"2028-january-tax-calendar: 관련 글 링크 {link} 없음")
+for gone in ["/blog/2027-january-paystub", "/blog/salary-calculator",
+             "/blog/loan-calculator", "/blog/2028-february-finance-calendar"]:
+    check(f'href="{gone}"' not in jt_rel_block, f"2028-january-tax-calendar: 정리한 관련 글 링크 {gone}가 남아 있음")
+jt_sources = html.unescape(jt_raw)
+for source in [
+    "taxYear=2027&taxMonth=12", "taxYear=2028&taxMonth=01", "taxYear=2028&taxMonth=02",
+    "taxYear=2028&taxMonth=03", "taxYear=2028&taxMonth=04",
+    "search_year=2028&bbs_uniq_id=calendardata", "newsId=148978926", "wmdtcXDE",
+    "mofe.go.kr/2026/taxlaw.do", "taxlaw.nts.go.kr/cm/USECMC001M.do", "nttSn=1356780",
+    "nttSn=1356941", "mi=2273&cntntsId=7694", "mi=40324&bbsId=50701",
+    "law.go.kr/법령/소득세법", "법령/국세기본법/제5조",
+]:
+    check(source in jt_sources, f"2028-january-tax-calendar: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in jt_sources, "2028-january-tax-calendar: 출처 확인일 2026-12-30 없음")
+jt_q7 = jt_text.find("Q7. 2028년 1월 국세청 세무일정은 모두 몇 건인가요?")
+jt_new_faq = jt_text[jt_q7:jt_rel_pos]
+jt_new_all = jt_new_text + " " + jt_new_faq
+for bad in ["확정", "무조건", "완벽", "보장", "—", "·"]:
+    check(bad not in jt_new_all, f"2028-january-tax-calendar: 새 섹션·새 FAQ에 금지 표현 '{bad}' 있음")
+check("발표 전" in jt_new_all and "미확인" in jt_new_all and "확인일 2026-12-30" in jt_new_all,
+      "2028-january-tax-calendar: 새 섹션·새 FAQ에 발표 전·미확인·확인일 표시 부족")
+jt_chars = len(re.sub(r"\s", "", jt_text.split("2028년 1월 세금 달력과 함께 보는 글", 1)[0]))
+check(jt_chars >= 11_000, f"2028-january-tax-calendar: 공백 제외 본문 {jt_chars:,}자로 11,000자 미만")
+JT_WEEKDAYS = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
+JT_DATES = {
+    "2027-12-10": "금요일", "2027-12-15": "수요일", "2027-12-28": "화요일", "2027-12-31": "금요일",
+    "2027-01-14": "목요일", "2027-01-15": "금요일", "2027-01-19": "화요일", "2027-01-20": "수요일",
+    "2027-02-01": "월요일", "2027-03-02": "화요일", "2027-03-10": "수요일", "2027-04-09": "금요일",
+    "2028-01-01": "토요일", "2028-01-10": "월요일", "2028-01-11": "화요일", "2028-01-14": "금요일",
+    "2028-01-15": "토요일", "2028-01-17": "월요일", "2028-01-25": "화요일", "2028-01-26": "수요일",
+    "2028-01-27": "목요일", "2028-01-28": "금요일", "2028-01-29": "토요일", "2028-01-30": "일요일",
+    "2028-01-31": "월요일", "2028-02-01": "화요일", "2028-02-10": "목요일", "2028-02-25": "금요일",
+    "2028-02-29": "화요일", "2028-03-01": "수요일", "2028-03-02": "목요일", "2028-03-10": "금요일",
+    "2028-04-09": "일요일", "2028-04-10": "월요일",
+}
+check(all(JT_WEEKDAYS[date.fromisoformat(d).weekday()] == w for d, w in JT_DATES.items()),
+      "2028-january-tax-calendar: 날짜와 요일 검산 불일치")
+check((date(2027, 1, 1) - date(2028, 1, 1)).days == -365
+      and (date(2028, 1, 31) - date(2028, 1, 1)).days == 30
+      and (date(2028, 1, 31) - date(2028, 1, 25)).days == 6
+      and (date(2028, 1, 17) - date(2028, 1, 15)).days == 2
+      and (date(2028, 1, 28) - date(2028, 1, 26)).days == 2
+      and (date(2028, 2, 1) - date(2028, 1, 31)).days == 1
+      and date(2028, 2, 29).month == 2,
+      "2028-january-tax-calendar: 날짜 간격·윤년 검산 불일치")
+if not errors:
+    print(f"- 2028년 1월 세금 달력(2026-12-30 보강): 새 섹션 5개(세무일정 7건과 요일, 설 연휴 1월 26~28일, 2027년 귀속 간소화, 2028년 시행분과 12월 29일 발표안, 서류와 홈택스 절차), FAQ 9문항, 관련 글 6개, 본문 {jt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
