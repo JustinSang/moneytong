@@ -141,6 +141,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-fuel-tax-cut-end',
     label: '유류세 인하 2027년 1월 31일 종료',
   },
+  {
+    item: '2027년 국민취업지원제도 구직촉진수당 65만 원과 청년첫취업지원제도',
+    now: '2027년 1월부터 월 60만 원에서 65만 원, 청년첫취업지원제도 신설',
+    change: '최대 6개월 390만 원, Ⅰ유형 중위소득 60%와 재산 4억 원, 세부 기준은 발표 전',
+    href: '/blog/2027-national-employment-support',
+    label: '2027년 국민취업지원제도 구직촉진수당 65만 원',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
