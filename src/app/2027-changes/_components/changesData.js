@@ -129,6 +129,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-seollal-local-subsidy',
     label: '2027년 설 지자체 민생지원금',
   },
+  {
+    item: '수송용 유류세 인하 2027년 1월 31일 종료',
+    now: '휘발유 15%(ℓ당 122원), 경유와 부탄 25%(145원, 51원) 인하가 2027년 1월 31일까지 적용',
+    change: '2026년 11월 11일 두 달 연장. 2027년 2월 이후 세율은 발표 전이고, 끝나면 ℓ당 휘발유 122원, 경유 145원, 부탄 51원 인상',
+    href: '/blog/2027-fuel-tax-cut-end',
+    label: '유류세 인하 2027년 1월 31일 종료',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
