@@ -437,6 +437,16 @@ EXPECT = {
         "354만 5,000원 − 304만 5,000원", "497만 5,000원 − 376만 원",
         "150만 원 + 45만 원 + 19만 5,000원 + 140만 원",
     ],
+    "2027-unemployment-vs-national-employment": [
+        "68,480원 × 103%", "70,534원", "68,480원 × 120일", "8,217,600원", "68,480원 × 150일",
+        "10,272,000원", "68,480원 × 180일", "12,326,400원", "68,480원 × 270일", "18,489,600원",
+        "70,534원 × 270일", "19,044,180원", "68,100원 × 270일", "18,387,000원", "68,480원 × 30일",
+        "2,054,400원", "65만 원 × 6개월", "390만 원", "60만 원 × 6개월", "360만 원",
+        "390만 원 − 360만 원", "30만 원", "40만 원 × 6개월", "240만 원", "390만 원 + 240만 원",
+        "630만 원", "25만 원 + 10만 원 + 150만 원", "185만 원", "390만 원 + 150만 원", "540만 원",
+        "8,217,600원 ÷ 390만 원", "2.11배", "68,480원 ÷ 21,667원", "3.16배", "390만 원 ÷ 68,480원",
+        "57일", "12만 명 + 4만 명", "16만 명", "4,317,600원", "확인일 2026-12-31",
+    ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
         "96,000원", "120,000원", "20,000원", "5,000원", "25,000원", "30,000원", "27,000원", "3,000원",
@@ -1099,7 +1109,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening", "2027-national-employment-support", "2027-fuel-tax-cut-end", "2027-january-gas-heating-bill", "2027-benefit-auto-payment", "2027-ev-subsidy-tax")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening", "2027-national-employment-support", "2027-fuel-tax-cut-end", "2027-january-gas-heating-bill", "2027-benefit-auto-payment", "2027-ev-subsidy-tax", "2027-unemployment-vs-national-employment")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -10196,6 +10206,137 @@ if not errors:
     print(f"- 2027년 1월 21일 복지급여 신청 절차 폐지와 자동 지급(2026-12-31 발행): 섹션 14개, 표 {ba_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ba_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
 if not errors:
     print(f"- 2027년 국민취업지원제도 구직촉진수당 월 65만 원·청년첫취업지원제도 신설(2026-12-31 발행): 섹션 16개, 표 {ne_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ne_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
+
+uv_raw = pages.get("2027-unemployment-vs-national-employment", "")
+uv_art = re.search(r"<article[^>]*>(.*?)</article>", uv_raw, re.S)
+uv_body = uv_art.group(1) if uv_art else ""
+uv_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", uv_body)))
+uv_title_m = re.search(r"<title>(.*?)</title>", uv_raw, re.S)
+uv_title = html.unescape(uv_title_m.group(1)) if uv_title_m else ""
+check("2027년 실업급여와 국민취업지원제도 비교, 하루 68,480원과 월 65만 원" in uv_text,
+      "2027-unemployment-vs-national-employment: 제목 확인 실패")
+check(uv_title.endswith(" | 머니통") and len(uv_title) <= 60,
+      f"2027-unemployment-vs-national-employment: 메타 제목 60자 이내 또는 ' | 머니통' 접미 확인 실패({len(uv_title)}자)")
+check("최종 업데이트: 2026-12-31" in uv_text,
+      "2027-unemployment-vs-national-employment: 수정일 2026-12-31 없음")
+uv_desc_m = re.search(r'<meta name="description" content="(.*?)"', uv_raw, re.S)
+uv_desc = html.unescape(uv_desc_m.group(1)) if uv_desc_m else ""
+check(len(uv_desc) <= 160
+      and all(t in uv_desc for t in ["68,480원", "70,534원", "65만 원", "15~25만 원", "6개월"]),
+      "2027-unemployment-vs-national-employment: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+UV_HEADINGS = [
+    "2027년 구직급여는 하한 68,480원, 국민취업지원제도 Ⅰ유형은 월 65만 원이다",
+    "구직급여는 고용보험 급여이고 국민취업지원제도는 예산으로 운영하는 취업 지원이다",
+    "구직급여는 이직 전 18개월 중 180일 이상 가입하고 비자발적으로 나온 사람이 받는다",
+    "국민취업지원제도 Ⅰ유형은 중위소득 60% 이하, 재산 4억 원 이하에서 신청한다",
+    "2027년 기준 중위소득은 6.70% 올라 Ⅰ유형과 Ⅱ유형의 소득 경계도 함께 움직인다",
+    "Ⅱ유형은 참여수당 15~25만 원과 취업성공수당으로 구성되고 중장년의 주된 통로다",
+    "청년첫취업지원제도는 2027년 새로 생기고 구직촉진수당 65만 원을 12만 명에게 지급한다",
+    "둘 다 받는 것은 안 되고 구직급여 뒤에는 Ⅰ유형만 6개월을 기다린다",
+    "받는 기간을 맞춰 보면 구직급여 120일이 821만 원, Ⅰ유형 6개월이 390만 원이다",
+    "구직급여를 받지 못하는 사람은 국민취업지원제도와 청년첫취업지원제도로 간다",
+    "중장년은 Ⅰ유형 요건을 넘으면 Ⅱ유형, 50세 이상은 구직급여 일수도 길다",
+    "신청 창구는 고용24와 고용복지플러스센터로 같고 준비 순서가 다르다",
+    "2027년 1월 1일부터 바뀌는 숫자를 한 표에 모으면 여덟 가지다",
+    "사례로 보면 같은 하한도 120일과 270일, 390만 원과 185만 원으로 갈린다",
+    "확인된 사실과 발표 전 항목을 나눠 두면 1월에 다시 볼 것이 보인다",
+]
+uv_pos = [uv_text.find(h) for h in UV_HEADINGS]
+check(all(p >= 0 for p in uv_pos) and uv_pos == sorted(uv_pos) and len(set(uv_pos)) == len(UV_HEADINGS),
+      "2027-unemployment-vs-national-employment: 섹션 15개 제목 또는 순서 확인 실패")
+uv_body_pos = []
+for h in UV_HEADINGS:
+    p1 = uv_text.find(h)
+    p2 = uv_text.find(h, p1 + 1)
+    uv_body_pos.append(p2 if p2 > 0 else p1)
+uv_faq_pos = uv_text.find("실업급여와 국민취업지원제도, 많이 묻는 9가지")
+uv_rel_pos = uv_text.find("두 제도를 고른 뒤에 함께 보면 좋은 글")
+uv_work_pos = uv_text.find("2027년 구직급여와 국민취업지원제도 수당을 같은 기준으로 계산한 표")
+check(uv_work_pos > uv_body_pos[-1] and uv_faq_pos > uv_work_pos and uv_rel_pos > uv_faq_pos,
+      "2027-unemployment-vs-national-employment: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "68,480원", "70,534원", "66,048원", "68,100원", "8,217,600원", "10,272,000원", "12,326,400원",
+    "18,489,600원", "19,044,180원", "18,387,000원", "2,054,400원", "390만 원", "360만 원", "30만 원",
+    "240만 원", "630만 원", "185만 원", "540만 원", "4,317,600원", "2.11배", "3.16배", "57일",
+    "16만 명", "12만 명", "4만 명", "13.7만 명", "6,978억 원", "3,793억 원", "10,700원", "2.0%",
+    "80만 원", "6.70%", "2,736,042원", "4,480,645원", "5,718,091원", "6,929,885원", "8,063,019원",
+    "9,129,201원", "1,641,625원", "4,157,931원", "3,283,250원", "8,315,862원", "1,538,543원",
+    "3,896,843원", "65만 원", "105만 원", "15~25만 원", "25만 원", "150만 원", "10만 원", "15만 원",
+    "50만 원", "100만 원", "6개월", "270일", "120일", "180일", "12개월", "18개월", "65세", "69세",
+    "35세", "34세", "15세", "4억 원", "5억 원", "100일", "800시간", "6,163,200원", "10,067,600원",
+    "204,400원", "2026년 12월 29일", "2026년 12월 17일", "2026년 9월 4일", "2026년 12월 15일",
+    "2027년 1월 1일", "2026년 12월 31일", "제2026-157호", "발표 전", "확인 필요", "미확인",
+    "확인일 2026-12-31", "가정",
+]:
+    check(token in uv_text, f"2027-unemployment-vs-national-employment: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in uv_text for i in range(1, 10)) and uv_body.count('class="faq-item"') == 9,
+      "2027-unemployment-vs-national-employment: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 실업급여와 국민취업지원제도 중 뭐가 유리한가요?",
+    "Q2. 둘 다 받을 수 있나요?",
+    "Q3. 실업급여를 받고 나서 국민취업지원제도에 신청되나요?",
+    "Q4. 중장년은 어디에 해당하나요?",
+    "Q5. 2027년 구직급여 상한은 얼마인가요?",
+    "Q6. 국민취업지원제도 Ⅰ유형은 한 달에 얼마를 받나요?",
+    "Q7. 청년첫취업지원제도는 국민취업지원제도와 뭐가 다른가요?",
+    "Q8. 실업급여를 받는 중에 Ⅱ유형에 참여할 수 있나요?",
+    "Q9. 2027년 1월에는 무엇부터 확인해야 하나요?",
+]:
+    check(q in uv_text, f"2027-unemployment-vs-national-employment: FAQ 문항 '{q}' 없음")
+uv_rel_block = uv_raw.split("두 제도를 고른 뒤에 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(uv_rel_block.count('class="rel-card"') == 6,
+      "2027-unemployment-vs-national-employment: 관련 글 카드가 6개가 아님")
+for link in ["/blog/unemployment-benefits",
+             "/blog/2027-national-employment-support",
+             "/blog/2027-employment-insurance-80man",
+             "/blog/2027-january-changes",
+             "/blog/2027-minimum-wage",
+             "/blog/2027-median-income-livelihood"]:
+    check(f'href="{link}"' in uv_rel_block,
+          f"2027-unemployment-vs-national-employment: 관련 글 링크 {link} 없음")
+check("/images/2027-unemployment-vs-national-employment-hero.webp" in uv_raw
+      and "/images/og-2027-unemployment-vs-national-employment.png" in uv_raw,
+      "2027-unemployment-vs-national-employment: 히어로·OG 이미지 경로 없음")
+for anchor_link in ['href="/blog/unemployment-benefits">2027 구직급여(실업급여)</a>',
+                    'href="/blog/2027-national-employment-support">2027년 국민취업지원제도</a>',
+                    'href="/blog/2027-median-income-livelihood">2027년 기준 중위소득</a>']:
+    check(anchor_link in uv_body, f"2027-unemployment-vs-national-employment: 본문 내부링크 {anchor_link} 없음")
+uv_sources = html.unescape(uv_raw)
+for source in ["news_seq=20433", "file_seq=20261201846", "news_seq=20490", "news_seq=19885",
+               "news_seq=20348", "bbs_seq=20261200685", "selectEmssRqutIntro.do",
+               "selectBbttInfo.do", "list_no=1491453", "CappBizCD=14920000090",
+               "CappBizCD=14920000089", "file_seq=20260201644"]:
+    check(source in uv_sources, f"2027-unemployment-vs-national-employment: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-31" in uv_sources,
+      "2027-unemployment-vs-national-employment: 출처 확인일 2026-12-31 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in uv_text, f"2027-unemployment-vs-national-employment: 금지 표현 '{bad}' 있음")
+check("발표 전" in uv_text and "미확인" in uv_text and "확인 필요" in uv_text,
+      "2027-unemployment-vs-national-employment: 발표 전·미확인·확인 필요 표시 부족")
+uv_chars = len(re.sub(r"\s", "", uv_text.split("두 제도를 고른 뒤에 함께 보면 좋은 글", 1)[0]))
+check(uv_chars >= 13_000,
+      f"2027-unemployment-vs-national-employment: 공백 제외 본문 {uv_chars:,}자로 13,000자 미만")
+check(uv_body.count('class="faq-item"') == 9 and uv_body.count("<h2") >= 10,
+      "2027-unemployment-vs-national-employment: 섹션·FAQ 구조 확인 실패")
+check(uv_body.count("<table") >= 14,
+      f"2027-unemployment-vs-national-employment: 표가 14개 미만({uv_body.count('<table')})")
+check((10_700 * 8 * 80 // 100, round(68_480 * 1.03), 68_480 * 120, 68_480 * 150, 68_480 * 180,
+       68_480 * 270, 70_534 * 270, 68_100 * 270, 68_480 * 30) ==
+      (68_480, 70_534, 8_217_600, 10_272_000, 12_326_400, 18_489_600, 19_044_180, 18_387_000, 2_054_400),
+      "2027-unemployment-vs-national-employment: 구직급여 하한·상한·일수 검산 불일치")
+check((8_217_600 - 3_900_000, round(8_217_600 / 3_900_000, 2), round(68_480 / 21_667, 2),
+       round(3_900_000 / 68_480), 68_480 * 180 // 2, 8_217_600 + 1_850_000, 10_272_000 - 10_067_600) ==
+      (4_317_600, 2.11, 3.16, 57, 6_163_200, 10_067_600, 204_400),
+      "2027-unemployment-vs-national-employment: 제도 비교 비율·합계 검산 불일치")
+check((round(2_736_042 * 0.6), round(6_929_885 * 0.6), round(2_736_042 * 1.2), round(6_929_885 * 1.2)) ==
+      (1_641_625, 4_157_931, 3_283_250, 8_315_862),
+      "2027-unemployment-vs-national-employment: 중위소득 60%·120% 검산 불일치")
+check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2026, 12, 29).weekday(),
+       date(2026, 9, 4).weekday(), date(2026, 12, 15).weekday(), date(2027, 10, 1).weekday()) == (3, 4, 1, 4, 1, 4),
+      "2027-unemployment-vs-national-employment: 주요 날짜 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 실업급여와 국민취업지원제도 비교(2026-12-31 발행): 섹션 15개, 표 {uv_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {uv_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:

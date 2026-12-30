@@ -171,6 +171,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-ev-subsidy-tax',
     label: '2027년 전기차 보조금과 개소세·취득세 감면',
   },
+  {
+    item: '2027년 실업급여(구직급여)와 국민취업지원제도 비교',
+    now: '2026년 구직급여 하한 66,048원, 상한 68,100원, 국민취업지원제도 Ⅰ유형 구직촉진수당 월 60만 원',
+    change: '2027년 1월 1일 이후 이직자는 하한 68,480원이고 상한은 하한의 103%로 연동(계산값 70,534원). 구직촉진수당은 월 65만 원으로 오르고 청년첫취업지원제도가 신설',
+    href: '/blog/2027-unemployment-vs-national-employment',
+    label: '2027년 실업급여와 국민취업지원제도 비교',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
