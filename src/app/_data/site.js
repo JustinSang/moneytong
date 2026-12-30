@@ -27,6 +27,7 @@ export const CATEGORIES = [
       { slug: "2027-medical-expense-credit", series: "2027-money-guide", tags: ["tax", "health-insurance"], title: "2027년 연말정산 의료비 세액공제: 3% 초과분 15%, 한도와 제외 항목", desc: "2026년 귀속 연말정산 의료비 세액공제를 소득세법과 국세청 안내로 정리했습니다. 총급여 3% 초과분 15%, 일반 부양가족 연 700만 원 한도, 6세 이하·65세 이상·장애인·난임·미숙아 기준, 제외 항목과 2027년 1월 15일 간소화 일정까지." },
       { slug: "military-savings-credit-score-boost-2027", series: "2027-money-guide", tags: ["welfare", "deposit"], title: "장병내일준비적금 납입하면 신용점수도 오를까? 아직은 신청과 발표를 구분해야 합니다", desc: "금융위원회가 2026년 12월 30일 장병내일준비적금 성실 납입정보를 신용평가에 반영하는 방안을 발표했습니다. 지금은 마이데이터 신용점수 올리기로 직접 신청하고, 자동 반영은 2027년 1월 실무협의체 뒤 추진됩니다. 가점 점수와 시행일은 발표 전입니다." },
       { slug: "2027-income-tax-bracket-meal-allowance-proposal", series: "2027-money-guide", tags: ["tax", "salary"], title: "과세표준 구간 인상과 식대 비과세 25만 원, 2027년 소득에 적용될까? 12월 29일 발표안입니다", desc: "재정경제부가 2026년 12월 29일 발표한 과세표준 6%·15% 구간 상한 인상(1,500만 원·5,300만 원)과 식대 비과세 월 25만 원 확대를 국회 통과 전 발표안 기준으로 정리했습니다. 정부 예시 9만 원·15만 원의 가정, 이미 공포된 2027년 세법과의 차이, 발표 전 항목을 구분했습니다." },
+      { slug: "2027-pension-savings-irp-isa-comparison", series: "2027-money-guide", tags: ["pension", "tax", "investment"], title: "연금저축·IRP·ISA·생산적금융 ISA, 2027년 어디에 넣을까: 네 계좌 한 표 비교", desc: "연금저축·IRP 세액공제는 연 600만 원, 합산 900만 원에 15%·12%입니다. ISA 비과세는 200만·400만 원, 생산적금융 ISA는 2억 원 비과세입니다. 연봉 5,000만·7,000만 원 계산과 중도해지, 계좌 선택을 비교했습니다. 청년 IRP와 출시일은 발표 전입니다." },
     ],
   },
   {
