@@ -122,6 +122,13 @@ export const CONFIRMED_ROWS = [
     href: '/blog/2027-child-benefit-first-1000man',
     label: '2027년 아이맞이지원금과 아동기본수당',
   },
+  {
+    item: '2027년 설 지자체 민생지원금',
+    now: '정읍 30만 원 등 6개 지역 공고, 신청은 1월 11일부터 4월 2일까지',
+    change: '지자체 자체 예산 사업, 전국민 지급 아님, 지역별 기준일과 사용 기한이 다름',
+    href: '/blog/2027-seollal-local-subsidy',
+    label: '2027년 설 지자체 민생지원금',
+  },
 ];
 
 // 주제별 대표 글. 제목·요약·날짜는 site.js(ALL_POSTS)와 series.js(POST_DATES)에서 그대로 가져온다.
