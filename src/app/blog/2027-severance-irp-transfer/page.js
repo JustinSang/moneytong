@@ -124,7 +124,7 @@ const model = {
         LAW_KRW_9_URL +
         '" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법 제9조</a>, <a href="' +
         LAW_KRW_3_2_URL +
-        '" target="_blank" rel="noopener noreferrer">시행령 제3조의2</a>. 퇴직금 산정액 자체는 <a href="/blog/severance-pay-calculator">퇴직금 계산기</a>에서 함께 확인할 수 있습니다.',
+        '" target="_blank" rel="noopener noreferrer">시행령 제3조의2</a>. 퇴직금 산정액 자체는 <a href="/blog/severance-pay-calculator">퇴직금 계산기</a>에서, 퇴직소득세 계산 구조는 <a href="/blog/2027-retirement-income-tax">2027년 퇴직소득세 계산 총정리</a>에서 함께 확인할 수 있습니다.',
     },
     {
       h2: 'IRP 계좌가 없어도 퇴직금은 받습니다. 회사가 일반계좌로 줄 수 있는 경우와 아닌 경우',

@@ -42,6 +42,7 @@ export const CALCULATORS = [
     guide: '2027-severance-irp-transfer',
     posts: [
       '2027-severance-irp-transfer',
+      '2027-retirement-income-tax',
       '2027-midyear-leaver-year-end-tax',
       '2027-minimum-wage',
       'national-pension',
