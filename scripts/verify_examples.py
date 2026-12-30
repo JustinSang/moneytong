@@ -4399,8 +4399,111 @@ check(138_000 / 2 == 69_000 and 174_800 / 2 == 87_400
       and int(1_900_000 * 0.05) == 95_000 and int(95_000 * 0.8) == 76_000 and 95_000 - 76_000 == 19_000
       and 40_000 - 19_000 == 21_000,
       "2027-january-paystub: 두루누리 60% 계산 불일치")
-
-
+# ---------- 2026-12-30 보강: 2027년 12월 13월의 월급과 2028년 1월 월급명세서 (2027년 귀속 일정·간소화·변경 3가지·근로소득세·근로장려금, FAQ 9) ----------
+ds_raw = pages.get("2027-december-13th-salary-2028-paystub", "")
+ds_art = re.search(r"<article[^>]*>(.*?)</article>", ds_raw, re.S)
+ds_body = ds_art.group(1) if ds_art else ""
+ds_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ds_body)))
+ds_desc_m = re.search(r'<meta name="description" content="(.*?)"', ds_raw, re.S)
+ds_desc = html.unescape(ds_desc_m.group(1)) if ds_desc_m else ""
+check("최종 업데이트: 2026-12-30" in ds_text, "2027-december-13th-salary-2028-paystub: 수정일 2026-12-30 없음")
+DS_NEW_HEADINGS = [
+    "11. 2027년 귀속 연말정산 일정: 3월 10일 제출과 4월 9일 환급은 2026년 귀속 기준",
+    "12. 2028년 1월 15일은 토요일: 2027년 귀속 간소화 서비스 개통일은 발표 전",
+    "13. 2027년 귀속 연말정산 변경 3가지: 월세 1,400만 원, 부양가족 300만 원, 청년 IRP 15%",
+    "14. 2028년 1월 급여의 근로소득세: 간이세액표 원천징수와 2028년 2월 10일 납부",
+    "15. 2027년 귀속 근로장려금과 자녀장려금: 13월의 월급과 별개, 2028년 정기 신청",
+]
+DS_HEADINGS = [
+    "1. 5초 체크: 2026년 12월 24일 기준 이미 정해진 것과 아닌 것",
+    "2. 13월의 월급: 2027년 12월 급여가 아니라 2028년 연말정산 결과입니다",
+    "3. 2028년 최저임금: 2027년 8월 5일까지 결정, 아직 미결정입니다",
+    "4. 2028년 건강보험료율: 2027년 8~9월 결정 예상, 아직 미정입니다",
+    "5. 2028년 국민연금 10.5%: 법정 일정으로 이미 정해져 있습니다",
+    "6. 2028년 1월 월급명세서: 확정과 미정을 나눠 보면",
+    "7. 가정 계산: 국민연금 10.0%에서 10.5%로, 월 300~600만 원",
+    "8. 2027년 12월에 해 둘 일: 13월의 월급과 2028년 1월 급여 준비",
+    "9. 2028년 1월 급여명세서 3단계 체크리스트",
+    "10. 확인된 것과 확인할 것: 2026년 12월 24일 기준",
+] + DS_NEW_HEADINGS
+ds_pos = [ds_text.find(h) for h in DS_HEADINGS]
+check(all(p >= 0 for p in ds_pos) and ds_pos == sorted(ds_pos) and len(set(ds_pos)) == len(DS_HEADINGS),
+      "2027-december-13th-salary-2028-paystub: 기존 10개·새 5개 섹션 제목 또는 순서 확인 실패")
+ds_body_pos = []
+for h in DS_HEADINGS:
+    p1 = ds_text.find(h)
+    p2 = ds_text.find(h, p1 + 1)
+    ds_body_pos.append(p2 if p2 > 0 else p1)
+ds_faq_pos = ds_text.find("2027년 12월 13월의 월급, 2028년 1월 급여, 많이 묻는 9가지")
+ds_rel_pos = ds_text.find("13월의 월급, 2028년 1월 급여와 함께 보는 글")
+ds_work_pos = ds_text.find("가정: 국민연금 10.0%에서 10.5%로, 근로자 5.0%에서 5.25%로")
+check(ds_faq_pos > ds_work_pos > ds_body_pos[-1] and ds_rel_pos > ds_faq_pos,
+      "2027-december-13th-salary-2028-paystub: FAQ 제목·관련 글 제목 위치 확인 실패")
+ds_order = sorted(range(len(DS_HEADINGS)), key=lambda i: ds_body_pos[i])
+ds_chunks = {}
+for k, i in enumerate(ds_order):
+    ds_end = ds_body_pos[ds_order[k + 1]] if k + 1 < len(ds_order) else ds_work_pos
+    ds_chunks[DS_HEADINGS[i]] = ds_text[ds_body_pos[i]:ds_end]
+for token in ["10,700원", "2,236,300원", "7.19%", "0.9994%", "10.5%", "5.25%",
+              "15.75만 원", "21만 원", "26.25만 원", "31.5만 원", "7,500원", "1만 원", "1.25만 원", "1.5만 원",
+              "3월 10일", "4월 9일", "2028년 1월 15일", "2028년 1월 14일", "1월 17일",
+              "2028년 2월 10일", "1,400만 원", "238만 원", "210만 원", "300만 원", "750만 원",
+              "청년 IRP", "15%", "2,600만 원", "3,700만 원", "5,200만 원", "180만 원", "310만 원", "360만 원",
+              "발표 전", "확인 전", "확인일 2026-12-30"]:
+    check(token in ds_text, f"2027-december-13th-salary-2028-paystub: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in ds_text for i in range(1, 10)) and ds_body.count('class="faq-item"') == 9,
+      "2027-december-13th-salary-2028-paystub: FAQ 9문항 확인 실패")
+for q in ["Q7. 2027년 귀속 연말정산은 언제까지 하나요?",
+          "Q8. 2027년 귀속 간소화 서비스는 언제 열리나요?",
+          "Q9. 2028년 1월 급여의 소득세와 4대보험료는 언제 내나요?"]:
+    check(q in ds_text, f"2027-december-13th-salary-2028-paystub: FAQ 문항 '{q}' 없음")
+ds_rel_block = ds_raw.split("13월의 월급, 2028년 1월 급여와 함께 보는 글")[1].split("이 글과 함께 보면")[0]
+check(ds_rel_block.count('class="rel-card"') == 6,
+      "2027-december-13th-salary-2028-paystub: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-minimum-wage", "/blog/2027-health-insurance-rate",
+             "/blog/2027-january-paystub", "/blog/2026-year-end-tax-refund-timing",
+             "/blog/salary-calculator", "/blog/2027-year-end-tax-simplified-service"]:
+    check(f'href="{link}"' in ds_rel_block, f"2027-december-13th-salary-2028-paystub: 관련 글 링크 {link} 없음")
+check('href="/checklists/2027-h2"' not in ds_rel_block,
+      "2027-december-13th-salary-2028-paystub: 관련 글 6개 정리 후 체크리스트 링크가 남아 있음")
+ds_sources = html.unescape(ds_raw)
+for source in ["nttSn=1356780", "taxYear=2028&taxMonth=01", "taxYear=2028&taxMonth=03",
+               "taxYear=2027&taxMonth=01", "mi=6583&cntntsId=7862", "cntntsId=7701",
+               "lsJoLnkSeq=1017635023", "lsJoLnkSeq=1000821267", "lsJoLnkSeq=1000027473",
+               "법령/소득세법/제137조", "lsiSeq=292829", "lsiSeq=292831",
+               "ATCH_000000000033279", "cntntsId=7781", "nttSn=1354576", "nttSn=1354752",
+               "cntntsId=7782", "cntntsId=7783", "mi=40613", "확인일 2026-12-30"]:
+    check(source in ds_sources, f"2027-december-13th-salary-2028-paystub: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정'·'무조건' 표현이 있으므로 금지어 검사는 새 섹션 5개와 새 FAQ Q7~Q9에만 적용한다.
+ds_new_chunks = [ds_chunks[h] for h in DS_NEW_HEADINGS]
+ds_q7 = ds_text.find("Q7. 2027년 귀속 연말정산은 언제까지 하나요?")
+check(len(ds_new_chunks) == 5 and ds_q7 > 0 and ds_rel_pos > ds_q7,
+      "2027-december-13th-salary-2028-paystub: 새 섹션 5개와 FAQ Q7~Q9 구간 확인 실패")
+ds_new_text = " ".join(ds_new_chunks) + " " + ds_text[ds_q7:ds_rel_pos]
+check(all(word not in ds_new_text for word in ("확정", "무조건", "완벽", "보장", "—", "·")),
+      "2027-december-13th-salary-2028-paystub: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장' 등) 있음")
+check("발표 전" in ds_new_text and ("확인 전" in ds_new_text or "미확인" in ds_new_text),
+      "2027-december-13th-salary-2028-paystub: 발표 전·확인 전 구분 없음")
+check(len(ds_desc) <= 160 and "13월의 월급" in ds_desc and "2028년 1월" in ds_desc
+      and "2026년 12월 30일" in ds_desc,
+      f"2027-december-13th-salary-2028-paystub: 설명 메타 확인 실패({len(ds_desc)}자)")
+ds_article_text = ds_text.split("13월의 월급, 2028년 1월 급여와 함께 보는 글", 1)[0]
+ds_chars = len(re.sub(r"\s", "", ds_article_text))
+check(ds_chars >= 11_000,
+      f"2027-december-13th-salary-2028-paystub: 공백 제외 본문 글자수 부족({ds_chars}자, 11,000자 이상 필요)")
+check(14_000_000 * 17 // 100 == 2_380_000 and 14_000_000 * 15 // 100 == 2_100_000,
+      "2027-december-13th-salary-2028-paystub: 월세 1,400만 원 세액공제 계산 불일치")
+check(49_340 - 29_160 == 20_180 and int(20_180 * 8 / 10 // 10 * 10) == 16_140
+      and int(20_180 * 12 / 10 // 10 * 10) == 24_210,
+      "2027-december-13th-salary-2028-paystub: 간이세액표 80%·100%·120% 계산 불일치")
+check(180 - 165 == 15 and 310 - 285 == 25 and 360 - 330 == 30,
+      "2027-december-13th-salary-2028-paystub: 근로장려금 2027년 귀속 증액 계산 불일치")
+check(date(2028, 1, 15).weekday() == 5 and date(2028, 1, 14).weekday() == 4
+      and date(2028, 1, 17).weekday() == 0 and date(2028, 3, 10).weekday() == 4
+      and date(2028, 4, 9).weekday() == 6 and date(2028, 2, 10).weekday() == 3,
+      "2027-december-13th-salary-2028-paystub: 2028년 요일 계산 불일치")
+if not errors:
+    print(f"- 2027년 12월 13월의 월급·2028년 1월 월급명세서(2026-12-30 보강): 새 섹션 5개(2027년 귀속 일정, 간소화 서비스, 변경 3가지, 근로소득세, 근로장려금·자녀장려금), FAQ 9문항, 관련 글 6개, 본문 {ds_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
