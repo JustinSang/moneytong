@@ -498,6 +498,26 @@ function GuideLayout({ m, readMin }) {
 function ComparisonLayout({ m, readMin }) {
   const sections = m.sections || [];
   const midIdx = midAdAfterIndex(sections);
+  // 비교형 글은 기본적으로 목차 없이 두고, model에 toc: true를 준 글만 목차를 붙인다.
+  const body = (
+    <>
+      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
+
+      {m.preface && <Blocks blocks={m.preface} />}
+
+      {m.podcast && <PodcastPlayer {...m.podcast} />}
+
+      {sections.map((sec, i) => (
+        <Fragment key={i}>
+          <section id={`section-${i}`}>
+            <h2>{sec.h2}</h2>
+            <SectionContent sec={sec} />
+          </section>
+          {i === midIdx && <AdSlot position="mid" />}
+        </Fragment>
+      ))}
+    </>
+  );
 
   return (
     <>
@@ -516,21 +536,14 @@ function ComparisonLayout({ m, readMin }) {
         <img className="hero-illust" src={m.heroImage} alt={m.heroImageAlt || m.title} width="1376" height="768" fetchPriority="high" decoding="async" />
       )}
 
-      {m.intro && m.intro.split('\n\n').map((p, i) => <p key={i}><LinkedText text={p} /></p>)}
-
-      {m.preface && <Blocks blocks={m.preface} />}
-
-      {m.podcast && <PodcastPlayer {...m.podcast} />}
-
-      {sections.map((sec, i) => (
-        <Fragment key={i}>
-          <section id={`section-${i}`}>
-            <h2>{sec.h2}</h2>
-            <SectionContent sec={sec} />
-          </section>
-          {i === midIdx && <AdSlot position="mid" />}
-        </Fragment>
-      ))}
+      {m.toc && sections.length >= 3 ? (
+        <div className="guide-layout">
+          <Toc items={sections.map((sec) => sec.h2)} />
+          <div className="guide-main">{body}</div>
+        </div>
+      ) : (
+        body
+      )}
     </>
   );
 }
