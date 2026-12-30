@@ -28,6 +28,13 @@ import { PostContinue, SubscribeCta } from './PostEnd';
 import Breadcrumb, { breadcrumbSchema as buildBreadcrumbSchema } from './Breadcrumb';
 import { CalculatorGuideCard, PostCalculatorActions, PostCalculatorLinks } from './CalcLinks';
 import { getPrimaryTopic } from '../_data/topics';
+import {
+  ARTICLE_AUTHOR,
+  ARTICLE_REVIEWER,
+  authorPath,
+  getReviewDate,
+  personRef,
+} from '../_data/authors';
 import { Fragment } from 'react';
 
 // 고정된 글 데이터의 안전한 링크만 변환한다. 다른 HTML은 실행하지 않는다.
@@ -327,15 +334,20 @@ function midAdAfterIndex(sections) {
   return -1;
 }
 
-// 글 상단 메타 행 — 날짜·읽기 시간·최종 업데이트와 공통 편집 byline.
+// 글 상단 메타 행 — 날짜·읽기 시간·최종 업데이트와 작성·검수 byline.
+// 작성·검수 명의와 검수일(글의 lastModified)을 표시하고, 이름은 /authors 프로필로 연결한다.
 function PostMetaRow({ m, readMin }) {
+  const reviewDate = getReviewDate(m);
   return (
     <div className="post-meta-row">
       {m.postMeta && <span className="post-meta"><MetaText text={m.postMeta} /></span>}
       <span className="reading-time">읽기 {readMin}분</span>
       {m.lastModified && <span className="last-updated">최종 업데이트: {m.lastModified}</span>}
       <span className="editorial-byline">
-        머니통 편집팀 작성·검수 <a href="/editorial-policy">편집 원칙</a> · <a href="/how-we-make-money">수익 구조</a>
+        작성 <a href={authorPath(ARTICLE_AUTHOR)}>{ARTICLE_AUTHOR.name}</a> · 검수{' '}
+        <a href={authorPath(ARTICLE_REVIEWER)}>{ARTICLE_REVIEWER.name}</a>
+        {reviewDate ? ` · 검수일 ${reviewDate}` : ''} ·{' '}
+        <a href="/editorial-policy">편집 원칙</a> · <a href="/how-we-make-money">수익 구조</a>
       </span>
       <ReadingTools />
     </div>
@@ -520,19 +532,15 @@ export default function GroundedArticle({ model }) {
   const publishedDate = m.postMeta ? m.postMeta.split(' · ')[0] + "T00:00:00.000Z" : "2026-08-01T00:00:00.000Z";
   const modifiedDate = m.lastModified ? m.lastModified + "T00:00:00.000Z" : publishedDate;
 
-  // Schema.org Article — dateModified 추가, publisher에 logo 추가
+  // Schema.org Article — author/reviewedBy는 Person(/authors 프로필 연결), publisher는 Organization 유지
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: m.title,
     datePublished: publishedDate,
     dateModified: modifiedDate,
-    author: { 
-      "@type": "Organization", 
-      name: "머니통",
-      url: "https://moneytong.com/about",
-      description: "머니통은 정부지원금, 세무, 대출, 연금 등 공공 금융 정보를 알기 쉽게 전달하는 금융 정보 가이드입니다."
-    },
+    author: personRef(ARTICLE_AUTHOR),
+    reviewedBy: personRef(ARTICLE_REVIEWER),
     publisher: {
       "@type": "Organization",
       name: "머니통",

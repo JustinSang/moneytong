@@ -91,7 +91,8 @@ export default function AboutPage() {
       </ul>
       <p>
         글의 작성·검증·정정 기준은 <a href="/editorial-policy">편집 원칙</a>, 실제 정정 사례와 신고 방법은{' '}
-        <a href="/corrections">정정 안내</a>에서 확인할 수 있습니다.
+        <a href="/corrections">정정 안내</a>, 글을 쓰고 검수하는 명의는 <a href="/authors">편집팀 소개</a>에서
+        확인할 수 있습니다.
       </p>
     </div>
   );

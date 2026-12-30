@@ -92,6 +92,7 @@ export default function RootLayout({ children }) {
               <div className="footer-links">
                 <Link href="/calculators">계산기 모음</Link>
                 <Link href="/about">소개</Link>
+                <Link href="/authors">편집팀</Link>
                 <Link href="/editorial-policy">편집 원칙</Link>
                 <Link href="/how-we-make-money">수익 구조</Link>
                 <Link href="/corrections">정정 안내</Link>

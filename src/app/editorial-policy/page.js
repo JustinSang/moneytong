@@ -79,7 +79,7 @@ export default function EditorialPolicyPage() {
       </p>
       <p>
         운영 주체와 콘텐츠 범위는 <a href="/about">머니통 소개</a>, 문의 처는 <a href="/contact">문의 페이지</a>에서
-        확인할 수 있습니다.
+        확인할 수 있습니다. 글을 쓰고 검수하는 명의와 절차는 <a href="/authors">편집팀 소개</a>에 정리했습니다.
       </p>
     </div>
   );
