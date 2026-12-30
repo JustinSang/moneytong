@@ -400,6 +400,10 @@ EXPECT = {
         "9,500,000,000원", "178,000명", "300,000원 × 4명", "53,400,000,000원",
         "9,374,000,000원", "8,200,000,000원", "100,000원 × 95,000명", "200,000원 × 3명",
     ],
+    "2027-national-health-screening": [
+        "1977년생", "2007년생", "1961년생", "1957년생", "1947년생", "1살", "70개", "62.9%",
+        "12개", "58.3%", "41.7%", "32억 원", "35.6%", "13.2%", "365일", "91일", "90일", "31일", "2029년",
+    ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
         "96,000원", "120,000원", "20,000원", "5,000원", "25,000원", "30,000원", "27,000원", "3,000원",
@@ -1062,7 +1066,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -6108,6 +6112,128 @@ check((date(2027, 1, 11).weekday(), date(2027, 1, 15).weekday(), date(2027, 1, 1
       "2027-seollal-local-subsidy: 신청·기준일 요일 검산 불일치")
 if not errors:
     print(f"- 2027년 설 지자체 민생지원금(정읍 30만 원 등 6개 지역, 2026-12-30 발행): 섹션 15개, 표 {sl_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {sl_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
+hs_raw = pages.get("2027-national-health-screening", "")
+hs_art = re.search(r"<article[^>]*>(.*?)</article>", hs_raw, re.S)
+hs_body = hs_art.group(1) if hs_art else ""
+hs_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", hs_body)))
+hs_desc_m = re.search(r'<meta name="description" content="(.*?)"', hs_raw, re.S)
+hs_desc = html.unescape(hs_desc_m.group(1)) if hs_desc_m else ""
+check("2027년 국가건강검진 대상과 달라지는 점, 흉부 X선 50세와 의료급여 12개 항목" in hs_text,
+      "2027-national-health-screening: 제목 확인 실패")
+check("최종 업데이트: 2026-12-31" in hs_text,
+      "2027-national-health-screening: 수정일 2026-12-31 없음")
+check(len(hs_desc) <= 160 and all(t in hs_desc for t in ["홀수년도 출생자", "비사무직은 매년", "흉부 X선은 50세 이상", "12개 항목"]),
+      "2027-national-health-screening: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+HS_HEADINGS = [
+    "2027년 국가건강검진은 홀수년도 출생자가 먼저 챙길 차례다",
+    "가입 유형과 직종에 따라 대상이 갈리는 네 가지 예외",
+    "2027년 검진분부터 흉부 X선은 50세 이상이 기본이다",
+    "20~49세는 고위험 직업군 70개 직종에 있을 때만 X선을 받는다",
+    "66세 이상 의료급여 수급권자는 검진 항목이 7개에서 12개로 늘어난다",
+    "의료급여 생애전환기검진은 일반건강검진으로 합쳐진다",
+    "일반건강검진에서 받는 공통 항목과 나이별 항목을 나눠 본다",
+    "국가암검진은 여섯 가지 암의 나이와 주기가 따로 정해져 있다",
+    "2027년 검진기간은 연중이고 확진검사는 다음 해 3월까지다",
+    "내 검진 대상과 검진기관은 공단 홈페이지와 앱에서 확인한다",
+    "검진을 놓쳤을 때 생기는 일과 다음 기회",
+    "검진 전날과 당일 지켜야 할 준비",
+    "2027년에 함께 바뀌는 학생건강검진과 그 밖의 일정",
+    "2027년 검진에서 자주 헷갈리는 네 가지",
+    "2027년 1월에 해야 할 일을 순서대로 적어 둔다",
+    "확인된 사실과 2026년 12월 31일 기준 확인이 필요한 항목",
+]
+hs_pos = [hs_text.find(h) for h in HS_HEADINGS]
+check(all(p >= 0 for p in hs_pos) and hs_pos == sorted(hs_pos) and len(set(hs_pos)) == len(HS_HEADINGS),
+      "2027-national-health-screening: 섹션 16개 제목 또는 순서 확인 실패")
+hs_body_pos = []
+for h in HS_HEADINGS:
+    p1 = hs_text.find(h)
+    p2 = hs_text.find(h, p1 + 1)
+    hs_body_pos.append(p2 if p2 > 0 else p1)
+hs_work_pos = hs_text.find("가정에 따른 계산으로 본 2027년 출생연도 경계와 항목 수")
+hs_faq_pos = hs_text.find("2027년 국가건강검진에 자주 나오는 질문")
+hs_rel_pos = hs_text.find("2027년 검진과 함께 보면 좋은 글")
+check(hs_work_pos > hs_body_pos[-1] and hs_faq_pos > hs_work_pos and hs_rel_pos > hs_faq_pos,
+      "2027-national-health-screening: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "홀수년도", "비사무직", "70개 직종", "1977년생", "7개에서 12개", "12개 항목",
+    "1577-1000", "1588-0075", "1350", "2028년 3월 31일", "2027년 3월 31일", "2027년 1월 31일",
+    "1,668억 원", "0.04%", "0.02%", "24.7명", "76만 명", "10만 명",
+    "90억 원", "122억 원", "32억 원", "2027년 1월 1일", "365일", "고위험 직업군",
+    "생애전환기검진", "건강보험25시", "건강모아", "검진대상 조회", "기관 찾기",
+    "발표 전", "확인 필요", "미확인", "확인일 2026-12-31", "가정에 따른 계산", "50세 이상", "20~49세",
+    "흉부방사선검사", "요검사", "혈액검사", "혈압측정", "구강검진", "2026년 12월 30일",
+    "12월 31일", "54~74세", "30갑년",
+]:
+    check(token in hs_text, f"2027-national-health-screening: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in hs_text for i in range(1, 10)) and hs_body.count('class="faq-item"') == 9,
+      "2027-national-health-screening: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 국가건강검진은 누가 받나요?",
+    "Q2. 출생연도가 짝수인데 2027년에 검진을 받을 수 있나요?",
+    "Q3. 2027년부터 흉부 X선은 누가 받나요?",
+    "Q4. 20~49세인데 고위험 직업군인지 어떻게 확인하나요?",
+    "Q5. 66세 이상 의료급여 수급권자는 무엇이 달라지나요?",
+    "Q6. 2027년 검진기간은 언제까지인가요?",
+    "Q7. 내가 검진 대상인지 어디서 조회하나요?",
+    "Q8. 검진을 못 받으면 과태료가 있나요? 다음 기회는 언제인가요?",
+    "Q9. 생애전환기검진은 없어지나요?",
+]:
+    check(q in hs_text, f"2027-national-health-screening: FAQ 문항 '{q}' 없음")
+hs_rel_block = hs_raw.split("2027년 검진과 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(hs_rel_block.count('class="rel-card"') == 6,
+      "2027-national-health-screening: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-changes",
+             "/blog/2027-health-outpatient-300",
+             "/blog/2027-dental-implant-denture-coverage",
+             "/blog/2027-regional-health-insurance-january",
+             "/blog/2027-health-insurance-rate",
+             "/blog/2027-median-income-livelihood"]:
+    check(f'href="{link}"' in hs_rel_block,
+          f"2027-national-health-screening: 관련 글 링크 {link} 없음")
+check("/images/2027-national-health-screening-hero.webp" in hs_raw
+      and "/images/og-2027-national-health-screening.png" in hs_raw,
+      "2027-national-health-screening: 히어로·OG 이미지 경로 없음")
+for anchor_link in ['href="/blog/2027-january-changes">2027년 달라지는 것 총정리</a>',
+                    'href="/blog/2027-regional-health-insurance-january">2027년 지역가입자 건강보험료 1월 고지서</a>',
+                    'href="/blog/2027-median-income-livelihood">2027년 기준 중위소득과 생계급여</a>',
+                    'href="/blog/2027-dental-implant-denture-coverage">2027년 치과 임플란트와 틀니 건강보험</a>',
+                    'href="/blog/2027-health-outpatient-300">2027년 외래진료 300회</a>']:
+    check(anchor_link in hs_body, f"2027-national-health-screening: 본문 내부링크 {anchor_link} 없음")
+hs_sources = html.unescape(hs_raw)
+for source in ["list_no=1488455", "list_no=1493381", "list_no=1491083", "20261204_banner_pop01.do",
+               "retrieveMyHealthCareInfo.do", "wbhaca04500_2026_1.pdf", "wbhaca04500_2026_2.pdf",
+               "S1T198C261", "SEQ=80", "mainBBS/notice.jsp", "idxno=102664"]:
+    check(source in hs_sources, f"2027-national-health-screening: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-31" in hs_sources,
+      "2027-national-health-screening: 출처 확인일 2026-12-31 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in hs_text, f"2027-national-health-screening: 금지 표현 '{bad}' 있음")
+check("발표 전" in hs_text and "미확인" in hs_text and "확인 필요" in hs_text,
+      "2027-national-health-screening: 발표 전·미확인·확인 필요 표시 부족")
+hs_chars = len(re.sub(r"\s", "", hs_text.split("2027년 검진과 함께 보면 좋은 글", 1)[0]))
+check(hs_chars >= 13_000, f"2027-national-health-screening: 공백 제외 본문 {hs_chars:,}자로 13,000자 미만")
+check(hs_body.count('class="faq-item"') == 9 and hs_body.count("<h2") >= 10,
+      "2027-national-health-screening: 섹션·FAQ 구조 확인 실패")
+check(hs_body.count("<table") >= 4, "2027-national-health-screening: 표가 4개 미만")
+check((2027 - 50, 2027 - 20, 2027 - 66, 2027 - 70, 2027 - 80, 2027 - 1977, 2027 - 1978, 50 - 49,
+       26 + 44, round(44 / 70 * 100, 1), 7 + 5, round(7 / 12 * 100, 1), round(5 / 12 * 100, 1),
+       122 - 90, round(32 / 90 * 100, 1), round(10 / 76 * 100, 1),
+       (date(2027, 12, 31) - date(2027, 1, 1)).days + 1,
+       (date(2028, 3, 31) - date(2027, 12, 31)).days,
+       (date(2027, 3, 31) - date(2026, 12, 31)).days,
+       (date(2027, 1, 31) - date(2026, 12, 31)).days, 2027 + 2) ==
+      (1977, 2007, 1961, 1957, 1947, 50, 49, 1, 70, 62.9, 12, 58.3, 41.7, 32, 35.6, 13.2,
+       365, 91, 90, 31, 2029),
+      "2027-national-health-screening: 출생연도·항목 수·일수 검산 불일치")
+check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2027, 12, 31).weekday(),
+       date(2028, 3, 31).weekday(), date(2027, 3, 31).weekday(), date(2027, 1, 31).weekday(),
+       date(2026, 12, 30).weekday(), date(2027, 1, 4).weekday()) ==
+      (3, 4, 4, 4, 2, 6, 2, 0),
+      "2027-national-health-screening: 기준일 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 국가건강검진 대상과 달라지는 점(흉부 X선 50세·의료급여 66세 12개 항목, 2026-12-31 발행): 섹션 16개, 표 {hs_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {hs_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
 
 if errors:
     print(f"검증 실패 {len(errors)}건:")
