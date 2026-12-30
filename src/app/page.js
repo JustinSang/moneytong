@@ -4,6 +4,7 @@ import NewsletterForm from "./_components/NewsletterForm";
 import HomeSchema from "./_components/HomeSchema";
 import { ALL_POSTS, TRENDING } from "./_data/site";
 import { POST_DATES } from "./_data/series";
+import { TOPICS, getTopicPosts } from "./_data/topics";
 
 const POST_BY_SLUG = new Map(ALL_POSTS.map((p) => [p.slug, p]));
 
@@ -26,48 +27,9 @@ const FEATURED_CALCULATORS = [
   { slug: "acquisition-tax-calculator", label: "취득세" },
 ];
 
-const TOPICS = [
-  {
-    id: "tax",
-    label: "세금",
-    blurb: "연말정산, 종합소득세, 부가가치세, 재산세·취득세 신고 일정과 계산",
-    tags: ["tax", "property-tax", "acquisition-tax"],
-  },
-  {
-    id: "insurance",
-    label: "4대보험",
-    blurb: "건강보험료, 장기요양보험, 국민연금, 고용보험 기준과 환급",
-    tags: ["health-insurance"],
-  },
-  {
-    id: "pension",
-    label: "연금",
-    blurb: "국민연금, 기초연금, 퇴직연금·IRP·연금저축",
-    tags: ["pension"],
-  },
-  {
-    id: "housing",
-    label: "주택금융",
-    blurb: "청약, 전세대출, 주택연금, 주택 관련 세금",
-    tags: ["housing", "jeonse", "loan", "subscription"],
-  },
-  {
-    id: "welfare",
-    label: "정부지원금",
-    blurb: "근로장려금, 장학금, 실업급여 등 신청 조건과 일정",
-    tags: ["welfare"],
-  },
-];
-
 function oneLine(text, max = 96) {
   const clean = (text || "").replace(/\s+/g, " ").trim();
   return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
-}
-
-function latestByTags(tags, limit = 3) {
-  return ALL_POSTS.filter((p) => (p.tags || []).some((t) => tags.includes(t)))
-    .sort(byNewest)
-    .slice(0, limit);
 }
 
 export default function HomeV2() {
@@ -177,18 +139,21 @@ export default function HomeV2() {
           </div>
           <div className="v2-topic-grid">
             {TOPICS.map((topic) => (
-              <div key={topic.id} className="v2-topic-card">
+              <div key={topic.slug} className="v2-topic-card">
                 <h3>
-                  <Link href="/blog">{topic.label}</Link>
+                  <Link href={`/blog/topic/${topic.slug}`}>{topic.label}</Link>
                 </h3>
                 <p>{topic.blurb}</p>
                 <ul>
-                  {latestByTags(topic.tags).map((p) => (
+                  {getTopicPosts(topic).slice(0, 3).map((p) => (
                     <li key={p.slug}>
                       <Link href={`/blog/${p.slug}`}>{p.title}</Link>
                     </li>
                   ))}
                 </ul>
+                <Link href={`/blog/topic/${topic.slug}`} className="v2-topic-more">
+                  {topic.label} 글 전체 보기
+                </Link>
               </div>
             ))}
           </div>

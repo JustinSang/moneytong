@@ -1,4 +1,6 @@
 import SeriesRelated from '../../_components/SeriesRelated';
+import Breadcrumb, { breadcrumbSchema as buildBreadcrumbSchema } from '../../_components/Breadcrumb';
+import { getPrimaryTopic } from '../../_data/topics';
 
 export const metadata = {
   title: '2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터 | 국세청 공식 안내',
@@ -100,15 +102,13 @@ export default function WorkIncentivePage() {
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://moneytong.com/blog/work-incentive' },
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://moneytong.com' },
-      { '@type': 'ListItem', position: 2, name: '블로그', item: 'https://moneytong.com/blog' },
-      { '@type': 'ListItem', position: 3, name: '2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터' },
-    ],
-  };
+  const topic = getPrimaryTopic('work-incentive');
+  const breadcrumbItems = [
+    { name: '홈', href: '/' },
+    topic ? { name: topic.label, href: `/blog/topic/${topic.slug}` } : { name: '블로그', href: '/blog' },
+    { name: '2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터' },
+  ];
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -126,6 +126,8 @@ export default function WorkIncentivePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
+      {/* 화면 브레드크럼은 글 본문(article) 바깥, 페이지 상단에 둔다. */}
+      <Breadcrumb items={breadcrumbItems} />
       <article className="post">
         <h1>2027 근로장려금: 최대 180/310/360만 원, 9월 신청분부터</h1>
         <p className="post-meta">2026-07-29 · 머니통 <span className="last-updated">최종 업데이트: 2026-12-30</span></p>

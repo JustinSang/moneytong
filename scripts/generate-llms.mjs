@@ -3,7 +3,7 @@
  * 빌드된 out/ HTML에서 제목·설명을 읽어 AI 검색·답변 도구용 안내서를 만듭니다.
  * `npm run build`의 postbuild 단계에서 generate-rss.mjs 다음에 실행됩니다.
  *
- * - out/llms.txt      : 핵심 페이지만 추린 짧은 안내서(계산기 11개 + 대표 글 + 핵심 사실)
+ * - out/llms.txt      : 핵심 페이지만 추린 짧은 안내서(계산기 11개 + 주제 허브 6개 + 대표 글 + 핵심 사실)
  * - out/llms-full.txt : 전체 글 62개와 모든 허브 페이지를 담은 전체 목록
  *
  * 규칙: 제목과 설명은 각 페이지의 <title>, <meta name="description">에서 그대로 가져오고(추측·생성 없음),
@@ -254,6 +254,16 @@ const TRUST_PAGES = [
   { path: '/contact', note: '문의·오류 신고 연락처: support@moneytong.com.' },
 ];
 
+// 주제 허브 6개(2026-12 2차 추가). /blog/topic/{slug} → out/blog/topic/{slug}.html 메타를 읽는다.
+const TOPIC_HUBS = [
+  { path: '/blog/topic/tax', note: '세금·연말정산·종합소득세·부가가치세·재산세·취득세 글을 모은 주제 허브.' },
+  { path: '/blog/topic/insurance', note: '건강보험·장기요양보험 등 4대보험 글을 모은 주제 허브.' },
+  { path: '/blog/topic/pension', note: '국민연금·기초연금·IRP·퇴직연금 글을 모은 주제 허브.' },
+  { path: '/blog/topic/housing', note: '청약·전세대출·주택연금·주택세금 글을 모은 주제 허브.' },
+  { path: '/blog/topic/welfare', note: '근로장려금·장학금·실업급여 등 정부지원금 글을 모은 주제 허브.' },
+  { path: '/blog/topic/living', note: '급여·카드·예금·전기요금·환전 등 생활금융 글을 모은 주제 허브.' },
+];
+
 function pageLine(pathname, note, max = 120) {
   const meta = metaFor(pathname);
   if (!meta) return null;
@@ -310,6 +320,12 @@ for (const c of CALCULATORS) {
   llms.push(`- [${c.name}](${SITE}/blog/${c.slug}): ${oneLine(c.desc, 110)}`);
 }
 llms.push('');
+llms.push('## 주제별 글');
+for (const p of TOPIC_HUBS) {
+  const line = pageLine(p.path, p.note, 110);
+  if (line) llms.push(line);
+}
+llms.push('');
 llms.push('## 2027 세금·금융 달력과 허브');
 for (const p of KEY_PAGES.slice(0, 3)) {
   const line = pageLine(p.path, p.note);
@@ -361,6 +377,12 @@ for (const c of CALCULATORS) {
   full.push(`- [${c.name}](${SITE}/blog/${c.slug}): ${oneLine(c.desc, 200)}`);
 }
 full.push('');
+full.push('## 주제별 글');
+for (const p of TOPIC_HUBS) {
+  const line = pageLine(p.path, p.note, 200);
+  if (line) full.push(line);
+}
+full.push('');
 for (const group of GROUPS) {
   const slugs = group.slugs.filter((slug) => POSTS.has(slug));
   if (slugs.length === 0) continue;
@@ -404,7 +426,9 @@ const llmsText = `${llms.join('\n')}`;
 const fullText = `${full.join('\n')}`;
 const a = validate(llmsText, 'llms.txt');
 const b = validate(fullText, 'llms-full.txt');
-assert(a.entries >= 10 && a.entries <= 30, `llms.txt 항목 수(${a.entries})가 권장 범위(10~30)를 벗어났습니다.`);
+// llms.txt 항목: 계산기 11 + 주제 허브 6 + 달력·허브 3 + 대표 글 10 + 도구 3 + 출처·운영 3 = 36개.
+// 2026-12 2차에서 주제 허브 6개가 들어와 상한을 30에서 40으로 올렸다.
+assert(a.entries >= 10 && a.entries <= 40, `llms.txt 항목 수(${a.entries})가 권장 범위(10~40)를 벗어났습니다.`);
 assert(b.entries >= POSTS.size, `llms-full.txt 항목 수(${b.entries})가 글 수(${POSTS.size})보다 적습니다.`);
 
 fs.writeFileSync(path.join(OUT, 'llms.txt'), llmsText, 'utf8');

@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <div className="post">
       <h1>개인정보처리방침</h1>
-      <p className="post-meta">시행일: 2026-12-24 · 최종 수정일: 2026-12-24</p>
+      <p className="post-meta">시행일: 2026-12-24 · 최종 수정일: 2026-12-30</p>
       <p>
         유니블솔루션(이하 &apos;운영자&apos;)은 머니통(moneytong.com, 이하 &apos;사이트&apos;)을 운영하면서
         「개인정보 보호법」 등 관계 법령에 따라 이용자의 개인정보를 보호하고, 처리하는 정보와 그 목적을 알리기 위해
@@ -54,9 +54,10 @@ export default function PrivacyPage() {
           있습니다.
         </li>
         <li>
-          <strong>광고 과정에서 처리되는 정보</strong>: 사이트에 설치된 Google AdSense 광고 스크립트를 통해 Google이
-          쿠키와 광고 식별자, IP 주소, 방문 페이지 주소, 기기·브라우저 정보 등을 처리할 수 있습니다. 자세한 내용과
-          거부 방법은 9항에서 안내합니다.
+          <strong>광고 과정에서 처리되는 정보</strong>: 사이트는 광고 게재 여부와 관계없이 Google AdSense 계정 소유
+          확인을 위한 메타 태그와 ads.txt를 두고 있습니다. 광고를 게재하는 경우 Google AdSense 광고 스크립트가 로드되어
+          Google이 쿠키와 광고 식별자, IP 주소, 방문 페이지 주소, 기기·브라우저 정보 등을 처리할 수 있습니다. 자세한
+          내용과 거부 방법은 9항에서 안내합니다.
         </li>
       </ul>
 
@@ -81,12 +82,12 @@ export default function PrivacyPage() {
       </ul>
 
       <h3>4. 개인정보의 제3자 제공</h3>
-      <p>사이트의 광고 서비스 이용 과정에서 다음과 같이 정보가 제3자에게 전송될 수 있습니다.</p>
+      <p>사이트가 광고 서비스를 이용하는 경우 다음과 같이 정보가 제3자에게 전송될 수 있습니다.</p>
       <ul>
         <li>
-          사이트에 설치된 Google AdSense 광고 스크립트를 통해 광고를 게재하는 과정에서 IP 주소, 방문 페이지 주소,
-          쿠키와 광고 식별자, 기기·브라우저 정보 등이 Google에 전송될 수 있습니다. Google은 이 정보를 광고 게재와
-          측정, 맞춤 광고에 이용할 수 있습니다.
+          사이트가 Google AdSense 광고를 게재하는 경우, Google AdSense 광고 스크립트를 통해 IP 주소, 방문 페이지
+          주소, 쿠키와 광고 식별자, 기기·브라우저 정보 등이 Google에 전송될 수 있습니다. Google은 이 정보를 광고
+          게재와 측정, 맞춤 광고에 이용할 수 있습니다.
         </li>
       </ul>
       <p>
@@ -163,11 +164,12 @@ export default function PrivacyPage() {
         선택은 이용자의 브라우저 저장소(localStorage)에 <code>mt-theme</code> 값으로만 저장되며 서버로 전송되지 않습니다.
       </p>
       <p>
-        <strong>Google을 포함한 제3자 광고 사업자의 쿠키</strong>: 사이트에는 Google AdSense 광고 스크립트
-        (pagead2.googlesyndication.com, 게시자 ID ca-pub-6015296958669413)가 로드됩니다. Google은 광고를 게재하면서
-        쿠키를 저장하거나 이미 저장된 쿠키를 읽을 수 있고, 광고 식별자를 사용할 수 있습니다. Google 및 다른 제3자 광고
-        사업자는 이용자의 머니통 또는 다른 웹사이트 방문 기록을 바탕으로 맞춤 광고를 게재하기 위해 쿠키를 사용할 수
-        있습니다. 광고 제공 과정에서 방문 페이지 주소와 IP 주소 등이 Google에 전송될 수 있습니다. Google의 처리 내용은{' '}
+        <strong>Google을 포함한 제3자 광고 사업자의 쿠키</strong>: 사이트는 Google AdSense 계정 소유 확인을 위해 메타
+        태그와 ads.txt(게시자 ID ca-pub-6015296958669413)를 두고 있으며, 광고를 게재하는 경우 Google AdSense 광고
+        스크립트(pagead2.googlesyndication.com)가 로드됩니다. Google은 광고를 게재하면서 쿠키를 저장하거나 이미 저장된
+        쿠키를 읽을 수 있고, 광고 식별자를 사용할 수 있습니다. Google 및 다른 제3자 광고 사업자는 이용자의 머니통 또는
+        다른 웹사이트 방문 기록을 바탕으로 맞춤 광고를 게재하기 위해 쿠키를 사용할 수 있습니다. 광고 제공 과정에서 방문
+        페이지 주소와 IP 주소 등이 Google에 전송될 수 있습니다. Google의 처리 내용은{' '}
         <a href="https://policies.google.com/technologies/partner-sites?hl=ko" {...externalLinkProps}>
           Google 파트너 사이트 정보 이용 안내
         </a>
