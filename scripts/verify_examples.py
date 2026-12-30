@@ -6394,6 +6394,127 @@ check((date(2028, 2, 1) - date(2027, 2, 1)).days == 365
       "2028-february-tax-calendar: 날짜 간격·윤년 검산 불일치")
 if not errors:
     print(f"- 2028년 2월 세금 달력(2026-12-30 보강): 새 섹션 5개(2월 달력 요일과 2월 29일 5건, 설 연휴 1월 26~28일, 2027년 귀속 환급금 4월 9일, 간소화와 12월 29일 발표안, 간이지급명세서 매월 제출과 3월 기한), FAQ 9문항, 관련 글 6개, 본문 {ft_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+# ---------- 2026-12-30 보강: 2027년 3월 세금 달력 (3월 세무일정 33건 전체와 요일, 연말정산 제출 뒤 절차와 환급 시점, 2026년 귀속분과 2027년 예정분 구분, 1~2월과 4월 기한, 12월 29일 발표안) ----------
+mt_raw = pages.get("2027-march-tax-calendar", "")
+mt_art = re.search(r"<article[^>]*>(.*?)</article>", mt_raw, re.S)
+mt_body = mt_art.group(1) if mt_art else ""
+mt_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", mt_body)))
+mt_desc_m = re.search(r'<meta name="description" content="(.*?)"', mt_raw, re.S)
+mt_desc = html.unescape(mt_desc_m.group(1)) if mt_desc_m else ""
+check("최종 업데이트: 2026-12-30" in mt_text, "2027-march-tax-calendar: 수정일 2026-12-30 없음")
+MT_NEW_HEADINGS = [
+    "2027년 3월 세무일정 33건 전체: 3월 2일 14건, 3월 10일 5건, 3월 25일 1건, 3월 31일 13건",
+    "2026년 귀속 연말정산 3월 10일(수) 제출 뒤: 회사가 할 일과 환급금이 들어오는 시점",
+    "2027년 3월에 내는 세금: 2026년 귀속분과 2027년 예정분, 지급명세서와 간이지급명세서 제출",
+    "2027년 1~2월에 이미 지난 기한과 4월에 이어지는 기한",
+    "2026년 12월 29일 세제 발표안과 2027년 3월 일정: 발표 전과 이미 공포된 것",
+]
+MT_HEADINGS = [
+    "3월은 세 날짜만 기억하면 됩니다. 3월 2일, 3월 10일, 3월 31일",
+    "3월 2일: 2월 말일이 밀려온 날, 이자와 배당 지급명세서와 가상자산 명세서",
+    "가상자산 명세서, 사장님이 낼 서류인가요: 3월 2일 제출은 거래소, 개인 과세는 2029년",
+    "3월 10일: 지급명세서, 원천세, 연말정산 환급신청이 한 날에 끝납니다",
+    "3월 31일: 12월 결산법인 법인세, 2026년 사업연도부터 세율 10, 20, 22, 25%",
+    "3월 원천세, 급여에 반영되는 1월부터의 변화: 최저임금, 국민연금, 장기요양, 프리랜서 2.2%",
+    "늦게 내면 가산세: 지급명세서 1%, 원천세 3%, 법인세 무신고 20%",
+    "가정 계산: 과세표준 3억 원 법인이면 법인세 4,000만 원, 지방세 포함 4,400만 원",
+] + MT_NEW_HEADINGS + [
+    "3월 체크리스트: 세 날짜를 지나기 전에 확인할 일곱 가지",
+]
+mt_pos = [mt_text.find(h) for h in MT_HEADINGS]
+check(len(MT_HEADINGS) == 14 and all(p >= 0 for p in mt_pos)
+      and mt_pos == sorted(mt_pos) and len(set(mt_pos)) == len(MT_HEADINGS),
+      "2027-march-tax-calendar: 기존 9개·새 5개 섹션 제목 또는 순서 확인 실패")
+mt_body_pos = []
+for h in MT_HEADINGS:
+    p1 = mt_text.find(h)
+    p2 = mt_text.find(h, p1 + 1)
+    mt_body_pos.append(p2 if p2 > 0 else p1)
+mt_work_pos = mt_text.find("가정: 과세표준 3억 원 법인의 2026년 사업연도 법인세 4,000만 원, 지방세 포함 4,400만 원")
+mt_faq_pos = mt_text.find("2027년 3월 세금 달력, 많이 묻는 9가지")
+mt_rel_pos = mt_text.find("3월 세금 달력과 함께 볼 글")
+check(mt_work_pos > mt_body_pos[-1] and mt_faq_pos > mt_work_pos and mt_rel_pos > mt_faq_pos,
+      "2027-march-tax-calendar: 계산 예시·FAQ 제목·관련 글 제목 위치 확인 실패")
+mt_order = sorted(range(len(MT_HEADINGS)), key=lambda i: mt_body_pos[i])
+mt_chunks = {}
+for k, i in enumerate(mt_order):
+    mt_end = mt_body_pos[mt_order[k + 1]] if k + 1 < len(mt_order) else mt_work_pos
+    mt_chunks[MT_HEADINGS[i]] = mt_text[mt_body_pos[i]:mt_end]
+mt_new_all = " ".join(mt_chunks[h] for h in MT_NEW_HEADINGS)
+for token in ["33건", "14건", "13건", "3월 25일(목)", "3월 2일(화)", "3월 10일(수)", "3월 31일(수)",
+              "삼일절", "납세자의 날", "3.8민주의거", "3.15의거", "서해수호의 날", "대체공휴일",
+              "4월 9일(금)", "3월 18일", "22일", "1월 14일(목)", "1월 15일(금)", "1월 19일(화)",
+              "1월 20일(수)", "2월 1일(월)", "간이지급명세서", "매월", "반기", "1,400만 원",
+              "1,500만 원", "5,000만 원", "5,300만 원", "20만 원", "25만 원", "60만 원",
+              "1억 2,000만 원", "9만 원", "15만 원", "2028년", "4월 26일(월)", "4월 12일(월)",
+              "4월 30일(금)", "4월 27일(화)", "5월 31일(월)", "발표 전", "미확인", "확인일 2026-12-30",
+              "글로벌최저한세", "2025년", "국세기본법 제5조", "2025년 11월 11일", "노동절",
+              "2월 10일(수)", "1월 25일(월)", "1월 11일(월)", "2월 25일(목)", "나의 소득과 연말정산",
+              "3일 전", "국고수납대리점", "손택스", "3월 8일(월)", "3월 15일(월)", "3월 26일(금)"]:
+    check(token in mt_new_all, f"2027-march-tax-calendar: 보강 본문에 '{token}' 없음")
+check("국세기본법 제5조 제1항은 기한일이 토요일이나 일요일, 공휴일이나 대체공휴일, 노동절에 해당하면" in mt_text
+      and "근로자의 날이면" not in mt_text and "종전 표현인 공휴일, 토요일, 근로자의 날" in mt_text,
+      "2027-march-tax-calendar: 국세기본법 제5조 기한 특례 문구 확인 실패")
+check(all(f"Q{i}." in mt_text for i in range(1, 10)) and mt_body.count('class="faq-item"') == 9,
+      "2027-march-tax-calendar: FAQ 9문항 확인 실패")
+for q in ["Q6. 2027년 3월 세무일정은 모두 몇 건인가요?",
+          "Q7. 3월 10일 이후에 회사와 근로자는 무엇을 하나요? 환급금은 언제 들어오나요?",
+          "Q8. 2027년 3월에 내는 세금 중 2026년 귀속분과 2027년 예정분은 어떻게 구분하나요?",
+          "Q9. 2026년 12월 29일 발표된 세제 개편안은 2027년 3월 신고에 반영되나요?"]:
+    check(q in mt_text, f"2027-march-tax-calendar: FAQ 문항 '{q}' 없음")
+mt_rel_block = mt_raw.split("3월 세금 달력과 함께 볼 글")[1].split("bridge-box")[0]
+check(mt_rel_block.count('class="rel-card"') == 6,
+      "2027-march-tax-calendar: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-tax-calendar", "/blog/2027-january-paystub",
+             "/blog/2027-may-comprehensive-income-tax-prep", "/blog/2026-year-end-tax-refund-timing",
+             "/blog/2027-spring-dividend", "/blog/2027-april-vat-prepayment"]:
+    check(f'href="{link}"' in mt_rel_block, f"2027-march-tax-calendar: 관련 글 링크 {link} 없음")
+mt_sources = html.unescape(mt_raw)
+for source in ["taxYear=2027&taxMonth=03", "taxYear=2027&taxMonth=02", "taxYear=2027&taxMonth=04",
+               "taxYear=2027&taxMonth=01", "taxYear=2027&taxMonth=05", "taxYear=2026&taxMonth=08",
+               "cntntsId=8631", "nttSn=1356780", "nttSn=1349564", "astro.kasi.re.kr",
+               "newsId=148978926", "국세기본법/제5조", "확인일 2026-12-30"]:
+    check(source in mt_sources, f"2027-march-tax-calendar: 공식 출처 {source} 없음")
+mt_q6 = mt_text.find("Q6. 2027년 3월 세무일정은 모두 몇 건인가요?")
+check(mt_q6 > 0 and mt_rel_pos > mt_q6, "2027-march-tax-calendar: FAQ Q6~Q9 구간 확인 실패")
+mt_new_text = mt_new_all + " " + mt_text[mt_q6:mt_rel_pos]
+check(all(word not in mt_new_text for word in ("확정", "무조건", "완벽", "보장", "—", "·")),
+      "2027-march-tax-calendar: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장' 등) 있음")
+check("발표 전" in mt_new_all and "미확인" in mt_new_all and "확인일 2026-12-30" in mt_new_all,
+      "2027-march-tax-calendar: 발표 전·미확인·확인일 구분 없음")
+check("2026년 12월 24일" not in mt_text and "2026.12.24" not in mt_raw,
+      "2027-march-tax-calendar: 기준일이 2026년 12월 24일로 남아 있음")
+mt_full_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", mt_raw)))
+check("2026-12-30 머니통" in mt_full_text and "2027년 3월 세무일정, 2026.12.30 기준" in mt_full_text,
+      "2027-march-tax-calendar: postMeta 또는 히어로 기준일이 2026-12-30으로 맞춰지지 않음")
+check(len(mt_desc) <= 160 and "2026년 12월 30일" in mt_desc and "33건" in mt_desc
+      and "4월 9일" in mt_desc,
+      f"2027-march-tax-calendar: 설명 메타 확인 실패({len(mt_desc)}자)")
+check("2027년 3월 세무일정은 33건입니다" in mt_desc,
+      "2027-march-tax-calendar: 설명 메타에 33건 문구 없음")
+mt_article_text = mt_text.split("3월 세금 달력과 함께 볼 글", 1)[0]
+mt_chars = len(re.sub(r"\s", "", mt_article_text))
+check(mt_chars >= 11_000,
+      f"2027-march-tax-calendar: 공백 제외 본문 글자수 부족({mt_chars}자, 11,000자 이상 필요)")
+check((date(2027, 1, 14).weekday(), date(2027, 1, 15).weekday(), date(2027, 1, 19).weekday(),
+       date(2027, 1, 20).weekday(), date(2027, 2, 1).weekday(), date(2027, 2, 10).weekday(),
+       date(2027, 2, 25).weekday(), date(2027, 3, 1).weekday(), date(2027, 3, 2).weekday(),
+       date(2027, 3, 10).weekday(), date(2027, 3, 25).weekday(), date(2027, 3, 31).weekday(),
+       date(2027, 4, 9).weekday(), date(2027, 4, 10).weekday(), date(2027, 4, 12).weekday(),
+       date(2027, 4, 26).weekday(), date(2027, 4, 27).weekday(), date(2027, 4, 30).weekday(),
+       date(2027, 5, 31).weekday())
+      == (3, 4, 1, 2, 0, 2, 3, 0, 1, 2, 3, 2, 4, 5, 0, 0, 1, 4, 0),
+      "2027-march-tax-calendar: 2027년 1~5월 요일 계산 불일치")
+check(14 + 5 + 1 + 13 == 33
+      and 15_000_000 - 14_000_000 == 1_000_000
+      and 53_000_000 - 50_000_000 == 3_000_000
+      and (250_000 - 200_000) * 12 == 600_000
+      and (date(2027, 4, 9) - date(2027, 3, 18)).days == 22
+      and (date(2027, 3, 31) - date(2027, 3, 10)).days == 21,
+      "2027-march-tax-calendar: 세무일정 건수·과표구간·식대·환급 기간 검산 불일치")
+if not errors:
+    print(f"- 2027년 3월 세금 달력(2026-12-30 보강): 새 섹션 5개(3월 세무일정 33건 전체와 요일, 연말정산 제출 뒤 절차와 환급 시점, 2026년 귀속분과 2027년 예정분 구분, 1~2월과 4월 기한, 12월 29일 발표안과 발표 전 구분), FAQ 9문항, 관련 글 6개, 본문 {mt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
