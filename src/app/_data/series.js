@@ -74,6 +74,7 @@ export const POST_DATES = {
   '2027-health-outpatient-300': '2026-12-30',
   '2027-january-changes': '2026-12-30',
   '2027-medical-expense-credit': '2026-12-30',
+  '2027-monthly-rent-tax-credit': '2026-12-30',
   '2027-median-income-livelihood': '2026-12-30',
   '2027-registration-license-tax': '2026-12-30',
   '2027-student-loan-first-semester': '2026-12-30',
@@ -172,6 +173,7 @@ export const SERIES = {
         description: '연말정산, 부가세, 종합소득세, 자동차세 일정을 날짜순으로 확인합니다.',
         slugs: [
           '2027-medical-expense-credit',
+          '2027-monthly-rent-tax-credit',
           '2027-january-changes',
           '2027-january-tax-calendar',
           '2027-registration-license-tax',
@@ -300,6 +302,7 @@ export const SERIES = {
       '2027-health-outpatient-300': { labels: ['2027 외래진료 300회', '본인부담 90%'], check: ['301회째부터 요양급여비용 90%', '예외 대상 연도 말까지', '지역 가산분 본인부담 면제'] },
       '2027-january-changes': { labels: ['2027년 1월 1일', '달라지는 것 한눈에'], check: ['국민연금 10%·고용보험 2.0%·최저임금 10,700원', '외래진료 300회 본인부담 90%', '1~2월 세금·신고 일정'] },
       '2027-medical-expense-credit': { labels: ['2027 연말정산 의료비', '3% 초과분 15%'], check: ['일반 부양가족 연 700만 원 한도', '본인·6세 이하·65세 이상·장애인 한도 없음', '2027년 1월 15일 간소화 개통 예정'] },
+      '2027-monthly-rent-tax-credit': { labels: ['2027 월세 세액공제', '한도 1,400만 원'], check: ['2026년 귀속 1,000만 원, 2027년 1월 1일 지급분부터 1,400만 원', '공제율 15%, 5,500만 원 이하·청년 17%', '제외되는 월세와 신청 서류 3종'] },
       'car-tax-calculator': { labels: ['자동차세 계산'], check: ['배기량', '차령 경감', '연납 할인'] },
       '2027-car-tax-prepayment': { labels: ['2027.1~2', '자동차세 연납'], check: ['1월 16일~2월 1일', '실효 4.58%', '차령별 절감액·환급'] },
       '2027-january-tax-calendar': { labels: ['2027년 1월', '세금 달력'], check: ['1월 15일 연말정산', '1월 25일 부가세', '2월 1일 간이지급명세서'] },
