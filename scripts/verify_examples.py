@@ -1651,7 +1651,7 @@ check(wi_income["단독"][1] - wi_income["단독"][0] == 400 and wi_income["홑�
       "work-incentive: 소득요건 인상폭(400/500/800만 원) 계산 불일치")
 
 # 화면 FAQ와 FAQPage 구조화 데이터가 같은 9문항인지 확인
-wi_faq_visible = re.findall(r"<p><strong>Q(\d)\.\s*(.*?)</strong>", wi_body_nolog, re.S)
+wi_faq_visible = re.findall(r"<dt>Q(\d)\.\s*(.*?)</dt>", wi_body_nolog, re.S)
 wi_ld = []
 for raw_ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', wi_raw, re.S):
     try:
@@ -1666,7 +1666,7 @@ if wi_faq_schema:
     check(len(wi_faq_visible) == 9, f"work-incentive: 화면 FAQ 문항 수가 9가 아님({len(wi_faq_visible)})")
     check([q.get("name", "") for q in wi_qs] == [html.unescape(t).strip() for _, t in wi_faq_visible],
           "work-incentive: FAQPage 질문이 화면 FAQ 질문과 다름")
-    wi_answers = [html.unescape(re.sub(r"\s+", " ", a)).strip() for a in re.findall(r"A\d\.\s*(.*?)</p>", wi_body_nolog, re.S)]
+    wi_answers = [html.unescape(re.sub(r"\s+", " ", a)).strip() for a in re.findall(r"<dd>(.*?)</dd>", wi_body_nolog, re.S)]
     wi_schema_answers = [q.get("acceptedAnswer", {}).get("text", "") for q in wi_qs]
     check(len(wi_answers) == 9 and wi_answers == wi_schema_answers,
           "work-incentive: FAQPage 답변이 화면 FAQ 답변과 다름")
