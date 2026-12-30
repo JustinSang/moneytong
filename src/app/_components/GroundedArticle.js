@@ -21,6 +21,9 @@ import { stripEmoji } from './Icon';
 import MetaText from './MetaText';
 import AdSlot from './AdSlot';
 import ReadingProgress from './ReadingProgress';
+import Breadcrumb, { breadcrumbSchema as buildBreadcrumbSchema } from './Breadcrumb';
+import { CalculatorGuideCard, PostCalculatorActions } from './CalcLinks';
+import { getPrimaryTopic } from '../_data/topics';
 import { Fragment } from 'react';
 
 // 고정된 글 데이터의 안전한 링크만 변환한다. 다른 HTML은 실행하지 않는다.
@@ -236,6 +239,10 @@ function estimateReadingTime(model) {
 }
 
 // 계산기 비주얼이 들어간 섹션인지 확인한다. 광고를 계산기 위젯·입력·결과 근처에 두지 않기 위한 가드.
+// 계산기 광고 안전 규칙(플레이북 6장 8번): 계산 버튼·입력칸·결과 숫자 300px 안에는 광고를 두지 않고,
+// 계산기 위젯과 광고는 시각적으로 분리한다. CalculatorLayout은 상단(top) 슬롯을 두지 않으며,
+// midAdAfterIndex가 계산기 섹션을 건너뛰고 설명 섹션 두 개 뒤에만 mid 슬롯을 둔다.
+// 자세한 내용은 docs/adsense-calculator-safety.md.
 function hasCalcVisual(sec) {
   return Boolean(sec && sec.visual && /[Cc]alc$/.test(sec.visual.type));
 }
@@ -295,6 +302,7 @@ function CalculatorLayout({ m, readMin }) {
     <>
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
+      <PostCalculatorActions slug={m.slug} />
 
       {m.statusBadge && <p className="status-badge">{stripEmoji(m.statusBadge)}</p>}
 
@@ -305,6 +313,9 @@ function CalculatorLayout({ m, readMin }) {
           {m.hero.sub && <p className="sub">{m.hero.sub}</p>}
         </div>
       )}
+
+      {/* 계산기 페이지 상단 '이 계산기 설명 글' 카드 — 계산기 위젯 바깥에 둔다. */}
+      <CalculatorGuideCard slug={m.slug} />
 
       {/* 계산기를 먼저 렌더 */}
       {calcSections.map((sec, i) => (
@@ -371,6 +382,7 @@ function GuideLayout({ m, readMin }) {
     <>
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
+      <PostCalculatorActions slug={m.slug} />
 
       {m.statusBadge && <p className="status-badge">{stripEmoji(m.statusBadge)}</p>}
 
@@ -412,6 +424,7 @@ function ComparisonLayout({ m, readMin }) {
     <>
       <h1>{m.title}</h1>
       <PostMetaRow m={m} readMin={readMin} />
+      <PostCalculatorActions slug={m.slug} />
 
       {m.statusBadge && <p className="status-badge">{stripEmoji(m.statusBadge)}</p>}
 
@@ -447,6 +460,13 @@ export default function GroundedArticle({ model }) {
   const m = model || {};
   const articleType = m.articleType || 'guide';
   const readMin = estimateReadingTime(m);
+  const topic = getPrimaryTopic(m.slug);
+  // 화면 브레드크럼과 BreadcrumbList 스키마가 같은 항목을 쓰도록 한 배열로 만든다.
+  const breadcrumbItems = [
+    { name: '홈', href: '/' },
+    topic ? { name: topic.label, href: `/blog/topic/${topic.slug}` } : { name: '블로그', href: '/blog' },
+    { name: m.title },
+  ];
 
   const publishedDate = m.postMeta ? m.postMeta.split(' · ')[0] + "T00:00:00.000Z" : "2026-08-01T00:00:00.000Z";
   const modifiedDate = m.lastModified ? m.lastModified + "T00:00:00.000Z" : publishedDate;
@@ -486,24 +506,16 @@ export default function GroundedArticle({ model }) {
     }))
   } : null;
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "홈", item: "https://moneytong.com" },
-      { "@type": "ListItem", position: 2, name: "블로그", item: "https://moneytong.com/blog" },
-      { "@type": "ListItem", position: 3, name: m.title }
-    ]
-  };
-
   return (
     <>
       <ReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbSchema(breadcrumbItems)) }} />
       {faqSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
+      {/* 화면 브레드크럼은 글 본문(article) 바깥, 페이지 상단에 둔다. */}
+      <Breadcrumb items={breadcrumbItems} />
       <article className={`post post--${articleType}`}>
         {/* 유형별 본문 레이아웃 분기 */}
         {articleType === 'calculator' && <CalculatorLayout m={m} readMin={readMin} />}
