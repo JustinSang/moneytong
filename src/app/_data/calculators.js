@@ -29,6 +29,7 @@ export const CALCULATORS = [
       '2027-parental-leave-benefit',
       'credit-card-income-deduction',
       '2027-national-pension-retroactive-payment',
+      '2027-four-major-insurance-rates',
       '2027-year-end-tax-changes',
     ],
   },

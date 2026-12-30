@@ -92,6 +92,7 @@ export const POST_DATES = {
   '2027-parental-leave-benefit': '2026-12-30',
   'credit-card-income-deduction': '2026-12-30',
   '2027-national-pension-retroactive-payment': '2026-12-30',
+  '2027-four-major-insurance-rates': '2026-12-30',
   'acquisition-tax-calculator': '2026-08-15',
   'property-tax-calculator': '2026-08-20',
   'loan-calculator': '2026-12-30',
@@ -226,6 +227,7 @@ export const SERIES = {
         description: '2027년 요율, 4월 정산, 지역가입자·피부양자와 실손보험 전환입니다.',
         slugs: [
           '2027-health-insurance-rate',
+          '2027-four-major-insurance-rates',
           '2027-health-outpatient-300',
           '2027-regional-health-insurance-january',
           '2027-april-health-insurance-settlement',
@@ -316,6 +318,7 @@ export const SERIES = {
       '2027-parental-leave-benefit': { labels: ['2027 육아휴직급여', '첫 3개월 250만·부모함께 450만'], check: ['1~3개월 250만·4~6개월 200만·7개월~ 160만', '부모함께육아휴직제 450만·한부모 300만', '사후지급금 폐지·육아기 단축 250만'] },
       'credit-card-income-deduction': { labels: ['신용카드 소득공제', '총급여 25%·한도 300만'], check: ['신용 15%·체크 30%·전통시장·대중교통 40%', '기본한도 300만·250만, 추가한도 300만·200만', '2027년 귀속 추가한도 200만·100만'] },
       '2027-national-pension-retroactive-payment': { labels: ['국민연금 추납·반납·임의가입', '12월 9.5%·2027년 10%'], check: ['추납 대상 6가지와 119개월 한도', '산정식·분할 60회·12월 특례', '임의가입·임의계속·반납금·A값 3,193,511원'] },
+      '2027-four-major-insurance-rates': { labels: ['2027년 4대보험료', '국민연금 10%·건강보험 7.19%'], check: ['장기요양 0.9994%·실업급여 2.0%', '월급 300만 원 302,841원', '2026년 대비 11,320원'] },
       '2027-youth-future-savings-3rd': { labels: ['청년미래적금 3차', '2027년 1분기 계획'], check: ['3차 신규모집 정확한 날짜 미공고', '기존 비수도권 중소기업 우대형 소급 신청: 1월 8일 18시 마감', '기존 참여자 소급신청과 3차 모집은 별도'] },
       '2026-year-end-tax-refund-timing': { labels: ['2026년 귀속', '연말정산'], check: ['일괄제공 동의 1월 19일', '회사 제출 3월 10일', '법정 지급기한 4월 9일'] },
       '2027-youth-irp-16-5': { labels: ['청년 IRP', '2027년 납입분'], check: ['15%(지방세 포함 16.5%)', '청년 범위 발표 전', 'IRP 수수료 0.09%'] },
