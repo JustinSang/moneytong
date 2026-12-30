@@ -400,9 +400,17 @@ EXPECT = {
         "9,500,000,000원", "178,000명", "300,000원 × 4명", "53,400,000,000원",
         "9,374,000,000원", "8,200,000,000원", "100,000원 × 95,000명", "200,000원 × 3명",
     ],
+<<<<<<< HEAD
     "2027-national-health-screening": [
         "1977년생", "2007년생", "1961년생", "1957년생", "1947년생", "1살", "70개", "62.9%",
         "12개", "58.3%", "41.7%", "32억 원", "35.6%", "13.2%", "365일", "91일", "90일", "31일", "2029년",
+=======
+    "2027-fuel-tax-cut-end": [
+        "4,880원", "6,100원", "5,800원", "7,250원", "2,040원", "12,200원", "24,400원",
+        "36,600원", "14,500원", "43,500원", "5,100원", "112,606원", "116,000원",
+        "14.9%", "25.0%", "25.1%", "6.8%", "7.9%", "62일", "39,040원",
+        "122원 × 40ℓ", "12,000km ÷ 13.0km/L = 923.1ℓ",
+>>>>>>> article117-fuel-tax-cut-2027
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -1066,7 +1074,11 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
+<<<<<<< HEAD
 NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening")
+=======
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-fuel-tax-cut-end")
+>>>>>>> article117-fuel-tax-cut-2027
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -6113,6 +6125,7 @@ check((date(2027, 1, 11).weekday(), date(2027, 1, 15).weekday(), date(2027, 1, 1
 if not errors:
     print(f"- 2027년 설 지자체 민생지원금(정읍 30만 원 등 6개 지역, 2026-12-30 발행): 섹션 15개, 표 {sl_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {sl_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 
+<<<<<<< HEAD
 hs_raw = pages.get("2027-national-health-screening", "")
 hs_art = re.search(r"<article[^>]*>(.*?)</article>", hs_raw, re.S)
 hs_body = hs_art.group(1) if hs_art else ""
@@ -6234,6 +6247,156 @@ check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2027, 12, 
       "2027-national-health-screening: 기준일 요일 검산 불일치")
 if not errors:
     print(f"- 2027년 국가건강검진 대상과 달라지는 점(흉부 X선 50세·의료급여 66세 12개 항목, 2026-12-31 발행): 섹션 16개, 표 {hs_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {hs_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
+=======
+ft_raw = pages.get("2027-fuel-tax-cut-end", "")
+ft_art = re.search(r"<article[^>]*>(.*?)</article>", ft_raw, re.S)
+ft_body = ft_art.group(1) if ft_art else ""
+ft_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ft_body)))
+ft_title_m = re.search(r"<title>(.*?)</title>", ft_raw, re.S)
+ft_title = html.unescape(ft_title_m.group(1)) if ft_title_m else ""
+check("유류세 인하 2027년 1월 31일 종료, 휘발유 122원 경유 145원" in ft_text,
+      "2027-fuel-tax-cut-end: 제목 확인 실패")
+check(ft_title.endswith(" | 머니통") and len(ft_title) <= 60,
+      f"2027-fuel-tax-cut-end: 메타 제목 60자 이내 또는 ' | 머니통' 접미 확인 실패({len(ft_title)}자)")
+check("최종 업데이트: 2026-12-31" in ft_text,
+      "2027-fuel-tax-cut-end: 수정일 2026-12-31 없음")
+ft_desc_m = re.search(r'<meta name="description" content="(.*?)"', ft_raw, re.S)
+ft_desc = html.unescape(ft_desc_m.group(1)) if ft_desc_m else ""
+check(len(ft_desc) <= 160 and all(t in ft_desc for t in ["2027년 1월 31일 종료 예정", "휘발유 15%", "경유와 부탄 25%", "발표 전", "122원"]),
+      "2027-fuel-tax-cut-end: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+FT_HEADINGS = [
+    "유류세 인하는 2027년 1월 31일까지 연장됐고 그 뒤는 아직 정해지지 않았다",
+    "지금 적용되는 인하율은 휘발유 15%, 경유와 부탄 25%다",
+    "유류세는 정유사 출고 단계에서 붙고 항목마다 계산 방식이 다르다",
+    "2026년 한 해에만 기한이 여섯 차례 밀렸고 인하율도 두 번 올랐다",
+    "종료되면 ℓ당 휘발유 122원, 경유 145원, 부탄 51원이 오른다",
+    "유류세는 ℓ당 고정액이라 기름값이 오르면 비중이 줄어든다",
+    "정부가 밝힌 인하액과 주유소 가격표 사이에는 재고와 마진이 끼어 있다",
+    "2월 1일 세율이 오르더라도 주유소 가격표는 그날 바로 바뀌지 않는다",
+    "2026년 마지막 날 전국 평균 휘발유 값은 ℓ당 1,803원대다",
+    "석유 최고가격제는 유류세와 다른 제도이고 2027년에 조정 이야기가 나온다",
+    "연장이나 조정 발표는 기재부 보도자료와 국세청 안내에서 먼저 확인한다",
+    "자주 도는 이야기 가운데 사실과 다른 부분이 있다",
+    "확인된 사실과 2027년 1월 이후 지켜볼 항목을 나눈다",
+    "1월 마지막 주에 해 둘 수 있는 준비는 세 가지다",
+]
+ft_pos = [ft_text.find(h) for h in FT_HEADINGS]
+check(all(p >= 0 for p in ft_pos) and ft_pos == sorted(ft_pos) and len(set(ft_pos)) == len(FT_HEADINGS),
+      "2027-fuel-tax-cut-end: 섹션 14개 제목 또는 순서 확인 실패")
+ft_body_pos = []
+for h in FT_HEADINGS:
+    p1 = ft_text.find(h)
+    p2 = ft_text.find(h, p1 + 1)
+    ft_body_pos.append(p2 if p2 > 0 else p1)
+ft_faq_pos = ft_text.find("유류세 인하 종료에 자주 나오는 질문")
+ft_rel_pos = ft_text.find("기름값과 1월 제도를 함께 보면 좋은 글")
+ft_work_pos = ft_text.find("주유량과 주행거리 가정으로 계산한 유류세 인하 종료의 부담")
+check(ft_work_pos > ft_body_pos[-1] and ft_faq_pos > ft_work_pos and ft_rel_pos > ft_faq_pos,
+      "2027-fuel-tax-cut-end: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "2027년 1월 31일", "2026년 12월 1일", "2026년 11월 30일", "2026년 11월 24일", "2026년 11월 11일",
+    "2027년 2월 1일", "2021년 11월", "2025년 12월 24일", "2026년 2월 12일", "2026년 3월 26일",
+    "2026년 3월 27일", "2026년 4월 23일", "2026년 5월 21일", "2026년 7월 24일", "2026년 9월 18일",
+    "2026년 12월 22일", "2026년 12월 24일", "2026년 3월 13일", "2026년 12월 30일", "2027년 1월 31일(일요일)",
+    "휘발유 15%", "경유 25%", "부탄 25%", "122원", "145원", "51원",
+    "820원", "698원", "581원", "436원", "203원", "152원",
+    "450.00원", "281.00원", "120.30원", "206원", "67.50원", "42.15원", "73.06원", "18.05원",
+    "697.95원", "435.83원", "152.18원", "634.50원", "396.21원", "138.35원",
+    "1,803.35원", "1,841.95원", "1,831.95원", "1,787.92원", "1,779.67원", "1,850.78원",
+    "4,880원", "5,800원", "6,100원", "7,250원", "2,040원", "12,200원", "24,400원", "29,000원",
+    "36,600원", "43,500원", "5,100원", "112,606원", "116,000원", "39,040원", "62일",
+    "14.9%", "25.0%", "25.1%", "6.8%", "7.9%", "17.5%", "7.6%", "6.1%", "5.1%",
+    "제36868호", "제50회 국무회의", "대통령령 제36868호", "1,724원", "1,713원", "1,320원",
+    "12%포인트", "0.6%포인트", "5조 7천억 원", "1,925원",
+    "재정경제부", "국세청", "한국석유공사", "오피넷", "국가법령정보센터", "정유사 재고",
+    "발표 전", "확인 필요", "미확인", "확인일 2026-12-31", "가정 계산", "가정에 따른 계산",
+]:
+    check(token in ft_text, f"2027-fuel-tax-cut-end: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in ft_text for i in range(1, 10)) and ft_body.count('class="faq-item"') == 9,
+      "2027-fuel-tax-cut-end: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 유류세 인하는 언제 끝나나요?",
+    "Q2. 지금 적용되는 인하율과 ℓ당 인하액은 얼마인가요?",
+    "Q3. 인하가 끝나면 ℓ당 얼마나 오르나요?",
+    "Q4. 2027년 2월 1일부터 바로 기름값이 오르나요?",
+    "Q5. 유류세를 15% 깎으면 기름값도 15% 내려가나요?",
+    "Q6. 인하가 끝나면 유류세가 없어지나요?",
+    "Q7. 정유사와 주유소는 세금 인하분을 그대로 반영하나요?",
+    "Q8. 연장 여부는 어디서 확인하나요?",
+    "Q9. 국세청에 유류세 인하 안내가 따로 있나요?",
+]:
+    check(q in ft_text, f"2027-fuel-tax-cut-end: FAQ 문항 '{q}' 없음")
+ft_rel_block = ft_raw.split("기름값과 1월 제도를 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(ft_rel_block.count('class="rel-card"') == 6,
+      "2027-fuel-tax-cut-end: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-changes",
+             "/blog/2027-january-tax-calendar",
+             "/blog/ev-charging-calculator",
+             "/blog/car-tax-calculator",
+             "/blog/2027-car-tax-prepayment",
+             "/blog/electricity-bill"]:
+    check(f'href="{link}"' in ft_rel_block,
+          f"2027-fuel-tax-cut-end: 관련 글 링크 {link} 없음")
+check("/images/2027-fuel-tax-cut-end-hero.webp" in ft_raw
+      and "/images/og-2027-fuel-tax-cut-end.png" in ft_raw,
+      "2027-fuel-tax-cut-end: 히어로·OG 이미지 경로 없음")
+for anchor_link in ['href="/blog/2027-january-changes">2027년 달라지는 것 총정리</a>',
+                    'href="/blog/ev-charging-calculator">전기차 충전비 계산기</a>',
+                    'href="/blog/2027-january-tax-calendar">2027년 1월 세금 일정</a>']:
+    check(anchor_link in ft_body, f"2027-fuel-tax-cut-end: 본문 내부링크 {anchor_link} 없음")
+ft_sources = html.unescape(ft_raw)
+for source in ["newsId=148975482", "mofe_korea/224479443031", "newsId=148976402", "newsId=148957065",
+               "newsId=148964838", "newsId=148968754", "R56WUPRVZJAH3DCP2QELUESDLM", "25415043",
+               "AKR20260520167000002", "6817405_36932", "AKR20260422169700002", "AKR20260723194700002",
+               "AKR20260917196400002", "ntscafe/224231369375", "taxSchdul/selectList.do",
+               "dopOsPdrgSelect.do", "dopOsPdrgAreaView.do", "getOftvatSelect.do", "knoc.co.kr",
+               "ncd=8747586", "AKR20261221134300002", "868009.html", "AKR20190902103251003",
+               "ATCL3f49a5a8c/169262"]:
+    check(source in ft_sources, f"2027-fuel-tax-cut-end: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-31" in ft_sources,
+      "2027-fuel-tax-cut-end: 출처 확인일 2026-12-31 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in ft_text, f"2027-fuel-tax-cut-end: 금지 표현 '{bad}' 있음")
+check("발표 전" in ft_text and "미확인" in ft_text and "확인 필요" in ft_text,
+      "2027-fuel-tax-cut-end: 발표 전·미확인·확인 필요 표시 부족")
+ft_chars = len(re.sub(r"\s", "", ft_text.split("기름값과 1월 제도를 함께 보면 좋은 글", 1)[0]))
+check(ft_chars >= 13_000, f"2027-fuel-tax-cut-end: 공백 제외 본문 {ft_chars:,}자로 13,000자 미만")
+check(ft_body.count('class="faq-item"') == 9 and ft_body.count("<h2") >= 10,
+      "2027-fuel-tax-cut-end: 섹션·FAQ 구조 확인 실패")
+check(ft_body.count("<table") >= 4, "2027-fuel-tax-cut-end: 표가 4개 미만")
+ft_pct = lambda a, b: int(a / b * 1000 + 0.5) / 10
+check((820 - 698, 581 - 436, 203 - 152) == (122, 145, 51),
+      "2027-fuel-tax-cut-end: 유종별 인하액 검산 불일치")
+check(all(abs(x) < 1 for x in (
+      529 * 1.41 * 1.1 - 820, 375 * 1.41 * 1.1 - 581, 160.4 * 1.15 * 1.1 - 203,
+      450 * 1.41 * 1.1 - 698, 281 * 1.41 * 1.1 - 436, 120.3 * 1.15 * 1.1 - 152)),
+      "2027-fuel-tax-cut-end: 세목별 세율 구조 검산 불일치")
+check((int(450 * 1.41 * 1.1 + 0.5), int(281 * 1.41 * 1.1 + 0.5), int(120.3 * 1.15 * 1.1 + 0.5)) == (698, 436, 152)
+      and (round(450 * 1.41, 2), round(281 * 1.41, 2), round(120.3 * 1.15, 3)) == (634.5, 396.21, 138.345)
+      and (round(450 * 1.41 * 1.1, 2), round(281 * 1.41 * 1.1, 2), round(120.3 * 1.15 * 1.1, 2)) == (697.95, 435.83, 152.18),
+      "2027-fuel-tax-cut-end: 유류세 합계·반올림 검산 불일치")
+check((122 * 40, 122 * 50, 145 * 40, 145 * 50, 51 * 40, 51 * 50, 122 * 100, 122 * 200, 122 * 300,
+       145 * 100, 145 * 300, 51 * 100, 51 * 300, 122 * 923, 145 * 800, 4880 * 8) ==
+      (4_880, 6_100, 5_800, 7_250, 2_040, 2_550, 12_200, 24_400, 36_600,
+       14_500, 43_500, 5_100, 15_300, 112_606, 116_000, 39_040),
+      "2027-fuel-tax-cut-end: 주유량별 부담 검산 불일치")
+check(tuple(ft_pct(a, b) for a, b in (
+      (122, 1600), (122, 1800), (122, 2000), (122, 2400),
+      (145, 1600), (145, 1800), (145, 2000), (145, 2400))) == (7.6, 6.8, 6.1, 5.1, 9.1, 8.1, 7.3, 6.0),
+      "2027-fuel-tax-cut-end: 가격별 인하액 비중 검산 불일치")
+check((ft_pct(122, 820), ft_pct(145, 581), ft_pct(51, 203), ft_pct(122, 1803.35),
+       ft_pct(145, 1831.95), ft_pct(122, 698)) == (14.9, 25.0, 25.1, 6.8, 7.9, 17.5),
+      "2027-fuel-tax-cut-end: 세금 대비 비율·가격 비중 검산 불일치")
+check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(), date(2026, 12, 31).weekday(),
+       date(2026, 11, 11).weekday(), date(2026, 11, 24).weekday(), date(2026, 12, 1).weekday(),
+       date(2026, 11, 30).weekday()) == (6, 0, 3, 2, 1, 1, 0),
+      "2027-fuel-tax-cut-end: 적용 기한·발표일 요일 검산 불일치")
+check((date(2027, 1, 31) - date(2026, 12, 1)).days + 1 == 62
+      and round(12000 / 13.0, 1) == 923.1 and int(1803.35 + 122) == 1925,
+      "2027-fuel-tax-cut-end: 적용 일수·연간 주유량·종료 후 가격 검산 불일치")
+if not errors:
+    print(f"- 유류세 인하 2027년 1월 31일 종료(휘발유 122원·경유 145원, 2026-12-31 발행): 섹션 14개, 표 {ft_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ft_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
+>>>>>>> article117-fuel-tax-cut-2027
 
 if errors:
     print(f"검증 실패 {len(errors)}건:")
