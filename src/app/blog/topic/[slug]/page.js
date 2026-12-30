@@ -11,7 +11,7 @@ import {
   getTopicCalculators,
   getTopicUpdated,
 } from '../../../_data/topics';
-import { POST_DATES } from '../../../_data/series';
+import { POST_DATES, SERIES, getSeriesPosts } from '../../../_data/series';
 
 export const dynamicParams = false;
 
@@ -58,6 +58,14 @@ export default async function TopicHubPage({ params }) {
   const updated = getTopicUpdated(topic);
   const latest = posts.slice(0, 5);
   const otherTopics = TOPICS.filter((item) => item.slug !== topic.slug);
+  const series = topic.series ? SERIES[topic.series] : null;
+  const starterSlugs = new Set(starters.map((p) => p.slug));
+  const topicSlugs = new Set(posts.map((p) => p.slug));
+  const seriesPicks = series
+    ? getSeriesPosts(series.id)
+        .filter((p) => topicSlugs.has(p.slug) && !starterSlugs.has(p.slug) && !p.calc)
+        .slice(0, 3)
+    : [];
 
   const breadcrumbItems = [
     { name: '홈', href: '/' },
@@ -105,7 +113,7 @@ export default async function TopicHubPage({ params }) {
         <p className="series-hub-intro">{topic.intro}</p>
 
         <section className="series-group" aria-labelledby="topic-starters">
-          <h2 id="topic-starters">입문 3편</h2>
+          <h2 id="topic-starters">입문 {starters.length}편</h2>
           <p className="series-group-desc">이 주제를 처음 볼 때 먼저 읽으면 좋은 글입니다.</p>
           <div className="rel-cards topic-starter-cards">
             {starters.map((p, index) => (
@@ -151,6 +159,30 @@ export default async function TopicHubPage({ params }) {
             ))}
           </ul>
         </section>
+
+        {series && (
+          <section className="series-group" aria-labelledby="topic-series">
+            <h2 id="topic-series">시리즈로 이어 읽기</h2>
+            <p className="series-group-desc">이 주제와 이어지는 시리즈 글을 골랐습니다.</p>
+            <Link className="series-hub-banner topic-series-banner" href={series.href}>
+              <span className="series-hub-banner-kicker">{series.badge}</span>
+              <strong className="series-hub-banner-title">{series.title}</strong>
+              <span className="series-hub-banner-sub">{series.subtitle}</span>
+              <span className="series-hub-banner-more">시리즈 전체 글 보기</span>
+            </Link>
+            {seriesPicks.length > 0 && (
+              <div className="rel-cards topic-series-cards">
+                {seriesPicks.map((p) => (
+                  <Link key={p.slug} href={p.href} className="rel-card">
+                    <span className="series-card-label">이어 읽기</span>
+                    <strong className="rel-card-title">{p.title}</strong>
+                    <span className="rel-card-why">{oneLine(p.desc, 80)}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
         <section className="series-group" aria-labelledby="topic-all">
           <h2 id="topic-all">전체 글 {posts.length}편</h2>

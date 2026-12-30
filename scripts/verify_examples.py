@@ -2002,8 +2002,8 @@ check("고용노동부" in m1_text and "임시공휴일" in m1_text and "미확�
       "march1-holiday-pay: 출처·미확인 안내 없음")
 check('href="/blog/2027-march1-holiday-pay"' in pages.get("2027-january-changes", ""),
       "2027-january-changes: 3·1절 연휴 알바 수당 새 글 링크 없음")
-check("머니통 2027 가이드 79편" in pages.get("2027-january-changes", ""),
-      "2027-january-changes: 가이드 79편 문구 없음")
+check("머니통 2027 가이드, 주제별로 찾아보기" in pages.get("2027-january-changes", ""),
+      "2027-january-changes: 2027 가이드 주제별 목록 문구 없음")
 check('href="/blog/military-savings-credit-score-boost-2027"' in pages.get("2027-january-changes", ""),
       "2027-january-changes: 장병내일준비적금 신용가점 새 글 링크 없음")
 # DCC 계산기 글 보강(2026-12-30): 금감원 2025.7.25·2024.8.1 자료, 카드사 안내, IBK 가정 예시 확인

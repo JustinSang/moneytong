@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import { CATEGORIES, ALL_POSTS } from '../_data/site';
+import { TOPICS, byNewest } from '../_data/topics';
+import { POST_DATES } from '../_data/series';
+import Icon from '../_components/Icon';
 import s from '../_components/growth.module.css';
 
 const SITE = 'https://moneytong.com';
@@ -50,6 +53,17 @@ export default function BlogIndexPage() {
         정부지원금, 세금, 연금, 보험 등 생활 금융의 핵심 정보를 카테고리별로 정리했습니다.<br />
         공식 법령과 공공기관 자료를 참고한 정보입니다. 각 글의 기준일과 출처를 확인해 주세요.
       </p>
+      <div className="blog-topic-nav" role="navigation" aria-label="주제별 글">
+        <span className="blog-topic-nav-label">주제별로 보기</span>
+        <div className="blog-topic-links">
+          {TOPICS.map((topic) => (
+            <Link key={topic.slug} href={`/blog/topic/${topic.slug}`} className="blog-topic-chip">
+              <Icon name={topic.icon} />
+              <span>{topic.label}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
       <div className={s.related} style={{ marginBottom: '24px' }}>
         <Link className={s.btn} href="/calendar/2027">
           2027년 세금·금융 달력
@@ -61,33 +75,37 @@ export default function BlogIndexPage() {
           계산기 위젯 붙이기
         </Link>
       </div>
-      {CATEGORIES.map((cat) => (
-        <section key={cat.id} className="blog-cat-section">
-          <div className="blog-cat-header">
-            <span className="blog-cat-emoji">{cat.icon}</span>
-            <h2>{cat.label}</h2>
-          </div>
-          <p style={{ fontSize: '0.9rem', color: 'var(--muted, #888)', marginBottom: '1rem' }}>
-            {cat.blurb}
-          </p>
-          <div className="blog-post-grid">
-            {cat.posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="blog-post-card"
-              >
-                <h3>{post.title}</h3>
-                <p className="blog-post-card-desc">{post.desc}</p>
-                <div className="blog-post-card-meta">
-                  <span>머니통</span>
-                  {post.calc && <span className="blog-post-card-badge">계산기</span>}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
+      <p className="blog-sort-note">각 분류 글은 기준일 최신순으로 정렬했습니다.</p>
+      {CATEGORIES.map((cat) => {
+        const posts = [...cat.posts].sort(byNewest);
+        return (
+          <section key={cat.id} className="blog-cat-section">
+            <div className="blog-cat-header">
+              <span className="blog-cat-emoji"><Icon name={cat.icon} /></span>
+              <h2>{cat.label}</h2>
+            </div>
+            <p style={{ fontSize: '0.9rem', color: 'var(--muted, #888)', marginBottom: '1rem' }}>
+              {cat.blurb}
+            </p>
+            <div className="blog-post-grid">
+              {posts.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="blog-post-card"
+                >
+                  <h3>{post.title}</h3>
+                  <p className="blog-post-card-desc">{post.desc}</p>
+                  <div className="blog-post-card-meta">
+                    <span>{POST_DATES[post.slug] ? `머니통 · ${POST_DATES[post.slug]}` : '머니통'}</span>
+                    {post.calc && <span className="blog-post-card-badge">계산기</span>}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

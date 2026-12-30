@@ -2174,8 +2174,50 @@ nav .links a:hover {
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
 }
-
-
+/* /blog 상단 주제 허브 칩과 정렬 안내 */
+.blog-topic-nav {
+  margin: 0 0 1.25rem;
+}
+.blog-topic-nav-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.blog-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.blog-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  word-break: keep-all;
+}
+.blog-topic-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.blog-topic-chip .ui-icon {
+  font-size: 1.05rem;
+}
+.blog-sort-note {
+  margin: -0.5rem 0 1.75rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
 /* ---- 2026-12: 글별 계산 예시·관련글 이유·수정 기록 ---- */
 .rel-card-title { display: block; font-weight: 700; color: #1f2a44; line-height: 1.4; }
 .rel-card-why { display: block; margin-top: 6px; font-size: .82rem; line-height: 1.5; color: #5b6478; }
@@ -2926,6 +2968,8 @@ nav .links a:hover {
 .topic-hub .rel-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .topic-hub .v2-latest-list { margin-top: 0.25rem; }
 .topic-hub .calculator-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.topic-hub .topic-series-banner { margin-top: 0; }
+.topic-hub .topic-series-cards { margin-top: 0.85rem; }
 /* 푸터 주제별 글 링크 줄 */
 .footer-topics {
   display: flex;
