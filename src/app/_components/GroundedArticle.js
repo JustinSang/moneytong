@@ -141,10 +141,12 @@ function Visual({ visual }) {
     case 'table':
       if (!visual.rows || visual.rows.length === 0) return null;
       return (
-        <table className="post-table">
-          {visual.head && <thead><tr>{visual.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>}
-          <tbody>{visual.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j} dangerouslySetInnerHTML={{ __html: c }} />)}</tr>)}</tbody>
-        </table>
+        <div className="we-scroll">
+          <table className="post-table">
+            {visual.head && <thead><tr>{visual.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>}
+            <tbody>{visual.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j} dangerouslySetInnerHTML={{ __html: c }} />)}</tr>)}</tbody>
+          </table>
+        </div>
       );
     case 'infographic':
       if (!visual.src) return null;
