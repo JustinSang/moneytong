@@ -6,7 +6,7 @@
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-pension-savings-irp-isa-comparison)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
@@ -276,6 +276,10 @@ EXPECT = {
     ],
     "military-savings-credit-score-boost-2027": [
         "7,200,000원", "285,000원", "14,685,000원", "9,900,000원", "391,875원", "20,191,875원",
+    ],
+    "2027-pension-savings-irp-isa-comparison": [
+        "1,350,000원", "135,000원", "1,485,000원", "800,000원", "123,200원", "0원",
+        "2,400,000원", "39,600원", "330,000원", "369,600원", "1,361,800원", "1,663,200원",
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -939,7 +943,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-pension-savings-irp-isa-comparison")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -4820,6 +4824,102 @@ check(550_000 * 18 == 9_900_000 and 9_900_000 * 5 * 95 // 12000 == 391_875
       "military-savings-credit-score-boost-2027: 월 55만 원 가정 만기 금액 계산 불일치")
 check(date(2027, 1, 1).weekday() == 4,
       "military-savings-credit-score-boost-2027: 2027년 1월 1일 요일 불일치")
+# ---------- 2026-12-30 신규 글: 2027년 절세 계좌 비교(연금저축·IRP·ISA·생산적금융 ISA) ----------
+ps_raw = pages.get("2027-pension-savings-irp-isa-comparison", "")
+ps_art = re.search(r"<article[^>]*>(.*?)</article>", ps_raw, re.S)
+ps_body = ps_art.group(1) if ps_art else ""
+ps_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ps_body)))
+check("연금저축·IRP·ISA·생산적금융 ISA, 2027년 어디에 넣을까: 네 계좌 한 표 비교" in ps_raw
+      and "최종 업데이트: 2026-12-30" in ps_text,
+      "2027-pension-savings-irp-isa-comparison: 제목·수정일 2026-12-30 없음")
+ps_headings = [
+    "1. 한 표로 보는 네 계좌: 2027년 세제 혜택과 한도",
+    "2. 연금저축: 연 600만 원, 세액공제율 15%와 12%",
+    "3. IRP: 연금저축과 합쳐 900만 원, 2027년부터 청년은 15%",
+    "4. ISA: 연 2,000만 원, 비과세 200만 원과 400만 원",
+    "5. 생산적금융 ISA: 총 2억 원 비과세, 시행일은 2027년 1월 1일이고 출시일은 발표 전입니다",
+    "6. 2027년 세법 개정: 공포된 법령과 12월 29일 발표안을 나눠 봅니다",
+    "7. 숫자로 비교: 연봉 5,000만 원과 7,000만 원은 어디가 유리한가",
+    "8. 중도해지와 중도인출: 혜택이 사라지는 조건",
+    "9. 상황별 가이드: 사회초년생부터 55세 이상까지",
+    "10. 공통 주의점: 한도와 가입 자격에서 생기는 다섯 가지 함정",
+    "11. 2027년 12월 31일 전에 할 일",
+    "12. 출발 전 자가점검: 7가지 질문",
+    "13. 확인된 것과 확인되지 않은 것: 2026년 12월 30일 기준",
+    "14. 마무리: 채우는 순서를 정하면 고민이 줄어듭니다",
+]
+ps_pos = [ps_text.find(h) for h in ps_headings]
+check(all(p >= 0 for p in ps_pos) and ps_pos == sorted(ps_pos) and len(set(ps_pos)) == len(ps_headings),
+      "2027-pension-savings-irp-isa-comparison: 섹션 14개 제목 또는 순서 확인 실패")
+check(ps_body.count("<table") == 8 and ps_body.count('class="worked-example"') == 1,
+      "2027-pension-savings-irp-isa-comparison: 비교표 7개와 계산 예시 표 1개 확인 실패")
+for token in ["연금저축펀드", "연금저축보험", "연금저축신탁", "600만 원", "900만 원", "4,500만 원",
+              "5,500만 원", "15%", "12%", "16.5%", "13.2%", "148.5만 원",
+              "118.8만 원", "9.9만 원", "부칙 제10조", "대통령령", "청년 범위", "발표 전",
+              "제91조의18", "제91조의29", "법률 제22151호", "법률 제22152호", "2026년 12월 22일",
+              "2027년 1월 1일", "1명당 1계좌", "3년 이상", "2,000만 원", "1억 원", "2억 원",
+              "200만 원", "400만 원", "9.9%", "분리과세", "3,800만 원", "5,000만 원",
+              "7,500만 원", "6,300만 원", "8,500만 원", "7,000만 원", "10%", "연 200만 원 한도",
+              "1천분의 24", "2.4%", "3.96만 원", "33만 원", "36.96만 원", "136.18만 원",
+              "106.48만 원", "166.32만 원", "근로자퇴직급여법", "재정경제부", "12월 29일",
+              "월급방위대", "1,500만 원", "5,300만 원", "25만 원", "1억 2,000만 원", "미확인",
+              "2027년 12월 31일", "2026년 12월 30일", "확인일 2026-12-30", "60일", "12.5%",
+              "금융소득종합과세", "농어민", "5년"]:
+    check(token in ps_text, f"2027-pension-savings-irp-isa-comparison: 본문에 '{token}' 없음")
+check("2027년 절세 계좌 비교, 많이 묻는 9가지" in ps_text
+      and all(f"Q{i}." in ps_text for i in range(1, 10))
+      and ps_body.count('class="faq-item"') == 9,
+      "2027-pension-savings-irp-isa-comparison: FAQ 9문항 확인 실패")
+ps_rel_block = ps_raw.split("연금저축·IRP·ISA·생산적금융 ISA, 함께 보면 좋은 글")[1].split("지금 할 일: 세액공제 한도부터 채웁니다")[0]
+check(ps_rel_block.count('class="rel-card"') == 6,
+      "2027-pension-savings-irp-isa-comparison: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-youth-irp-16-5", "/blog/2027-productive-finance-isa",
+             "/blog/2027-november-year-end-tax-isa", "/blog/2027-severance-irp-transfer",
+             "/blog/2027-year-end-tax-changes", "/blog/2027-january-changes"]:
+    check(f'href="{link}"' in ps_rel_block, f"2027-pension-savings-irp-isa-comparison: 관련 글 링크 {link} 없음")
+check("/images/2027-pension-savings-irp-isa-comparison-hero.webp" in ps_raw
+      and "/images/og-2027-pension-savings-irp-isa-comparison.png" in ps_raw,
+      "2027-pension-savings-irp-isa-comparison: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-youth-irp-16-5", "/blog/2027-productive-finance-isa",
+             "/blog/2027-november-year-end-tax-isa"]:
+    check(f'href="{link}"' in ps_body, f"2027-pension-savings-irp-isa-comparison: 본문 내부링크 {link} 없음")
+ps_sources = html.unescape(ps_raw)
+for source in ["lsJoLnkSeq=1024359131", "lsJoLnkSeq=1021863203", "lsiSeq=292829", "lsiSeq=292831",
+               "제91조의29", "cntntsId=7875", "cntntsId=7888", "upperNo=76304",
+               "ATCH_000000000032613", "newsId=148978926", "확인일 2026-12-30"]:
+    check(source in ps_sources, f"2027-pension-savings-irp-isa-comparison: 공식 출처 {source} 없음")
+check(all(word not in ps_text for word in ("확정", "무조건", "완벽", "보장", "—")),
+      "2027-pension-savings-irp-isa-comparison: 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장' 등) 있음")
+ps_desc_match = re.search(r'<meta name="description" content="(.*?)"', ps_raw, re.S)
+ps_desc = html.unescape(ps_desc_match.group(1)) if ps_desc_match else ""
+check(len(ps_desc) <= 160 and "세액공제" in ps_desc and "비과세" in ps_desc and "발표 전" in ps_desc
+      and "900만 원" in ps_desc and "2억 원" in ps_desc,
+      f"2027-pension-savings-irp-isa-comparison: 설명 메타 확인 실패({len(ps_desc)}자)")
+check("발표 전" in ps_text and "미확인" in ps_text and "확인되지 않았" in ps_text,
+      "2027-pension-savings-irp-isa-comparison: 발표 전·미확인 안내 없음")
+ps_article_text = ps_text.split("연금저축·IRP·ISA·생산적금융 ISA, 함께 보면 좋은 글", 1)[0]
+ps_chars = len(re.sub(r"\s", "", ps_article_text))
+check(ps_chars >= 13_000,
+      f"2027-pension-savings-irp-isa-comparison: 공백 제외 본문 글자수 부족({ps_chars}자, 13,000자 이상 필요)")
+check(9_000_000 * 15 // 100 == 1_350_000 and 1_350_000 * 10 // 100 == 135_000
+      and 1_350_000 + 135_000 == 1_485_000 and 9_000_000 * 12 // 100 == 1_080_000
+      and 1_080_000 + 108_000 == 1_188_000,
+      "2027-pension-savings-irp-isa-comparison: 연금계좌 세액공제 계산 불일치")
+check(20_000_000 * 4 // 100 == 800_000 and 800_000 * 154 // 1000 == 123_200
+      and 20_000_000 * 4 * 3 // 100 == 2_400_000 and (2_400_000 - 2_000_000) * 99 // 1000 == 39_600
+      and 2_400_000 * 154 // 1000 == 369_600 and 369_600 - 39_600 == 330_000,
+      "2027-pension-savings-irp-isa-comparison: ISA 비과세 계산 불일치")
+check(1_485_000 - 123_200 == 1_361_800 and 1_188_000 - 123_200 == 1_064_800
+      and (9_000_000 + 1_080_000) * 165 // 1000 == 1_663_200
+      and 3_000_000 * 165 // 1000 == 495_000 and 3_000_000 * 132 // 1000 == 396_000
+      and 495_000 - 396_000 == 99_000,
+      "2027-pension-savings-irp-isa-comparison: 절세 차이·중도해지·청년 IRP 계산 불일치")
+check(2_000_000 * 10 // 100 == 200_000 and 2_000_000 * 10 // 100 * 15 // 100 == 30_000
+      and 30_000 + 3_000 == 33_000,
+      "2027-pension-savings-irp-isa-comparison: 생산적금융 ISA 청년 소득공제 계산 불일치")
+check(date(2027, 12, 31).weekday() == 4 and date(2026, 12, 31).weekday() == 3
+      and date(2027, 1, 1).weekday() == 4,
+      "2027-pension-savings-irp-isa-comparison: 2026·2027년 12월 31일과 2027년 1월 1일 요일 불일치")
 if not errors:
     print(f"- 2027년 12월 13월의 월급·2028년 1월 월급명세서(2026-12-30 보강): 새 섹션 5개(2027년 귀속 일정, 간소화 서비스, 변경 3가지, 근로소득세, 근로장려금·자녀장려금), FAQ 9문항, 관련 글 6개, 본문 {ds_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 # ---------- 2026-12-30 보강: 2027년 7월 국민연금 기준소득월액 (2026년 고시 제2026-31호·A값 3.4%, 두루누리 60%·월 최대 138,000원·기준소득월액 270만 원 미만, 청년 생애 첫 지원 41,000원, 상·하한 변동 보험료 차이, 상한 초과 700만 원, FAQ 9) ----------
@@ -6021,3 +6121,5 @@ check((date(2027, 1, 1) - date(2028, 1, 1)).days == -365
       "2028-january-tax-calendar: 날짜 간격·윤년 검산 불일치")
 if not errors:
     print(f"- 2028년 1월 세금 달력(2026-12-30 보강): 새 섹션 5개(세무일정 7건과 요일, 설 연휴 1월 26~28일, 2027년 귀속 간소화, 2028년 시행분과 12월 29일 발표안, 서류와 홈택스 절차), FAQ 9문항, 관련 글 6개, 본문 {jt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+if not errors:
+    print(f"- 2027년 절세 계좌 비교(연금저축·IRP·ISA·생산적금융 ISA): 새 섹션 14개, 비교표 7개, 계산 예시 13단계, FAQ 9문항, 관련 글 6개, 본문 {ps_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
