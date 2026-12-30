@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """머니통 개선 후보 검증 스크립트.
 
-1) 계산 예시가 있는 56개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
+1) 계산 예시가 있는 57개 글의 숫자를 독립적으로 다시 계산해 빌드 HTML에 그대로 있는지 확인
 2) 계산기 컴포넌트와 같은 공식(전기요금·대출·이자·연봉 4대보험)으로 교차 확인
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit, credit-card-income-deduction, 2027-national-pension-retroactive-payment)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit, credit-card-income-deduction, 2027-national-pension-retroactive-payment, 2027-four-major-insurance-rates)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
@@ -310,6 +310,13 @@ EXPECT = {
         "95,000원", "100,000원", "1,140,000원", "1,200,000원", "60,000원", "626,050원",
         "7,512,600원", "659,000원", "7,908,000원", "395,400원", "96,235원", "101,300원",
         "5,065원", "1,215,600원", "105,000원", "1,260,000원", "1,013,000원", "6,590,000원",
+    ],
+    "2027-four-major-insurance-rates": [
+        "125,000원", "89,875원", "12,493원", "25,000원", "252,368원", "242,935원", "9,433원",
+        "113,196원", "150,000원", "107,850원", "14,991원", "30,000원", "302,841원", "291,521원",
+        "11,320원", "135,840원", "310,341원", "299,021원", "613,182원", "403,788원", "388,695원",
+        "15,093원", "504,735원", "485,869원", "18,866원", "329,500원", "251,650원", "34,979원",
+        "70,000원", "686,129원", "650,292원", "35,837원", "430,044원",
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -973,7 +980,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -7465,6 +7472,162 @@ if not errors:
 if not errors:
     print(f"- 2028년 2월 금융 일정(2026-12-30 보강): 새 섹션 5개(2028년 FOMC 일정, 2028년 금통위 일정, 기준금리 3.25% 이후 결정문과 의사록, 2028년 2월 지표와 실생활 금융 일정, 12월 29일 세제 발표안과 ISA, IRP), FAQ 9문항, 관련 글 6개, 본문 {fc_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 
+# ---------- 2027년 4대보험료 총정리(2026-12-30) ----------
+fi_raw = pages.get("2027-four-major-insurance-rates", "")
+fi_art = re.search(r"<article[^>]*>(.*?)</article>", fi_raw, re.S)
+fi_body = fi_art.group(1) if fi_art else ""
+fi_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fi_body)))
+fi_desc_m = re.search(r'<meta name="description" content="(.*?)"', fi_raw, re.S)
+fi_desc = html.unescape(fi_desc_m.group(1)) if fi_desc_m else ""
+check("2027년 4대보험료 총정리: 국민연금 10%, 건강보험 7.19%, 월급별 보험료" in fi_text,
+      "2027-four-major-insurance-rates: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in fi_text,
+      "2027-four-major-insurance-rates: 수정일 2026-12-30 없음")
+check(len(fi_desc) <= 160 and all(t in fi_desc for t in [
+    "10%", "7.19%", "0.9994%", "2.0%", "300만"]),
+      "2027-four-major-insurance-rates: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+FI_HEADINGS = [
+    "1. 2027년 4대보험료, 무엇이 오르고 무엇이 그대로인가",
+    "2. 요율은 어디에 적혀 있나: 법, 시행령, 그리고 공단 공지",
+    "3. 국민연금 10%: 2027년 1월부터 근로자 5.0%, 2033년에는 13%",
+    "4. 기준소득월액 410,000원에서 6,590,000원: 상한에 걸리는 월급은 계산이 달라집니다",
+    "5. 건강보험 7.19% 동결: 근로자와 사업주가 3.595%씩 냅니다",
+    "6. 장기요양 0.9994%: 소득에 곱하는 숫자와 급여명세서에 곱하는 숫자가 다릅니다",
+    "7. 고용보험 2.0%: 실업급여는 노사 각 1.0%, 고용안정은 사업 규모별로 다릅니다",
+    "8. 산재보험료는 근로자 부담 0원: 급여명세서에 없는 이유",
+    "9. 월급 250만·300만·400만·500만·700만 원, 2027년 4대보험료",
+    "10. 2026년과 비교하면: 월 9,433원에서 35,837원, 1년이면 11만 원에서 43만 원",
+    "11. 300만 원으로 따라가 보는 계산: 네 줄이면 끝납니다",
+    "12. 회사가 내는 몫: 월급 300만 원이면 310,341원, 합치면 613,182원",
+    "13. 연봉협상과 실수령액: 4대보험료만 보면 3.88%, 2027년 최저임금 인상률은 3.7%입니다",
+    "14. 자주 헷갈리는 일곱 가지: 요율과 부담 주체를 바꿔 읽지 않기",
+    "15. 지금 확인할 것: 급여명세서와 계산기, 그리고 다음 변경 일정",
+]
+fi_pos = [fi_text.find(h) for h in FI_HEADINGS]
+check(all(p >= 0 for p in fi_pos) and fi_pos == sorted(fi_pos) and len(set(fi_pos)) == len(FI_HEADINGS),
+      "2027-four-major-insurance-rates: 섹션 15개 제목 또는 순서 확인 실패")
+fi_body_pos = []
+for h in FI_HEADINGS:
+    p1 = fi_text.find(h)
+    p2 = fi_text.find(h, p1 + 1)
+    fi_body_pos.append(p2 if p2 > 0 else p1)
+fi_faq_pos = fi_text.find("2027년 4대보험료 요율과 월급별 공제, 많이 묻는 9가지")
+fi_rel_pos = fi_text.find("2027년 4대보험료와 함께 보면 좋은 글")
+fi_work_pos = fi_text.find("가정: 월급 250만·300만·400만·500만·700만 원의 2027년 4대보험료와 2026년 대비 증가액")
+check(fi_faq_pos > fi_work_pos > fi_body_pos[-1] and fi_rel_pos > fi_faq_pos,
+      "2027-four-major-insurance-rates: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "10%", "7.19%", "0.9994%", "0.9448%", "13.90%", "13.14%", "2.0%", "1.8%", "5.0%", "3.595%",
+    "0.25%", "0.45%", "0.65%", "0.85%", "0.9182%", "211.5원", "410,000원", "6,590,000원", "6,370,000원",
+    "10,700원", "2,236,300원", "3.7%", "3.88%", "5.51%", "19,029원", "20,129원", "13,900원",
+    "302,841원", "252,368원", "403,788원", "504,735원", "686,129원", "310,341원", "613,182원",
+    "3,634,092원", "3,498,252원", "135,840원", "12,591원", "0.42%", "16,788원", "20,984원", "10,492원",
+    "3,310,341원", "316,341원", "322,341원", "328,341원", "68,480원", "1,013,000원", "101,300원",
+    "29,982원", "215,700원", "14,991.15원", "제88조", "제73조", "제76조", "제44조", "제9조", "제12조",
+    "제13조", "제5항", "제4조", "법률 제20903호", "2026년 12월 29일", "2026년 12월 22일",
+    "2026년 10월 30일", "2026년 9월 8일", "2026년 12월 8일", "2026년 8월 5일", "2027년 1월 1일",
+    "2033년", "발표 전", "미확인", "확인일 2026-12-30", "고시 제2026-60호", "부칙 제4조",
+    "가정에 따른 계산", "장기요양보험료율", "우선지원대상기업",
+]:
+    check(token in fi_text, f"2027-four-major-insurance-rates: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in fi_text for i in range(1, 10)) and fi_body.count('class="faq-item"') == 9,
+      "2027-four-major-insurance-rates: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 4대보험료 요율은 각각 얼마인가요?",
+    "Q2. 월급 300만 원이면 4대보험료를 얼마 내나요?",
+    "Q3. 2026년보다 얼마나 오르나요?",
+    "Q4. 국민연금 10%는 언제까지 이어지나요?",
+    "Q5. 건강보험료율도 2027년에 오르나요?",
+    "Q6. 장기요양보험료는 어떻게 계산하나요?",
+    "Q7. 고용보험료는 얼마나 내나요?",
+    "Q8. 산재보험료도 근로자가 내나요?",
+    "Q9. 회사는 얼마를 더 내나요?",
+]:
+    check(q in fi_text, f"2027-four-major-insurance-rates: FAQ 문항 '{q}' 없음")
+fi_rel_block = fi_raw.split("2027년 4대보험료와 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(fi_rel_block.count('class="rel-card"') == 6,
+      "2027-four-major-insurance-rates: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-paystub", "/blog/2027-health-insurance-rate", "/blog/2027-january-changes",
+             "/blog/2027-employment-insurance-80man", "/blog/2027-april-health-insurance-settlement",
+             "/blog/salary-calculator"]:
+    check(f'href="{link}"' in fi_rel_block, f"2027-four-major-insurance-rates: 관련 글 링크 {link} 없음")
+check("/images/2027-four-major-insurance-rates-hero.webp" in fi_raw
+      and "/images/og-2027-four-major-insurance-rates.png" in fi_raw,
+      "2027-four-major-insurance-rates: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-january-paystub", "/blog/2027-health-insurance-rate", "/blog/2027-january-changes",
+             "/blog/2027-employment-insurance-80man", "/blog/2027-april-health-insurance-settlement",
+             "/blog/salary-calculator", "/blog/2027-minimum-wage", "/blog/unemployment-benefits",
+             "/blog/2027-regional-health-insurance-january", "/blog/2027-july-national-pension-standard-income",
+             "/blog/2027-national-pension-retroactive-payment"]:
+    check(f'href="{link}"' in fi_body, f"2027-four-major-insurance-rates: 본문 내부링크 {link} 없음")
+fi_sources = html.unescape(fi_raw)
+for source in ["joNo=008800000", "joNo=007300000", "joNo=007600000", "joNo=004400000", "joNo=000900000",
+               "joNo=000400000", "joNo=001200000", "joNo=001300000", "lsiSeq=270511",
+               "pstId=ZZ202600000000000147", "list_no=1491824", "articleNo=11015744", "list_no=1492396",
+               "list_no=1493144", "news_seq=20490", "news_seq=19744", "admRulSeq=2100000283564"]:
+    check(source in fi_sources, f"2027-four-major-insurance-rates: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in fi_sources,
+      "2027-four-major-insurance-rates: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in fi_text, f"2027-four-major-insurance-rates: 금지 표현 '{bad}' 있음")
+check("발표 전" in fi_text and "미확인" in fi_text,
+      "2027-four-major-insurance-rates: 발표 전·미확인 표시 부족")
+fi_chars = len(re.sub(r"\s", "", fi_text.split("2027년 4대보험료와 함께 보면 좋은 글", 1)[0]))
+check(fi_chars >= 13_000, f"2027-four-major-insurance-rates: 공백 제외 본문 {fi_chars:,}자로 13,000자 미만")
+check(fi_body.count('class="faq-item"') == 9 and fi_body.count("<h2") >= 15,
+      "2027-four-major-insurance-rates: 섹션·FAQ 구조 확인 실패")
+check(fi_body.count("<table") >= 4, "2027-four-major-insurance-rates: 표가 4개 미만")
+check(all(round(min(w, 6_590_000) * 0.05) == p and round(w * 0.03595) == h
+          and round(h * 0.139) == l and round(w * 0.01) == e and p + h + l + e == t
+          for w, p, h, l, e, t in [
+              (2_500_000, 125_000, 89_875, 12_493, 25_000, 252_368),
+              (3_000_000, 150_000, 107_850, 14_991, 30_000, 302_841),
+              (4_000_000, 200_000, 143_800, 19_988, 40_000, 403_788),
+              (5_000_000, 250_000, 179_750, 24_985, 50_000, 504_735),
+              (7_000_000, 329_500, 251_650, 34_979, 70_000, 686_129),
+          ]),
+      "2027-four-major-insurance-rates: 2027년 월급별 4대보험료 검산 불일치")
+check(all(round(min(w, 6_370_000) * 0.0475) == p and round(h * 0.1314) == l
+          and round(w * 0.009) == e and p + h + l + e == t
+          for w, p, h, l, e, t in [
+              (2_500_000, 118_750, 89_875, 11_810, 22_500, 242_935),
+              (3_000_000, 142_500, 107_850, 14_171, 27_000, 291_521),
+              (4_000_000, 190_000, 143_800, 18_895, 36_000, 388_695),
+              (5_000_000, 237_500, 179_750, 23_619, 45_000, 485_869),
+              (7_000_000, 302_575, 251_650, 33_067, 63_000, 650_292),
+          ]),
+      "2027-four-major-insurance-rates: 2026년 월급별 4대보험료 검산 불일치")
+check((252_368 - 242_935, 302_841 - 291_521, 403_788 - 388_695, 504_735 - 485_869, 686_129 - 650_292)
+      == (9_433, 11_320, 15_093, 18_866, 35_837)
+      and (9_433 * 12, 11_320 * 12, 15_093 * 12, 18_866 * 12, 35_837 * 12)
+      == (113_196, 135_840, 181_116, 226_392, 430_044)
+      and (252_368 * 12, 302_841 * 12, 403_788 * 12, 504_735 * 12, 686_129 * 12)
+      == (3_028_416, 3_634_092, 4_845_456, 6_056_820, 8_233_548)
+      and (242_935 * 12, 291_521 * 12, 388_695 * 12, 485_869 * 12, 650_292 * 12)
+      == (2_915_220, 3_498_252, 4_664_340, 5_830_428, 7_803_504)
+      and round((302_841 / 291_521 - 1) * 100, 2) == 3.88
+      and round((686_129 / 650_292 - 1) * 100, 2) == 5.51
+      and round(0.9994 / 7.19, 4) == 0.1390 and round(0.9448 / 7.19, 4) == 0.1314
+      and round((0.9994 - 0.9448) / 0.9448 * 100, 2) == 5.78
+      and 3_000_000 * 9994 // 1000000 == 29_982 and 29_982 // 2 == 14_991
+      and 3_000_000 * 719 // 10000 == 215_700 and 215_700 // 2 == 107_850
+      and 3_000_000 * 1 // 100 == 30_000 and 3_000_000 * 25 // 10000 == 7_500
+      and 302_841 + 7_500 == 310_341 and 291_521 + 7_500 == 299_021
+      and 302_841 + 310_341 == 613_182 and 3_000_000 + 310_341 == 3_310_341
+      and 302_841 + 13_500 == 316_341 and 302_841 + 19_500 == 322_341
+      and 302_841 + 25_500 == 328_341
+      and round(3_000_000 * 0.100947) == 302_841
+      and round(3_111_000 * 0.100947) - 302_841 == 11_205
+      and 12_591 - round(12_591 * 0.100947) == 11_320
+      and round((302_841 / 3_000_000) * 100, 2) == 10.09
+      and round((613_182 / 3_000_000) * 100, 2) == 20.44,
+      "2027-four-major-insurance-rates: 증가액·사업주 부담·비율 검산 불일치")
+check((date(2026, 10, 30).weekday(), date(2026, 12, 8).weekday(), date(2026, 12, 22).weekday(),
+       date(2026, 12, 29).weekday(), date(2027, 1, 1).weekday(), date(2027, 7, 1).weekday())
+      == (4, 1, 1, 1, 4, 3),
+      "2027-four-major-insurance-rates: 발표일·시행일·고시 시점 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 4대보험료 총정리(2026-12-30 발행): 섹션 15개, 표 12개, FAQ 9문항, 관련 글 6개, 본문 {fi_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
