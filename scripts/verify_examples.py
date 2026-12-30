@@ -6,7 +6,7 @@
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit, credit-card-income-deduction, 2027-national-pension-retroactive-payment, 2027-four-major-insurance-rates)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit, credit-card-income-deduction, 2027-national-pension-retroactive-payment, 2027-four-major-insurance-rates, 2027-comprehensive-property-tax)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
@@ -317,6 +317,13 @@ EXPECT = {
         "11,320원", "135,840원", "310,341원", "299,021원", "613,182원", "403,788원", "388,695원",
         "15,093원", "504,735원", "485,869원", "18,866원", "329,500원", "251,650원", "34,979원",
         "70,000원", "686,129원", "650,292원", "35,837원", "430,044원",
+    ],
+    "2027-comprehensive-property-tax": [
+        "14억", "12억", "70%", "800만 원", "46.4만 원", "52.9만 원", "234.4만 원", "169.6만 원", "1,662.0만 원",
+        "545.4만 원", "9.9만 원", "22.7만 원", "16.2만 원", "786.6만 원", "1,529.5만 원", "105만 원", "385만 원", "945만 원",
+        "7.5만 원", "90.3만 원", "38.7만 원", "129만 원", "276만 원", "44.1만 원", "102.9만 원", "7.74만 원", "8.82만 원",
+        "234만 원", "46.44만 원", "52.92만 원", "1,116.6만 원", "1,385만 원", "277만 원", "2,185만 원", "3,130만 원", "제8조",
+        "제9조", "제10조", "제4조의3", "가정에 따른 계산",
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -980,7 +987,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -7628,6 +7635,203 @@ check((date(2026, 10, 30).weekday(), date(2026, 12, 8).weekday(), date(2026, 12,
       "2027-four-major-insurance-rates: 발표일·시행일·고시 시점 요일 검산 불일치")
 if not errors:
     print(f"- 2027년 4대보험료 총정리(2026-12-30 발행): 섹션 15개, 표 12개, FAQ 9문항, 관련 글 6개, 본문 {fi_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+# ---------- 2027년 종합부동산세 총정리(2026-12-30) ----------
+cpt_raw = pages.get("2027-comprehensive-property-tax", "")
+cpt_art = re.search(r"<article[^>]*>(.*?)</article>", cpt_raw, re.S)
+cpt_body = cpt_art.group(1) if cpt_art else ""
+cpt_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cpt_body)))
+cpt_desc_m = re.search(r'<meta name="description" content="(.*?)"', cpt_raw, re.S)
+cpt_desc = html.unescape(cpt_desc_m.group(1)) if cpt_desc_m else ""
+check("2027년 종합부동산세 총정리: 실거주 14억 공제, 세율, 세액공제 한도" in cpt_text,
+      "2027-comprehensive-property-tax: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in cpt_text,
+      "2027-comprehensive-property-tax: 수정일 2026-12-30 없음")
+check(len(cpt_desc) <= 160 and all(t in cpt_desc for t in ["14억", "70%", "20억", "50억"]),
+      "2027-comprehensive-property-tax: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+CPT_HEADINGS = [
+    "1. 2027년 종합부동산세, 무엇이 바뀌나",
+    "2. 과세 구조와 일정: 6월 1일 기준, 12월 15일 납부",
+    "3. 2027년 납세의무자와 기본공제: 실거주 14억 원이 기준이 됩니다",
+    "4. 다주택 기본공제: 4억 원에 5억 원 곱하기 거주주택 비중",
+    "5. 1세대 1주택과 주택 수 판정: 공동명의, 합산배제, 간주 네 가지",
+    "6. 거주 요건: 2027년부터 세액공제가 거주기간을 봅니다",
+    "7. 공정시장가액비율: 하한 70%, 시행령은 발표 전",
+    "8. 세율: 2027년은 중간표, 2028년부터 주택 수와 관계없이 단일표",
+    "9. 법인과 공익법인등 세율: 일반법인 2주택 이하 3.5%, 2028년 5.0%",
+    "10. 세액공제: 연령과 거주기간을 더해 80%까지, 2027년은 보유기간과 비교",
+    "11. 세액공제 한도 800만 원: 공시가 50억 원에서 얼마가 달라지나",
+    "12. 비거주 1주택: 기본공제 12억 원, 세액공제는 보유기간으로",
+    "13. 다주택과 법인: 기본공제가 줄고 세율이 올라갑니다",
+    "14. 재산세 공제, 농어촌특별세, 세부담상한, 분납: 계산 순서",
+    "15. 계산 예시: 공시가 12억·14억·15억·20억·30억·50억 원의 2026년과 2027년",
+    "16. 공시가 20억 원 1주택을 단계별로 따라가는 계산",
+    "17. 일정과 신청: 6월 1일, 9월 16일~30일, 12월 15일",
+    "18. 흔한 오해 일곱 가지",
+    "19. 확인 필요와 발표 전 시행령",
+]
+cpt_pos = [cpt_text.find(h) for h in CPT_HEADINGS]
+check(all(p >= 0 for p in cpt_pos) and cpt_pos == sorted(cpt_pos) and len(set(cpt_pos)) == len(CPT_HEADINGS),
+      "2027-comprehensive-property-tax: 섹션 19개 제목 또는 순서 확인 실패")
+cpt_body_pos = []
+for h in CPT_HEADINGS:
+    p1 = cpt_text.find(h)
+    p2 = cpt_text.find(h, p1 + 1)
+    cpt_body_pos.append(p2 if p2 > 0 else p1)
+cpt_faq_pos = cpt_text.find("2027년 종합부동산세 기본공제와 세액공제, 많이 묻는 9가지")
+cpt_rel_pos = cpt_text.find("2027년 종합부동산세와 함께 보면 좋은 글")
+cpt_work_pos = cpt_text.find("가정: 1세대 1주택 실거주자(만 65세, 10년 거주)의 공시가 12억·14억·15억·20억·30억·50억 원 세액")
+check(cpt_faq_pos > cpt_work_pos > cpt_body_pos[-1] and cpt_rel_pos > cpt_faq_pos,
+      "2027-comprehensive-property-tax: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "14억", "12억", "70%", "800만 원", "600만 원", "3.5%", "5.0%", "1.3%", "1.5%", "2.0%", "2.7%",
+    "0.5%", "0.7%", "3.0%", "4.0%", "0.1%", "0.15%", "0.25%", "0.4%", "20%", "150%",
+    "제7조", "제8조", "제9조", "제10조", "제10조의2", "제13조", "제14조", "제16조", "제20조", "제20조의2",
+    "제2조의4", "제4조의3", "제9조 제2항 제3호", "부칙 제2조", "지방세법 제111조", "제111조의2", "농어촌특별세법 제5조",
+    "법률 제22153호", "법률 제21224호", "대통령령 제36878호", "2026년 12월 22일", "2026년 12월 2일",
+    "2027년 1월 1일", "2028년 1월 1일", "2027년 6월 1일", "2027년 9월 16일", "2027년 12월 15일",
+    "2027년 6월 15일", "2026년 12월 30일", "발표 전", "미확인", "확인일 2026-12-30", "가정에 따른 계산",
+    "공정시장가액비율", "세부담상한", "농어촌특별세", "합산배제", "거주주택", "공익법인등", "과세기준일",
+    "46.4만 원", "52.9만 원", "234.4만 원", "169.6만 원", "1,662.0만 원", "545.4만 원",
+    "9.9만 원", "22.7만 원", "16.2만 원", "786.6만 원", "1,529.5만 원", "754.4만 원", "520.8만 원",
+    "105만 원", "385만 원", "945만 원", "7.5만 원", "90.3만 원", "38.7만 원", "129만 원", "276만 원",
+    "44.1만 원", "102.9만 원", "7.74만 원", "8.82만 원", "234만 원", "156.2만 원", "226.3만 원", "524.4만 원",
+    "716.4만 원", "738.6만 원", "1,455.0만 원", "1,364.4만 원", "2,379.0만 원", "4,974.0만 원",
+    "2,494.8만 원", "4,154.0만 원", "7,430.0만 원", "5,043.6만 원", "7,887.6만 원", "10,491.6만 원",
+    "42.3만 원", "102.6만 원", "473.4만 원", "31.2만 원", "2,622.0만 원", "292.0만 원", "57.6만 원",
+    "691.2만 원", "1,116.6만 원", "64.8만 원",
+]:
+    check(token in cpt_text, f"2027-comprehensive-property-tax: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in cpt_text for i in range(1, 10)) and cpt_body.count('class="faq-item"') == 9,
+      "2027-comprehensive-property-tax: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 1세대 1주택자 기본공제는 얼마인가요?",
+    "Q2. 공시가 14억 원 이하 1주택이면 종부세를 안 내나요?",
+    "Q3. 2027년 공정시장가액비율은 70%인가요?",
+    "Q4. 2027년 세율은 어떻게 되나요?",
+    "Q5. 세액공제 공제율은 어떻게 합산하나요?",
+    "Q6. 2027년 세액공제 한도 800만 원은 언제 걸리나요?",
+    "Q7. 비거주 1주택자는 얼마나 더 내나요?",
+    "Q8. 다주택자와 법인은 얼마나 오르나요?",
+    "Q9. 계산 순서와 납부 일정은 어떻게 되나요?",
+]:
+    check(q in cpt_text, f"2027-comprehensive-property-tax: FAQ 문항 '{q}' 없음")
+cpt_rel_block = cpt_raw.split("2027년 종합부동산세와 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(cpt_rel_block.count('class="rel-card"') == 6,
+      "2027-comprehensive-property-tax: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-july-property-tax", "/blog/2027-september-property-tax-second-half",
+             "/blog/property-tax-calculator", "/blog/2027-inheritance-tax-deduction",
+             "/blog/2027-gift-tax-exemption-limit", "/blog/2027-january-changes"]:
+    check(f'href="{link}"' in cpt_rel_block, f"2027-comprehensive-property-tax: 관련 글 링크 {link} 없음")
+check("/images/2027-comprehensive-property-tax-hero.webp" in cpt_raw
+      and "/images/og-2027-comprehensive-property-tax.png" in cpt_raw,
+      "2027-comprehensive-property-tax: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-july-property-tax", "/blog/2027-september-property-tax-second-half",
+             "/blog/property-tax-calculator", "/blog/2027-housing-pension-safetrust"]:
+    check(f'href="{link}"' in cpt_body, f"2027-comprehensive-property-tax: 본문 내부링크 {link} 없음")
+cpt_sources = html.unescape(cpt_raw)
+for source in ["joNo=000200000", "joNo=000300000", "joNo=000500000", "joNo=000700000", "joNo=000800000",
+               "joNo=000900000", "joNo=001000000", "joNo=001002000", "joNo=001200000", "joNo=001300000",
+               "joNo=001400000", "joNo=001600000", "joNo=002000000", "joNo=002002000", "joNo=000204000",
+               "joNo=000403000", "lsId=009873", "lsId=009968", "nttSn=1356421", "cntntsId=7735",
+               "cntntsId=7736", "taxYear=2027&taxMonth=12", "ko.wikisource.org"]:
+    check(source in cpt_sources, f"2027-comprehensive-property-tax: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in cpt_sources,
+      "2027-comprehensive-property-tax: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in cpt_text, f"2027-comprehensive-property-tax: 금지 표현 '{bad}' 있음")
+check("발표 전" in cpt_text and "미확인" in cpt_text,
+      "2027-comprehensive-property-tax: 발표 전·미확인 표시 부족")
+cpt_chars = len(re.sub(r"\s", "", cpt_text.split("2027년 종합부동산세와 함께 보면 좋은 글", 1)[0]))
+check(cpt_chars >= 13_000, f"2027-comprehensive-property-tax: 공백 제외 본문 {cpt_chars:,}자로 13,000자 미만")
+check(cpt_body.count('class="faq-item"') == 9 and cpt_body.count("<h2") >= 15,
+      "2027-comprehensive-property-tax: 섹션·FAQ 구조 확인 실패")
+check(cpt_body.count("<table") >= 4, "2027-comprehensive-property-tax: 표가 4개 미만")
+
+
+def cpt_ptax(base):
+    """주택 재산세 표준세율(지방세법 제111조 제1항 제3호 나목) 적용 세액(원)."""
+    if base <= 6e7:
+        return base * 0.001
+    if base <= 1.5e8:
+        return 60000 + (base - 6e7) * 0.0015
+    if base <= 3e8:
+        return 195000 + (base - 1.5e8) * 0.0025
+    return 570000 + (base - 3e8) * 0.004
+
+
+def cpt_tbl(base, rows):
+    """rows: (상한 억원, 누진공제 기준 세액 만원, 세율 %)."""
+    prev = 0
+    for upper_eok, base_man, rate in rows:
+        upper = upper_eok * 1e8
+        if base <= upper:
+            return base_man * 1e4 + (base - prev) * rate / 100.0
+        prev = upper
+    raise ValueError(base)
+
+
+def cpt_calc(price_eok, ded_eok, fmv, rows, credit=0.0, cap=None):
+    """총 납부세액(종부세+농특세, 만원 반올림)."""
+    base = max(0, price_eok * 1e8 - ded_eok * 1e8) * fmv
+    gross = cpt_tbl(base, rows) if base > 0 else 0.0
+    prop = min(cpt_ptax(base), gross)
+    after = max(0.0, gross - prop)
+    cr = after * credit
+    if cap is not None and cr > cap:
+        cr = cap
+    net = after - cr
+    return round((net + net * 0.2) / 1e4, 1)
+
+
+CPT_T26_2 = [(3, 0, 0.5), (6, 150, 0.7), (12, 360, 1.0), (25, 960, 1.3), (50, 2650, 1.5), (94, 6400, 2.0), (1e9, 15200, 2.7)]
+CPT_T26_3 = [(3, 0, 0.5), (6, 150, 0.7), (12, 360, 1.0), (25, 960, 2.0), (50, 3560, 3.0), (94, 11060, 4.0), (1e9, 28660, 5.0)]
+CPT_T27_2 = [(3, 0, 0.5), (6, 150, 0.7), (12, 360, 1.3), (25, 1140, 1.5), (50, 3090, 2.0), (94, 8090, 2.7), (1e9, 19970, 3.5)]
+CPT_T27_3 = [(3, 0, 0.5), (6, 150, 0.7), (12, 360, 1.3), (25, 1140, 2.0), (50, 3740, 3.0), (94, 11240, 4.0), (1e9, 28840, 5.0)]
+check((round(cpt_ptax(0.7e8)), round(cpt_ptax(4.2e8)), round(cpt_ptax(11.2e8)), round(cpt_ptax(25.2e8)))
+      == (75000, 1050000, 3850000, 9450000),
+      "2027-comprehensive-property-tax: 재산세 표준세율 공제액 검산 불일치")
+check([cpt_calc(p, 14, 0.7, CPT_T27_2, 0.70, 8e6) for p in [12, 14, 15, 20, 30, 50]]
+      == [0.0, 0.0, 9.9, 46.4, 234.4, 1662.0]
+      and [cpt_calc(p, 12, 0.6, CPT_T26_2, 0.70) for p in [12, 14, 15, 20, 30, 50]]
+      == [0.0, 16.2, 22.7, 52.9, 169.6, 545.4],
+      "2027-comprehensive-property-tax: 1세대 1주택 실거주 2026·2027 세액 검산 불일치")
+check([cpt_calc(p, 14, 0.7, CPT_T27_2, 0.0) for p in [15, 20, 30, 50]] == [33.0, 154.8, 781.2, 2622.0]
+      and [cpt_calc(p, 12, 0.6, CPT_T26_2, 0.0) for p in [15, 20, 30, 50]] == [75.6, 176.4, 565.2, 1818.0]
+      and [round(cpt_calc(p, 14, 0.7, CPT_T27_2, 0.0) - cpt_calc(p, 12, 0.6, CPT_T26_2, 0.0), 1)
+           for p in [15, 20, 30, 50]] == [-42.6, -21.6, 216.0, 804.0],
+      "2027-comprehensive-property-tax: 거주 2년(공제율 0%) 세액 검산 불일치")
+check([cpt_calc(p, 12, 0.7, CPT_T27_2, 0.50, 8e6) for p in [15, 20, 30]] == [42.3, 102.6, 473.4]
+      and [cpt_calc(p, 12, 0.7, CPT_T27_2, 0.30, 8e6) for p in [15, 20, 30]] == [59.2, 143.6, 662.8]
+      and (cpt_calc(14, 12, 0.7, CPT_T27_2, 0.50, 8e6), cpt_calc(14, 12, 0.7, CPT_T27_2, 0.30, 8e6)) == (31.2, 43.7),
+      "2027-comprehensive-property-tax: 비거주 1주택 세액 검산 불일치")
+check([cpt_calc(p, 6.5, 0.7, CPT_T27_2, 0.0) for p in [30, 40, 60]] == [1455.0, 2379.0, 4974.0]
+      and [cpt_calc(p, 9, 0.6, CPT_T26_2, 0.0) for p in [30, 40, 60]] == [716.4, 1364.4, 2794.8]
+      and [cpt_calc(p, 4 + 5 / 3, 0.7, CPT_T27_3, 0.0) for p in [45, 60]] == [4154.0, 7430.0]
+      and [cpt_calc(p, 9, 0.6, CPT_T26_3, 0.0) for p in [45, 60]] == [2494.8, 4894.8],
+      "2027-comprehensive-property-tax: 다주택 세액 검산 불일치")
+check([cpt_calc(p, 0, 0.7, [(1e9, 0, 3.5)]) for p in [30, 40]] == [7887.6, 10491.6]
+      and [cpt_calc(p, 0, 0.6, [(1e9, 0, 2.7)]) for p in [30, 40]] == [5043.6, 6699.6],
+      "2027-comprehensive-property-tax: 법인 세액 검산 불일치")
+check([cpt_calc(p, 14, 0.8, CPT_T27_2, 0.70, 8e6) for p in [20, 30, 50]] == [52.9, 292.0, 2353.2]
+      and [round(cpt_calc(p, 14, 0.8, CPT_T27_2, 0.70, 8e6) - cpt_calc(p, 14, 0.7, CPT_T27_2, 0.70, 8e6), 1)
+           for p in [20, 30, 50]] == [6.5, 57.6, 691.2],
+      "2027-comprehensive-property-tax: 공정시장가액비율 80% 민감도 검산 불일치")
+check((cpt_calc(30, 14, 0.7, CPT_T27_2, 0.80, 8e6), cpt_calc(34, 14, 0.7, CPT_T27_2, 0.80, 8e6),
+       cpt_calc(50, 14, 0.7, CPT_T27_2, 0.70, 8e6), cpt_calc(50, 14, 0.7, CPT_T27_2, 0.70),
+       cpt_calc(50, 14, 0.7, CPT_T27_2, 0.80, 8e6), cpt_calc(50, 14, 0.7, CPT_T27_2, 0.80),
+       cpt_calc(50, 14, 0.7, CPT_T27_2, 0.0))
+      == (156.2, 226.3, 1662.0, 786.6, 1662.0, 524.4, 2622.0)
+      and round(2185 * 0.7, 1) == 1529.5 and round(2185 * 0.8, 1) == 1748.0
+      and round(651 * 0.8, 1) == 520.8 and round(943 * 0.8, 1) == 754.4
+      and round(800 / 0.7, 1) == 1142.9 and round(800 / 0.8, 1) == 1000.0,
+      "2027-comprehensive-property-tax: 세액공제 한도 800만 원 경계 검산 불일치")
+check((date(2026, 12, 2).weekday(), date(2026, 12, 22).weekday(), date(2026, 12, 30).weekday(),
+       date(2027, 1, 1).weekday(), date(2027, 6, 1).weekday(), date(2027, 6, 15).weekday(),
+       date(2027, 9, 16).weekday(), date(2027, 9, 30).weekday(), date(2027, 12, 1).weekday(),
+       date(2027, 12, 15).weekday(), date(2028, 1, 1).weekday()) == (2, 1, 2, 4, 1, 1, 3, 3, 2, 2, 5),
+      "2027-comprehensive-property-tax: 국회 통과·공포·시행일·납부기한 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 종합부동산세 총정리(2026-12-30 발행): 섹션 19개, 표 {cpt_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {cpt_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
