@@ -84,9 +84,7 @@ export default function BlogIndexPage() {
               <span className="blog-cat-emoji"><Icon name={cat.icon} /></span>
               <h2>{cat.label}</h2>
             </div>
-            <p style={{ fontSize: '0.9rem', color: 'var(--muted, #888)', marginBottom: '1rem' }}>
-              {cat.blurb}
-            </p>
+            <p className="blog-cat-blurb">{cat.blurb}</p>
             <div className="blog-post-grid">
               {posts.map((post) => (
                 <Link
@@ -97,7 +95,9 @@ export default function BlogIndexPage() {
                   <h3>{post.title}</h3>
                   <p className="blog-post-card-desc">{post.desc}</p>
                   <div className="blog-post-card-meta">
-                    <span>{POST_DATES[post.slug] ? `머니통 · ${POST_DATES[post.slug]}` : '머니통'}</span>
+                    <time dateTime={POST_DATES[post.slug] || undefined}>
+                      {POST_DATES[post.slug] ? `기준일 ${POST_DATES[post.slug]}` : ''}
+                    </time>
                     {post.calc && <span className="blog-post-card-badge">계산기</span>}
                   </div>
                 </Link>
