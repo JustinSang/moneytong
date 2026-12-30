@@ -417,6 +417,12 @@ EXPECT = {
         "2,116,020원", "21,667원", "31.6%", "3.16배", "12만 명", "4만 명", "16만 명", "75.0%",
         "2027년 9월 16일",
     ],
+    "2027-january-gas-heating-bill": [
+        "4,270MJ", "96,189원", "97,439원", "9,744원", "107,180원", "54,270원", "160,080원",
+        "212,990원", "3,850원", "99,770원", "7,410원", "1,000원", "6,000원", "16,000원",
+        "20,000원", "40,820원", "57,760원", "164,940원", "162,317원", "16.7%",
+        "100㎥ × 42.7MJ/㎥", "4,270MJ × 22.5268원", "148,000원 − 107,180원",
+    ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
         "96,000원", "120,000원", "20,000원", "5,000원", "25,000원", "30,000원", "27,000원", "3,000원",
@@ -1079,7 +1085,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening", "2027-national-employment-support", "2027-fuel-tax-cut-end")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction", "2027-national-pension-retroactive-payment", "2027-four-major-insurance-rates", "2027-comprehensive-property-tax", "2027-monthly-rent-tax-credit", "2027-retirement-income-tax", "2027-early-deferred-national-pension", "2027-health-insurance-dependent", "2027-year-end-tax-personal-deduction", "2027-freelancer-3-3-withholding", "2027-dental-implant-denture-coverage", "2027-child-benefit-first-1000man", "2027-seollal-local-subsidy", "2027-national-health-screening", "2027-national-employment-support", "2027-fuel-tax-cut-end", "2027-january-gas-heating-bill")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -6395,6 +6401,140 @@ check((date(2027, 1, 31) - date(2026, 12, 1)).days + 1 == 62
       "2027-fuel-tax-cut-end: 적용 일수·연간 주유량·종료 후 가격 검산 불일치")
 if not errors:
     print(f"- 유류세 인하 2027년 1월 31일 종료(휘발유 122원·경유 145원, 2026-12-31 발행): 섹션 14개, 표 {ft_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {ft_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
+
+gh_raw = pages.get("2027-january-gas-heating-bill", "")
+gh_art = re.search(r"<article[^>]*>(.*?)</article>", gh_raw, re.S)
+gh_body = gh_art.group(1) if gh_art else ""
+gh_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", gh_body)))
+gh_title_m = re.search(r"<title>(.*?)</title>", gh_raw, re.S)
+gh_title = html.unescape(gh_title_m.group(1)) if gh_title_m else ""
+check("2027년 1월 도시가스·난방비, 주택용 22.5268원과 감면·캐시백" in gh_text,
+      "2027-january-gas-heating-bill: 제목 확인 실패")
+check(gh_title.endswith(" | 머니통") and len(gh_title) <= 60,
+      f"2027-january-gas-heating-bill: 메타 제목 60자 이내 또는 ' | 머니통' 접미 확인 실패({len(gh_title)}자)")
+check("최종 업데이트: 2026-12-31" in gh_text,
+      "2027-january-gas-heating-bill: 수정일 2026-12-31 없음")
+gh_desc_m = re.search(r'<meta name="description" content="(.*?)"', gh_raw, re.S)
+gh_desc = html.unescape(gh_desc_m.group(1)) if gh_desc_m else ""
+check(len(gh_desc) <= 160 and all(t in gh_desc for t in ["22.5268원", "1,250원", "28개월째", "확인", "14만 8천 원"]),
+      "2027-january-gas-heating-bill: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+GH_HEADINGS = [
+    "서울 주택용 도시가스는 MJ당 22.5268원이고 기본요금은 월 1,250원이다",
+    "주택용 도매요금은 28개월째 같은 수준이고 1월 소매요금표는 확인이 필요하다",
+    "2027년 1분기 전기요금은 동결됐고 연료비조정단가는 kWh당 5원이다",
+    "도시가스 고지서는 ㎥를 MJ로 바꿔 단가를 곱한다",
+    "전기와 도시가스 고지서는 항목 이름과 계산 순서가 다르다",
+    "실내온도를 20℃로 두고 1℃ 낮추면 에너지소비가 7% 줄어든다",
+    "겨울 난방비 지원 제도는 대상과 금액이 서로 다르다",
+    "도시가스 요금 경감은 월 최대 14만 8천 원이고 2027년 11월 30일까지 이어진다",
+    "에너지바우처 신청은 12월 31일까지이고 사용은 2027년 5월 31일까지다",
+    "등유와 LPG로 난방하는 22만 가구에는 14만 7천 원이 더 붙는다",
+    "K-가스캐시백은 시행 중이고 가입은 2027년 3월 31일까지다",
+    "서울 가정용 하수도 요금은 2027년 1월부터 ㎥당 560원이다",
+    "신청은 행정복지센터와 도시가스사, 온라인 창구로 나뉜다",
+    "확인된 사실과 1월에 다시 봐야 할 항목을 나눈다",
+]
+gh_pos = [gh_text.find(h) for h in GH_HEADINGS]
+check(all(p >= 0 for p in gh_pos) and gh_pos == sorted(gh_pos) and len(set(gh_pos)) == len(GH_HEADINGS),
+      "2027-january-gas-heating-bill: 섹션 14개 제목 또는 순서 확인 실패")
+gh_body_pos = []
+for h in GH_HEADINGS:
+    p1 = gh_text.find(h)
+    p2 = gh_text.find(h, p1 + 1)
+    gh_body_pos.append(p2 if p2 > 0 else p1)
+gh_faq_pos = gh_text.find("2027년 1월 도시가스·난방비에 자주 나오는 질문")
+gh_rel_pos = gh_text.find("겨울 요금과 1월 제도를 함께 보면 좋은 글")
+gh_work_pos = gh_text.find("서울 주택용 도시가스 100㎥와 겨울 전기 300kWh로 계산한 고지서")
+check(gh_work_pos > gh_body_pos[-1] and gh_faq_pos > gh_work_pos and gh_rel_pos > gh_faq_pos,
+      "2027-january-gas-heating-bill: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "22.5268원", "22.3617원", "0.7%", "1,250원", "20.8495원", "19.0904원", "24.6033원",
+    "23.5338원", "1.0695원", "4.5%", "31.1874원", "29.1436원", "28.6057원", "31.9458원",
+    "2024년 8월 1일", "28개월째", "29개월째", "2026년 8월 1일", "2026년 12월 1일",
+    "148,000원", "140,800원", "7,200원", "86,000원", "72,000원", "18,000원", "2027년 11월 30일",
+    "295,200원", "407,500원", "532,700원", "701,300원", "147,000원", "514,000원", "36만 7천 원",
+    "73,000원", "16,000원", "10,000원", "8,000원", "150,000원", "30만 원",
+    "1,623.17원", "1,629.77원", "1,859.54원", "1,085.97원", "50원", "100원", "200원",
+    "6,000원", "20,000원", "3월 31일", "12월 31일", "2027년 5월 31일", "2026년 12월 31일",
+    "480원", "560원", "16.7%", "580원", "170원", "1,080원", "25,680원", "27,280원",
+    "107,180원", "57,760원", "164,940원", "54,270원", "160,080원", "212,990원", "3,850원",
+    "99,770원", "7,410원", "40,820원", "162,317원", "19개 분기", "2022년 3분기", "5원",
+    "736.2원", "9원", "2.7%", "10%", "42.7MJ", "4,270MJ", "96,189원", "97,439원", "9,744원",
+    "발표 전", "확인 필요", "미확인", "확인일 2026-12-31", "가정에 따른 계산",
+]:
+    check(token in gh_text, f"2027-january-gas-heating-bill: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in gh_text for i in range(1, 10)) and gh_body.count('class="faq-item"') == 9,
+      "2027-january-gas-heating-bill: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 1월 서울 주택용 도시가스 요금은 얼마인가요?",
+    "Q2. 주택용 도시가스 요금이 28개월째 동결됐다는 말은 맞나요?",
+    "Q3. 2027년 1월 1일 도시가스 요금은 언제 발표되나요?",
+    "Q4. 도시가스 고지서의 ㎥와 MJ는 어떻게 다른가요?",
+    "Q5. 2027년 1분기 전기요금은 오르나요?",
+    "Q6. 도시가스 요금 경감은 얼마이고 언제까지인가요?",
+    "Q7. 에너지바우처는 지금도 신청할 수 있나요?",
+    "Q8. K-가스캐시백은 2027년 1월에도 신청할 수 있나요?",
+    "Q9. 서울 하수도 요금은 2027년 1월부터 얼마나 오르나요?",
+]:
+    check(q in gh_text, f"2027-january-gas-heating-bill: FAQ 문항 '{q}' 없음")
+gh_rel_block = gh_raw.split("겨울 요금과 1월 제도를 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(gh_rel_block.count('class="rel-card"') == 6,
+      "2027-january-gas-heating-bill: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-changes",
+             "/blog/electricity-bill",
+             "/blog/2027-fuel-tax-cut-end",
+             "/blog/2027-median-income-livelihood",
+             "/blog/2027-january-tax-calendar",
+             "/blog/2027-january-paystub"]:
+    check(f'href="{link}"' in gh_rel_block,
+          f"2027-january-gas-heating-bill: 관련 글 링크 {link} 없음")
+check("/images/2027-january-gas-heating-bill-hero.webp" in gh_raw
+      and "/images/og-2027-january-gas-heating-bill.png" in gh_raw,
+      "2027-january-gas-heating-bill: 히어로·OG 이미지 경로 없음")
+for anchor_link in ['href="/blog/electricity-bill">전기요금 계산기</a>']:
+    check(anchor_link in gh_body, f"2027-january-gas-heating-bill: 본문 내부링크 {anchor_link} 없음")
+gh_sources = html.unescape(gh_raw)
+for source in ["seoulgas.co.kr/mobile/payment/gasPayTable", "seoulgas.co.kr/mobile/customer/infoGasPay",
+               "gaspaySeq=0000000222", "gaspaySeq=0000000227", "gaspaySeq=0000000231",
+               "idxno=128416", "idxno=127959", "boardIdx=45963", "idxno=332913",
+               "attach/down/76d55510", "list_no=1492487", "boardId=1831300",
+               "boardNo=2872", "AKR20261221016151003", "CYHCHP00107", "a10708010800",
+               "energyv.or.kr", "105001004002000", "view4.do", "k-gascashback.or.kr",
+               "id=7418", "idxno=206688", "idxno=231005", "NR_chargeTypeTariffInfo",
+               "menuNo=200014", "nttNo=443846", "CYEEHP00101", "B41000200003"]:
+    check(source in gh_sources, f"2027-january-gas-heating-bill: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-31" in gh_sources,
+      "2027-january-gas-heating-bill: 출처 확인일 2026-12-31 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in gh_text, f"2027-january-gas-heating-bill: 금지 표현 '{bad}' 있음")
+check("발표 전" in gh_text and "미확인" in gh_text and "확인 필요" in gh_text,
+      "2027-january-gas-heating-bill: 발표 전·미확인·확인 필요 표시 부족")
+gh_chars = len(re.sub(r"\s", "", gh_text.split("겨울 요금과 1월 제도를 함께 보면 좋은 글", 1)[0]))
+check(gh_chars >= 13_000, f"2027-january-gas-heating-bill: 공백 제외 본문 {gh_chars:,}자로 13,000자 미만")
+check(gh_body.count('class="faq-item"') == 9 and gh_body.count("<h2") >= 10,
+      "2027-january-gas-heating-bill: 섹션·FAQ 구조 확인 실패")
+check(gh_body.count("<table") >= 8, "2027-january-gas-heating-bill: 표가 8개 미만")
+gh_bill = lambda m3: int((m3 * 42.7 * 22.5268 + 1250) * 1.1 // 10 * 10)
+check((int(4270 * 22.5268), int(4270 * 22.5268 + 1250), round((4270 * 22.5268 + 1250) * 0.1), gh_bill(100)) ==
+      (96189, 97439, 9744, 107180),
+      "2027-january-gas-heating-bill: 100㎥ 고지서 검산 불일치")
+check((gh_bill(50), gh_bill(150), gh_bill(200), gh_bill(93), gh_bill(100) - gh_bill(93)) ==
+      (54270, 160080, 212990, 99770, 7410),
+      "2027-january-gas-heating-bill: 사용량별 도시가스 요금 검산 불일치")
+check((round((22.5268 - 22.3617) / 22.3617 * 100, 1), round((24.6033 - 23.5338) / 23.5338 * 100, 1),
+       (2026 - 2024) * 12 + 12 - 8) == (0.7, 4.5, 28),
+      "2027-january-gas-heating-bill: 소매 인상률·도매 평균 인상률·28개월 검산 불일치")
+check((60 * 100, 80 * 200, 100 * 200, 20 * 50) == (6000, 16000, 20000, 1000)
+      and 148000 - 107180 == 40820 and 57760 + 107180 == 164940 and round(1623.17 * 100) == 162317,
+      "2027-january-gas-heating-bill: 캐시백·경감·전기·LPG 검산 불일치")
+check((round((560 - 480) / 480 * 100, 1), 20 * (580 + 170 + 560) + 1080, 20 * (580 + 170 + 480) + 1080) ==
+      (16.7, 27280, 25680),
+      "2027-january-gas-heating-bill: 서울 하수도·수도 요금 검산 불일치")
+check((date(2026, 12, 31).weekday(), date(2027, 1, 1).weekday(), date(2026, 12, 1).weekday(),
+       date(2026, 8, 1).weekday(), date(2027, 3, 31).weekday(), date(2027, 5, 31).weekday()) == (3, 4, 1, 5, 2, 0),
+      "2027-january-gas-heating-bill: 주요 날짜 요일 검산 불일치")
+if not errors:
+    print(f"- 2027년 1월 도시가스·난방비 요금과 감면·캐시백(2026-12-31 발행): 섹션 14개, 표 {gh_body.count('<table')}개, FAQ 9문항, 관련 글 6개, 본문 {gh_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-31 확인")
 
 if errors:
     print(f"검증 실패 {len(errors)}건:")
