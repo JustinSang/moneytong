@@ -5,7 +5,9 @@ import localFont from "next/font/local";
 import SiteNav from "./_components/SiteNav";
 import { TOPICS } from "./_data/topics";
 
-// 본문용 한글 웹폰트(Pretendard 가변) — 시스템 폰트 낙차를 없애고 자간·굵기를 일정하게 유지한다.
+// 본문용 한글 웹폰트(Pretendard 가변, OFL) — 시스템 폰트 낙차를 없애고 자간·굵기를 일정하게 유지한다.
+// KS X 1001 한글 2,350자 + KS 기호 + 빌드 산출물 등장 문자로 서브셋해 528KB(원본 2.06MB).
+// 다시 만들 때는 `npm run build` 후 `python3 scripts/subset_pretendard.py`(fontTools·brotli 필요).
 const pretendard = localFont({
   src: "./fonts/PretendardVariable.woff2",
   weight: "45 920",
