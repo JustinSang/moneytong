@@ -4009,6 +4009,9 @@ check(isa_q6 >= 0 and isa_qend > isa_q6, "productive-finance-isa: FAQ Q6~Q9 구�
 isa_new_text = " ".join(isa_chunks) + " " + isa_text[isa_q6:isa_qend]
 check(all(word not in isa_new_text for word in ("확정", "무조건", "완벽", "보장")),
       "productive-finance-isa: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("1천분의 24, 즉 2.4%" in isa_text and "2.4%(1천분의 24) 추징" in isa_text
+      and "24%를 곱한 금액을 추징할 수" not in isa_text and "인출금액 등에 24% 추징" not in isa_text,
+      "productive-finance-isa: 청년 소득공제 추징률 2.4% 정정 확인 실패")
 isa_desc_m = re.search(r'<meta name="description" content="(.*?)"', isa_raw, re.S)
 isa_desc = html.unescape(isa_desc_m.group(1)) if isa_desc_m else ""
 check(50 <= len(isa_desc) <= 160 and "5,000만 원" in isa_desc and "출시일" in isa_desc,
@@ -6024,7 +6027,7 @@ tb_raw = pages.get("2027-income-tax-bracket-meal-allowance-proposal", "")
 tb_art = re.search(r"<article[^>]*>(.*?)</article>", tb_raw, re.S)
 tb_body = tb_art.group(1) if tb_art else ""
 tb_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", tb_body)))
-check("과세표준 구간 인상과 식대 비과세 25만 원, 2027년 소득에 적용될까? 12월 29일 발표안입니다" in tb_raw
+check("과세표준 구간 인상과 식대 비과세 25만 원, 2027년 적용될까? 발표안" in tb_raw
       and "최종 업데이트: 2026-12-30" in tb_text,
       "2027-income-tax-bracket-meal-allowance-proposal: 제목·수정일 2026-12-30 없음")
 tb_headings = [
