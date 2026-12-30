@@ -5406,3 +5406,122 @@ print("- 2027년 7월 1기 부가가치세 확정신고(2026-12-30 보강): 7월
 print("- 2027년 7월 국민연금 기준소득월액(2026-12-30 보강): 2026년 고시 제2026-31호·A값 3.4%(637만→659만, 40만→41만, 86% 영향 없음), 두루누리 2027년 60%·월 최대 138,000원(2026년 174,800원)·기준소득월액 270만 원 미만·200만 원 사례 고지 8만 원, 청년 생애 첫 지원 41,000원(2009년생부터), 상·하한 변동 보험료 차이(22,000원·1,000원), 상한 초과 700만 원(700,000원→659,000원), 2027년 7월 상·하한 고시 전·A값 발표 전 표시, 새 섹션 5개·FAQ 9문항·관련 글 6개·본문 11,000자 이상·lastModified 2026-12-30 확인")
 print("- 2027년 8월 성실신고 분납·법인세 중간예납(2026-12-30 보강): 8월 15일 일요일·8월 16일 대체공휴일과 8월 2일·31일 기한 유지, 성실신고 기준 15억·7억 5천만·5억 원(겸영 제208조 제7항 준용), 확인비용 60%·한도 120만 원(법인 150만 원)·추징 10%·3개 과세연도 배제, 가결산 계산(상반기 1억 원 900만 원·3억 원 4,900만 원), 분납 기한 달력 계산(일반 9월 30일·중소 11월 1일, NTS 2027년 세무일정에 분납 항목 없어 미확인), 2026년 세정지원 40,474개·9,092억 원(2027년 발표 전), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 지역가입자·피부양자 1월 고지서(2026-12-30 보강): 고시 제2026-280호 상한 4,715,790원·하한 20,160원(직장 9,431,580원, 각 2.70% 인상), 장기요양 13.90% 계산(건강보험료 20만 원 27,800원·30만 원 41,700원·10만 원 13,900원·상한 655,494.81원), 납부기한 2027년 2월 10일(수)과 2026년 12월분 2027년 1월 10일(일) 미확인 표시, 재산 정률제 발표 전, 근거 문서 구분표, 새 섹션 5개·FAQ 9문항·관련 글 6개·본문 11,000자 이상·lastModified 2026-12-30 확인")
+# ---------- 2026-12-30 보강: 2027년 귀속 연말정산 변경점 (신용카드 추가한도, 자녀와 교육비, 주택자금과 연금계좌·감면, 2027년 1월 일정, 자주 틀리는 계산 사례) ----------
+ye_raw = pages.get("2027-year-end-tax-changes", "")
+ye_art = re.search(r"<article[^>]*>(.*?)</article>", ye_raw, re.S)
+ye_body = ye_art.group(1) if ye_art else ""
+ye_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ye_body)))
+ye_desc_m = re.search(r'<meta name="description" content="(.*?)"', ye_raw, re.S)
+ye_desc = html.unescape(ye_desc_m.group(1)) if ye_desc_m else ""
+check("최종 업데이트: 2026-12-30" in ye_text, "2027-year-end-tax-changes: 수정일 2026-12-30 없음")
+YE_NEW_HEADINGS = [
+    "8. 함께 바뀌는 공제 ① 신용카드 등 사용금액: 대중교통 40%는 끝나고, 추가한도는 200만 원과 100만 원으로",
+    "9. 함께 바뀌는 공제 ② 자녀와 교육비: 학원비는 예능 학원만, 출산과 입양 세액공제는 2027년 귀속에 없습니다",
+    "10. 함께 바뀌는 공제 ③ 주택자금과 연금계좌, 감면: 실거주 요건, 배우자 임차자금, 생산적금융 ISA 전환, 중소기업 감면 연장",
+    "11. 2027년 1월에 할 일: 2026년 귀속 간소화 일정과 2027년 귀속 준비",
+    "12. 자주 틀리는 계산 사례 5가지: 2026년 기준을 2027년에 그대로 쓰면 어긋납니다",
+]
+YE_HEADINGS = [
+    "1. 5초 체크: 2026년 귀속과 2027년 귀속, 달라지는 것은 3가지",
+    "2. 적용 시점: 2027년 1~2월은 2026년 귀속, 2027년 귀속은 2028년 1~2월",
+    "3. 2026년 귀속 연말정산(2027년 1~2월): 바뀐 3가지는 아직 적용되지 않습니다",
+    "4. 변경 ① 월세 세액공제: 한도 1,000만 원에서 1,400만 원으로, 2027년 1월 1일 이후 지급분",
+    "5. 변경 ② 부양가족 기본공제: 소득금액 100만 원에서 300만 원으로, 총급여 500만 원에서 750만 원으로",
+    "6. 변경 ③ 청년 IRP 15%: 총급여 5,500만 원 이하 청년은 이미 15%였습니다",
+    "7. 별도 박스: 생산적금융 ISA는 연말정산 세액공제가 아닙니다",
+] + YE_NEW_HEADINGS + [
+    "13. 가정 계산: 월세는 150만 원에서 238만 원으로, 청년 IRP는 36만 원에서 45만 원으로",
+    "14. 2028년 1월에 회사에 낼 서류 3가지",
+    "15. 2027년 12월 31일 전에 할 일: 2027년 귀속 기준",
+    "16. 확인된 것과 확인할 것: 2026년 12월 30일 기준",
+]
+ye_pos = [ye_text.find(h) for h in YE_HEADINGS]
+check(all(p >= 0 for p in ye_pos) and ye_pos == sorted(ye_pos) and len(set(ye_pos)) == len(YE_HEADINGS),
+      "2027-year-end-tax-changes: 기존 11개·새 5개 섹션 제목 또는 순서 확인 실패")
+ye_body_pos = []
+for h in YE_HEADINGS:
+    p1 = ye_text.find(h)
+    p2 = ye_text.find(h, p1 + 1)
+    ye_body_pos.append(p2 if p2 > 0 else p1)
+ye_faq_pos = ye_text.find("2027년 귀속 연말정산 변경점, 많이 묻는 9가지")
+ye_rel_pos = ye_text.find("2027년 귀속 연말정산 변경점과 함께 보는 글")
+ye_work_pos = ye_text.find("가정: 2026년 귀속 vs 2027년 귀속: 월세와 청년 IRP 세액공제")
+check(ye_faq_pos > ye_work_pos > ye_body_pos[-1] and ye_rel_pos > ye_faq_pos,
+      "2027-year-end-tax-changes: FAQ 제목·관련 글 제목 위치 확인 실패")
+ye_order = sorted(range(len(YE_HEADINGS)), key=lambda i: ye_body_pos[i])
+ye_chunks = {}
+for k, i in enumerate(ye_order):
+    ye_end = ye_body_pos[ye_order[k + 1]] if k + 1 < len(ye_order) else ye_work_pos
+    ye_chunks[YE_HEADINGS[i]] = ye_text[ye_body_pos[i]:ye_end]
+for token in ["1,400만 원", "200만 원", "100만 원", "40%", "15%", "30%", "예능",
+              "30만 원", "50만 원", "70만 원", "21%", "2029년 12월 31일", "400만 원",
+              "300만 원", "1,000만 원", "238만 원", "150만 원", "170만 원", "36만 원", "45만 원",
+              "16.5%", "17%", "1월 15일", "1월 14일", "1월 19일", "1월 20일", "1월 22일",
+              "1월 11일", "1월 25일", "2월 29일", "1,500만 원", "5,300만 원", "25만 원",
+              "1월 15일(금)", "1월 14일(목)", "1월 19일(화)", "1월 11일(월)", "1월 25일(월)",
+              "2월 29일(화)", "2028년 1월 15일", "토요일", "1월 10일", "1월 31일", "46종",
+              "간이지급명세서", "생산적금융 ISA", "실거주", "권역", "전통시장", "문화체육",
+              "대중교통", "기본한도", "추가한도", "최저사용금액", "학원법", "어린이집", "체육시설",
+              "위탁아동", "출산지원금", "혼인세액공제", "제126조의2", "제59조의4", "제52조",
+              "제59조의3", "제30조", "제18조의2", "제91조의29", "부칙 제68조", "부칙 제22조",
+              "부칙 제21조", "부칙 제8조", "부칙 제9조", "부칙 제10조", "부칙 제12조",
+              "부칙 제43조", "발표 전", "미확인", "확인일 2026-12-30"]:
+    check(token in ye_text, f"2027-year-end-tax-changes: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in ye_text for i in range(1, 10)) and ye_body.count('class="faq-item"') == 9,
+      "2027-year-end-tax-changes: FAQ 9문항 확인 실패")
+for q in ["Q7. 2027년에 신용카드 추가한도는 얼마인가요?",
+          "Q8. 2027년에 태어난 아이도 출산 세액공제를 받을 수 있나요? 혼인세액공제는요?",
+          "Q9. 2026년 12월 29일 정부가 발표한 과세표준 조정과 식대 비과세 25만 원은 2027년 귀속에 적용되나요?"]:
+    check(q in ye_text, f"2027-year-end-tax-changes: FAQ 문항 '{q}' 없음")
+ye_rel_block = ye_raw.split("2027년 귀속 연말정산 변경점과 함께 보는 글")[1].split("bridge-box")[0]
+check(ye_rel_block.count('class="rel-card"') == 6,
+      "2027-year-end-tax-changes: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2026-year-end-tax-changes", "/blog/2027-november-year-end-tax-isa",
+             "/blog/2027-youth-irp-16-5", "/blog/2027-productive-finance-isa",
+             "/blog/2026-year-end-tax-refund-timing", "/blog/2027-year-end-tax-simplified-service"]:
+    check(f'href="{link}"' in ye_rel_block, f"2027-year-end-tax-changes: 관련 글 링크 {link} 없음")
+for gone in ["/blog/year-end-tax", "/blog/2027-december-13th-salary-2028-paystub",
+             "/blog/salary-calculator", "/checklists/2027-h2"]:
+    check(f'href="{gone}"' not in ye_rel_block,
+          f"2027-year-end-tax-changes: 관련 글 6개 정리 후 {gone} 링크가 남아 있음")
+ye_sources = html.unescape(ye_raw)
+for source in ["lsiSeq=292829", "lsiSeq=292831", "nttSn=1356780", "nttSn=1356941",
+               "cntntsId=7875", "taxYear=2027&taxMonth=01", "taxYear=2028&taxMonth=01",
+               "taxYear=2028&taxMonth=02", "newsId=148978926", "확인일 2026-12-30"]:
+    check(source in ye_sources, f"2027-year-end-tax-changes: 공식 출처 {source} 없음")
+ye_new_chunks = [ye_chunks[h] for h in YE_NEW_HEADINGS]
+ye_q7 = ye_text.find("Q7. 2027년에 신용카드 추가한도는 얼마인가요?")
+check(len(ye_new_chunks) == 5 and ye_q7 > 0 and ye_rel_pos > ye_q7,
+      "2027-year-end-tax-changes: 새 섹션 5개와 FAQ Q7~Q9 구간 확인 실패")
+ye_new_text = " ".join(ye_new_chunks) + " " + ye_text[ye_q7:ye_rel_pos]
+check(all(word not in ye_new_text for word in ("확정", "무조건", "완벽", "보장", "—", "·")),
+      "2027-year-end-tax-changes: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장' 등) 있음")
+check("발표 전" in ye_new_text and "미확인" in ye_new_text and "확인일 2026-12-30" in ye_new_text,
+      "2027-year-end-tax-changes: 발표 전·미확인·확인일 구분 없음")
+check("2026년 12월 24일" not in ye_text,
+      "2027-year-end-tax-changes: 기준일이 2026년 12월 24일로 남아 있음")
+check(len(ye_desc) <= 160 and "2026년 12월 30일" in ye_desc and "신용카드" in ye_desc
+      and "학원비" in ye_desc,
+      f"2027-year-end-tax-changes: 설명 메타 확인 실패({len(ye_desc)}자)")
+ye_article_text = ye_text.split("2027년 귀속 연말정산 변경점과 함께 보는 글", 1)[0]
+ye_chars = len(re.sub(r"\s", "", ye_article_text))
+check(ye_chars >= 11_000,
+      f"2027-year-end-tax-changes: 공백 제외 본문 글자수 부족({ye_chars}자, 11,000자 이상 필요)")
+check((date(2027, 1, 11).weekday(), date(2027, 1, 14).weekday(), date(2027, 1, 15).weekday(),
+       date(2027, 1, 19).weekday(), date(2027, 1, 20).weekday(), date(2027, 1, 22).weekday(),
+       date(2027, 1, 25).weekday(), date(2028, 1, 10).weekday(), date(2028, 1, 15).weekday(),
+       date(2028, 1, 25).weekday(), date(2028, 1, 31).weekday(), date(2028, 2, 29).weekday())
+      == (0, 3, 4, 1, 2, 4, 0, 0, 5, 1, 0, 1),
+      "2027-year-end-tax-changes: 2027년 1월·2028년 1월·2월 요일 계산 불일치")
+check(14_000_000 * 17 // 100 == 2_380_000 and 14_000_000 * 15 // 100 == 2_100_000
+      and 10_000_000 * 17 // 100 == 1_700_000 and 10_000_000 * 15 // 100 == 1_500_000
+      and 3_000_000 * 12 // 100 == 360_000 and 3_000_000 * 15 // 100 == 450_000
+      and 2_380_000 + 450_000 == 2_830_000 and 2_380_000 * 11 // 10 == 2_618_000
+      and 450_000 * 11 // 10 == 495_000 and 2_618_000 + 495_000 == 3_113_000,
+      "2027-year-end-tax-changes: 월세·IRP 세액공제 계산 검산 불일치")
+check(1_000_000 * 15 // 100 == 150_000 and 2_380_000 - 1_500_000 == 880_000
+      and 450_000 - 360_000 == 90_000 and 14_000_000 - 10_000_000 == 4_000_000
+      and 300_000 + 500_000 + 700_000 == 1_500_000 and 3_000_000 * 15 // 100 == 450_000,
+      "2027-year-end-tax-changes: 자주 틀리는 계산 사례 검산 불일치")
+if not errors:
+    print(f"- 2027년 귀속 연말정산 변경점(2026-12-30 보강): 새 섹션 5개(신용카드 추가한도 200만 원·100만 원, 자녀와 교육비, 주택자금과 연금계좌·중소기업 감면, 2027년 1월 일정, 자주 틀리는 계산 사례), FAQ 9문항, 관련 글 6개, 본문 {ye_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
