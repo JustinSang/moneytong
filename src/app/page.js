@@ -48,6 +48,7 @@ export default function HomeV2() {
           </p>
           <div className="v2-hero-actions">
             <Link href="/calculators" className="v2-hero-cta">계산기 바로 보기</Link>
+            <Link href="/2027-changes" className="v2-hero-cta">2027년 변경 총정리</Link>
             <Link href="#explore" className="v2-hero-cta v2-hero-cta--ghost">글 목록 보기</Link>
           </div>
 

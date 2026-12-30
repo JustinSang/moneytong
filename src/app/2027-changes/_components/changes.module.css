@@ -1,0 +1,75 @@
+/* 2027년 변경 총정리 허브 전용 최소 스타일. 표·카드·배지·콜아웃은 기존 globals.css와 growth.module.css를 그대로 쓴다. */
+.tableWrap {
+  margin: 1.25rem 0;
+}
+
+.tableWrap table {
+  margin: 0;
+  min-width: 720px;
+}
+
+.item,
+.when {
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.src {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--secondary);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.topicLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0.9rem 0 0;
+}
+
+.topicLinks a {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.pendingList {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.pendingList li {
+  margin: 10px 0;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.pendingList a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sources {
+  word-break: keep-all;
+}
+
+.faqSrc {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
