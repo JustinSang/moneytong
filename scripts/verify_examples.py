@@ -4618,6 +4618,116 @@ check(round(10_000_000 * 0.055) == 550_000 and round(10_000_000 * 0.044) == 440_
       "2027-youth-irp-16-5: 연금 수령세율 계산 불일치")
 print("- 2027 청년 IRP 16.5%(2026-12-30 보강): 새 섹션 5개(12/29 시행령 개정문 확인, IRP 계좌관리 수수료, 연금 수령세율과 연 1,500만 원, 연금주택·연금부동산 1억 원, 2027년 반영 범위), FAQ 9문항, 관련 글 6개, 본문 11,000자 이상, 금지 표현 없음, lastModified 2026-12-30 확인")
 
+# ---------- 2026-12-30 보강: 2027년 7월 국민연금 기준소득월액 (2026년 고시 제2026-31호·A값 3.4%, 두루누리 60%·월 최대 138,000원·기준소득월액 270만 원 미만, 청년 생애 첫 지원 41,000원, 상·하한 변동 보험료 차이, 상한 초과 700만 원, FAQ 9) ----------
+jp_raw = pages.get("2027-july-national-pension-standard-income", "")
+jp_art = re.search(r"<article[^>]*>(.*?)</article>", jp_raw, re.S)
+jp_body = jp_art.group(1) if jp_art else ""
+jp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", jp_body)))
+jp_desc_m = re.search(r'<meta name="description" content="(.*?)"', jp_raw, re.S)
+jp_desc = html.unescape(jp_desc_m.group(1)) if jp_desc_m else ""
+check("최종 업데이트: 2026-12-30" in jp_text, "2027-july-national-pension-standard-income: 수정일 2026-12-30 없음")
+JP_NEW_HEADINGS = [
+    "11. 2026년 고시는 어떻게 정해졌나: 보건복지부고시 제2026-31호와 A값 3.4%",
+    "12. 2027년 1월부터 두루누리 지원율 60%: 기준소득월액 270만 원과 월 최대 138,000원",
+    "13. 2027년 1월 1일부터 청년 생애 첫 연금보험료 지원: 하한 41만 원이면 41,000원",
+    "14. 상·하한이 바뀌면 보험료는: 637만 원에서 659만 원, 40만 원에서 41만 원",
+    "15. 소득이 상한을 넘으면: 700만 원도 659만 원으로 계산합니다",
+]
+JP_HEADINGS = [
+    "1. 5초 체크: 2027년 7월, 바뀌는 것은 요율이 아니라 기준",
+    "2. 10%는 2027년 1월부터, 7월에 요율이 다시 오르지 않습니다",
+    "3. 기준소득월액이란: 전년도 소득이 7월부터 1년간 기준",
+    "4. 2027년 7월 직장가입자: 5월 31일 신고, 7월 정기결정",
+    "5. 2026년 7월~2027년 6월 상한 659만, 하한 41만: 2027년 7월은 아직 고시 전",
+    "6. 직장가입자와 지역가입자: 5%+5%와 10% 전액",
+    "7. 가정 계산: 기준소득월액 300만 원과 330만 원이면",
+    "8. 2028년 10.5%, 2033년 13%: 요율 일정",
+    "9. 기준소득월액이 실제와 다를 때, 20% 변경신청과 지역가입자 신고",
+    "10. 2027년 7월 전 확인 8가지: 확정과 미확인",
+    JP_NEW_HEADINGS[0],
+    JP_NEW_HEADINGS[1],
+    JP_NEW_HEADINGS[2],
+    JP_NEW_HEADINGS[3],
+    JP_NEW_HEADINGS[4],
+]
+jp_pos = [jp_text.find(h) for h in JP_HEADINGS]
+check(all(p >= 0 for p in jp_pos) and jp_pos == sorted(jp_pos) and len(set(jp_pos)) == len(JP_HEADINGS),
+      "2027-july-national-pension-standard-income: 기존 10개·새 5개 섹션 제목 또는 순서 확인 실패")
+jp_body_pos = []
+for h in JP_HEADINGS:
+    p1 = jp_text.find(h)
+    p2 = jp_text.find(h, p1 + 1)
+    jp_body_pos.append(p2 if p2 > 0 else p1)
+jp_faq_pos = jp_text.find("2027년 7월 국민연금 기준소득월액, 많이 묻는 9가지")
+jp_rel_pos = jp_text.find("국민연금 기준과 급여명세서를 함께 보는 글")
+jp_worked_pos = jp_text.find("가정: 기준소득월액 300만 원에서 330만 원으로")
+jp_sections_end = jp_worked_pos if jp_worked_pos > 0 else jp_faq_pos
+jp_order = sorted(range(len(JP_HEADINGS)), key=lambda i: jp_body_pos[i])
+jp_chunks = {}
+for k, i in enumerate(jp_order):
+    jp_end = jp_body_pos[jp_order[k + 1]] if k + 1 < len(jp_order) else jp_sections_end
+    jp_chunks[JP_HEADINGS[i]] = jp_text[jp_body_pos[i]:jp_end]
+check(jp_faq_pos > jp_body_pos[-1] and jp_rel_pos > jp_faq_pos,
+      "2027-july-national-pension-standard-income: FAQ 제목·관련 글 제목 위치 확인 실패")
+for token in ["보건복지부고시 제2026-31호", "410천 원", "6,590천 원", "2026년 2월 2일", "2026년 7월 1일",
+              "2026년 2월 13일", "2026년 1월 9일", "심의위원회", "A값", "3.4%", "86%", "637만 원", "659만 원",
+              "40만 원", "41만 원", "2027년 A값 변동률", "발표 전", "미확인", "고시 전",
+              "두루누리", "2026년 12월 22일", "80%", "60%", "174,800원", "138,000원", "87,400원", "69,000원",
+              "270만 원 미만", "10인 미만", "6억 원", "4,300만 원", "36개월", "200만 원", "12만 원", "8만 원",
+              "국민연금법 제100조의5", "2009년생", "41,000원", "18세", "26세", "후견인", "생애 첫",
+              "637,000원", "659,000원", "22,000원", "11,000원", "40,000원", "1,000원", "500원",
+              "3.45%", "2.5%", "700만 원", "700,000원", "350,000원", "329,500원", "20,500원",
+              "많이 묻는 9가지", "확인일 2026-12-30"]:
+    check(token in jp_text, f"2027-july-national-pension-standard-income: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in jp_text for i in range(1, 10)) and jp_body.count('class="faq-item"') == 9,
+      "2027-july-national-pension-standard-income: FAQ 9문항 확인 실패")
+for q in ["Q7. 2027년 7월 기준소득월액 상한과 하한은 언제 고시되나요?",
+          "Q8. 2027년 두루누리 지원율이 60%로 낮아지면 7월 기준소득월액이 어떤 영향을 주나요?",
+          "Q9. 2027년 1월 1일부터 청년 생애 첫 연금보험료 지원은 얼마인가요?"]:
+    check(q in jp_text, f"2027-july-national-pension-standard-income: FAQ 문항 '{q}' 없음")
+jp_rel_block = jp_raw.split("국민연금 기준과 급여명세서를 함께 보는 글")[1].split("7월 전에는 2027년 3월 고시와 내 기준소득월액부터 확인하세요")[0]
+check(jp_rel_block.count('class="rel-card"') == 6,
+      "2027-july-national-pension-standard-income: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-paystub", "/blog/2027-median-income-livelihood", "/blog/national-pension",
+             "/blog/salary-calculator", "/blog/2027-minimum-wage", "/blog/2027-january-changes"]:
+    check(f'href="{link}"' in jp_rel_block, f"2027-july-national-pension-standard-income: 관련 글 링크 {link} 없음")
+jp_sources = html.unescape(jp_raw)
+for source in ["getOHAF0016M0.do", "getOHAF0038M0.do?menuId=MN24001113&tab=tab2",
+               "pstId=ZZ202600000000001403", "getOHAE0001M0List.do?menuId=MN24000897",
+               "list_no=1488572", "law.go.kr/행정규칙/국민연금기준소득월액하한액과상한액",
+               "보건복지부고시 제2026-31호", "확인일 2026-12-30"]:
+    check(source in jp_sources, f"2027-july-national-pension-standard-income: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있으므로 금지어 검사는 새 섹션 5개와 새 FAQ Q7~Q9에만 적용한다.
+jp_new_text = " ".join(jp_chunks[h] for h in JP_NEW_HEADINGS)
+jp_q7 = jp_text.find("Q7. 2027년 7월 기준소득월액 상한과 하한은 언제 고시되나요?")
+check(jp_q7 > 0 and jp_rel_pos > jp_q7, "2027-july-national-pension-standard-income: FAQ Q7~Q9 구간 확인 실패")
+jp_new_text = jp_new_text + " " + jp_text[jp_q7:jp_rel_pos]
+check(all(word not in jp_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "2027-july-national-pension-standard-income: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check("발표 전" in jp_new_text and "미확인" in jp_new_text and "고시 전" in jp_new_text,
+      "2027-july-national-pension-standard-income: 발표 전·미확인·고시 전 구분 없음")
+check(len(jp_desc) <= 160 and "659만" in jp_desc and "138,000원" in jp_desc and "41,000원" in jp_desc,
+      f"2027-july-national-pension-standard-income: 설명 메타 확인 실패({len(jp_desc)}자)")
+jp_article_text = jp_text.split("국민연금 기준과 급여명세서를 함께 보는 글")[0]
+jp_chars = len(re.sub(r"\s", "", jp_article_text))
+check(jp_chars >= 11_000, f"2027-july-national-pension-standard-income: 공백 제외 본문 글자수 부족({jp_chars}자)")
+check(2_000_000 * 10 // 100 == 200_000 and 200_000 * 60 // 100 == 120_000 and 200_000 - 120_000 == 80_000
+      and 100_000 - 60_000 == 40_000
+      and 200_000 * 80 // 100 == 160_000 and 200_000 - 160_000 == 40_000
+      and 2_300_000 * 10 // 100 == 230_000 and 230_000 * 60 // 100 == 138_000 and 138_000 // 2 == 69_000
+      and 2_300_000 * 95 // 1000 == 218_500 and 218_500 * 80 // 100 == 174_800 and 174_800 // 2 == 87_400,
+      "2027-july-national-pension-standard-income: 두루누리 60%·80% 사례 계산 불일치")
+check(410_000 * 10 // 100 == 41_000
+      and 6_370_000 * 10 // 100 == 637_000 and 6_590_000 * 10 // 100 == 659_000 and 659_000 - 637_000 == 22_000
+      and 6_370_000 * 5 // 100 == 318_500 and 6_590_000 * 5 // 100 == 329_500 and 329_500 - 318_500 == 11_000
+      and 400_000 * 10 // 100 == 40_000 and 400_000 * 5 // 100 == 20_000 and 410_000 * 5 // 100 == 20_500
+      and 20_500 - 20_000 == 500
+      and round(220_000 / 6_370_000 * 100, 2) == 3.45 and round(10_000 / 400_000 * 100, 2) == 2.5,
+      "2027-july-national-pension-standard-income: 상·하한 변동 보험료 계산 불일치")
+check(7_000_000 * 10 // 100 == 700_000 and 700_000 - 659_000 == 41_000
+      and 7_000_000 * 5 // 100 == 350_000 and 350_000 - 329_500 == 20_500,
+      "2027-july-national-pension-standard-income: 상한 초과 700만 원 계산 불일치")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
@@ -4675,3 +4785,5 @@ print("- 2027년 청약통장 전환(2026-12-30 보강): 고시 제2026-668호(�
 print("- 신용카드 분실·도난 신고(2026-12-30 보강): 카드사 8곳 국내·해외 신고 번호와 비씨 24시간·여신금융협회 일괄 신고(2026-12-18 보이스피싱 추가), 신고 시점별 책임 가정 4가지(0원·180만·120만·600만 원 중 120만 원 부담/480만 원 보상)와 카드사 책임분담률 평균 59.1%, 체크카드 약관(부담 사유 7가지·카드 1매당 2만 원)·트래블카드 70만 원 보상 불가·삼성앱카드 제11조, 재발급 수수료 5종과 미확인 표시, 2026-05-12 본인확인 의무, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 1월 월급명세서(2026-12-30 보강): 최저임금 10,700원·월 2,236,300원과 2027년 1월 4대보험료 225,748원(2026년 209,593원 대비 +16,155원, 소득세 전 2,010,552원), 기준소득월액 상한 6,590,000원·하한 410,000원(329,500/313,025원, 20,500/19,475원), 두루누리 60%(최대 138,000원·200만 원 40,000원), 2027년 2월 10일 납부와 7월 고시 전 표시, 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
 print("- 2027년 7월 1기 부가가치세 확정신고(2026-12-30 보강): 7월 26일(월) 달력과 7~8월 세무일정(8월 2일 간이지급명세서, 8월 10일 원천세), 간이과세자 기준 1억 400만·4,800만 원, 신용카드 세액공제 1.3%·1,000만 원과 의제매입 9/109 유지(편의점 285만 vs 500만 원 차이 215만, 음식점 2,092만 vs 2,185만 원 차이 93만), 7월 1일부터 공급 연월일, 기한 후 신고 1주일 내 75% 감면(200만 원 기준 40만→10만 원), 새 섹션 5개·FAQ 9문항·관련 글 6개·lastModified 2026-12-30 확인")
+
+print("- 2027년 7월 국민연금 기준소득월액(2026-12-30 보강): 2026년 고시 제2026-31호·A값 3.4%(637만→659만, 40만→41만, 86% 영향 없음), 두루누리 2027년 60%·월 최대 138,000원(2026년 174,800원)·기준소득월액 270만 원 미만·200만 원 사례 고지 8만 원, 청년 생애 첫 지원 41,000원(2009년생부터), 상·하한 변동 보험료 차이(22,000원·1,000원), 상한 초과 700만 원(700,000원→659,000원), 2027년 7월 상·하한 고시 전·A값 발표 전 표시, 새 섹션 5개·FAQ 9문항·관련 글 6개·본문 11,000자 이상·lastModified 2026-12-30 확인")
