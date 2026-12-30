@@ -5475,6 +5475,130 @@ check(R(30_000_000 * 0.1) == 3_000_000 and R(3_000_000 * 0.165) == 495_000
       and R(50_000_000 * 0.0022) == 110_000 and R(100_000_000 * 0.0022) == 220_000
       and round(0.31 - 0.09, 2) == 0.22,
       "2027-severance-irp-transfer: ISA 전환 세액공제·IRP 수수료 계산 검산 불일치")
+# ---------- 2026-12-30 보강: 2027년 10월 2기 부가가치세 예정고지 (2027년 10월·2027년 7월·2028년 1월 세무일정, 예정고지 세액 산정, 법인 예정신고와 개인 예정고지, 조회와 납부 방법·연장·가산세, 일정표·세금계산서·간이과세·12월 29일 발표안, FAQ 9) ----------
+ovp_raw = pages.get("2027-october-vat-preliminary-notice", "")
+ovp_art = re.search(r"<article[^>]*>(.*?)</article>", ovp_raw, re.S)
+ovp_body = ovp_art.group(1) if ovp_art else ""
+ovp_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", ovp_body)))
+ovp_desc_m = re.search(r'<meta name="description" content="(.*?)"', ovp_raw, re.S)
+ovp_desc = html.unescape(ovp_desc_m.group(1)) if ovp_desc_m else ""
+check("최종 업데이트: 2026-12-30" in ovp_text, "2027-october-vat-preliminary-notice: 수정일 2026-12-30 없음")
+OVP_NEW_HEADINGS = [
+    "11. 2027년 10월 세무일정: 10월 25일(월)과 그 달의 다른 기한",
+    "12. 예정고지 세액 산정: 직전 과세기간 납부세액에서 빼는 금액과 50%",
+    "13. 법인 예정신고와 개인 예정고지의 차이: 3개월 실적과 6개월 선납",
+    "14. 고지서 조회와 납부 방법, 납부기한 연장과 분납, 가산세",
+    "15. 2027년 7월부터 2028년 1월까지: 일정표, 세금계산서, 간이과세, 2026년 12월 29일 발표안",
+]
+OVP_HEADINGS = [
+    "1. 5초 체크: 10월에 나는 신고인가, 고지인가",
+    "2. 2027년 10월 25일(월): 2기 예정신고 기한",
+    "3. 법인은 7~9월 실적을 예정신고: 10월 1일~25일",
+    "4. 개인 일반과 소규모 법인은 예정고지: 2027년 1기 납부세액의 50%",
+    "5. 예정고지에서 빠지는 경우, 50만 원 미만, 간이과세자에서 일반과세자로의 전환 등",
+    "6. 예정고지를 받았어도 예정신고로 바꿀 수 있습니다. 1/3 미달과 조기환급",
+    "7. 10월에 낸 세금은 2028년 1월 확정신고에서 정산: 고지액은 최종 세액이 아닙니다",
+    "8. 2027년 예정고지서 발송과 납부기한: 10월 25일과 다를 수 있습니다",
+    "9. 2027년 10월 2기 부가세: 확인된 것과 확인할 것",
+    "10. 10월 25일 전 체크리스트: 신고인지 고지인지부터",
+    OVP_NEW_HEADINGS[0],
+    OVP_NEW_HEADINGS[1],
+    OVP_NEW_HEADINGS[2],
+    OVP_NEW_HEADINGS[3],
+    OVP_NEW_HEADINGS[4],
+]
+ovp_pos = [ovp_text.find(h) for h in OVP_HEADINGS]
+check(all(p >= 0 for p in ovp_pos) and ovp_pos == sorted(ovp_pos) and len(set(ovp_pos)) == len(OVP_HEADINGS),
+      "2027-october-vat-preliminary-notice: 기존 10개·새 5개 섹션 제목 또는 순서 확인 실패")
+ovp_body_pos = []
+for h in OVP_HEADINGS:
+    p1 = ovp_text.find(h)
+    p2 = ovp_text.find(h, p1 + 1)
+    ovp_body_pos.append(p2 if p2 > 0 else p1)
+ovp_faq_pos = ovp_text.find("2027년 10월 2기 부가세, 많이 묻는 9가지")
+ovp_rel_pos = ovp_text.find("10월 부가가치세와 함께 보는 글")
+ovp_worked_pos = ovp_text.find("가정: 2027년 1기 납부세액 320만 원이면")
+ovp_sections_end = ovp_worked_pos if ovp_worked_pos > 0 else ovp_faq_pos
+ovp_order = sorted(range(len(OVP_HEADINGS)), key=lambda i: ovp_body_pos[i])
+ovp_chunks = {}
+for k, i in enumerate(ovp_order):
+    ovp_end = ovp_body_pos[ovp_order[k + 1]] if k + 1 < len(ovp_order) else ovp_sections_end
+    ovp_chunks[OVP_HEADINGS[i]] = ovp_text[ovp_body_pos[i]:ovp_end]
+check(ovp_faq_pos > ovp_body_pos[-1] and ovp_rel_pos > ovp_faq_pos,
+      "2027-october-vat-preliminary-notice: FAQ 제목·관련 글 제목 위치 확인 실패")
+for token in ["10월 11일(월)", "10월 12일(화)", "10월 25일(월)", "10월 26일(화)", "10월 4일(월)", "10월 11일(월)",
+              "10월 2일", "10월 3일", "대체공휴일", "삼일절", "한글날", "개천절", "11월 2일(월)",
+              "2027년 7월 26일(월)", "2027년 7월 1일", "2028년 1월 25일(화)", "2028년 1월 31일(월)",
+              "2,457,300원", "1,228,650원", "1,228,000원", "900,000원", "450,000원", "50만 원 미만",
+              "352원", "10,560원", "10만분의 22", "0.022%", "62만 7천 개", "223만 명", "19만 개", "3만 7천 명",
+              "1.3%", "1,000만 원", "9/109", "2027년 12월 31일", "2028년 12월 31일", "1억 400만 원", "4,800만 원",
+              "1억 5천만 원", "1544-9944", "07:00", "23:30", "0.7%", "0.4%", "0.15%", "ARS", "인터넷지로",
+              "홈택스", "손택스", "무인수납창구", "국세징수법 제13조", "분할납부", "납부지연가산세", "무신고가산세",
+              "20%", "75%", "법률 제22149호", "법률 제22143호", "제32조", "제46조", "제48조", "제62조", "제70조",
+              "제90조", "제109조", "제13조", "제47조의2", "제47조의4", "제27조의4", "제3조", "제5조", "제6조",
+              "공급 연월일", "작성 연월일", "수정세금계산서", "간이지급명세서", "월급방위대", "1,500만 원",
+              "5,300만 원", "1억 2,000만 원", "25만 원", "발표 전", "미확인", "많이 묻는 9가지", "확인일 2026-12-30",
+              "2026년 12월 30일 기준"]:
+    check(token in ovp_text, f"2027-october-vat-preliminary-notice: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in ovp_text for i in range(1, 10)) and ovp_body.count('class="faq-item"') == 9,
+      "2027-october-vat-preliminary-notice: FAQ 9문항 확인 실패")
+for q in ["Q7. 예정고지 세액은 어떻게 계산되나요? 직전 6개월 납부세액 그대로인가요?",
+          "Q8. 고지서는 어디서 확인하고, 납부기한을 늦추거나 나눠 낼 수 있나요?",
+          "Q9. 2026년 12월 29일 세제 발표안과 2028년 1월 신고 일정이 이 글 계산에 영향을 주나요?"]:
+    check(q in ovp_text, f"2027-october-vat-preliminary-notice: FAQ 문항 '{q}' 없음")
+ovp_rel_block = ovp_raw.split("10월 부가가치세와 함께 보는 글")[1].split("bridge-box")[0]
+check(ovp_rel_block.count('class="rel-card"') == 6,
+      "2027-october-vat-preliminary-notice: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-january-vat-final-return", "/blog/2027-july-vat-final-return",
+             "/blog/2027-april-vat-prepayment", "/blog/2027-may-comprehensive-income-tax-prep",
+             "/blog/2027-feb-business-status-report", "/blog/2027-august-sincerity-installment-corporate-interim"]:
+    check(f'href="{link}"' in ovp_rel_block, f"2027-october-vat-preliminary-notice: 관련 글 링크 {link} 없음")
+ovp_sources = html.unescape(ovp_raw)
+for source in ["taxYear=2027&taxMonth=07&mi=2201", "taxYear=2027&taxMonth=10&mi=2201",
+               "taxYear=2028&taxMonth=01&mi=2201", "nttSn=1355405", "cntntsId=7694", "lsId=001571",
+               "lsiSeq=292967", "atchFileId=ATCH_000000000033279", "newsId=148978926", "joNo=010900",
+               "law.go.kr/법령/부가가치세법/제32조", "law.go.kr/법령/부가가치세법/제46조",
+               "law.go.kr/법령/부가가치세법/제62조", "law.go.kr/법령/부가가치세법/제70조",
+               "law.go.kr/법령/부가가치세법시행령/제70조", "law.go.kr/법령/국세기본법/제6조",
+               "law.go.kr/법령/국세기본법/제47조의4", "law.go.kr/법령/국세기본법시행령/제27조의4",
+               "law.go.kr/법령/국세징수법/제13조", "공휴일에 관한 법률/제3조", "확인일 2026-12-30"]:
+    check(source in ovp_sources, f"2027-october-vat-preliminary-notice: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있으므로 금지어 검사는 새 섹션 5개와 새 FAQ Q7~Q9에만 적용한다.
+ovp_new_text = " ".join(ovp_chunks[h] for h in OVP_NEW_HEADINGS)
+ovp_q7 = ovp_text.find("Q7. 예정고지 세액은 어떻게 계산되나요? 직전 6개월 납부세액 그대로인가요?")
+check(ovp_q7 > 0 and ovp_rel_pos > ovp_q7, "2027-october-vat-preliminary-notice: FAQ Q7~Q9 구간 확인 실패")
+ovp_new_text = ovp_new_text + " " + ovp_text[ovp_q7:ovp_rel_pos]
+check(all(word not in ovp_new_text for word in ("확정", "무조건", "완벽", "보장")),
+      "2027-october-vat-preliminary-notice: 새 본문에 과장·단정 표현('확정'·'무조건'·'완벽'·'보장') 있음")
+check(all(word not in " ".join(ovp_chunks[h] for h in OVP_NEW_HEADINGS) for word in ("—", "·")),
+      "2027-october-vat-preliminary-notice: 새 섹션에 엠대시·가운뎃점 있음")
+check("발표 전" in ovp_new_text and "미확인" in ovp_new_text and "확인일 2026-12-30" in ovp_new_text,
+      "2027-october-vat-preliminary-notice: 발표 전·미확인·확인일 구분 없음")
+for gone in ["2028년 국세청 세무일정은 2026년 12월 24일 기준 아직 발표되지 않았으므로",
+             "2027년 2기 대상 수와 총 고지세액은 2026년 12월 24일 기준 아직 발표되지 않았습니다",
+             "이 글은 2026년 12월 24일 기준"]:
+    check(gone not in ovp_text, f"2027-october-vat-preliminary-notice: 옛 기준일 문장이 남아 있음: {gone}")
+check(len(ovp_desc) <= 160 and "2026년 12월 30일" in ovp_desc and "10월 25일" in ovp_desc
+      and "2028년 1월 25일" in ovp_desc,
+      f"2027-october-vat-preliminary-notice: 설명 메타 확인 실패({len(ovp_desc)}자)")
+ovp_article_text = ovp_text.split("10월 부가가치세와 함께 보는 글", 1)[0]
+ovp_chars = len(re.sub(r"\s", "", ovp_article_text))
+check(ovp_chars >= 11_000,
+      f"2027-october-vat-preliminary-notice: 공백 제외 본문 글자수 부족({ovp_chars}자, 11,000자 이상 필요)")
+check((date(2027, 10, 25).weekday(), date(2027, 10, 3).weekday(), date(2027, 10, 4).weekday(),
+       date(2027, 10, 9).weekday(), date(2027, 10, 11).weekday(), date(2027, 10, 12).weekday(),
+       date(2027, 10, 26).weekday(), date(2027, 10, 31).weekday(), date(2027, 7, 1).weekday(),
+       date(2027, 7, 26).weekday(), date(2027, 7, 27).weekday(), date(2027, 7, 31).weekday(),
+       date(2027, 9, 30).weekday(), date(2028, 1, 25).weekday(), date(2028, 1, 31).weekday(),
+       date(2026, 10, 26).weekday(), date(2026, 11, 2).weekday())
+      == (0, 6, 0, 5, 0, 1, 1, 6, 3, 0, 1, 5, 3, 1, 0, 0, 0),
+      "2027-october-vat-preliminary-notice: 2027년 10월·7월·2028년 1월 요일 계산 불일치")
+check(2_457_300 // 2 == 1_228_650 and 1_228_650 // 1000 * 1000 == 1_228_000
+      and 900_000 // 2 == 450_000 and 450_000 < 500_000
+      and 1_600_000 * 22 // 100_000 == 352 and 352 * 30 == 10_560,
+      "2027-october-vat-preliminary-notice: 예정고지 세액·납부지연가산세 계산 검산 불일치")
+if not errors:
+    print(f"- 2027년 10월 2기 부가가치세 예정고지(2026-12-30 보강): 새 섹션 5개(10월 세무일정과 대체공휴일, 예정고지 세액 산정, 법인 예정신고와 개인 예정고지, 조회·납부·연장·가산세, 2027년 7월~2028년 1월 일정표와 세금계산서·간이과세·12월 29일 발표안), FAQ 9문항, 관련 글 6개, 본문 {ovp_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if not errors:
     print(f"- 2027년 퇴직금 IRP 이전(2026-12-30 보강): 새 섹션 5개(2027년 세법 개정과 ISA 전환, IRP 중도인출 7가지, 연금수령한도와 연금 외 수령 16.5%, DC형·DB형·기업형 IRP, 퇴직금 미지급 벌칙과 디폴트옵션·IRP 수수료), FAQ 9문항, 관련 글 6개, 본문 {sir_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if errors:
