@@ -6,7 +6,7 @@
 3) 내부링크 대상 페이지 존재, 메타 제목·설명·FAQ·관련글 제목 고유성 확인
 4) JSON-LD 파싱, 계산 예시·수정 기록·관련글 이유 블록 존재 확인
 5) 보일러플레이트 문구('저장해 두세요', 공통 FAQ/관련글 제목) 제거 확인
-6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
+6) 새 글(2026-year-end-tax-changes, 2027-minimum-wage, 2027-health-insurance-rate, 2027-car-tax-prepayment, 2027-january-tax-calendar, 2027-january-paystub, 2027-productive-finance-isa, 2027-youth-future-savings-3rd, 2026-year-end-tax-refund-timing, 2027-youth-irp-16-5, 2027-regional-health-insurance-january, 2027-may-comprehensive-income-tax-prep, 2027-march-tax-calendar, 2027-feb-business-status-report, 2027-midyear-leaver-year-end-tax, 2027-severance-irp-transfer, 2027-april-vat-prepayment, 2027-april-basic-pension-reform, credit-card-loss-report-guide, 2027-lunar-new-year-overseas-payment, 2027-february-bok-rate-deposit-maturity, 2027-jeonse-loan-guarantee-restriction, 2027-gen5-health-insurance-conversion, 2027-housing-pension-safetrust, 2027-housing-subscription-conversion, 2027-april-health-insurance-settlement, dcc-calculator, 2027-may-card-point-local-voucher, 2027-july-property-tax, 2027-july-vat-final-return, 2027-june-fomc-exchange-rate, 2027-july-national-pension-standard-income, 2027-august-sincerity-installment-corporate-interim, 2027-september-property-tax-second-half, 2027-october-vat-preliminary-notice, 2027-october-audit-tax-watchlist, 2027-november-year-end-tax-isa, 2027-december-13th-salary-2028-paystub, 2027-year-end-tax-changes, 2027-year-end-tax-simplified-service, 2028-february-tax-calendar, 2028-january-tax-calendar, 2028-february-finance-calendar, 2027-spring-dividend, 2027-employment-insurance-80man, 2027-health-outpatient-300, 2027-registration-license-tax, 2027-median-income-livelihood, 2027-student-loan-first-semester, 2027-seollal-holiday-pay, 2027-seollal-bank-atm, 2027-national-scholarship-1st, 2027-march1-holiday-pay, military-savings-credit-score-boost-2027, 2027-income-tax-bracket-meal-allowance-proposal, 2027-pension-savings-irp-isa-comparison, 2027-gift-tax-exemption-limit, 2027-inheritance-tax-deduction, 2027-parental-leave-benefit, credit-card-income-deduction)의 빌드 페이지·블로그 목록·홈·사이트맵 노출 확인
 7) 2026-year-end-tax-changes의 7가지 제목·국민성장펀드 소득공제 섹션·핵심 수치 확인
 8) rss.xml의 RSS 2.0 구조·항목 수·필수 태그·+0900 pubDate와 홈 alternate 링크 확인
 9) 계산기 허브 11개(입력형 10 + 상가 계약전력 안내 1), /embed/[slug] 11개 정적 페이지의 noindex·canonical·안내 문구·sitemap 제외, 계산기 글 3곳의 임베드 코드 박스 확인
@@ -298,6 +298,13 @@ EXPECT = {
         "2,500,000원", "7,500,000원", "2,000,000원", "6,000,000원", "2,400,000원", "1,600,000원",
         "9,600,000원", "23,100,000원", "3,000,000원", "3,500,000원", "4,000,000원", "4,500,000원",
         "20,000,000원", "40,000,000원",
+    ],
+    "credit-card-income-deduction": [
+        "1,250만 원", "360만 원", "180만 원", "120만 원", "80만 원", "30만 원", "770만 원",
+        "187.5만 원", "582.5만 원", "300만 원", "282.5만 원", "230만 원", "530만 원",
+        "2,000만 원", "390만 원", "470만 원", "250만 원", "220만 원", "200만 원", "450만 원",
+        "405만 원", "507.5만 원", "207.5만 원", "110만 원", "410만 원",
+        "435만 원", "395만 원", "145만 원", "330만 원",
     ],
     "2027-employment-insurance-80man": [
         "800,000원", "2,000,000원", "3,000,000원", "8,000원", "2,000원", "10,000원", "18,000원",
@@ -961,7 +968,7 @@ check((date(2027, 1, 31).weekday(), date(2027, 2, 1).weekday(),
        date(2028, 1, 31).weekday()) == (6, 0, 6, 0, 1, 2, 5, 0, 0),
       "간이지급명세서 주요 날짜의 요일 불일치")
 # ---------- 빌드 HTML 검증 ----------
-NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit")
+NEW_SLUGS = ("2026-year-end-tax-changes", "2027-minimum-wage", "2027-health-insurance-rate", "2027-car-tax-prepayment", "2027-january-tax-calendar", "2027-january-paystub", "2027-productive-finance-isa", "2027-youth-future-savings-3rd", "2026-year-end-tax-refund-timing", "2027-youth-irp-16-5", "2027-regional-health-insurance-january", "2027-may-comprehensive-income-tax-prep", "2027-march-tax-calendar", "2027-feb-business-status-report", "2027-midyear-leaver-year-end-tax", "2027-severance-irp-transfer", "2027-april-vat-prepayment", "2027-april-basic-pension-reform", "credit-card-loss-report-guide", "2027-lunar-new-year-overseas-payment", "2027-february-bok-rate-deposit-maturity", "2027-jeonse-loan-guarantee-restriction", "2027-gen5-health-insurance-conversion", "2027-housing-pension-safetrust", "2027-housing-subscription-conversion", "2027-april-health-insurance-settlement", "2027-may-card-point-local-voucher", "2027-july-property-tax", "2027-july-vat-final-return", "2027-june-fomc-exchange-rate", "2027-july-national-pension-standard-income", "2027-august-sincerity-installment-corporate-interim", "2027-september-property-tax-second-half", "2027-october-vat-preliminary-notice", "2027-october-audit-tax-watchlist", "2027-november-year-end-tax-isa", "2027-december-13th-salary-2028-paystub", "2027-year-end-tax-changes", "2027-year-end-tax-simplified-service", "2028-february-tax-calendar", "2028-january-tax-calendar", "2028-february-finance-calendar", "2027-spring-dividend", "2027-employment-insurance-80man", "2027-wage-separate-payment", "2027-health-outpatient-300", "2027-january-changes", "2027-medical-expense-credit", "2027-january-vat-final-return", "2027-registration-license-tax", "2027-median-income-livelihood", "2027-student-loan-first-semester", "2027-seollal-holiday-pay", "2027-seollal-bank-atm", "2027-national-scholarship-1st", "2027-token-securities", "2027-simplified-payment-statement", "2027-data-portability-right", "2027-march1-holiday-pay", "military-savings-credit-score-boost-2027", "2027-income-tax-bracket-meal-allowance-proposal", "2027-pension-savings-irp-isa-comparison", "2027-gift-tax-exemption-limit", "2027-inheritance-tax-deduction", "2027-parental-leave-benefit", "credit-card-income-deduction")
 GUIDE_SLUG = "2026-year-end-tax-changes"
 pages = {}
 for path in sorted(glob.glob(os.path.join(OUT, "blog", "*.html"))):
@@ -7209,6 +7216,123 @@ check((date(2025, 1, 1).weekday(), date(2026, 8, 20).weekday(), date(2026, 9, 18
        date(2026, 12, 3).weekday(), date(2026, 12, 22).weekday(), date(2026, 12, 29).weekday(),
        date(2026, 12, 30).weekday(), date(2027, 1, 1).weekday()) == (2, 3, 4, 3, 1, 1, 2, 4),
       "2027-parental-leave-benefit: 시행일·확인일 요일 검산 불일치")
+# ---------- 신용카드 소득공제 총정리(2026-12-30) ----------
+cc_raw = pages.get("credit-card-income-deduction", "")
+cc_art = re.search(r"<article[^>]*>(.*?)</article>", cc_raw, re.S)
+cc_body = cc_art.group(1) if cc_art else ""
+cc_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cc_body)))
+cc_desc_m = re.search(r'<meta name="description" content="(.*?)"', cc_raw, re.S)
+cc_desc = html.unescape(cc_desc_m.group(1)) if cc_desc_m else ""
+check("신용카드 소득공제 총정리: 총급여별 공제율, 추가한도, 연말정산에서 빠지는 항목" in cc_text,
+      "credit-card-income-deduction: 제목 확인 실패")
+check("최종 업데이트: 2026-12-30" in cc_text,
+      "credit-card-income-deduction: 수정일 2026-12-30 없음")
+check(len(cc_desc) <= 160 and all(t in cc_desc for t in [
+    "신용카드 15%", "30%", "40%", "300만 원", "250만 원", "200만 원", "100만 원", "2027년 귀속"]),
+      "credit-card-income-deduction: 메타 설명 160자 이내 또는 핵심 문구 확인 실패")
+CC_HEADINGS = [
+    "1. 2027년 1월 연말정산, 2026년 귀속과 2027년 귀속을 먼저 가릅니다",
+    "2. 근거 법령: 조세특례제한법 제126조의2와 시행령 제121조의2",
+    "3. 공제율: 신용카드 15%, 체크카드와 현금영수증 30%, 전통시장과 대중교통 40%",
+    "4. 문화체육사용분 30%: 대상과 총급여 요건",
+    "5. 최저사용금액: 총급여의 25%를 넘는 금액만 공제합니다",
+    "6. 기본한도: 총급여 7,000만 원 이하 300만 원, 초과 250만 원, 자녀 수별 가산",
+    "7. 추가한도: 2026년 귀속은 300만 원과 200만 원, 전통시장과 대중교통이 대상",
+    "8. 2027년 귀속부터 달라지는 것: 대중교통 40% 폐지, 추가한도 200만 원과 100만 원",
+    "9. 연말정산에서 빠지는 항목: 시행령 제121조의2 제6항 13가지",
+    "10. 가족카드와 맞벌이: 배우자와 직계존비속 카드 합산 조건",
+    "11. 현금영수증과 간소화 서비스, 카드사 확인서: 확인하고 제출하는 방법",
+    "12. 2027년 1월 연말정산 일정과 2028년 1월 지급 시점",
+    "13. 자주 틀리는 계산 다섯 가지",
+    "14. 마무리: 연말정산 전에 확인할 다섯 가지",
+]
+cc_pos = [cc_text.find(h) for h in CC_HEADINGS]
+check(all(p >= 0 for p in cc_pos) and cc_pos == sorted(cc_pos) and len(set(cc_pos)) == len(CC_HEADINGS),
+      "credit-card-income-deduction: 섹션 14개 제목 또는 순서 확인 실패")
+cc_body_pos = []
+for h in CC_HEADINGS:
+    p1 = cc_text.find(h)
+    p2 = cc_text.find(h, p1 + 1)
+    cc_body_pos.append(p2 if p2 > 0 else p1)
+cc_faq_pos = cc_text.find("신용카드 소득공제, 많이 묻는 9가지")
+cc_rel_pos = cc_text.find("신용카드 소득공제와 함께 보면 좋은 글")
+cc_work_pos = cc_text.find("가정: 총급여 5,000만 원과 8,000만 원, 같은 사용액을")
+check(cc_faq_pos > cc_work_pos > cc_body_pos[-1] and cc_rel_pos > cc_faq_pos,
+      "credit-card-income-deduction: 계산 예시·FAQ·관련 글 제목 위치 확인 실패")
+for token in [
+    "15%", "30%", "40%", "25%", "300만 원", "250만 원", "350만 원", "400만 원", "275만 원",
+    "2,500만 원", "제126조의2", "제121조의2", "제59조의4", "제132조의2", "제68조",
+    "법률 제22152호", "2000년 12월 29일", "2026년 12월 22일", "2027년 1월 1일", "2026년 12월 30일",
+    "2027년 1월 14일", "2027년 1월 15일", "2027년 1월 19일과 20일", "2027년 2월 1일",
+    "2027년 3월 2일과 10일", "2027년 4월 9일", "2028년 1월 14일", "2028년 1월 15일", "46종",
+    "국민성장펀드", "발표 전", "미확인", "확인일 2026-12-30",
+    "1,250만 원", "360만 원", "180만 원", "120만 원", "80만 원", "30만 원", "770만 원", "187.5만 원",
+    "582.5만 원", "282.5만 원", "230만 원", "530만 원", "2,000만 원", "390만 원", "470만 원",
+    "220만 원", "450만 원", "405만 원", "507.5만 원", "207.5만 원", "110만 원", "410만 원",
+    "435만 원", "395만 원", "145만 원", "330만 원",
+]:
+    check(token in cc_text, f"credit-card-income-deduction: 본문에 '{token}' 없음")
+check(all(f"Q{i}." in cc_text for i in range(1, 10)) and cc_body.count('class="faq-item"') == 9,
+      "credit-card-income-deduction: FAQ 9문항 확인 실패")
+for q in [
+    "Q1. 2027년 1월 연말정산에는 신용카드 공제율이 어떻게 적용되나요?",
+    "Q2. 신용카드 소득공제의 근거가 소득세법 제59조의4 제2항인가요?",
+    "Q3. 총급여 7,000만 원을 넘으면 공제율이 달라지나요?",
+    "Q4. 추가한도는 어떻게 계산하나요?",
+    "Q5. 자녀가 있으면 한도가 얼마나 늘어나나요?",
+    "Q6. 가족카드 사용액은 누구에게 합칠 수 있나요?",
+    "Q7. 연말정산에서 빠지는 항목은 무엇인가요?",
+    "Q8. 문화체육사용분에는 어떤 것이 들어가나요?",
+    "Q9. 2028년 1월 연말정산에서는 무엇이 달라지나요?",
+]:
+    check(q in cc_text, f"credit-card-income-deduction: FAQ 문항 '{q}' 없음")
+cc_rel_block = cc_raw.split("신용카드 소득공제와 함께 보면 좋은 글")[1].split("bridge-box")[0]
+check(cc_rel_block.count('class="rel-card"') == 6,
+      "credit-card-income-deduction: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-year-end-tax-changes", "/blog/2026-year-end-tax-changes", "/blog/year-end-tax",
+             "/blog/2027-year-end-tax-simplified-service", "/blog/2027-december-13th-salary-2028-paystub",
+             "/blog/salary-calculator"]:
+    check(f'href="{link}"' in cc_rel_block, f"credit-card-income-deduction: 관련 글 링크 {link} 없음")
+check("/images/credit-card-income-deduction-hero.webp" in cc_raw and "/images/og-credit-card-income-deduction.png" in cc_raw,
+      "credit-card-income-deduction: 히어로·OG 이미지 경로 없음")
+for link in ["/blog/2027-year-end-tax-changes", "/blog/2026-year-end-tax-changes", "/blog/salary-calculator",
+             "/blog/year-end-tax"]:
+    check(f'href="{link}"' in cc_body, f"credit-card-income-deduction: 본문 내부링크 {link} 없음")
+cc_sources = html.unescape(cc_raw)
+for source in ["joNo=012602000", "joNo=012102000", "joNo=013202000", "joNo=005904000", "joNo=000200000",
+               "lsiSeq=292831", "cntntsId=7794", "nttSn=1356780", "cntntsId=7874"]:
+    check(source in cc_sources, f"credit-card-income-deduction: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in cc_sources,
+      "credit-card-income-deduction: 출처 확인일 2026-12-30 없음")
+for bad in ["확정", "무조건", "완벽", "보장", "—"]:
+    check(bad not in cc_text, f"credit-card-income-deduction: 금지 표현 '{bad}' 있음")
+check("발표 전" in cc_text and "미확인" in cc_text,
+      "credit-card-income-deduction: 발표 전·미확인 표시 부족")
+cc_chars = len(re.sub(r"\s", "", cc_text.split("신용카드 소득공제와 함께 보면 좋은 글", 1)[0]))
+check(cc_chars >= 13_000, f"credit-card-income-deduction: 공백 제외 본문 {cc_chars:,}자로 13,000자 미만")
+check((2400 * 15 // 100 == 360 and 600 * 30 // 100 == 180 and 300 * 40 // 100 == 120
+       and 200 * 40 // 100 == 80 and 100 * 30 // 100 == 30
+       and 360 + 180 + 120 + 80 + 30 == 770 and 1250 * 15 == 18750
+       and 7700 - 1875 == 5825 and 5825 - 3000 == 2825
+       and 120 + 80 + 30 == 230 and 300 + 230 == 530
+       and 2600 * 15 // 100 == 390 and 2000 * 15 // 100 == 300
+       and 7700 - 3000 == 4700 and 4700 - 2500 == 2200
+       and 120 + 80 == 200 and 250 + 200 == 450
+       and 2700 * 15 // 100 == 405 and 4050 + 1800 + 800 + 300 - 1875 == 5075
+       and 5075 - 3000 == 2075 and 80 + 30 == 110 and 300 + 110 == 410
+       and 2900 * 15 // 100 == 435 and 4350 + 1800 + 800 - 3000 == 3950
+       and 3950 - 2500 == 1450 and 250 + 80 == 330
+       and 530 - 410 == 120 and 450 - 330 == 120
+       and 120 * 15 // 100 == 18 and 18 * 11 == 198),
+      "credit-card-income-deduction: 공제액 계산 예시 검산 불일치")
+check((date(2026, 12, 22).weekday(), date(2026, 12, 30).weekday(), date(2027, 1, 1).weekday(),
+       date(2027, 1, 14).weekday(), date(2027, 1, 15).weekday(), date(2027, 1, 19).weekday(),
+       date(2027, 1, 20).weekday(), date(2027, 2, 1).weekday(), date(2027, 3, 2).weekday(),
+       date(2027, 3, 10).weekday(), date(2027, 4, 9).weekday(), date(2027, 12, 31).weekday(),
+       date(2028, 1, 14).weekday(), date(2028, 1, 15).weekday(), date(2028, 3, 10).weekday()) == (1, 2, 4, 3, 4, 1, 2, 0, 1, 2, 4, 4, 4, 5, 4),
+      "credit-card-income-deduction: 공포일·시행일·일정 요일 검산 불일치")
+if not errors:
+    print(f"- 신용카드 소득공제(2026-12-30 발행): 섹션 14개, FAQ 9문항, 관련 글 6개, 본문 {cc_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if not errors:
     print(f"- 2027년 육아휴직급여(2026-12-30 발행): 섹션 13개, FAQ 9문항, 관련 글 6개, 본문 {pl_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
 if not errors:

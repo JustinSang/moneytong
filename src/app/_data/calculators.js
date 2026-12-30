@@ -27,6 +27,7 @@ export const CALCULATORS = [
       '2027-income-tax-bracket-meal-allowance-proposal',
       '2027-employment-insurance-80man',
       '2027-parental-leave-benefit',
+      'credit-card-income-deduction',
       '2027-year-end-tax-changes',
     ],
   },
