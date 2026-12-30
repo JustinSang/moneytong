@@ -37,6 +37,10 @@ export default function SiteNav() {
         <div className={`mt-nav-menu ${mobileOpen ? 'open' : ''}`}>
           <Link href="/" className="mt-nav-top" onClick={closeAll}>홈</Link>
 
+          <Link href="/search" className="mt-nav-top mt-nav-search" onClick={closeAll}>
+            검색
+          </Link>
+
           <Link href="/calculators" className="mt-nav-top" onClick={closeAll}>
             계산기
           </Link>
