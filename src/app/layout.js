@@ -27,13 +27,16 @@ export default function RootLayout({ children }) {
         <Script id="mt-theme-init" strategy="beforeInteractive">
           {"(function(){try{var t=localStorage.getItem('mt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"}
         </Script>
-        {/* 애드센스 광고 로더 — raw script로 렌더(React19가 head로 호이스팅해 실제 실행 스크립트 출력).
-            next/script는 정적 export에서 <link preload>만 남아 코드 감지에 부적합. */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6015296958669413"
-          crossOrigin="anonymous"
-        />
+        {/* 애드센스 광고 로더 — NEXT_PUBLIC_ADSENSE_ENABLED가 'true'일 때만 렌더한다.
+            재심사 중에는 로더도 내보내지 않아 광고 요청이 0건이 되게 한다. 사이트 소유 확인은
+            metadata.other의 google-adsense-account 메타 태그와 ads.txt로 유지한다. */}
+        {process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" ? (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6015296958669413"
+            crossOrigin="anonymous"
+          />
+        ) : null}
         {/* GA4 — NEXT_PUBLIC_GA_ID 설정(예: G-XXXXXXXXXX) 시에만 렌더. 애드센스와 동일 raw script 패턴. */}
         {process.env.NEXT_PUBLIC_GA_ID ? (
           <>
@@ -54,6 +57,7 @@ export default function RootLayout({ children }) {
             <Link href="/calculators">계산기 모음</Link>
             <Link href="/about">소개</Link>
             <Link href="/editorial-policy">편집 원칙</Link>
+            <Link href="/how-we-make-money">수익 구조</Link>
             <Link href="/corrections">정정 안내</Link>
             <Link href="/privacy">개인정보처리방침</Link>
             <Link href="/terms">이용약관</Link>
