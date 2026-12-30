@@ -6394,6 +6394,177 @@ check((date(2028, 2, 1) - date(2027, 2, 1)).days == 365
       "2028-february-tax-calendar: 날짜 간격·윤년 검산 불일치")
 if not errors:
     print(f"- 2028년 2월 세금 달력(2026-12-30 보강): 새 섹션 5개(2월 달력 요일과 2월 29일 5건, 설 연휴 1월 26~28일, 2027년 귀속 환급금 4월 9일, 간소화와 12월 29일 발표안, 간이지급명세서 매월 제출과 3월 기한), FAQ 9문항, 관련 글 6개, 본문 {ft_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
+# ---------- 2026-12-30 보강: 2028년 2월 금융 일정 (2028년 FOMC 일정, 2028년 금통위 일정, 기준금리 3.25% 이후 결정문과 의사록, 2028년 2월 지표와 실생활 금융 일정, 12월 29일 세제 발표안과 ISA, IRP) ----------
+fc_raw = pages.get("2028-february-finance-calendar", "")
+fc_art = re.search(r"<article[^>]*>(.*?)</article>", fc_raw, re.S)
+fc_body = fc_art.group(1) if fc_art else ""
+fc_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fc_body)))
+fc_desc_m = re.search(r'<meta name="description" content="(.*?)"', fc_raw, re.S)
+fc_desc = html.unescape(fc_desc_m.group(1)) if fc_desc_m else ""
+check("최종 업데이트: 2026-12-30" in fc_text,
+      "2028-february-finance-calendar: 수정일 2026-12-30 없음")
+check("2026년 12월 24일" not in fc_text,
+      "2028-february-finance-calendar: 본문에 2026년 12월 24일 기준 문구가 남아 있음")
+check(len(fc_desc) <= 160 and all(t in fc_desc for t in ["2026년 12월 30일", "발표 전", "3.25%", "화요일", "5건"]),
+      "2028-february-finance-calendar: 메타 설명 160자 이내 또는 기준일·발표 전·3.25%·화요일·5건 문구 확인 실패")
+FC_NEW_HEADINGS = [
+    "9. 2028년 FOMC 일정: 연준이 안내한 날짜는 1월 25~26일뿐, 3월 이후는 발표 전",
+    "10. 2028년 금통위 일정: 2027년은 24회, 결정회의는 8회, 2028년은 발표 전",
+    "11. 기준금리 3.25% 이후: 2026년 11월 26일 결정문과 12월 의사록, 2027년 운영방향",
+    "12. 2028년 2월 지표 발표 시기와 실생활 금융 일정: 소비자물가와 고용동향은 발표 전, 2월 29일 이자 일수",
+    "13. 2026년 12월 29일 세제 발표안과 금융상품: 2028년 초 연말정산, 이미 시행되는 ISA와 IRP",
+]
+FC_HEADINGS = [
+    "1. 2028년 2월 금융 일정 한눈에: 있는 것과 없는 것",
+    "2. 1월 25~26일 FOMC: 2028년 첫 회의, 2월에는 없습니다",
+    "3. 2월 금통위: 2028년 일정은 아직 나오지 않았습니다",
+    "4. 2028년 2월 29일: 윤년, 화요일입니다",
+    "5. 설 연휴는 2월이 아니라 1월 26~28일입니다",
+    "6. 2월 29일 예금 만기: 만기일과 이자는 은행에서 확인하세요",
+    "7. 2월에 큰 금융 이벤트가 없다는 점: 세금 일정도 2월 29일뿐입니다",
+    "8. 확인된 것과 확인할 것: 2026년 12월 30일 기준",
+] + FC_NEW_HEADINGS
+fc_pos = [fc_text.find(h) for h in FC_HEADINGS]
+check(all(p >= 0 for p in fc_pos) and fc_pos == sorted(fc_pos) and len(set(fc_pos)) == len(FC_HEADINGS),
+      "2028-february-finance-calendar: 기존 8개·새 5개 섹션 제목 또는 순서 확인 실패")
+fc_body_pos = []
+for h in FC_HEADINGS:
+    p1 = fc_text.find(h)
+    p2 = fc_text.find(h, p1 + 1)
+    fc_body_pos.append(p2 if p2 > 0 else p1)
+fc_faq_pos = fc_text.find("2028년 2월 금융 일정, 많이 묻는 9가지")
+fc_rel_pos = fc_text.find("2028년 2월 금융 일정과 함께 보는 글")
+fc_work_pos = fc_text.find("가정: 2028년 2월 날짜와 예금 이자")
+check(fc_faq_pos > fc_work_pos > fc_body_pos[-1] and fc_rel_pos > fc_faq_pos,
+      "2028-february-finance-calendar: FAQ 제목·관련 글 제목 위치 확인 실패")
+fc_order = sorted(range(len(FC_HEADINGS)), key=lambda i: fc_body_pos[i])
+fc_chunks = {}
+for k, i in enumerate(fc_order):
+    fc_end = fc_body_pos[fc_order[k + 1]] if k + 1 < len(fc_order) else fc_work_pos
+    fc_chunks[FC_HEADINGS[i]] = fc_text[fc_body_pos[i]:fc_end]
+fc_new_text = " ".join(fc_chunks[h] for h in FC_NEW_HEADINGS)
+for token in [
+    "2026년 12월 9일 갱신", "12월 8~9일", "10월 26~27일", "전략회의", "11월 16~17일",
+    "3월 16~17일", "6월 8~9일", "9월 14~15일", "2월 18일", "4월 8일", "5월 20일",
+    "7월 8일", "8월 19일", "10월 7일", "11월 18일", "링크가 없습니다", "잠정", "발표 전",
+    "24회", "결정회의 8회", "금융안정회의 4회", "10월 29일", "1월 14일(목)", "2월 11일(목)",
+    "2월 25일(목)", "4월 9일(금)", "5월 27일(목)", "7월 15일(목)", "8월 26일(목)",
+    "10월 15일(금)", "11월 25일(목)", "3월 25일(목)", "6월 23일(수)", "9월 23일(목)",
+    "12월 23일(목)", "2월 2일(화)", "3월 16일(화)", "4월 27일(화)", "6월 15일(화)",
+    "8월 3일(화)", "11월 2일(화)", "12월 14일(화)", "4월 13일(화)", "7월 9일(금)",
+    "9월 13일(월)", "10월 8일(금)", "2주가 지난 뒤 첫 화요일", "추후 발표", "미확인",
+    "3.00%", "3.25%", "0.25%p", "1.25%", "1.50%", "황건일 위원", "이수형 위원", "5명 찬성",
+    "3.9%", "4.1%", "2.7%", "2.4%", "2.6%", "2.8%", "2~3년(8~12분기)",
+    "2028년 들어 물가목표에 점차 수렴", "정책금리 인상이라는 방향성은 유지될 필요",
+    "추가 인상의 시기", "내년 상반기 중 추가 인상", "5% 수준", "설비투자", "2026년 12월 10일",
+    "2026년 12월 15일", "초과지급준비금", "2027년 6월 말", "2026년 12월 23일", "12월 27일",
+    "6개월 후 조건부 금리전망", "익익년도", "11월에서 8월로", "30조 원", "프로젝트 한강",
+    "50만 명", "물가안정목표는 소비자물가 상승률 2%", "3.73%", "0.11%p", "4.83%", "0.19%p",
+    "2.45%", "4.66%", "국가데이터처", "보도계획", "12월 2일", "12월 31일", "2월 17일(수)",
+    "3월 3일(수)", "3월 31일", "1월 13일", "2.28민주운동", "3월 1일(수)", "3월 2일(목)",
+    "2029년 2월 28일(수)", "958.90원", "956.28원", "2.62원", "27,808원", "27,732원", "76원",
+    "366일 기준", "365일 기준", "계산 예시", "1,500만 원", "5,300만 원", "7.3%", "2년마다",
+    "20만 원", "25만 원", "60만 원", "1억 2,000만 원", "2027년 소득분", "2028년 초 연말정산",
+    "2028년 5월", "국회 통과 전", "발표 단계", "생산적금융 ISA", "법률 제22152호",
+    "법률 제22151호", "2억 원", "3년 이상", "2,000만 원", "청년 소득공제 10%", "200만 원",
+    "300만 원", "16.5%", "1,400만 원", "17%", "총급여 750만 원", "대중교통 사용분 40%",
+    "2026년 12월 22일 공포", "2027년 1월 1일 시행", "확인일 2026-12-30",
+]:
+    check(token in fc_new_text, f"2028-february-finance-calendar: 새 섹션에 '{token}' 없음")
+check(all(f"Q{i}." in fc_text for i in range(1, 10)) and fc_body.count('class="faq-item"') == 9,
+      "2028-february-finance-calendar: FAQ 9문항 확인 실패")
+for q in ["Q7. 2028년 FOMC 3월 회의 날짜는 나왔나요?",
+          "Q8. 2028년 금통위 정기회의 일정은 언제 나오나요?",
+          "Q9. 2026년 12월 29일 세제 발표안이 2028년 초 연말정산과 ISA, IRP에 영향을 주나요?"]:
+    check(q in fc_text, f"2028-february-finance-calendar: FAQ 문항 '{q}' 없음")
+fc_rel_block = fc_raw.split("2028년 2월 금융 일정과 함께 보는 글")[1].split("bridge-box")[0]
+check(fc_rel_block.count('class="rel-card"') == 6,
+      "2028-february-finance-calendar: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-february-bok-rate-deposit-maturity", "/blog/2028-january-tax-calendar",
+             "/blog/2028-february-tax-calendar",
+             "/blog/2027-income-tax-bracket-meal-allowance-proposal",
+             "/blog/2027-productive-finance-isa", "/blog/interest-calculator"]:
+    check(f'href="{link}"' in fc_rel_block, f"2028-february-finance-calendar: 관련 글 링크 {link} 없음")
+for gone in ["/blog/2027-june-fomc-exchange-rate", "/blog/2027-december-13th-salary-2028-paystub",
+             "/blog/loan-calculator"]:
+    check(f'href="{gone}"' not in fc_rel_block, f"2028-february-finance-calendar: 정리한 관련 글 링크 {gone}가 남아 있음")
+fc_sources = html.unescape(fc_raw)
+for source in [
+    "fomccalendars.htm", "nttId=11066075", "1bdd8f73b41b46f0bba8399b325f5d01.pdf",
+    "listYear.do?menuNo=200755&mtgSe=A", "baseRate/list.do?dataSeCd=01&menuNo=200643",
+    "nttId=11067084", "nttId=11067843", "09ccb825f6044e4aa80e4ec28746deab.pdf",
+    "nttId=11068166", "6d2e64531f744a3e82068217cd994f3c.pdf", "nttId=11068190",
+    "745c63862edd48dc880b42cc35ed5cf3.pdf", "nttId=11068264", "mid=b70203020000",
+    "mid=a10305000000", "schedule_2027.pdf", "newsId=148978926", "lsiSeq=292831",
+    "lsiSeq=292829", "lsJoLnkSeq=1024359131", "search_year=2028",
+    "taxYear=2028&taxMonth=02", "taxYear=2027&taxMonth=02",
+    "법령/소득세법", "법령/조세특례제한법",
+]:
+    check(source in fc_sources, f"2028-february-finance-calendar: 출처 URL 조각 '{source}' 없음")
+check("확인일 2026-12-30" in fc_sources,
+      "2028-february-finance-calendar: 출처 확인일 2026-12-30 없음")
+fc_q7 = fc_text.find("Q7. 2028년 FOMC 3월 회의 날짜는 나왔나요?")
+fc_new_faq = fc_text[fc_q7:fc_rel_pos]
+fc_new_all = fc_new_text + " " + fc_new_faq
+for bad in ["확정", "무조건", "완벽", "보장", "—", "·"]:
+    check(bad not in fc_new_all, f"2028-february-finance-calendar: 새 섹션·새 FAQ에 금지 표현 '{bad}' 있음")
+check("발표 전" in fc_new_all and "미확인" in fc_new_all and "확인일 2026-12-30" in fc_new_all,
+      "2028-february-finance-calendar: 새 섹션·새 FAQ에 발표 전·미확인·확인일 표시 부족")
+fc_chars = len(re.sub(r"\s", "", fc_text.split("2028년 2월 금융 일정과 함께 보는 글", 1)[0]))
+check(fc_chars >= 11_000, f"2028-february-finance-calendar: 공백 제외 본문 {fc_chars:,}자로 11,000자 미만")
+FC_WEEKDAYS = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
+FC_DATES = {
+    "2026-11-26": "목요일", "2026-12-10": "목요일", "2026-12-15": "화요일",
+    "2026-12-23": "수요일", "2026-12-27": "일요일", "2026-12-29": "화요일",
+    "2027-01-13": "수요일", "2027-01-14": "목요일", "2027-02-02": "화요일",
+    "2027-02-11": "목요일", "2027-02-17": "수요일", "2027-02-25": "목요일",
+    "2027-03-03": "수요일", "2027-03-16": "화요일", "2027-03-25": "목요일",
+    "2027-04-09": "금요일", "2027-04-13": "화요일", "2027-04-27": "화요일",
+    "2027-05-27": "목요일", "2027-06-15": "화요일", "2027-06-23": "수요일",
+    "2027-07-09": "금요일", "2027-07-15": "목요일", "2027-08-03": "화요일",
+    "2027-08-26": "목요일", "2027-09-13": "월요일", "2027-09-23": "목요일",
+    "2027-10-08": "금요일", "2027-10-15": "금요일", "2027-11-02": "화요일",
+    "2027-11-25": "목요일", "2027-12-14": "화요일", "2027-12-23": "목요일",
+    "2028-01-25": "화요일", "2028-02-01": "화요일", "2028-02-10": "목요일",
+    "2028-02-25": "금요일", "2028-02-28": "월요일", "2028-02-29": "화요일",
+    "2028-03-01": "수요일", "2028-03-02": "목요일", "2029-02-28": "수요일",
+}
+check(all(FC_WEEKDAYS[date.fromisoformat(d).weekday()] == w for d, w in FC_DATES.items()),
+      "2028-february-finance-calendar: 날짜와 요일 검산 불일치")
+FC_MINUTES = {
+    "2027-01-14": "2027-02-02", "2027-02-25": "2027-03-16", "2027-04-09": "2027-04-27",
+    "2027-05-27": "2027-06-15", "2027-07-15": "2027-08-03", "2027-10-15": "2027-11-02",
+    "2027-11-25": "2027-12-14",
+}
+check(all(date.fromisoformat(m).weekday() == 1
+          and 14 < (date.fromisoformat(m) - date.fromisoformat(d)).days <= 21
+          for d, m in FC_MINUTES.items()),
+      "2028-february-finance-calendar: 의사록 공개일이 회의 2주 뒤 첫 화요일 규칙과 불일치")
+FC_STABILITY_MINUTES = {
+    "2027-03-25": "2027-04-13", "2027-06-23": "2027-07-09",
+    "2027-08-26": "2027-09-13", "2027-09-23": "2027-10-08",
+}
+check(all(14 < (date.fromisoformat(m) - date.fromisoformat(d)).days <= 21
+          for d, m in FC_STABILITY_MINUTES.items()),
+      "2028-february-finance-calendar: 금융안정회의 의사록 공개일 간격 검산 불일치")
+check((date(2028, 2, 29) - date(2027, 2, 28)).days == 366
+      and (date(2028, 2, 1) - date(2027, 2, 1)).days == 365
+      and (date(2029, 2, 28) - date(2028, 2, 29)).days == 365
+      and (date(2028, 2, 29) - date(2028, 2, 1)).days == 28
+      and (date(2028, 3, 2) - date(2028, 3, 1)).days == 1
+      and (date(2027, 2, 25) - date(2027, 2, 11)).days == 14
+      and date(2028, 2, 29).day == 29,
+      "2028-february-finance-calendar: 날짜 간격·윤년 검산 불일치")
+check(round(350000 / 365, 2) == 958.9 and round(350000 / 366, 2) == 956.28
+      and round(350000 / 365 - 350000 / 366, 2) == 2.62
+      and round(958.90 * 29) == 27808 and round(956.28 * 29) == 27732
+      and 27808 - 27732 == 76
+      and round(350000 * 0.154) == 53900 and 350000 - 53900 == 296100,
+      "2028-february-finance-calendar: 이자 일수 계산 예시 검산 불일치")
+if not errors:
+    print(f"- 2028년 2월 금융 일정(2026-12-30 보강): 새 섹션 5개(2028년 FOMC 일정, 2028년 금통위 일정, 기준금리 3.25% 이후 결정문과 의사록, 2028년 2월 지표와 실생활 금융 일정, 12월 29일 세제 발표안과 ISA, IRP), FAQ 9문항, 관련 글 6개, 본문 {fc_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
