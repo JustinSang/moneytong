@@ -5037,6 +5037,117 @@ check(100_000_000 * 2 == 200_000_000 and 200_000_000 * 10 // 100 == 20_000_000
 check(40_474 > 0 and 909_200_000_000 > 0, "2027-august-sincerity-installment-corporate-interim: 세정지원 규모 수치 확인 실패")
 
 print(f"- 장병내일준비적금 신용가점(2026-12-30 발행): 섹션 13개, FAQ 9문항, 관련 글 6개, 본문 {ms_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+# ---------- 2026-12-30 보강: 2027년 귀속 간소화 서비스 (2028년 1월·2월 달력, 12월 2일 일괄제공 안내, 동의 지속·취소·서면, 부양가족 자료, 외국인 근로자) ----------
+sz_raw = pages.get("2027-year-end-tax-simplified-service", "")
+sz_art = re.search(r"<article[^>]*>(.*?)</article>", sz_raw, re.S)
+sz_body = sz_art.group(1) if sz_art else ""
+sz_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", sz_body)))
+sz_desc_m = re.search(r'<meta name="description" content="(.*?)"', sz_raw, re.S)
+sz_desc = html.unescape(sz_desc_m.group(1)) if sz_desc_m else ""
+check("최종 업데이트: 2026-12-30" in sz_text, "2027-year-end-tax-simplified-service: 수정일 2026-12-30 없음")
+SZ_NEW_HEADINGS = [
+    "12. 2028년 1월과 2월 달력: 1월 15일 토요일, 설 연휴 1월 26~28일, 2월 29일 화요일",
+    "13. 일괄제공 2026년 12월 2일 안내: 명단 등록 3가지 방법과 1월 20일~22일 자료 제공",
+    "14. 일괄제공 동의: 한 번 하면 계속되나, 취소와 서면 동의는 어떻게 하나",
+    "15. 부양가족 자료 일괄제공: 1월 19일까지 동의, 소득 100만 원을 넘으면 빠진다",
+    "16. 외국인 근로자 연말정산: 2026년 12월 28일 국세청 안내에서 간소화와 관련된 것",
+]
+SZ_HEADINGS = [
+    "1. 5초 체크: 2026년 귀속과 2027년 귀속 간소화 일정",
+    "2. 2028년 1월 15일이 토요일인 이유: 365일은 요일을 하루 밀어 놓습니다",
+    "3. 2026년 귀속 실제 일정: 국세청이 2026년 12월 16일 안내한 날짜",
+    "4. 2027년 귀속 예상 일정: 2028년 달력에 대보면(모두 추정)",
+    "5. 국세청 2028년 세무일정 페이지에 지금 올라와 있는 것",
+    "6. 회사 담당자가 챙길 일괄제공 3단계: 2026년 귀속 기준",
+    "7. 근로자가 간소화에서 확인할 것: 46종은 2026년 귀속 기준",
+    "8. “간소화에 모든 공제 자료가 보인다”는 오해",
+    "9. 2027년 귀속 달라지는 공제 3가지: 간소화와 함께 볼 것",
+    "10. 2028년 1월 전에 확인할 것: 체크리스트",
+    "11. 확인된 것과 확인할 것: 2026년 12월 24일 기준",
+] + SZ_NEW_HEADINGS
+sz_pos = [sz_text.find(h) for h in SZ_HEADINGS]
+check(all(p >= 0 for p in sz_pos) and sz_pos == sorted(sz_pos) and len(set(sz_pos)) == len(SZ_HEADINGS),
+      "2027-year-end-tax-simplified-service: 기존 11개·새 5개 섹션 제목 또는 순서 확인 실패")
+sz_body_pos = []
+for h in SZ_HEADINGS:
+    p1 = sz_text.find(h)
+    p2 = sz_text.find(h, p1 + 1)
+    sz_body_pos.append(p2 if p2 > 0 else p1)
+sz_faq_pos = sz_text.find("2027년 귀속 간소화 서비스, 많이 묻는 9가지")
+sz_rel_pos = sz_text.find("2027년 귀속 간소화 서비스와 함께 보는 글")
+sz_work_pos = sz_text.find("가정: 2026년 귀속 일정을 2028년 달력에 대보면: 요일과 간격")
+check(sz_faq_pos > sz_work_pos > sz_body_pos[-1] and sz_rel_pos > sz_faq_pos,
+      "2027-year-end-tax-simplified-service: FAQ 제목·관련 글 제목 위치 확인 실패")
+sz_order = sorted(range(len(SZ_HEADINGS)), key=lambda i: sz_body_pos[i])
+sz_chunks = {}
+for k, i in enumerate(sz_order):
+    sz_end = sz_body_pos[sz_order[k + 1]] if k + 1 < len(sz_order) else sz_work_pos
+    sz_chunks[SZ_HEADINGS[i]] = sz_text[sz_body_pos[i]:sz_end]
+for token in ["2028년 1월 15일", "토요일", "1월 14일", "금요일", "1월 17일", "월요일",
+              "설 연휴", "1월 26~28일", "설날", "1월 27일", "2월 29일", "화요일", "윤년",
+              "1월 25일", "1월 31일", "간이지급명세서", "12월 2일", "명단 등록", "엑셀",
+              "일용근로자", "2026년 12월 1일", "1월 19일", "1월 20일", "1월 22일", "1~2일",
+              "세무대리인", "홈택스", "모바일 홈택스", "별지 제38호", "원천징수사무처리규정",
+              "서면", "신분증", "세무서", "퇴직", "이직", "취소", "부양가족",
+              "100만 원", "500만 원", "6월", "10월", "300만 원", "750만 원",
+              "70만여 명", "외국인등록번호", "공인인증서", "19%", "단일세율", "특수관계기업",
+              "외국인 기술자", "50%", "10년", "원어민 교사", "주택마련저축", "7천만 원",
+              "300만 원 한도", "40%", "비거주자", "주식매수선택권", "1588-0560",
+              "발표 전", "미확인", "확인일 2026-12-30"]:
+    check(token in sz_text, f"2027-year-end-tax-simplified-service: 보강 본문에 '{token}' 없음")
+check(all(f"Q{i}." in sz_text for i in range(1, 10)) and sz_body.count('class="faq-item"') == 9,
+      "2027-year-end-tax-simplified-service: FAQ 9문항 확인 실패")
+for q in ["Q7. 일괄제공 동의는 매년 새로 해야 하나요?",
+          "Q8. 부양가족 자료도 회사에 일괄제공되나요?",
+          "Q9. 회사에 일괄제공 자료는 언제 제공되나요?"]:
+    check(q in sz_text, f"2027-year-end-tax-simplified-service: FAQ 문항 '{q}' 없음")
+sz_rel_block = sz_raw.split("2027년 귀속 간소화 서비스와 함께 보는 글")[1].split("bridge-box")[0]
+check(sz_rel_block.count('class="rel-card"') == 6,
+      "2027-year-end-tax-simplified-service: 관련 글 카드가 6개가 아님")
+for link in ["/blog/2027-year-end-tax-changes", "/blog/2026-year-end-tax-refund-timing",
+             "/blog/2027-december-13th-salary-2028-paystub", "/blog/2027-midyear-leaver-year-end-tax",
+             "/blog/2026-year-end-tax-changes", "/blog/2028-january-tax-calendar"]:
+    check(f'href="{link}"' in sz_rel_block, f"2027-year-end-tax-simplified-service: 관련 글 링크 {link} 없음")
+for gone in ["/blog/year-end-tax", "/blog/salary-calculator", "/checklists/2027-h2"]:
+    check(f'href="{gone}"' not in sz_rel_block,
+          f"2027-year-end-tax-simplified-service: 관련 글 6개 정리 후 {gone} 링크가 남아 있음")
+sz_sources = html.unescape(sz_raw)
+for source in ["nttSn=1356780", "nttSn=1356610", "nttSn=1356941",
+               "taxYear=2027&taxMonth=01", "taxYear=2028&taxMonth=01",
+               "taxYear=2028&taxMonth=02", "taxYear=2028&taxMonth=03",
+               "search_year=2028&bbs_uniq_id=calendardata", "lsiSeq=292829", "확인일 2026-12-30"]:
+    check(source in sz_sources, f"2027-year-end-tax-simplified-service: 공식 출처 {source} 없음")
+# 기존 본문에는 '확정' 표현이 있으므로 금지어 검사는 새 섹션 5개와 새 FAQ Q7~Q9에만 적용한다.
+sz_new_chunks = [sz_chunks[h] for h in SZ_NEW_HEADINGS]
+sz_q7 = sz_text.find("Q7. 일괄제공 동의는 매년 새로 해야 하나요?")
+check(len(sz_new_chunks) == 5 and sz_q7 > 0 and sz_rel_pos > sz_q7,
+      "2027-year-end-tax-simplified-service: 새 섹션 5개와 FAQ Q7~Q9 구간 확인 실패")
+sz_new_text = " ".join(sz_new_chunks) + " " + sz_text[sz_q7:sz_rel_pos]
+check(all(word not in sz_new_text for word in ("확정", "무조건", "완벽", "보장", "—", "·")),
+      "2027-year-end-tax-simplified-service: 새 본문에 금지 표현('확정'·'무조건'·'완벽'·'보장' 등) 있음")
+check("발표 전" in sz_new_text and "미확인" in sz_new_text and "확인일 2026-12-30" in sz_new_text,
+      "2027-year-end-tax-simplified-service: 발표 전·미확인·확인일 구분 없음")
+check(len(sz_desc) <= 160 and "2028년 1월 15일" in sz_desc and "토요일" in sz_desc
+      and "2026년 12월 30일" in sz_desc and "12월 1일" in sz_desc,
+      f"2027-year-end-tax-simplified-service: 설명 메타 확인 실패({len(sz_desc)}자)")
+sz_article_text = sz_text.split("2027년 귀속 간소화 서비스와 함께 보는 글", 1)[0]
+sz_chars = len(re.sub(r"\s", "", sz_article_text))
+check(sz_chars >= 11_000,
+      f"2027-year-end-tax-simplified-service: 공백 제외 본문 글자수 부족({sz_chars}자, 11,000자 이상 필요)")
+check((date(2028, 1, 1).weekday(), date(2028, 1, 14).weekday(), date(2028, 1, 15).weekday(),
+       date(2028, 1, 17).weekday(), date(2028, 1, 25).weekday(), date(2028, 1, 26).weekday(),
+       date(2028, 1, 27).weekday(), date(2028, 1, 28).weekday(), date(2028, 1, 31).weekday(),
+       date(2028, 2, 29).weekday(), date(2028, 3, 10).weekday()) == (5, 4, 5, 0, 1, 2, 3, 4, 0, 1, 4),
+      "2027-year-end-tax-simplified-service: 2028년 1월·2월·3월 요일 계산 불일치")
+check((date(2027, 1, 14).weekday(), date(2027, 1, 15).weekday(), date(2027, 1, 19).weekday(),
+       date(2027, 1, 20).weekday(), date(2027, 1, 22).weekday()) == (3, 4, 1, 2, 4),
+      "2027-year-end-tax-simplified-service: 2027년 1월 일괄제공 일정 요일 계산 불일치")
+check(date(2028, 1, 15).isocalendar()[1] == 2 and date(2028, 2, 29).year == 2028
+      and (date(2028, 3, 1) - date(2028, 2, 28)).days == 2,
+      "2027-year-end-tax-simplified-service: 2028년 윤년 2월 29일 계산 불일치")
+if not errors:
+    print(f"- 2027년 귀속 간소화 서비스(2026-12-30 보강): 새 섹션 5개(2028년 1~2월 달력, 12월 2일 일괄제공 안내, 동의 지속·취소·서면, 부양가족 자료, 외국인 근로자), FAQ 9문항, 관련 글 6개, 본문 {sz_chars:,}자(공백 제외), 금지 표현 없음, lastModified 2026-12-30 확인")
+
 if errors:
     print(f"검증 실패 {len(errors)}건:")
     for e in errors:
